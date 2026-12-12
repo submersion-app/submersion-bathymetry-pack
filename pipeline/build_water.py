@@ -1,0 +1,281 @@
+"""Build one water body's PMTiles archive block by block.
+
+Production counterpart of prototype.py: writes only the chosen format
+(Terrarium WebP lossless, 256 px tiles) and never holds the whole lake in
+memory. The finest level is produced in blocks of 16 x 16 tiles; each block
+reads only the source grids that overlap it, so memory stays at a few hundred
+MB whether the lake is Walensee or Bodensee.
+
+Levels:
+- z17, z16, z15 (finest three) are cut from each block directly;
+- z14 is accumulated from the blocks into one small array;
+- z13 .. min zoom are averaged from z14 as in prototype.py.
+
+Usage:
+    python pipeline/build_water.py cache/swissbathy3d_walensee_2056_5728.esriasciigrid.zip \
+        --name walensee [--shore cache/swissalti3d] [--max-zoom 17] [--min-zoom 10]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import time
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import rasterio
+from pmtiles.tile import Compression, TileType, zxy_to_tileid
+from pmtiles.writer import Writer
+from rasterio.merge import merge
+from rasterio.transform import Affine
+from rasterio.warp import Resampling, reproject
+
+from prototype import (
+    LV95,
+    ORIGIN,
+    WEB_MERCATOR,
+    Level,
+    bounds_lat_lon,
+    downsample,
+    encode_terrarium,
+    level_range,
+    pixel_size,
+    tiles,
+)
+import prototype
+
+BLOCK_TILES = 16  # finest-level tiles per block edge (4096 px)
+LEVELS_IN_BLOCK = 3  # z17, z16, z15 are cut per block; z14 is accumulated
+COARSE_STEP = 1 << LEVELS_IN_BLOCK  # 8: z17 pixels per z14 pixel
+
+
+def open_lake(zip_path: Path) -> list[rasterio.io.DatasetReader]:
+    names = [n for n in zipfile.ZipFile(zip_path).namelist() if n.lower().endswith(".asc")]
+    return [rasterio.open(f"/vsizip/{zip_path.as_posix()}/{n}") for n in names]
+
+
+def union_bounds(datasets) -> tuple[float, float, float, float]:
+    b = [ds.bounds for ds in datasets]
+    return (
+        min(x.left for x in b),
+        min(x.bottom for x in b),
+        max(x.right for x in b),
+        max(x.top for x in b),
+    )
+
+
+def overlapping(datasets, bounds) -> list:
+    left, bottom, right, top = bounds
+    return [
+        ds
+        for ds in datasets
+        if ds.bounds.left < right
+        and ds.bounds.right > left
+        and ds.bounds.bottom < top
+        and ds.bounds.top > bottom
+    ]
+
+
+def block_lv95_bounds(dst_transform: Affine, size: int, margin: float = 50.0):
+    """LV95 box around a Web Mercator block, padded for resampling."""
+    from rasterio.warp import transform_bounds
+
+    left = dst_transform.c
+    top = dst_transform.f
+    right = left + size * dst_transform.a
+    bottom = top + size * dst_transform.e
+    l, b, r, t = transform_bounds(WEB_MERCATOR, LV95, left, bottom, right, top)
+    return l - margin, b - margin, r + margin, t + margin
+
+
+def read_into(datasets, dst: np.ndarray, dst_transform: Affine, nodata: float) -> bool:
+    """Reproject the part of `datasets` that overlaps the block into `dst`
+    (NaN where there is no data). False when nothing overlaps."""
+    box = block_lv95_bounds(dst_transform, dst.shape[0])
+    hits = overlapping(datasets, box)
+    if not hits:
+        return False
+    # Snap the window outward to the source pixel grid: an unaligned window
+    # makes merge resample the source by a fraction of a pixel.
+    res = hits[0].res[0]
+    ox, oy = hits[0].bounds.left, hits[0].bounds.top
+    left, bottom, right, top = box
+    box = (
+        ox + math.floor((left - ox) / res) * res,
+        oy + math.floor((bottom - oy) / res) * res,
+        ox + math.ceil((right - ox) / res) * res,
+        oy + math.ceil((top - oy) / res) * res,
+    )
+    array, transform = merge(hits, bounds=box, nodata=nodata, dtype="float32")
+    src = array[0]
+    src[src <= nodata] = np.nan
+    if np.isnan(src).all():
+        return False
+    reproject(
+        source=src,
+        destination=dst,
+        src_transform=transform,
+        src_crs=LV95,
+        src_nodata=np.nan,
+        dst_transform=dst_transform,
+        dst_crs=WEB_MERCATOR,
+        dst_nodata=np.nan,
+        resampling=Resampling.bilinear,
+    )
+    return True
+
+
+def mean2(data: np.ndarray, step: int) -> np.ndarray:
+    h, w = data.shape
+    blocks = data.reshape(h // step, step, w // step, step)
+    with np.errstate(invalid="ignore"):
+        return np.nanmean(blocks, axis=(1, 3)).astype("float32")
+
+
+def build(zip_path: Path, name: str, max_zoom: int, min_zoom: int, out: Path, shore: list[Path]):
+    t_start = time.perf_counter()
+    lake = open_lake(zip_path)
+    land = [rasterio.open(p) for p in shore]
+    bounds = union_bounds(lake + land)
+
+    # Align the finest range to whole blocks, so blocks and the z14 array
+    # line up with tile boundaries at every level they feed.
+    tx0, ty0, cols, rows = level_range(bounds, max_zoom)
+    tx1, ty1 = tx0 + cols, ty0 + rows
+    tx0 -= tx0 % BLOCK_TILES
+    ty0 -= ty0 % BLOCK_TILES
+    tx1 += (-tx1) % BLOCK_TILES
+    ty1 += (-ty1) % BLOCK_TILES
+    cols, rows = tx1 - tx0, ty1 - ty0
+
+    coarse_zoom = max_zoom - LEVELS_IN_BLOCK
+    coarse = np.full(
+        (rows * 256 // COARSE_STEP, cols * 256 // COARSE_STEP), np.nan, dtype="float32"
+    )
+    res = pixel_size(max_zoom)
+    tile_m = 256 * res
+    size = BLOCK_TILES * 256
+    entries: list[tuple[int, bytes]] = []
+    per_zoom: dict[int, list[int]] = {}
+    lo = hi = None
+    blocks_total = (cols // BLOCK_TILES) * (rows // BLOCK_TILES)
+    blocks_with_data = 0
+
+    def emit(level: Level):
+        for z, x, y, block in tiles(level, 256):
+            data = encode_terrarium(block, "webp")
+            entries.append((zxy_to_tileid(z, x, y), data))
+            count, nbytes = per_zoom.get(z, [0, 0])
+            per_zoom[z] = [count + 1, nbytes + len(data)]
+
+    for by in range(rows // BLOCK_TILES):
+        for bx in range(cols // BLOCK_TILES):
+            btx = tx0 + bx * BLOCK_TILES
+            bty = ty0 + by * BLOCK_TILES
+            transform = Affine(res, 0, -ORIGIN + btx * tile_m, 0, -res, ORIGIN - bty * tile_m)
+            bed = np.full((size, size), np.nan, dtype="float32")
+            has_bed = read_into(lake, bed, transform, -9999)
+            if not has_bed:
+                continue  # blocks without lake bed are not part of this water body
+            if land:
+                ground = np.full((size, size), np.nan, dtype="float32")
+                if read_into(land, ground, transform, -9999):
+                    bed = np.where(np.isnan(bed), ground, bed)
+                del ground
+            blocks_with_data += 1
+            finite = bed[np.isfinite(bed)]
+            if finite.size:
+                lo = float(finite.min()) if lo is None else min(lo, float(finite.min()))
+                hi = float(finite.max()) if hi is None else max(hi, float(finite.max()))
+
+            level = Level(max_zoom, btx, bty, bed)
+            for _ in range(LEVELS_IN_BLOCK):
+                emit(level)
+                level = Level(level.zoom - 1, level.tx0 // 2, level.ty0 // 2, mean2(level.data, 2))
+            # `level` is now the block at z14: store it in the coarse array.
+            cy = (bty - ty0) * 256 // COARSE_STEP
+            cx = (btx - tx0) * 256 // COARSE_STEP
+            n = size // COARSE_STEP
+            coarse[cy : cy + n, cx : cx + n] = level.data
+        print(f"row {by + 1}/{rows // BLOCK_TILES}: {len(entries)} tiles so far", flush=True)
+
+    levels = [Level(coarse_zoom, tx0 // COARSE_STEP, ty0 // COARSE_STEP, coarse)]
+    emit(levels[0])
+    while levels[-1].zoom > min_zoom:
+        levels.append(downsample(levels[-1]))
+        emit(levels[-1])
+
+    path = out / f"{name}.pmtiles"
+    write(path, entries, per_zoom, levels[0], name, bool(land))
+    report = {
+        "water": name,
+        "elevation_range_m": [lo, hi],
+        "blocks": [blocks_with_data, blocks_total],
+        "tiles_per_zoom": {z: v[0] for z, v in sorted(per_zoom.items())},
+        "bytes_per_zoom": {z: v[1] for z, v in sorted(per_zoom.items())},
+        "file_bytes": path.stat().st_size,
+        "seconds": round(time.perf_counter() - t_start, 1),
+        "shore_tiles": len(land),
+    }
+    (out / f"{name}-report.json").write_text(json.dumps(report, indent=2))
+    for ds in lake + land:
+        ds.close()
+    print(
+        f"{path}: {report['file_bytes'] / 1e6:.1f} MB, {len(entries)} tiles, "
+        f"{blocks_with_data}/{blocks_total} blocks, {report['seconds']} s"
+    )
+
+
+def write(path: Path, entries, per_zoom, top: Level, name: str, has_shore: bool):
+    entries.sort(key=lambda e: e[0])
+    west, south, east, north = bounds_lat_lon(top)
+    zooms = sorted(per_zoom)
+    with open(path, "wb") as f:
+        writer = Writer(f)
+        for tile_id, data in entries:
+            writer.write_tile(tile_id, data)
+        writer.finalize(
+            {
+                "tile_type": TileType.WEBP,
+                "tile_compression": Compression.NONE,
+                "min_zoom": zooms[0],
+                "max_zoom": zooms[-1],
+                "min_lon_e7": int(west * 1e7),
+                "min_lat_e7": int(south * 1e7),
+                "max_lon_e7": int(east * 1e7),
+                "max_lat_e7": int(north * 1e7),
+                "center_zoom": zooms[0],
+                "center_lon_e7": int((west + east) / 2 * 1e7),
+                "center_lat_e7": int((south + north) / 2 * 1e7),
+            },
+            {
+                "name": name,
+                "encoding": "terrarium-webp",
+                "tile_size": 256,
+                "attribution": "(c) swisstopo (swissBATHY3D"
+                + (", swissALTI3D)" if has_shore else ")"),
+            },
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("zip", type=Path)
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--shore", type=Path, help="folder of swissALTI3D GeoTIFFs")
+    parser.add_argument("--max-zoom", type=int, default=17)
+    parser.add_argument("--min-zoom", type=int, default=10)
+    parser.add_argument("--webp-method", type=int, default=4)
+    parser.add_argument("--out", type=Path, default=Path("build"))
+    args = parser.parse_args()
+    prototype.WEBP_METHOD = args.webp_method
+    args.out.mkdir(parents=True, exist_ok=True)
+    shore = sorted(args.shore.glob("*.tif")) if args.shore else []
+    build(args.zip, args.name, args.max_zoom, args.min_zoom, args.out, shore)
+
+
+if __name__ == "__main__":
+    main()

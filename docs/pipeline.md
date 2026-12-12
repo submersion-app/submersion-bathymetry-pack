@@ -100,6 +100,26 @@ vertical reference, the cell size, and how a new revision can be detected.
 
 ## 3. Convert
 
+Production build (one archive per water body, constant memory):
+
+```sh
+.venv/Scripts/python pipeline/build_water.py \
+    cache/swissbathy3d_walensee_2056_5728.esriasciigrid.zip \
+    --name walensee --shore cache/swissalti3d          # writes build/walensee.pmtiles
+```
+
+`build_water.py` processes the finest level in blocks of 16 x 16 tiles and
+reads only the source grids that overlap each block, so Bodensee needs no more
+memory than Walensee. It writes Terrarium WebP (method 4), 256 px tiles, z10
+to z17, plus `build/<name>-report.json`. The read window of every block is
+snapped to the source pixel grid; without that, GDAL shifts the source by a
+fraction of a pixel. Compared with the in-memory prototype, 99.3 % of the
+pixels agree within 5 cm; the rest sit on the edge of the surveyed area.
+
+The in-memory prototype below is kept for format experiments.
+
+### Prototype (format experiments)
+
 ```sh
 .venv/Scripts/python pipeline/prototype.py \
     cache/swissbathy3d_walensee_2056_5728.esriasciigrid.zip --name walensee

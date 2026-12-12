@@ -269,9 +269,16 @@ def main():
     parser.add_argument("--max-zoom", type=int, default=17)
     parser.add_argument("--min-zoom", type=int, default=10)
     parser.add_argument("--webp-method", type=int, default=4)
+    parser.add_argument(
+        "--quant",
+        type=float,
+        default=1 / 16,
+        help="round elevations to this step (m); 0 keeps 4 mm Terrarium precision",
+    )
     parser.add_argument("--out", type=Path, default=Path("build"))
     args = parser.parse_args()
     prototype.WEBP_METHOD = args.webp_method
+    prototype.QUANT_M = args.quant
     args.out.mkdir(parents=True, exist_ok=True)
     shore = sorted(args.shore.glob("*.tif")) if args.shore else []
     build(args.zip, args.name, args.max_zoom, args.min_zoom, args.out, shore)

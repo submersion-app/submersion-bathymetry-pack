@@ -36,6 +36,7 @@ ORIGIN = 20037508.342789244  # half the Web Mercator world width, metres
 NODATA_TERRARIUM = -32768.0  # encodes as RGB (0, 0, 0)
 NODATA_U16 = 0xFFFF
 U16_SCALE = 50  # 2 cm steps
+QUANT_M = 0.0  # elevation rounding step in metres, 0 = exact
 WEBP_METHOD = 6  # 0 (fast) .. 6 (smallest); set from --webp-method
 
 
@@ -181,7 +182,12 @@ def tiles(level: Level, size: int):
 
 
 def encode_terrarium(block: np.ndarray, fmt: str) -> bytes:
-    v = np.where(np.isnan(block), NODATA_TERRARIUM, block).astype("float64") + 32768.0
+    data = block.astype("float64")
+    if QUANT_M:
+        # Round to a step far below the source accuracy: fewer distinct values,
+        # much better lossless compression.
+        data = np.round(data / QUANT_M) * QUANT_M
+    v = np.where(np.isnan(block), NODATA_TERRARIUM, data) + 32768.0
     r = np.floor(v / 256)
     g = np.floor(v - r * 256)
     b = np.round((v - np.floor(v)) * 256)

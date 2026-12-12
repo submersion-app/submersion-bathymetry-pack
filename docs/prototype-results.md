@@ -69,6 +69,7 @@ Asset: `walensee-256-terrarium-webp.pmtiles` on the prerelease
 | Walensee | lake bed | 907 | 30.4 MB | 3.6 min |
 | Walensee | lake bed + 1 km shore (swissALTI3D 2 m) | 3,129 | 173 MB | 21 min |
 | Walensee | same, elevations rounded to 1/16 m | 3,129 | **82 MB** | 12 min |
+| Bodensee | lake bed (whole lake, unrounded) | 20,567 | 479 MB | 67 min |
 
 - WebP method 4 instead of 6: 8 times faster, 1 % larger (30.4 vs 30.1 MB).
 - Rounding to 1/16 m (6 cm, far below the vertical accuracy of either source)

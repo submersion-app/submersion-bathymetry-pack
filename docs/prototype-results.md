@@ -1,0 +1,48 @@
+# Prototype results
+
+## Walensee (swissBATHY3D, 1 m, LV95/LN02)
+
+Source: `swissbathy3d_walensee_2056_5728.esriasciigrid.zip`, 88.1 MB zipped,
+46 grid files, 313.7 MB unzipped. Lake bed only (no shore terrain).
+
+Pipeline: mosaic, bilinear reprojection to Web Mercator at z17 (256 px tiles,
+about 0.8 m per pixel at 47 degrees north), NaN-aware 2x2 mean for z16..z10,
+only tiles with data stored. Run with `pipeline/prototype.py`.
+
+### Size per variant (whole lake, z10..z17)
+
+| Tile size | Encoding | Archive | Tiles | Encode time |
+|---|---|---|---|---|
+| 256 | Terrarium WebP lossless (method 6) | **30.1 MB** | 907 | 1'839 s |
+| 256 | UInt16 + Deflate (2 cm steps) | 41.3 MB | 907 | 11 s |
+| 256 | Terrarium PNG | 45.8 MB | 907 | 48 s |
+| 512 | Terrarium WebP lossless (method 6) | 29.9 MB | 274 | 860 s |
+| 512 | UInt16 + Deflate (2 cm steps) | 42.4 MB | 274 | 13 s |
+| 512 | Terrarium PNG | 45.7 MB | 274 | 50 s |
+
+### Size per zoom level (256 px, Terrarium WebP)
+
+| Zoom | Tiles | MB |
+|---|---|---|
+| 10-13 | 16 | 0.22 |
+| 14 | 22 | 0.57 |
+| 15 | 58 | 1.99 |
+| 16 | 178 | 6.76 |
+| 17 | 633 | 20.59 |
+
+The overview of the whole lake (z10..z15) is about 2.8 MB; two thirds of the
+archive is the finest level, which the app only loads where the camera is.
+
+### Checks
+
+- Terrarium WebP and PNG decode to identical elevations (lossless).
+- UInt16 + Deflate differs by at most 1.2 cm (2 cm quantisation).
+
+### Observations
+
+- Terrarium WebP is the smallest by a clear margin; tile size (256 vs 512)
+  barely changes the total.
+- WebP method 6 is slow; the encode time only matters in CI. Lower methods
+  still to be measured.
+- Decode speed in the app (Flutter image codec vs. pure Dart) still to be
+  measured.

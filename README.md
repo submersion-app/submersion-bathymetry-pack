@@ -33,6 +33,12 @@ format and new regions need no app code. Background:
 
 Details: [docs/format.md](docs/format.md).
 
+## How it is built
+
+Downloading the original data, converting it and publishing the result is
+documented step by step in [docs/pipeline.md](docs/pipeline.md). Measurements
+from the prototype are in [docs/prototype-results.md](docs/prototype-results.md).
+
 ## Sources
 
 | Region | Source | Licence | Attribution |

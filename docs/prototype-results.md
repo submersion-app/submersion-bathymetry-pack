@@ -46,3 +46,18 @@ archive is the finest level, which the app only loads where the camera is.
   still to be measured.
 - Decode speed in the app (Flutter image codec vs. pure Dart) still to be
   measured.
+
+## HTTP range requests on GitHub release assets
+
+Asset: `walensee-256-terrarium-webp.pmtiles` on the prerelease
+`proto-walensee-0`.
+
+- `github.com/.../releases/download/...` answers `302` to
+  `release-assets.githubusercontent.com`, which honours `Range` with
+  `206 Partial Content` and `Accept-Ranges: bytes`.
+- Latency per 60 KB range request: about 0.1-0.3 s through the redirect,
+  about 0.09 s when the redirect target is reused.
+- **No CORS headers** on either the redirect or the asset host. Native apps are
+  unaffected; a browser (Flutter web build) cannot fetch the asset directly.
+  The web build needs another host with CORS (for example GitHub Pages or a
+  CDN) or a proxy. Open point.

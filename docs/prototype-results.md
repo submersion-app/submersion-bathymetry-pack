@@ -61,3 +61,24 @@ Asset: `walensee-256-terrarium-webp.pmtiles` on the prerelease
   unaffected; a browser (Flutter web build) cannot fetch the asset directly.
   The web build needs another host with CORS (for example GitHub Pages or a
   CDN) or a proxy. Open point.
+
+## Production build (`build_water.py`)
+
+| Water body | Content | Tiles | Archive | Build time |
+|---|---|---|---|---|
+| Walensee | lake bed | 907 | 30.4 MB | 3.6 min |
+| Walensee | lake bed + 1 km shore (swissALTI3D 2 m) | 3,129 | 173 MB | 21 min |
+| Walensee | same, elevations rounded to 1/16 m | 3,129 | **82 MB** | 12 min |
+
+- WebP method 4 instead of 6: 8 times faster, 1 % larger (30.4 vs 30.1 MB).
+- Rounding to 1/16 m (6 cm, far below the vertical accuracy of either source)
+  halves the archive: on a sample of z17 tiles 45 % of the exact size
+  (1/8 m: 34 %, 1/4 m: 26 %).
+- Of the 82 MB, 55 MB are z17. Land-only tiles do not need z17 (2 m source);
+  dropping them is the next size win, but needs the app to draw a parent where
+  a child is missing.
+- Memory stays constant (block-wise); the in-memory prototype needed 11 GB for
+  Bodensee and was stopped.
+- Shore tiles: the ring is the lake's grid extent plus 1 km. Blocks of 16 x 16
+  z17 tiles without any lake bed are skipped, so the ring is cut where it
+  leaves the lake's blocks.

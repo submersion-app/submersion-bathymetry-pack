@@ -36,6 +36,7 @@ ORIGIN = 20037508.342789244  # half the Web Mercator world width, metres
 NODATA_TERRARIUM = -32768.0  # encodes as RGB (0, 0, 0)
 NODATA_U16 = 0xFFFF
 U16_SCALE = 50  # 2 cm steps
+WEBP_METHOD = 6  # 0 (fast) .. 6 (smallest); set from --webp-method
 
 
 def pixel_size(zoom256: int) -> float:
@@ -77,17 +78,33 @@ def mosaic_from_zip(zip_path: Path) -> tuple[np.ndarray, Affine]:
     return data, transform
 
 
-def reproject_to_level(src: np.ndarray, src_transform: Affine, zoom: int) -> Level:
-    h, w = src.shape
-    left, top = src_transform.c, src_transform.f
-    right, bottom = left + w * src_transform.a, top + h * src_transform.e
+def level_range(bounds_lv95, zoom: int) -> tuple[int, int, int, int]:
+    """Tile range (tx0, ty0, cols, rows) at `zoom` covering LV95 bounds."""
+    left, bottom, right, top = bounds_lv95
     mx0, my0, mx1, my1 = transform_bounds(LV95, WEB_MERCATOR, left, bottom, right, top)
     tile_m = 256 * pixel_size(zoom)
     tx0 = math.floor((mx0 + ORIGIN) / tile_m)
     tx1 = math.floor((mx1 + ORIGIN) / tile_m)
     ty0 = math.floor((ORIGIN - my1) / tile_m)
     ty1 = math.floor((ORIGIN - my0) / tile_m)
-    cols, rows = tx1 - tx0 + 1, ty1 - ty0 + 1
+    return tx0, ty0, tx1 - tx0 + 1, ty1 - ty0 + 1
+
+
+def array_bounds(src: np.ndarray, t: Affine) -> tuple[float, float, float, float]:
+    h, w = src.shape
+    return t.c, t.f + h * t.e, t.c + w * t.a, t.f
+
+
+def reproject_to_level(
+    src: np.ndarray,
+    src_transform: Affine,
+    zoom: int,
+    tile_range: tuple[int, int, int, int] | None = None,
+) -> Level:
+    tx0, ty0, cols, rows = tile_range or level_range(
+        array_bounds(src, src_transform), zoom
+    )
+    tile_m = 256 * pixel_size(zoom)
     dst = np.full((rows * 256, cols * 256), np.nan, dtype="float32")
     res = pixel_size(zoom)
     dst_transform = Affine(res, 0, -ORIGIN + tx0 * tile_m, 0, -res, ORIGIN - ty0 * tile_m)
@@ -103,6 +120,19 @@ def reproject_to_level(src: np.ndarray, src_transform: Affine, zoom: int) -> Lev
         resampling=Resampling.bilinear,
     )
     return Level(zoom, tx0, ty0, dst)
+
+
+def mosaic_from_tifs(paths: list[Path]) -> tuple[np.ndarray, Affine]:
+    """Merge swissALTI3D GeoTIFF tiles (LV95, LN02) into one array."""
+    datasets = [rasterio.open(p) for p in paths]
+    try:
+        array, transform = merge(datasets, nodata=-9999, dtype="float32")
+    finally:
+        for ds in datasets:
+            ds.close()
+    data = array[0]
+    data[data <= -9999] = np.nan
+    return data, transform
 
 
 def downsample(level: Level) -> Level:
@@ -164,7 +194,7 @@ def encode_terrarium(block: np.ndarray, fmt: str) -> bytes:
     if fmt == "png":
         img.save(buf, "PNG", optimize=True)
     else:
-        img.save(buf, "WEBP", lossless=True, quality=100, method=6)
+        img.save(buf, "WEBP", lossless=True, quality=100, method=WEBP_METHOD)
     return buf.getvalue()
 
 
@@ -184,7 +214,16 @@ class Variant:
     encode_seconds: float = 0.0
 
 
-def build(zip_path: Path, name: str, max_zoom256: int, min_zoom256: int, out: Path):
+def build(
+    zip_path: Path,
+    name: str,
+    max_zoom256: int,
+    min_zoom256: int,
+    out: Path,
+    sizes=(256, 512),
+    encodings=("terrarium-png", "terrarium-webp", "u16-deflate"),
+    shore: list[Path] | None = None,
+):
     t0 = time.perf_counter()
     src, src_transform = mosaic_from_zip(zip_path)
     finite = src[np.isfinite(src)]
@@ -196,16 +235,33 @@ def build(zip_path: Path, name: str, max_zoom256: int, min_zoom256: int, out: Pa
     )
 
     t0 = time.perf_counter()
-    levels = [reproject_to_level(src, src_transform, max_zoom256)]
-    del src
+    if shore:
+        # Lake bed wins wherever it has data; the terrain model fills the
+        # shore ring (and reads as the water surface where the survey ends).
+        land, land_transform = mosaic_from_tifs(shore)
+        lb, sb = array_bounds(src, src_transform), array_bounds(land, land_transform)
+        union = (min(lb[0], sb[0]), min(lb[1], sb[1]), max(lb[2], sb[2]), max(lb[3], sb[3]))
+        tile_range = level_range(union, max_zoom256)
+        bed = reproject_to_level(src, src_transform, max_zoom256, tile_range)
+        del src
+        ground = reproject_to_level(land, land_transform, max_zoom256, tile_range)
+        del land
+        merged = np.where(np.isnan(bed.data), ground.data, bed.data)
+        del ground
+        levels = [Level(bed.zoom, bed.tx0, bed.ty0, merged)]
+        del bed
+        print(f"shore: {len(shore)} terrain tiles merged")
+    else:
+        levels = [reproject_to_level(src, src_transform, max_zoom256)]
+        del src
     while levels[-1].zoom > min_zoom256:
         levels.append(downsample(levels[-1]))
     print(f"pyramid z{min_zoom256}..z{max_zoom256} (256 px), {time.perf_counter() - t0:.1f} s")
 
     variants = [
         Variant(f"{name}-{size}-{enc}", size, enc)
-        for size in (256, 512)
-        for enc in ("terrarium-png", "terrarium-webp", "u16-deflate")
+        for size in sizes
+        for enc in encodings
     ]
     out.mkdir(parents=True, exist_ok=True)
     lat_lon = None
@@ -271,7 +327,7 @@ def write_pmtiles(path: Path, entries, variant: Variant, levels, base: float):
                 "tile_size": variant.size,
                 "u16_base_m": base,
                 "u16_scale": U16_SCALE,
-                "attribution": "(c) swisstopo",
+                "attribution": "(c) swisstopo (swissBATHY3D, swissALTI3D)",
             },
         )
 
@@ -283,9 +339,32 @@ def main():
     parser.add_argument("--max-zoom", type=int, default=17, help="finest zoom, 256 px tiles")
     parser.add_argument("--min-zoom", type=int, default=10, help="coarsest zoom, 256 px tiles")
     parser.add_argument("--out", type=Path, default=Path("build"))
+    parser.add_argument("--sizes", default="256,512", help="tile sizes, e.g. 256")
+    parser.add_argument(
+        "--encodings",
+        default="terrarium-png,terrarium-webp,u16-deflate",
+        help="comma-separated subset",
+    )
+    parser.add_argument("--webp-method", type=int, default=6, help="0 fast .. 6 small")
+    parser.add_argument(
+        "--shore",
+        type=Path,
+        help="folder of swissALTI3D GeoTIFFs (fetch_swissalti3d.py) for the shore ring",
+    )
     args = parser.parse_args()
 
-    variants, base, bounds = build(args.zip, args.name, args.max_zoom, args.min_zoom, args.out)
+    global WEBP_METHOD
+    WEBP_METHOD = args.webp_method
+    variants, base, bounds = build(
+        args.zip,
+        args.name,
+        args.max_zoom,
+        args.min_zoom,
+        args.out,
+        sizes=tuple(int(s) for s in args.sizes.split(",")),
+        encodings=tuple(args.encodings.split(",")),
+        shore=sorted(args.shore.glob("*.tif")) if args.shore else None,
+    )
     report = {
         "water": args.name,
         "bounds_wgs84": bounds,

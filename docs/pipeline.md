@@ -61,6 +61,26 @@ server sends in the `X-Amz-Meta-Sha256` header, and skips a file that is
 already present with the right checksum. The same header lets the update check
 detect a new revision without downloading the file.
 
+### Switzerland: swisstopo swissALTI3D (shore terrain)
+
+- Catalogue: STAC collection `ch.swisstopo.swissalti3d`, one item per 1 km tile
+  and survey year (`swissalti3d_<year>_<x km>-<y km>`).
+- Asset used: cloud-optimized GeoTIFF, `*_2_2056_5728.tif` (2 m). A 0.5 m
+  variant exists; for a whole ring it is 1.1 to 1.6 GB per lake, so 2 m is
+  used for now and 0.5 m is kept for a later, narrower shore zone.
+- Heights LN02, same as swissBATHY3D, so the two surfaces meet without a
+  datum shift. Over lakes the model shows the water surface.
+
+```sh
+.venv/Scripts/python pipeline/fetch_swissalti3d.py \
+    cache/swissbathy3d_walensee_2056_5728.esriasciigrid.zip \
+    --resolution 2 --margin 1000                       # 108 tiles, 110 MB
+.venv/Scripts/python pipeline/fetch_swissalti3d.py <lake zip> --dry-run   # size only
+```
+
+The ring is the lake's grid extent plus `--margin` metres. For each tile only
+the newest survey year is downloaded, checked against the server's SHA-256.
+
 ### Austria (planned)
 
 Candidate sources are listed in
@@ -103,6 +123,26 @@ What happens, in order:
    plus Deflate. No-data is Terrarium RGB `(0, 0, 0)` (-32768 m) or `0xFFFF`.
 5. **Write** one PMTiles v3 archive per variant to `build/`, plus
    `build/<lake>-report.json` with tile counts and bytes per zoom level.
+
+Options:
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--sizes` | `256,512` | tile sizes to write |
+| `--encodings` | all three | e.g. `terrarium-webp` only |
+| `--webp-method` | `6` | WebP effort; `4` is 8x faster and 1 % larger, used from now on |
+| `--shore` | none | folder of swissALTI3D tiles; merged where the lake bed has no data |
+| `--min-zoom`, `--max-zoom` | `10`, `17` | pyramid range, 256 px zoom levels |
+
+Production settings for a lake with shore:
+
+```sh
+.venv/Scripts/python pipeline/prototype.py <lake zip> --name <lake> \
+    --sizes 256 --encodings terrarium-webp --webp-method 4 --shore cache/swissalti3d
+```
+
+With `--shore`, both rasters are reprojected onto the same tile grid; the lake
+bed wins wherever it has data, the terrain model fills the rest.
 
 Results and the reasoning behind the format choice:
 [prototype-results.md](prototype-results.md). The chosen pack format is
@@ -154,7 +194,7 @@ per source, and the app shows the attribution for the data on screen.
 
 | Source | Licence | Attribution to show |
 |---|---|---|
-| swisstopo swissBATHY3D | OGD, free use with attribution | (c) swisstopo |
+| swisstopo swissBATHY3D, swissALTI3D | OGD, free use with attribution | (c) swisstopo |
 | TIWAG Achensee (planned) | CC BY 4.0 | TIWAG - Tiroler Wasserkraft AG, data.gv.at; licence link; note that the data was modified (reprojected, resampled, tiled) |
 
 Only original data from the publishers is used, never derived products from

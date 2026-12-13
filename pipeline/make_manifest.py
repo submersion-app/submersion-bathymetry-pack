@@ -1,0 +1,153 @@
+"""Write manifest.json for a release folder and stage its assets for upload.
+
+Reads every build/<release>/ch-<lake>.pmtiles with its ch-<lake>-level.json,
+recomputes the water level with the current water_level.py (the level file
+from build_all may come from an older method), hard-links each archive as
+build/<release>/upload/ch-<lake>-r<revision>.pmtiles, and writes
+build/<release>/upload/manifest.json in the format of docs/format.md.
+
+    python pipeline/make_manifest.py --release v0 \\
+        --base-url https://github.com/alpheios-one/submersion-bathymetry-pack/releases/download/v0
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from datetime import date
+from pathlib import Path
+
+from pmtiles.reader import MmapSource, Reader
+from rasterio.crs import CRS
+from rasterio.warp import transform_bounds
+
+from fetch_swissalti3d import lake_bounds_lv95
+from fetch_swisstopo import sha256_of
+from water_level import water_level
+
+NAMES = {
+    "aegerisee": "Ägerisee",
+    "baldeggersee": "Baldeggersee",
+    "bielersee": "Bielersee",
+    "bodensee": "Bodensee",
+    "brienzersee": "Brienzersee",
+    "hallwilersee": "Hallwilersee",
+    "lacdejoux": "Lac de Joux",
+    "lacleman": "Lac Léman",
+    "lacneuchatel": "Lac de Neuchâtel",
+    "lagomaggiore": "Lago Maggiore",
+    "lungernsee": "Lungerersee",
+    "murtensee": "Murtensee",
+    "rotsee": "Rotsee",
+    "sarnersee": "Sarnersee",
+    "sempachersee": "Sempachersee",
+    "silsersee": "Silsersee",
+    "silvaplanersee": "Silvaplanersee",
+    "thunersee": "Thunersee",
+    "vierwaldstaettersee": "Vierwaldstättersee",
+    "walensee": "Walensee",
+    "zuerichsee": "Zürichsee",
+    "zugersee": "Zugersee",
+}
+
+SOURCES = [
+    {
+        "id": "swissbathy3d",
+        "name": "swissBATHY3D",
+        "attribution": "© swisstopo",
+        "license": "Open Government Data (OGD), free use with attribution",
+        "url": "https://www.swisstopo.admin.ch/en/height-model-swissbathy3d",
+    },
+    {
+        "id": "swissalti3d",
+        "name": "swissALTI3D",
+        "attribution": "© swisstopo",
+        "license": "Open Government Data (OGD), free use with attribution",
+        "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+    },
+]
+
+
+def header_of(path: Path) -> dict:
+    with path.open("rb") as f:
+        return Reader(MmapSource(f)).header()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--release", required=True)
+    parser.add_argument("--base-url", required=True)
+    parser.add_argument("--revision", type=int, default=1)
+    parser.add_argument("--cache", type=Path, default=Path("cache"))
+    args = parser.parse_args()
+
+    folder = Path("build") / args.release
+    upload = folder / "upload"
+    upload.mkdir(exist_ok=True)
+    waters = []
+    for pm in sorted(folder.glob("ch-*.pmtiles")):
+        name = pm.stem  # ch-<lake>
+        lake = name.removeprefix("ch-")
+        level_file = folder / f"{name}-level.json"
+        if not level_file.exists():
+            print(f"{lake}: no level file, still building? skipped")
+            continue
+        info = json.loads(level_file.read_text())
+        lake_zip = next(args.cache.glob(f"swissbathy3d_{lake}_*.zip"))
+        shore = sorted((args.cache / "swissalti3d" / lake).glob("*.tif"))
+        level = water_level(lake_zip, shore)
+        info.update(level)
+        level_file.write_text(json.dumps(info, indent=2))
+        if level["modeShare"] < 0.5:
+            print(f"WARNING {lake}: weak water level peak {level}")
+
+        h = header_of(pm)
+        asset = f"{name}-r{args.revision}.pmtiles"
+        staged = upload / asset
+        if staged.exists():
+            staged.unlink()
+        os.link(pm, staged)
+        waters.append(
+            {
+                "id": name,
+                "name": NAMES.get(lake, lake),
+                "country": "CH",
+                "sourceId": "swissbathy3d",
+                "shoreSourceId": "swissalti3d",
+                # The lake bed extent; the archive also holds a shore ring.
+                "bbox": [
+                    round(v, 5)
+                    for v in transform_bounds(
+                        CRS.from_epsg(2056), CRS.from_epsg(4326), *lake_bounds_lv95(lake_zip)
+                    )
+                ],
+                "waterLevelM": level["waterLevelM"],
+                "sourceDatetime": info.get("sourceDatetime", ""),
+                "minZoom": h["min_zoom"],
+                "maxZoom": h["max_zoom"],
+                "asset": {
+                    "url": f"{args.base_url.rstrip('/')}/{asset}",
+                    "size": pm.stat().st_size,
+                    "sha256": sha256_of(pm),
+                },
+            }
+        )
+        print(f"{lake}: {level['waterLevelM']} m, {pm.stat().st_size / 1e6:.1f} MB", flush=True)
+
+    manifest = {
+        "schemaVersion": 0,
+        "release": args.release,
+        "generated": date.today().isoformat(),
+        "prototype": True,
+        "sources": SOURCES,
+        "waters": waters,
+    }
+    (upload / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(f"{len(waters)} waters -> {upload / 'manifest.json'}")
+
+
+if __name__ == "__main__":
+    main()

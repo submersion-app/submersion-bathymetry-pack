@@ -17,9 +17,24 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 
 | Stage | Tool | Output | In git? |
 |---|---|---|---|
-| Fetch | `pipeline/fetch_swisstopo.py` | `cache/<source file>.zip` | no (ignored) |
-| Convert | `pipeline/prototype.py` | `build/<lake>-*.pmtiles`, `build/<lake>-report.json` | no (ignored) |
+| Fetch lake bed | `pipeline/fetch_swisstopo.py` | `cache/<source file>.zip` | no (ignored) |
+| Fetch shore | `pipeline/fetch_swissalti3d.py` | `cache/swissalti3d/<lake>/*.tif` | no (ignored) |
+| Convert | `pipeline/build_water.py` | `build/<release>/ch-<lake>.pmtiles`, `-report.json` | no (ignored) |
+| All lakes in one go | `pipeline/build_all.py` | the three stages above for every lake | no (ignored) |
+| Water level, manifest | `pipeline/water_level.py`, `pipeline/make_manifest.py` | `build/<release>/upload/` | no (ignored) |
 | Publish | `gh release` | release assets | no, release only |
+
+Short version, everything for Switzerland:
+
+```sh
+.venv/Scripts/python pipeline/build_all.py --release v0          # hours; resumes if interrupted
+.venv/Scripts/python pipeline/make_manifest.py --release v0 \
+    --base-url https://github.com/<owner>/submersion-bathymetry-pack/releases/download/v0
+gh release upload v0 build/v0/upload/* --repo <owner>/submersion-bathymetry-pack
+```
+
+The scripts import each other, so run them as `python pipeline/<script>.py`
+from the repository root (not with `python -I`).
 
 Only code and documentation are committed. Raw and generated data never go
 into git; `.gitignore` excludes `cache/`, `build/`, `*.zip` and `*.pmtiles`.
@@ -74,12 +89,39 @@ detect a new revision without downloading the file.
 ```sh
 .venv/Scripts/python pipeline/fetch_swissalti3d.py \
     cache/swissbathy3d_walensee_2056_5728.esriasciigrid.zip \
-    --resolution 2 --margin 1000                       # 108 tiles, 110 MB
+    --resolution 2 --margin 1000 --cache cache/swissalti3d/walensee   # 82 tiles, 86 MB
 .venv/Scripts/python pipeline/fetch_swissalti3d.py <lake zip> --dry-run   # size only
 ```
 
-The ring is the lake's grid extent plus `--margin` metres. For each tile only
-the newest survey year is downloaded, checked against the server's SHA-256.
+Only a ring along the shore is downloaded: every 1 km tile within `--margin`
+metres of the lake, found from a coarse (25 m) read of the lake-bed grid.
+Tiles that the lake bed covers completely are skipped, and so are dry tiles
+farther away. For a large lake this is a fraction of its bounding box. For
+each tile only the newest survey year is downloaded, checked against the
+server's SHA-256. Keep one folder per lake: `build_water.py --shore` uses
+every GeoTIFF in the folder it is given.
+
+Tiles exist only for Switzerland, so lakes on the border (Bodensee, Lac Léman,
+Lago Maggiore) get shore terrain on the Swiss side only.
+
+### Water level
+
+Depth is shown relative to a fixed water level per lake (see
+[format.md](format.md)). swissBATHY3D stops short of the water line, so its
+highest cell is too low (Walensee: 417.2 m against 419 m). swissALTI3D, on the
+other hand, models lake surfaces as flat areas at the water level of its
+survey. `water_level.py` samples the shore tiles only where the lake bed has
+data and takes the most common 0.1 m elevation there:
+
+```sh
+.venv/Scripts/python pipeline/water_level.py <lake zip> --shore cache/swissalti3d/<lake>
+# {"waterLevelM": 418.7, "bedTopM": 417.22, "modeShare": 0.998}
+```
+
+`modeShare` is the part of the samples in that 0.1 m bin; a value well below
+0.5 means the peak is not clear and the level must be checked by hand.
+Without the restriction to the lake, flat land outnumbers the water around a
+small lake (Rotsee gave 433.6 m instead of 419.4 m).
 
 ### Austria (planned)
 
@@ -105,7 +147,7 @@ Production build (one archive per water body, constant memory):
 ```sh
 .venv/Scripts/python pipeline/build_water.py \
     cache/swissbathy3d_walensee_2056_5728.esriasciigrid.zip \
-    --name walensee --shore cache/swissalti3d          # writes build/walensee.pmtiles
+    --name ch-walensee --shore cache/swissalti3d/walensee --out build/v0
 ```
 
 `build_water.py` processes the finest level in blocks of 16 x 16 tiles and
@@ -115,6 +157,24 @@ to z17, plus `build/<name>-report.json`. The read window of every block is
 snapped to the source pixel grid; without that, GDAL shifts the source by a
 fraction of a pixel. Compared with the in-memory prototype, 99.3 % of the
 pixels agree within 5 cm; the rest sit on the edge of the surveyed area.
+
+Elevations are rounded to 1/16 m (`--quant`), which halves the archive size
+against Terrarium's native 4 mm steps.
+
+Which blocks are built: every block with lake bed (decided from a 25 m mask
+of the lake grid, before any full-resolution read) and, when shore data is
+given, its eight neighbours, so the shore ring is not cut off where the
+shoreline is close to a block edge. A block with neither lake bed nor shore
+data is skipped.
+
+### All lakes
+
+`build_all.py` runs fetch, shore fetch, water level and build for every lake
+swisstopo lists (or the lakes named on the command line), smallest archive
+first, into `build/<release>/`. A lake whose archive and level file already
+exist is skipped, so a stopped run continues where it left off. It stops
+before the next lake when `cache/` holds more than `--cache-limit-gb`
+(default 9 GB).
 
 The in-memory prototype below is kept for format experiments.
 
@@ -178,15 +238,19 @@ must not be published.
 
 Release assets carry the data; the repository carries only code.
 
+`make_manifest.py` recomputes every water level, hard-links each archive as
+`build/<release>/upload/ch-<lake>-r<revision>.pmtiles` and writes
+`build/<release>/upload/manifest.json`. Then:
+
 ```sh
-gh release create <tag> --repo <owner>/submersion-bathymetry-pack \
+gh release create v0 --repo <owner>/submersion-bathymetry-pack \
     --prerelease --title "<title>" --notes "<notes with attribution>"
-gh release upload <tag> build/<lake>-256-terrarium-webp.pmtiles \
-    --repo <owner>/submersion-bathymetry-pack
+gh release upload v0 build/v0/upload/* --repo <owner>/submersion-bathymetry-pack
 ```
 
-- Prototype releases are tagged `proto-<lake>-<n>` and marked as prerelease.
-  They are for tests only and may be deleted.
+- `v0` is the first release with every Swiss lake. It is a prerelease and the
+  manifest says `"prototype": true`: format and URLs may still change.
+- Early single-lake tests are tagged `proto-<lake>-<n>`; they may be deleted.
 - Production releases **(planned)** are tagged by date (`2026.12.0`), carry
   one archive per water body named `<country>-<lake>-r<revision>.pmtiles`, and
   a `manifest.json` (see [format.md](format.md)). The app reads

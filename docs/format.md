@@ -35,9 +35,16 @@ source id and pack release.
 ```json
 {
   "schemaVersion": 0,
-  "release": "2026.12.0",
+  "release": "v0",
+  "generated": "2026-12-13",
+  "prototype": true,
   "sources": [
-    { "id": "swissbathy3d", "attribution": "(c) swisstopo", "license": "OGD", "url": "https://www.swisstopo.admin.ch/" }
+    { "id": "swissbathy3d", "name": "swissBATHY3D", "attribution": "© swisstopo",
+      "license": "Open Government Data (OGD), free use with attribution",
+      "url": "https://www.swisstopo.admin.ch/en/height-model-swissbathy3d" },
+    { "id": "swissalti3d", "name": "swissALTI3D", "attribution": "© swisstopo",
+      "license": "Open Government Data (OGD), free use with attribution",
+      "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d" }
   ],
   "waters": [
     {
@@ -45,19 +52,25 @@ source id and pack release.
       "name": "Walensee",
       "country": "CH",
       "sourceId": "swissbathy3d",
+      "shoreSourceId": "swissalti3d",
       "bbox": [9.10, 47.10, 9.37, 47.14],
-      "waterLevelM": 419.0,
-      "sourceDatetime": "2023-01-01T00:00:00Z",
-      "minZoom": 9,
-      "maxZoom": 16,
-      "asset": { "url": "https://.../ch-walensee-r1.pmtiles", "size": 0, "sha256": "..." }
+      "waterLevelM": 418.7,
+      "sourceDatetime": "2022-01-01T00:00:00Z",
+      "minZoom": 10,
+      "maxZoom": 17,
+      "asset": { "url": "https://.../releases/download/v0/ch-walensee-r1.pmtiles", "size": 0, "sha256": "..." }
     }
   ]
 }
 ```
 
-- `bbox` is WGS84: west, south, east, north.
+- `bbox` is WGS84: west, south, east, north, of the lake-bed data. The
+  archive also holds a shore ring around it (up to about 1 km).
 - `waterLevelM` is a fixed reference level for the water body (metres above
-  sea level). Depth = `waterLevelM` - elevation.
+  sea level), read from the water surface in swissALTI3D (see
+  [pipeline.md](pipeline.md#water-level)). Depth = `waterLevelM` - elevation.
+- `shoreSourceId` names the source of the shore terrain, if any; its
+  attribution must be shown as well.
+- `prototype: true` marks a release whose format and URLs may still change.
 - Asset URLs are absolute and carry a revision, so an unchanged water body is
   never uploaded again; the app detects changes by `sha256`.

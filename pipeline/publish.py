@@ -1,6 +1,7 @@
 """Upload a staged release folder (from make_manifest.py) to a GitHub release.
 
-Uploads every archive in build/<release>/upload/ that the release does not
+Uploads every archive (and the outlines file) in build/<release>/upload/
+that the manifest lists and the release does not
 hold yet, or holds with a different size, and always replaces manifest.json,
 so lakes can be published one by one while a long build is still running.
 Needs the GitHub CLI (`gh`), logged in with write access to the repository.
@@ -30,12 +31,15 @@ def main() -> None:
     manifest = upload / "manifest.json"
     if not manifest.exists():
         raise SystemExit(f"{manifest} missing; run make_manifest.py first")
-    listed = {w["asset"]["url"].rsplit("/", 1)[-1] for w in json.loads(manifest.read_text("utf-8"))["waters"]}
+    data = json.loads(manifest.read_text("utf-8"))
+    listed = {w["asset"]["url"].rsplit("/", 1)[-1] for w in data["waters"]}
+    if "outlines" in data:
+        listed.add(data["outlines"]["url"].rsplit("/", 1)[-1])
     remote = {
         a["name"]: a["size"]
         for a in json.loads(gh("release", "view", args.release, "--repo", args.repo, "--json", "assets"))["assets"]
     }
-    for path in sorted(upload.glob("*.pmtiles")):
+    for path in sorted([*upload.glob("*.pmtiles"), *upload.glob("*.geojson")]):
         if path.name not in listed:
             continue
         if remote.get(path.name) == path.stat().st_size:
@@ -44,7 +48,7 @@ def main() -> None:
         gh("release", "upload", args.release, str(path), "--repo", args.repo, "--clobber")
     # The manifest goes last, so it never points at an asset that is missing.
     gh("release", "upload", args.release, str(manifest), "--repo", args.repo, "--clobber")
-    print(f"manifest.json updated ({len(listed)} waters)")
+    print(f"manifest.json updated ({len(data['waters'])} waters)")
 
 
 if __name__ == "__main__":

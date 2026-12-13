@@ -21,6 +21,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Fetch shore | `pipeline/fetch_swissalti3d.py` | `cache/swissalti3d/<lake>/*.tif` | no (ignored) |
 | Convert | `pipeline/build_water.py` | `build/<release>/ch-<lake>.pmtiles`, `-report.json` | no (ignored) |
 | All lakes in one go | `pipeline/build_all.py` | the three stages above for every lake | no (ignored) |
+| Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
 | Water level, manifest | `pipeline/water_level.py`, `pipeline/make_manifest.py` | `build/<release>/upload/` | no (ignored) |
 | Publish | `pipeline/publish.py` (uses `gh`) | release assets | no, release only |
 
@@ -28,6 +29,7 @@ Short version, everything for Switzerland:
 
 ```sh
 .venv/Scripts/python pipeline/build_all.py --release v0          # hours; resumes if interrupted
+.venv/Scripts/python pipeline/outlines.py --release v0           # minutes
 .venv/Scripts/python pipeline/make_manifest.py --release v0 \
     --base-url https://github.com/<owner>/submersion-bathymetry-pack/releases/download/v0
 .venv/Scripts/python pipeline/publish.py --release v0 --repo <owner>/submersion-bathymetry-pack
@@ -270,8 +272,17 @@ must not be published.
 
 Release assets carry the data; the repository carries only code.
 
+`outlines.py` writes the outline of every water body into one GeoJSON file:
+the extent of the lake-bed grid read at 10 m, specks and pinholes under
+0.02 km² removed, simplified to 8 m (Douglas-Peucker), reprojected to WGS84.
+Apps draw it on a 2D map and use it to find the lake of a dive site (see
+[format.md](format.md)). Source grids are split into files; reading each file
+at 10 m has to round its size up, otherwise a strip is lost at every file
+seam and the lake falls apart along it.
+
 `make_manifest.py` recomputes every water level, hard-links each archive as
-`build/<release>/upload/ch-<lake>-r<revision>.pmtiles` and writes
+`build/<release>/upload/ch-<lake>-r<revision>.pmtiles` (and the outlines as
+`outlines-r<revision>.geojson`) and writes
 `build/<release>/upload/manifest.json`. Then:
 
 ```sh
@@ -280,8 +291,8 @@ gh release create v0 --repo <owner>/submersion-bathymetry-pack \
 .venv/Scripts/python pipeline/publish.py --release v0 --repo <owner>/submersion-bathymetry-pack
 ```
 
-`publish.py` uploads only archives the release does not hold yet (or holds
-with a different size) and replaces `manifest.json` last, so the manifest
+`publish.py` uploads only archives and outlines the release does not hold yet
+(or holds with a different size) and replaces `manifest.json` last, so the manifest
 never points at a missing file. Running `make_manifest.py` and `publish.py`
 again while `build_all.py` is still working publishes the lakes finished so
 far.

@@ -38,6 +38,7 @@ source id and pack release.
   "release": "v0",
   "generated": "2026-12-13",
   "prototype": true,
+  "outlines": { "url": "https://.../releases/download/v0/outlines-r1.geojson", "size": 0, "sha256": "..." },
   "sources": [
     { "id": "swissbathy3d", "name": "swissBATHY3D", "attribution": "© swisstopo",
       "license": "Open Government Data (OGD), free use with attribution",
@@ -74,3 +75,11 @@ source id and pack release.
 - `prototype: true` marks a release whose format and URLs may still change.
 - Asset URLs are absolute and carry a revision, so an unchanged water body is
   never uploaded again; the app detects changes by `sha256`.
+- `outlines` points at one GeoJSON `FeatureCollection` with the outline of
+  every water body: one `Feature` per water, `id` = the water's `id`,
+  `properties.name`, geometry a WGS84 `MultiPolygon` (islands as holes),
+  simplified to about 8 m and rounded to 1e-5 degrees. It is the lake-bed
+  extent, so it follows the water line of the survey. Use it to draw lakes on
+  a 2D map and to find the lake of a point; `bbox` is only a quick
+  pre-filter (a long lake can cross its whole bbox diagonally). About 0.7 MB
+  for release v0. Built by `pipeline/outlines.py`.

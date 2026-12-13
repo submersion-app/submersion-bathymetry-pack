@@ -5,7 +5,9 @@ Reads every build/<release>/ch-<lake>.pmtiles with its ch-<lake>-level.json
 recomputes the water level with the current water_level.py unless the level
 file already records that method, hard-links each archive as
 build/<release>/upload/ch-<lake>-r<revision>.pmtiles, and writes
-build/<release>/upload/manifest.json in the format of docs/format.md.
+build/<release>/upload/manifest.json in the format of docs/format.md. With
+build/<release>/outlines.geojson present (outlines.py), it is staged as
+outlines-r<revision>.geojson and linked from the manifest.
 
     python pipeline/make_manifest.py --release v0 \\
         --base-url https://github.com/alpheios-one/submersion-bathymetry-pack/releases/download/v0
@@ -185,9 +187,26 @@ def main() -> None:
         "release": args.release,
         "generated": date.today().isoformat(),
         "prototype": True,
-        "sources": sources,
-        "waters": waters,
     }
+    # Lake outlines (outlines.py), staged like the archives.
+    outlines = folder / "outlines.geojson"
+    if outlines.exists():
+        listed = {w["id"] for w in waters}
+        ids = {f["id"] for f in json.loads(outlines.read_text("utf-8"))["features"]}
+        if listed - ids:
+            raise SystemExit(f"outlines.geojson lacks {sorted(listed - ids)}; rerun outlines.py")
+        asset = f"outlines-r{args.revision}.geojson"
+        staged = upload / asset
+        if staged.exists():
+            staged.unlink()
+        os.link(outlines, staged)
+        manifest["outlines"] = {
+            "url": f"{args.base_url.rstrip('/')}/{asset}",
+            "size": outlines.stat().st_size,
+            "sha256": sha256_of(outlines),
+        }
+    manifest["sources"] = sources
+    manifest["waters"] = waters
     (upload / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
     )

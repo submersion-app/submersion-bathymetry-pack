@@ -83,3 +83,43 @@ Asset: `walensee-256-terrarium-webp.pmtiles` on the prerelease
 - Shore tiles: the ring is the lake's grid extent plus 1 km. Blocks of 16 x 16
   z17 tiles without any lake bed are skipped, so the ring is cut where it
   leaves the lake's blocks.
+
+## Release v0 (all swissBATHY3D lakes, Wörthersee)
+
+Built with `build_all.py` and `build_at.py`, z10..z17, shore ring 1 km
+(swissALTI3D 2 m, Swiss lakes only), elevations rounded to 1/16 m.
+
+| Water body | Country | Water level | Archive |
+|---|---|---|---|
+| Lac Léman | CH | 372.1 m | 331.5 MB |
+| Bodensee | CH | 395.5 m | 282.4 MB |
+| Vierwaldstättersee | CH | 433.6 m | 248.7 MB |
+| Lac de Neuchâtel | CH | 429.3 m | 201.7 MB |
+| Thunersee | CH | 557.7 m | 94.0 MB |
+| Zürichsee | CH | 405.7 m | 94.0 MB |
+| Brienzersee | CH | 563.7 m | 90.8 MB |
+| Walensee | CH | 418.7 m | 89.7 MB |
+| Lago Maggiore | CH | 193.4 m | 83.4 MB |
+| Zugersee | CH | 413.7 m | 70.4 MB |
+| Bielersee | CH | 429.2 m | 60.9 MB |
+| Murtensee | CH | 429.3 m | 37.4 MB |
+| Lac de Joux | CH | 1004.1 m | 37.2 MB |
+| Sempachersee | CH | 503.8 m | 28.9 MB |
+| Sarnersee | CH | 469.2 m | 28.7 MB |
+| Ägerisee | CH | 724.1 m | 27.9 MB |
+| Silvaplanersee | CH | 1790.7 m | 26.9 MB |
+| Silsersee | CH | 1796.6 m | 26.2 MB |
+| Hallwilersee | CH | 448.7 m | 25.0 MB |
+| Lungerersee | CH | 688.0 m | 23.1 MB |
+| Baldeggersee | CH | 463.2 m | 17.4 MB |
+| Rotsee | CH | 419.4 m | 12.7 MB |
+| Wörthersee | AT | 440.2 m | 7.2 MB |
+| **Total** | | | **1.95 GB** |
+
+- Largest archive: Lac Léman, well below the 2 GiB asset limit.
+- Water levels checked against the published mean levels; all within a few
+  decimetres. Murtensee has a weak peak (33 % of the samples) but the right
+  level.
+- `cache/` peaked at 4.9 GB (lake grids plus shore rings).
+- Build time on a desktop PC: roughly half a day for all lakes, Neuchâtel
+  alone 27 min.

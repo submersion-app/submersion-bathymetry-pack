@@ -28,7 +28,7 @@ from fetch_swisstopo import sha256_of
 from water_level import water_level
 
 # Level files written with this method are reused; others are recomputed.
-LEVEL_METHOD = "swissalti3d-over-lake-mask"
+LEVEL_METHOD = "swissalti3d-over-lake-mask-v2"
 
 HERE = Path(__file__).resolve().parent
 

@@ -3,9 +3,14 @@
 swissALTI3D models lake surfaces as flat areas at the water level of the
 survey. Sampled only where swissBATHY3D has lake bed (a 25 m mask), the shore
 tiles therefore show the water surface, and the level is the most common
-0.1 m elevation bin there, searched from 1 m below the highest lake-bed cell
-to 20 m above it. Restricting to the lake matters for small lakes: around
+0.1 m elevation bin there, searched from the deepest lake-bed cell to 20 m
+above the highest one. Restricting to the lake matters for small lakes: around
 Rotsee the flat land outnumbers the water surface.
+
+The search starts at the deepest cell, not just below the highest one, because
+some grids carry cells above the water: islands (St. Petersinsel in
+Bielersee) and shore patches put the highest cell tens of metres above the
+level, and a window anchored there missed the water surface entirely.
 
 The lake bed data alone is not enough: swissBATHY3D stops short of the water
 line (Walensee: highest bed cell 417.2 m, water level 419.0 m).
@@ -25,7 +30,6 @@ import rasterio
 from rasterio.windows import Window
 
 BIN_M = 0.1
-BELOW_M = 1.0
 ABOVE_M = 20.0
 CHUNK_ROWS = 512
 
@@ -47,10 +51,17 @@ def _chunks(ds):
         yield v[np.isfinite(v)]
 
 
-def bed_top(zip_path: Path) -> float:
+def bed_range(zip_path: Path) -> tuple[float, float]:
     datasets = _datasets(zip_path)
     try:
-        return max(float(c.max()) for ds in datasets for c in _chunks(ds) if c.size)
+        lo, hi = np.inf, -np.inf
+        for ds in datasets:
+            for c in _chunks(ds):
+                if c.size:
+                    lo, hi = min(lo, float(c.min())), max(hi, float(c.max()))
+        if not np.isfinite(lo):
+            raise SystemExit(f"no lake bed in {zip_path}")
+        return lo, hi
     finally:
         for ds in datasets:
             ds.close()
@@ -59,14 +70,14 @@ def bed_top(zip_path: Path) -> float:
 def water_level(zip_path: Path, shore: list[Path]) -> dict:
     from build_water import MASK_M, LakeMask, open_lake
 
-    top = bed_top(zip_path)
+    bottom, top = bed_range(zip_path)
     lake = open_lake(zip_path)
     try:
         mask = LakeMask(lake)
     finally:
         for ds in lake:
             ds.close()
-    edges = np.arange(top - BELOW_M, top + ABOVE_M + BIN_M, BIN_M)
+    edges = np.arange(bottom, top + ABOVE_M + BIN_M, BIN_M)
     hist = np.zeros(len(edges) - 1, dtype=np.int64)
     h, w = mask.wet.shape
     for path in shore:

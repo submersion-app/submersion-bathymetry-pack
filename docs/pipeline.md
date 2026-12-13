@@ -123,6 +123,14 @@ data and takes the most common 0.1 m elevation there:
 Without the restriction to the lake, flat land outnumbers the water around a
 small lake (Rotsee gave 433.6 m instead of 419.4 m).
 
+The search runs from the deepest lake-bed cell to 20 m above the highest one.
+A window anchored at the highest cell is not enough: some grids carry cells
+above the water (islands such as the St. Petersinsel in Bielersee, shore
+patches), so the highest cell can lie tens of metres above the level. The first
+v0 run used such a window and gave Bielersee 483.6 m instead of 429.2 m, and
+Thunersee 684.6 m instead of 557.7 m. `make_manifest.py` recomputes every level
+whose level file does not carry the current method marker.
+
 ### Austria
 
 Austrian publishers each use their own portal, reference system and height

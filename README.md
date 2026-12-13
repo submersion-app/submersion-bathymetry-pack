@@ -44,6 +44,8 @@ from the prototype are in [docs/prototype-results.md](docs/prototype-results.md)
 | Region | Source | Licence | Attribution |
 |---|---|---|---|
 | Switzerland | swisstopo swissBATHY3D | OGD (free use, attribution required) | (c) swisstopo |
+| Switzerland (shore) | swisstopo swissALTI3D | OGD (free use, attribution required) | (c) swisstopo |
+| Austria, Wörthersee | Land Kärnten, Tiefenmodell (1m) | CC BY | Land Kärnten, data.gv.at |
 
 Further sources (Austria and others) are added one conversion stage at a time.
 Only official original data is used, never derived products with restrictive

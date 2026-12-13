@@ -91,6 +91,38 @@ def block_lv95_bounds(dst_transform: Affine, size: int, margin: float = 50.0):
     return l - margin, b - margin, r + margin, t + margin
 
 
+MASK_M = 25.0  # resolution of the coarse lake-bed mask
+
+
+class LakeMask:
+    """Where the lake has bed data, at 25 m (LV95), to decide cheaply which
+    blocks belong to the water body before reading them at full resolution."""
+
+    def __init__(self, lake):
+        b = union_bounds(lake)
+        self.left, self.top = b[0], b[3]
+        w = int(math.ceil((b[2] - b[0]) / MASK_M))
+        h = int(math.ceil((b[3] - b[1]) / MASK_M))
+        self.wet = np.zeros((h, w), dtype=bool)
+        for ds in lake:
+            step = max(1, int(round(MASK_M / ds.res[0])))
+            hh, ww = max(1, ds.height // step), max(1, ds.width // step)
+            a = ds.read(1, out_shape=(hh, ww), masked=True)
+            valid = ~np.ma.getmaskarray(a) & (a.filled(-9999) > -9999)
+            col0 = int((ds.bounds.left - self.left) / MASK_M)
+            row0 = int((self.top - ds.bounds.top) / MASK_M)
+            hh, ww = min(hh, h - row0), min(ww, w - col0)
+            self.wet[row0 : row0 + hh, col0 : col0 + ww] |= valid[:hh, :ww]
+
+    def any_in(self, box) -> bool:
+        left, bottom, right, top = box
+        c0 = max(0, int((left - self.left) / MASK_M))
+        c1 = min(self.wet.shape[1], int(math.ceil((right - self.left) / MASK_M)))
+        r0 = max(0, int((self.top - top) / MASK_M))
+        r1 = min(self.wet.shape[0], int(math.ceil((self.top - bottom) / MASK_M)))
+        return c0 < c1 and r0 < r1 and bool(self.wet[r0:r1, c0:c1].any())
+
+
 def read_into(datasets, dst: np.ndarray, dst_transform: Affine, nodata: float) -> bool:
     """Reproject the part of `datasets` that overlaps the block into `dst`
     (NaN where there is no data). False when nothing overlaps."""
@@ -164,6 +196,22 @@ def build(zip_path: Path, name: str, max_zoom: int, min_zoom: int, out: Path, sh
     blocks_total = (cols // BLOCK_TILES) * (rows // BLOCK_TILES)
     blocks_with_data = 0
 
+    # A block belongs to the water body when it or a neighbour has lake bed,
+    # so the shore ring is not cut off at block edges near the shoreline.
+    mask = LakeMask(lake)
+    bed_blocks = set()
+    for by in range(rows // BLOCK_TILES):
+        for bx in range(cols // BLOCK_TILES):
+            t = Affine(
+                res, 0, -ORIGIN + (tx0 + bx * BLOCK_TILES) * tile_m,
+                0, -res, ORIGIN - (ty0 + by * BLOCK_TILES) * tile_m,
+            )
+            if mask.any_in(block_lv95_bounds(t, size)):
+                bed_blocks.add((bx, by))
+    near_bed = {
+        (bx + dx, by + dy) for bx, by in bed_blocks for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+    } if land else bed_blocks
+
     def emit(level: Level):
         for z, x, y, block in tiles(level, 256):
             data = encode_terrarium(block, "webp")
@@ -173,18 +221,20 @@ def build(zip_path: Path, name: str, max_zoom: int, min_zoom: int, out: Path, sh
 
     for by in range(rows // BLOCK_TILES):
         for bx in range(cols // BLOCK_TILES):
+            if (bx, by) not in near_bed:
+                continue
             btx = tx0 + bx * BLOCK_TILES
             bty = ty0 + by * BLOCK_TILES
             transform = Affine(res, 0, -ORIGIN + btx * tile_m, 0, -res, ORIGIN - bty * tile_m)
             bed = np.full((size, size), np.nan, dtype="float32")
-            has_bed = read_into(lake, bed, transform, -9999)
-            if not has_bed:
-                continue  # blocks without lake bed are not part of this water body
+            has_bed = read_into(lake, bed, transform, -9999) if (bx, by) in bed_blocks else False
             if land:
                 ground = np.full((size, size), np.nan, dtype="float32")
                 if read_into(land, ground, transform, -9999):
                     bed = np.where(np.isnan(bed), ground, bed)
                 del ground
+            if not np.isfinite(bed).any():
+                continue  # neither lake bed nor shore in this block
             blocks_with_data += 1
             finite = bed[np.isfinite(bed)]
             if finite.size:

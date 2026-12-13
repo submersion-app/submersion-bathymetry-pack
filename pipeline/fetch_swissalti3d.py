@@ -6,8 +6,10 @@ this script lists the tiles via the swisstopo STAC API, keeps the newest year
 of each tile, and downloads the chosen resolution into cache/swissalti3d/,
 verifying each file against the server's SHA-256 (`X-Amz-Meta-Sha256`).
 
-The bounding box comes from a swissBATHY3D lake zip (its grid extent) plus a
-margin, so the ring follows the lake that is being built.
+Only a ring of tiles is fetched: every 1 km tile within the margin of the
+lake's shoreline. Tiles the lake bed data covers completely are skipped (the
+bathymetry fills them), and so are dry tiles farther from the water than the
+margin. The ring is found from a coarse (25 m) read of the swissBATHY3D grid.
 
 Usage:
     python pipeline/fetch_swissalti3d.py cache/swissbathy3d_walensee_2056_5728.esriasciigrid.zip
@@ -22,6 +24,7 @@ import re
 import zipfile
 from pathlib import Path
 
+import numpy as np
 import rasterio
 from rasterio.crs import CRS
 from rasterio.warp import transform_bounds
@@ -43,6 +46,45 @@ def lake_bounds_lv95(zip_path: Path) -> tuple[float, float, float, float]:
             left, bottom = min(left, b.left), min(bottom, b.bottom)
             right, top = max(right, b.right), max(top, b.top)
     return left, bottom, right, top
+
+
+COARSE_M = 25.0  # sample spacing for the ring detection
+
+
+def ring_tiles(zip_path: Path, margin_m: float) -> set[tuple[int, int]]:
+    """1 km tiles (x km, y km) within the margin of the lake's shoreline."""
+    left, bottom, right, top = lake_bounds_lv95(zip_path)
+    pad = int(np.ceil(margin_m / 1000.0))
+    x0, y0 = int(left // 1000) - pad, int(bottom // 1000) - pad
+    nx = int(right // 1000) + pad - x0 + 1
+    ny = int(top // 1000) + pad - y0 + 1
+    wet = np.zeros((ny, nx), dtype=np.int64)
+    seen = np.zeros((ny, nx), dtype=np.int64)
+    names = [n for n in zipfile.ZipFile(zip_path).namelist() if n.lower().endswith(".asc")]
+    for name in names:
+        with rasterio.open(f"/vsizip/{zip_path.as_posix()}/{name}") as ds:
+            step = max(1, int(round(COARSE_M / ds.res[0])))
+            h, w = max(1, ds.height // step), max(1, ds.width // step)
+            a = ds.read(1, out_shape=(h, w), masked=True)
+            b = ds.bounds
+            xs = b.left + (np.arange(w) + 0.5) * (b.right - b.left) / w
+            ys = b.top - (np.arange(h) + 0.5) * (b.top - b.bottom) / h
+            cx = (xs // 1000).astype(int) - x0
+            cy = (ys // 1000).astype(int) - y0
+            gx, gy = np.meshgrid(cx, cy)
+            valid = ~np.ma.getmaskarray(a) & np.isfinite(a.filled(np.nan))
+            np.add.at(wet, (gy[valid], gx[valid]), 1)
+            np.add.at(seen, (gy, gx), 1)
+    # A tile is fully lake when every sample inside it has lake bed data.
+    samples_per_tile = (1000.0 / COARSE_M) ** 2
+    any_wet = wet > 0
+    full = wet >= samples_per_tile * 0.999
+    near = np.zeros_like(any_wet)
+    for dy in range(-pad, pad + 1):
+        for dx in range(-pad, pad + 1):
+            near |= np.roll(np.roll(any_wet, dy, axis=0), dx, axis=1)
+    keep = near & ~full
+    return {(x0 + int(x), y0 + int(y)) for y, x in zip(*np.nonzero(keep))}
 
 
 def list_tiles(bounds_lv95, resolution: str) -> dict[tuple[int, int], tuple[int, str]]:
@@ -91,8 +133,9 @@ def main() -> None:
 
     left, bottom, right, top = lake_bounds_lv95(args.lake_zip)
     bounds = (left - args.margin, bottom - args.margin, right + args.margin, top + args.margin)
-    tiles = list_tiles(bounds, args.resolution)
-    print(f"{len(tiles)} tiles in {bounds}")
+    ring = ring_tiles(args.lake_zip, args.margin)
+    tiles = {k: v for k, v in list_tiles(bounds, args.resolution).items() if k in ring}
+    print(f"{len(tiles)} tiles (ring of {len(ring)} cells) in {bounds}")
 
     args.cache.mkdir(parents=True, exist_ok=True)
     total = 0

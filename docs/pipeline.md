@@ -137,8 +137,12 @@ source entry for the manifest) and built with `build_at.py`:
 It downloads into `cache/at/`, builds `build/<release>/<id>.pmtiles` with
 `build_water.py --crs <EPSG> --attribution <text>`, and writes a level file
 with `"method": "published"` that `make_manifest.py` turns into a manifest
-entry as it is. No shore terrain is added for Austria yet (candidate: the
-Austria-wide ALS terrain model on geoland.at).
+entry as it is. No shore terrain is added for Austria yet. The Austria-wide
+terrain model on data.gv.at ("Digitales Geländemodell (DGM) Österreich",
+dataset d88a1246-9684-480b-a480-ff63286b35b7) has 10 m cells and comes as one
+deflate-compressed 1.96 GB GeoTIFF in a zip, which cannot be read in parts;
+state 1 m models (Steiermark, Salzburg, Vorarlberg) exist, but none was found
+for Kärnten yet.
 
 The source CRS is always given as an EPSG code instead of being read from the
 file: the Wörthersee GeoTIFF describes MGI / Austria GK M31 without the datum

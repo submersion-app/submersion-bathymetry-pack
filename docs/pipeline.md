@@ -22,7 +22,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Convert | `pipeline/build_water.py` | `build/<release>/ch-<lake>.pmtiles`, `-report.json` | no (ignored) |
 | All lakes in one go | `pipeline/build_all.py` | the three stages above for every lake | no (ignored) |
 | Water level, manifest | `pipeline/water_level.py`, `pipeline/make_manifest.py` | `build/<release>/upload/` | no (ignored) |
-| Publish | `gh release` | release assets | no, release only |
+| Publish | `pipeline/publish.py` (uses `gh`) | release assets | no, release only |
 
 Short version, everything for Switzerland:
 
@@ -30,7 +30,7 @@ Short version, everything for Switzerland:
 .venv/Scripts/python pipeline/build_all.py --release v0          # hours; resumes if interrupted
 .venv/Scripts/python pipeline/make_manifest.py --release v0 \
     --base-url https://github.com/<owner>/submersion-bathymetry-pack/releases/download/v0
-gh release upload v0 build/v0/upload/* --repo <owner>/submersion-bathymetry-pack
+.venv/Scripts/python pipeline/publish.py --release v0 --repo <owner>/submersion-bathymetry-pack
 ```
 
 The scripts import each other, so run them as `python pipeline/<script>.py`
@@ -245,8 +245,14 @@ Release assets carry the data; the repository carries only code.
 ```sh
 gh release create v0 --repo <owner>/submersion-bathymetry-pack \
     --prerelease --title "<title>" --notes "<notes with attribution>"
-gh release upload v0 build/v0/upload/* --repo <owner>/submersion-bathymetry-pack
+.venv/Scripts/python pipeline/publish.py --release v0 --repo <owner>/submersion-bathymetry-pack
 ```
+
+`publish.py` uploads only archives the release does not hold yet (or holds
+with a different size) and replaces `manifest.json` last, so the manifest
+never points at a missing file. Running `make_manifest.py` and `publish.py`
+again while `build_all.py` is still working publishes the lakes finished so
+far.
 
 - `v0` is the first release with every Swiss lake. It is a prerelease and the
   manifest says `"prototype": true`: format and URLs may still change.

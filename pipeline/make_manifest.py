@@ -1,8 +1,8 @@
 """Write manifest.json for a release folder and stage its assets for upload.
 
 Reads every build/<release>/ch-<lake>.pmtiles with its ch-<lake>-level.json,
-recomputes the water level with the current water_level.py (the level file
-from build_all may come from an older method), hard-links each archive as
+recomputes the water level with the current water_level.py unless the level
+file already records that method, hard-links each archive as
 build/<release>/upload/ch-<lake>-r<revision>.pmtiles, and writes
 build/<release>/upload/manifest.json in the format of docs/format.md.
 
@@ -25,6 +25,9 @@ from rasterio.warp import transform_bounds
 from fetch_swissalti3d import lake_bounds_lv95
 from fetch_swisstopo import sha256_of
 from water_level import water_level
+
+# Level files written with this method are reused; others are recomputed.
+LEVEL_METHOD = "swissalti3d-over-lake-mask"
 
 NAMES = {
     "aegerisee": "Ägerisee",
@@ -96,9 +99,12 @@ def main() -> None:
         info = json.loads(level_file.read_text())
         lake_zip = next(args.cache.glob(f"swissbathy3d_{lake}_*.zip"))
         shore = sorted((args.cache / "swissalti3d" / lake).glob("*.tif"))
-        level = water_level(lake_zip, shore)
-        info.update(level)
-        level_file.write_text(json.dumps(info, indent=2))
+        if info.get("method") == LEVEL_METHOD:
+            level = {k: info[k] for k in ("waterLevelM", "bedTopM", "modeShare")}
+        else:
+            level = water_level(lake_zip, shore)
+            info.update(level, method=LEVEL_METHOD)
+            level_file.write_text(json.dumps(info, indent=2))
         if level["modeShare"] < 0.5:
             print(f"WARNING {lake}: weak water level peak {level}")
 

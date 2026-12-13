@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "id": "ktn-woerthersee",
+      "name": "Tiefenmodell (1m) - Wörthersee",
+      "attribution": "Land Kärnten, data.gv.at",
+      "license": "CC BY (as listed on data.gv.at); modified: reprojected, resampled, tiled",
+      "url": "https://www.data.gv.at/katalog/datasets/106c4955-616d-4b11-97eb-8e4a64169306"
+    }
+  ],
+  "waters": [
+    {
+      "id": "at-woerthersee",
+      "name": "Wörthersee",
+      "country": "AT",
+      "sourceId": "ktn-woerthersee",
+      "url": "https://gis.ktn.gv.at/OGD/Geographie_Planung/Woerthersee_Tiefenmodell_1m.zip",
+      "crs": "EPSG:31258",
+      "verticalDatum": "Gebrauchshöhen über Adria (metres above the Adriatic)",
+      "waterLevelM": 440.2,
+      "waterLevelNote": "reference level stated by the publisher (gauge Pörtschach 131 cm, gauge zero 438.89 m)",
+      "sourceDatetime": "2017-10-01T00:00:00Z"
+    }
+  ]
+}

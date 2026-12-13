@@ -1,6 +1,7 @@
 """Write manifest.json for a release folder and stage its assets for upload.
 
-Reads every build/<release>/ch-<lake>.pmtiles with its ch-<lake>-level.json,
+Reads every build/<release>/ch-<lake>.pmtiles with its ch-<lake>-level.json
+(and the waters of other publishers that build_at.py wrote, see below),
 recomputes the water level with the current water_level.py unless the level
 file already records that method, hard-links each archive as
 build/<release>/upload/ch-<lake>-r<revision>.pmtiles, and writes
@@ -28,6 +29,8 @@ from water_level import water_level
 
 # Level files written with this method are reused; others are recomputed.
 LEVEL_METHOD = "swissalti3d-over-lake-mask"
+
+HERE = Path(__file__).resolve().parent
 
 NAMES = {
     "aegerisee": "Ägerisee",
@@ -141,12 +144,48 @@ def main() -> None:
         )
         print(f"{lake}: {level['waterLevelM']} m, {pm.stat().st_size / 1e6:.1f} MB", flush=True)
 
+    # Waters from other publishers (build_at.py): their level file carries
+    # everything the manifest needs, including the publisher's water level.
+    sources = list(SOURCES)
+    extra = json.loads((HERE / "waters_at.json").read_text("utf-8"))
+    for level_file in sorted(folder.glob("*-level.json")):
+        info = json.loads(level_file.read_text("utf-8"))
+        if info.get("method") != "published":
+            continue
+        pm = folder / f"{info['id']}.pmtiles"
+        if not pm.exists():
+            continue
+        h = header_of(pm)
+        asset = f"{info['id']}-r{args.revision}.pmtiles"
+        staged = upload / asset
+        if staged.exists():
+            staged.unlink()
+        os.link(pm, staged)
+        entry = {
+            k: info[k] for k in ("id", "name", "country", "sourceId", "bbox", "waterLevelM")
+        }
+        entry.update(
+            sourceDatetime=info.get("sourceDatetime", ""),
+            minZoom=h["min_zoom"],
+            maxZoom=h["max_zoom"],
+            asset={
+                "url": f"{args.base_url.rstrip('/')}/{asset}",
+                "size": pm.stat().st_size,
+                "sha256": sha256_of(pm),
+            },
+        )
+        waters.append(entry)
+        source = next((s for s in extra["sources"] if s["id"] == info["sourceId"]), None)
+        if source and source not in sources:
+            sources.append(source)
+        print(f"{info['id']}: {info['waterLevelM']} m (published), {pm.stat().st_size / 1e6:.1f} MB")
+
     manifest = {
         "schemaVersion": 0,
         "release": args.release,
         "generated": date.today().isoformat(),
         "prototype": True,
-        "sources": SOURCES,
+        "sources": sources,
         "waters": waters,
     }
     (upload / "manifest.json").write_text(

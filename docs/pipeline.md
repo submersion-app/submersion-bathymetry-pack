@@ -123,18 +123,38 @@ data and takes the most common 0.1 m elevation there:
 Without the restriction to the lake, flat land outnumbers the water around a
 small lake (Rotsee gave 433.6 m instead of 419.4 m).
 
-### Austria (planned)
+### Austria
 
-Candidate sources are listed in
-[submersion-app/submersion#1511](https://github.com/submersion-app/submersion/issues/1511).
-Each needs its own fetch step, because every publisher uses a different portal,
-format and reference system.
+Austrian publishers each use their own portal, reference system and height
+datum, so every Austrian water is described in `pipeline/waters_at.json`
+(download URL, source CRS, the publisher's reference water level, and its
+source entry for the manifest) and built with `build_at.py`:
+
+```sh
+.venv/Scripts/python pipeline/build_at.py --release v0      # all waters in waters_at.json
+```
+
+It downloads into `cache/at/`, builds `build/<release>/<id>.pmtiles` with
+`build_water.py --crs <EPSG> --attribution <text>`, and writes a level file
+with `"method": "published"` that `make_manifest.py` turns into a manifest
+entry as it is. No shore terrain is added for Austria yet (candidate: the
+Austria-wide ALS terrain model on geoland.at).
+
+The source CRS is always given as an EPSG code instead of being read from the
+file: the Wörthersee GeoTIFF describes MGI / Austria GK M31 without the datum
+shift to WGS84, and read as it is, it lands up to about 100 m off.
 
 | Water | Publisher | Status |
 |---|---|---|
-| Achensee (0.5 m) | TIWAG, via data.gv.at | Listed under CC BY 4.0, but the portal currently has no download URL for any of its files (checked 12.12.2026); requested from the publisher. |
-| Wörthersee (1 m) | Land Kärnten, via data.gv.at | not yet checked |
-| Bodensee (1 m) | Land Vorarlberg (VoGIS) | not yet checked; overlaps the swisstopo data |
+| Wörthersee (1 m) | Land Kärnten, via data.gv.at, CC BY | Built. GeoTIFF in a 52 MB zip, EPSG:31258, heights above the Adriatic (Gebrauchshöhen), survey October 2017. Reference level 440.2 m stated by the publisher. A 0.25 m COG (920 MB) exists as well. |
+| Achensee (0.5 m) | TIWAG, via data.gv.at | Listed under CC BY 4.0, but none of its files has a download URL (checked again 13.12.2026); requested from the publisher. |
+| Bodensee | Land Vorarlberg (VoGIS) | Only hillshade (WMS/WCS) and contour lines (CC BY 4.0) are downloadable, no elevation grid. Not needed: swissBATHY3D covers the whole lake. |
+| Salzburg lakes | Land Salzburg | Contour lines only (Fuschlsee, Trumer Seen, Wallersee, Wolfgangsee, Zeller See); not used. |
+
+Heights in the Austrian sources refer to the Adriatic, the Swiss ones to
+LN02. This does not matter for depths, because each water's level is given in
+the same datum as its data, but absolute elevations of Austrian and Swiss
+waters are not directly comparable to the decimetre.
 
 Before adding a source, record in this document: where the files come from,
 the licence and required attribution, the coordinate reference system, the
@@ -285,6 +305,7 @@ per source, and the app shows the attribution for the data on screen.
 | Source | Licence | Attribution to show |
 |---|---|---|
 | swisstopo swissBATHY3D, swissALTI3D | OGD, free use with attribution | (c) swisstopo |
+| Land Kärnten, Tiefenmodell Wörthersee | CC BY | Land Kärnten, data.gv.at; note that the data was modified (reprojected, resampled, tiled) |
 | TIWAG Achensee (planned) | CC BY 4.0 | TIWAG - Tiroler Wasserkraft AG, data.gv.at; licence link; note that the data was modified (reprojected, resampled, tiled) |
 
 Only original data from the publishers is used, never derived products from

@@ -79,10 +79,11 @@ def mosaic_from_zip(zip_path: Path) -> tuple[np.ndarray, Affine]:
     return data, transform
 
 
-def level_range(bounds_lv95, zoom: int) -> tuple[int, int, int, int]:
-    """Tile range (tx0, ty0, cols, rows) at `zoom` covering LV95 bounds."""
+def level_range(bounds_lv95, zoom: int, crs=None) -> tuple[int, int, int, int]:
+    """Tile range (tx0, ty0, cols, rows) at `zoom` covering bounds given in
+    `crs` (default LV95)."""
     left, bottom, right, top = bounds_lv95
-    mx0, my0, mx1, my1 = transform_bounds(LV95, WEB_MERCATOR, left, bottom, right, top)
+    mx0, my0, mx1, my1 = transform_bounds(crs or LV95, WEB_MERCATOR, left, bottom, right, top)
     tile_m = 256 * pixel_size(zoom)
     tx0 = math.floor((mx0 + ORIGIN) / tile_m)
     tx1 = math.floor((mx1 + ORIGIN) / tile_m)

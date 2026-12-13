@@ -29,6 +29,7 @@ import numpy as np
 import rasterio
 from pmtiles.tile import Compression, TileType, zxy_to_tileid
 from pmtiles.writer import Writer
+from rasterio.crs import CRS
 from rasterio.merge import merge
 from rasterio.transform import Affine
 from rasterio.warp import Resampling, reproject
@@ -51,9 +52,19 @@ BLOCK_TILES = 16  # finest-level tiles per block edge (4096 px)
 LEVELS_IN_BLOCK = 3  # z17, z16, z15 are cut per block; z14 is accumulated
 COARSE_STEP = 1 << LEVELS_IN_BLOCK  # 8: z17 pixels per z14 pixel
 
+# Reference system of the source grids. LV95 for swisstopo; other sources set
+# it with --crs (their files may lack the datum shift to WGS84, so the EPSG
+# code is given explicitly rather than read from the file).
+SRC_CRS = LV95
+
 
 def open_lake(zip_path: Path) -> list[rasterio.io.DatasetReader]:
-    names = [n for n in zipfile.ZipFile(zip_path).namelist() if n.lower().endswith(".asc")]
+    """The elevation grids in a source zip: ESRI ASCII (swisstopo) or GeoTIFF."""
+    names = [
+        n
+        for n in zipfile.ZipFile(zip_path).namelist()
+        if n.lower().endswith((".asc", ".tif", ".tiff"))
+    ]
     return [rasterio.open(f"/vsizip/{zip_path.as_posix()}/{n}") for n in names]
 
 
@@ -80,14 +91,14 @@ def overlapping(datasets, bounds) -> list:
 
 
 def block_lv95_bounds(dst_transform: Affine, size: int, margin: float = 50.0):
-    """LV95 box around a Web Mercator block, padded for resampling."""
+    """Source-CRS box around a Web Mercator block, padded for resampling."""
     from rasterio.warp import transform_bounds
 
     left = dst_transform.c
     top = dst_transform.f
     right = left + size * dst_transform.a
     bottom = top + size * dst_transform.e
-    l, b, r, t = transform_bounds(WEB_MERCATOR, LV95, left, bottom, right, top)
+    l, b, r, t = transform_bounds(WEB_MERCATOR, SRC_CRS, left, bottom, right, top)
     return l - margin, b - margin, r + margin, t + margin
 
 
@@ -150,7 +161,7 @@ def read_into(datasets, dst: np.ndarray, dst_transform: Affine, nodata: float) -
         source=src,
         destination=dst,
         src_transform=transform,
-        src_crs=LV95,
+        src_crs=SRC_CRS,
         src_nodata=np.nan,
         dst_transform=dst_transform,
         dst_crs=WEB_MERCATOR,
@@ -167,7 +178,15 @@ def mean2(data: np.ndarray, step: int) -> np.ndarray:
         return np.nanmean(blocks, axis=(1, 3)).astype("float32")
 
 
-def build(zip_path: Path, name: str, max_zoom: int, min_zoom: int, out: Path, shore: list[Path]):
+def build(
+    zip_path: Path,
+    name: str,
+    max_zoom: int,
+    min_zoom: int,
+    out: Path,
+    shore: list[Path],
+    attribution: str | None = None,
+):
     t_start = time.perf_counter()
     lake = open_lake(zip_path)
     land = [rasterio.open(p) for p in shore]
@@ -175,7 +194,7 @@ def build(zip_path: Path, name: str, max_zoom: int, min_zoom: int, out: Path, sh
 
     # Align the finest range to whole blocks, so blocks and the z14 array
     # line up with tile boundaries at every level they feed.
-    tx0, ty0, cols, rows = level_range(bounds, max_zoom)
+    tx0, ty0, cols, rows = level_range(bounds, max_zoom, SRC_CRS)
     tx1, ty1 = tx0 + cols, ty0 + rows
     tx0 -= tx0 % BLOCK_TILES
     ty0 -= ty0 % BLOCK_TILES
@@ -259,7 +278,7 @@ def build(zip_path: Path, name: str, max_zoom: int, min_zoom: int, out: Path, sh
         emit(levels[-1])
 
     path = out / f"{name}.pmtiles"
-    write(path, entries, per_zoom, levels[0], name, bool(land))
+    write(path, entries, per_zoom, levels[0], name, attribution or swisstopo_attribution(bool(land)))
     report = {
         "water": name,
         "elevation_range_m": [lo, hi],
@@ -279,7 +298,11 @@ def build(zip_path: Path, name: str, max_zoom: int, min_zoom: int, out: Path, sh
     )
 
 
-def write(path: Path, entries, per_zoom, top: Level, name: str, has_shore: bool):
+def swisstopo_attribution(has_shore: bool) -> str:
+    return "(c) swisstopo (swissBATHY3D" + (", swissALTI3D)" if has_shore else ")")
+
+
+def write(path: Path, entries, per_zoom, top: Level, name: str, attribution: str):
     entries.sort(key=lambda e: e[0])
     west, south, east, north = bounds_lat_lon(top)
     zooms = sorted(per_zoom)
@@ -305,8 +328,7 @@ def write(path: Path, entries, per_zoom, top: Level, name: str, has_shore: bool)
                 "name": name,
                 "encoding": "terrarium-webp",
                 "tile_size": 256,
-                "attribution": "(c) swisstopo (swissBATHY3D"
-                + (", swissALTI3D)" if has_shore else ")"),
+                "attribution": attribution,
             },
         )
 
@@ -326,12 +348,17 @@ def main():
         help="round elevations to this step (m); 0 keeps 4 mm Terrarium precision",
     )
     parser.add_argument("--out", type=Path, default=Path("build"))
+    parser.add_argument("--crs", help="source reference system, e.g. EPSG:31258 (default LV95)")
+    parser.add_argument("--attribution", help="attribution stored in the archive metadata")
     args = parser.parse_args()
     prototype.WEBP_METHOD = args.webp_method
     prototype.QUANT_M = args.quant
+    if args.crs:
+        global SRC_CRS
+        SRC_CRS = CRS.from_user_input(args.crs)
     args.out.mkdir(parents=True, exist_ok=True)
     shore = sorted(args.shore.glob("*.tif")) if args.shore else []
-    build(args.zip, args.name, args.max_zoom, args.min_zoom, args.out, shore)
+    build(args.zip, args.name, args.max_zoom, args.min_zoom, args.out, shore, args.attribution)
 
 
 if __name__ == "__main__":

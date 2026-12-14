@@ -66,7 +66,8 @@ source id and pack release.
 ```
 
 - `bbox` is WGS84: west, south, east, north, of the lake-bed data. The
-  archive also holds a shore ring around it (up to about 1 km).
+  archive also holds a shore ring around it, up to 1 km from the water, cut
+  along that distance so it follows the lake.
 - `waterLevelM` is a fixed reference level for the water body (metres above
   sea level), read from the water surface in swissALTI3D (see
   [pipeline.md](pipeline.md#water-level)). Depth = `waterLevelM` - elevation.

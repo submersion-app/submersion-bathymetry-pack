@@ -104,6 +104,11 @@ def block_lv95_bounds(dst_transform: Affine, size: int, margin: float = 50.0):
 
 MASK_M = 25.0  # resolution of the coarse lake-bed mask
 
+# Shore land is kept up to this distance from the water (the lake-bed mask).
+# Beyond it the archive has no data, so the terrain ends in a line that
+# follows the lake instead of the staircase of the 1 km swissALTI3D tiles.
+SHORE_M = 1000.0
+
 
 class LakeMask:
     """Where the lake has bed data, at 25 m (LV95), to decide cheaply which
@@ -132,6 +137,39 @@ class LakeMask:
         r0 = max(0, int((self.top - top) / MASK_M))
         r1 = min(self.wet.shape[0], int(math.ceil((self.top - bottom) / MASK_M)))
         return c0 < c1 and r0 < r1 and bool(self.wet[r0:r1, c0:c1].any())
+
+
+class ShoreBand:
+    """Distance from the water in metres, at the mask's 25 m (LV95), padded
+    so land up to [SHORE_M] beyond the lake's bounding box is measured too."""
+
+    def __init__(self, mask: LakeMask, width_m: float = SHORE_M):
+        from scipy.ndimage import distance_transform_edt
+
+        self.width_m = width_m
+        pad = int(math.ceil(width_m / MASK_M)) + 2
+        wet = np.pad(mask.wet, pad, constant_values=False)
+        self.distance = (distance_transform_edt(~wet) * MASK_M).astype("float32")
+        self.transform = Affine(
+            MASK_M, 0, mask.left - pad * MASK_M, 0, -MASK_M, mask.top + pad * MASK_M
+        )
+
+    def clip(self, ground: np.ndarray, dst_transform: Affine) -> None:
+        """Sets the land of a block farther than [width_m] from the water to
+        NaN, in place. The distance is interpolated bilinearly, so the edge is
+        a smooth line rather than 25 m steps."""
+        near = np.full(ground.shape, np.inf, dtype="float32")
+        reproject(
+            source=self.distance,
+            destination=near,
+            src_transform=self.transform,
+            src_crs=SRC_CRS,
+            dst_transform=dst_transform,
+            dst_crs=WEB_MERCATOR,
+            dst_nodata=np.inf,
+            resampling=Resampling.bilinear,
+        )
+        ground[~(near <= self.width_m)] = np.nan
 
 
 def read_into(datasets, dst: np.ndarray, dst_transform: Affine, nodata: float) -> bool:
@@ -218,6 +256,7 @@ def build(
     # A block belongs to the water body when it or a neighbour has lake bed,
     # so the shore ring is not cut off at block edges near the shoreline.
     mask = LakeMask(lake)
+    band = ShoreBand(mask) if land else None
     bed_blocks = set()
     for by in range(rows // BLOCK_TILES):
         for bx in range(cols // BLOCK_TILES):
@@ -250,6 +289,7 @@ def build(
             if land:
                 ground = np.full((size, size), np.nan, dtype="float32")
                 if read_into(land, ground, transform, -9999):
+                    band.clip(ground, transform)
                     bed = np.where(np.isnan(bed), ground, bed)
                 del ground
             if not np.isfinite(bed).any():

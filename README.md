@@ -25,7 +25,9 @@ format and new regions need no app code. Background:
   maximum zoom follows the source resolution (about z16 for 1 m, z17 for 0.5 m
   data); coarser overview levels are averaged from it.
 - Tile content: elevation above sea level in metres (lake bed and a ring of
-  shore terrain in one surface). The water surface level of each water body is
+  shore terrain in one surface). The shore ring reaches 1 km from the water;
+  beyond it the tiles have no data, so the terrain ends in a line that follows
+  the lake. The water surface level of each water body is
   listed in the manifest; depth = water level - elevation.
 - `manifest.json` at `releases/latest/download/manifest.json` lists every water
   body with its bounding box, water level, source, licence, attribution, asset

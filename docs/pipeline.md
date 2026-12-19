@@ -185,11 +185,17 @@ the Donaukanal with their river km and CRS; `build_donau.py` verifies the CRS ag
 stops when the points lie far from them.
 
 A river has no single water level. At mean water (KWD 2020, table 2, one
-value per river km) the surface drops by 1 to 22 m inside one section, and
-the app draws one flat water level per water. `build_donau.py` therefore
+value per river km) the surface drops by 0.4 to 3 m inside one reservoir
+and by up to 18 m along a free-flowing stretch (Wachau 9 m, east of Vienna
+18 m), and the app draws one flat water level per water. `build_donau.py` therefore
 shifts every point by (reference level - mean water at its river km), the
 river km being the inverse-distance mean of the four nearest markers. The
-reference level is the mean water at the middle of the section. The marker
+reference level is the mean water at the middle of the section. Each power
+plant has two table rows a few hundred metres apart, head and tail water,
+with a step of 9 to 15 m; interpolating across it put points just below a
+dam on a ramp, metres off. A section therefore uses only the rows between
+the head water of the plant at its lower end and the tail water of the plant
+at its upper end, and points beyond them take the level of that row. The marker
 file also holds the mouths of tributaries in their own km (Traun 5200, Enns
 5400, Ybbs 5600, Donaukanal 6100); only markers below km 3000 count for the
 Danube, otherwise a point in a mouth gets the mean water of "km 5200" and

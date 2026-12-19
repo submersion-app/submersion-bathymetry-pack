@@ -3,8 +3,8 @@
 viadonau publishes the river bed as one zip of zips: per section an XYZ text
 file on a regular 0.5 m grid (Gauss-Krueger M31 or M34, heights above the
 Adriatic), plus the river's hectometre markers. A river has no single water
-level: at mean water (Mittelwasser, KWD 2020) the surface drops up to 22 m
-inside one section. The app assumes one flat level per water, so each point
+level: at mean water (Mittelwasser, KWD 2020) the surface drops up to 3 m
+inside one reservoir and up to 18 m along a free-flowing stretch. The app assumes one flat level per water, so each point
 is shifted by (reference level - mean water level at its river km). The water
 surface is then flat at the reference level and every depth is right; the
 heights are relative to mean water, not absolute, which the level file
@@ -53,6 +53,8 @@ MAX_MARKER_DISTANCE_M = 400.0
 # Danube markers count river km up to about 2232; tributary mouths use 5200+.
 DANUBE_KM_MAX = 3000.0
 SECTION_OVERLAP_KM = 0.5
+# A power plant this close to a section's end bounds its mean water table.
+DAM_WINDOW_KM = 1.5
 # Deeper than this below mean water is a data error (see drop_implausible).
 MAX_DEPTH_M = 40.0
 OUTLIER_MARGIN_M = 10.0
@@ -86,25 +88,54 @@ def read_markers(shp_zip_bytes: bytes) -> tuple[np.ndarray, np.ndarray, list[str
 
 
 def read_mean_water(csv_path: Path):
-    """KWD 2020 table 2, Danube rows: river km (ascending) and mean water."""
+    """KWD 2020 table 2, Danube rows: (river km, mean water, label), km
+    ascending. Each power plant has two rows a few hundred metres apart,
+    "KW <name> OW" (head water) and "KW <name> UW" (tail water), with a step
+    of 9 to 15 m between them."""
     rows = []
     for line in csv_path.read_bytes().decode("cp1252").splitlines():
-        m = re.match(r"^[^;]*;(\d+\.\d+);([\d.]+);([\d.]+);", line)
-        if m and float(m.group(1)) > 1800:  # the Donaukanal rows use canal km
-            rows.append((float(m.group(1)), float(m.group(3))))
+        m = re.match(r"^([^;]*);(\d+\.\d+);([\d.]+);([\d.]+);", line)
+        if m and float(m.group(2)) > 1800:  # the Donaukanal rows use canal km
+            rows.append((float(m.group(2)), float(m.group(4)), m.group(1).strip()))
     rows.sort()
+    return rows
+
+
+def section_mean_water(rows, lo: float, hi: float):
+    """Mean water by river km for the section lo..hi.
+
+    Interpolating across a power plant would put the points just below a dam
+    on a ramp between its head and tail water, metres off. So a section uses
+    only the rows between the head water of the plant at its lower end and the
+    tail water of the plant at its upper end (a plant within DAM_WINDOW_KM of
+    the section's end), and points beyond them get the level at that row.
+    Without a plant at the upper end (Jochenstein reaches 9 km past the
+    table's first row) the last 5 km are extrapolated linearly.
+    """
     km = np.array([r[0] for r in rows])
     mw = np.array([r[1] for r in rows])
-    top = km >= km[-1] - 5
-    slope = np.polyfit(km[top], mw[top], 1)[0]
+    label = [r[2] for r in rows]
+    tail = [k for k, l in zip(km, label) if l.startswith("KW") and l.endswith("UW") and abs(k - hi) <= DAM_WINDOW_KM]
+    head = [k for k, l in zip(km, label) if l.startswith("KW") and l.endswith("OW") and abs(k - lo) <= DAM_WINDOW_KM]
+    top = min(tail) if tail else None
+    bottom = max(head) if head else None
+    keep = np.ones(len(km), dtype=bool)
+    if top is not None:
+        keep &= km <= top
+    if bottom is not None:
+        keep &= km >= bottom
+    km, mw = km[keep], mw[keep]
+    end = km >= km[-1] - 5
+    slope = np.polyfit(km[end], mw[end], 1)[0]
 
     def mean_water(x: np.ndarray) -> np.ndarray:
-        out = np.interp(x, km, mw)
-        above = x > km[-1]
-        out[above] = mw[-1] + (x[above] - km[-1]) * slope
+        out = np.interp(x, km, mw)  # constant beyond both ends
+        if top is None:
+            above = x > km[-1]
+            out[above] = mw[-1] + (x[above] - km[-1]) * slope
         return out
 
-    return mean_water, (float(km[0]), float(km[-1]))
+    return mean_water, (float(km[0]), float(km[-1])), (bottom, top)
 
 
 def read_canal_water(csv_path: Path, discharge: float):
@@ -242,7 +273,7 @@ def main() -> None:
     members = [n for n in outer.namelist() if n.endswith(".zip")]
     all_wm, all_km, areas = read_markers(outer.read(next(n for n in members if "Hektometer" in n)))
     areas = np.array(areas)
-    danube_water = read_mean_water(table_path)
+    danube_rows = read_mean_water(table_path)
     outer_sha = sha256_of(outer_path)
     grids = args.cache / "grid"
     grids.mkdir(parents=True, exist_ok=True)
@@ -264,10 +295,13 @@ def main() -> None:
             pick = (all_km >= 6100) & (all_km < 6200)
             markers_wm, markers_km = all_wm[pick], all_km[pick] + canal["markerKmOffset"]
             mean_water, table_range = read_canal_water(table_path, canal["dischargeM3s"])
+            dams = (None, None)
         else:
             pick = all_km < DANUBE_KM_MAX
             markers_wm, markers_km = all_wm[pick], all_km[pick]
-            mean_water, table_range = danube_water
+            mean_water, table_range, dams = section_mean_water(
+                danube_rows, min(water["kmUp"], water["kmDown"]), max(water["kmUp"], water["kmDown"])
+            )
         # Section zips are named after their upstream km, e.g. KM_2038k0_...
         up = water.get("zipPrefix") or f"KM_{int(water['kmUp'])}k{round(water['kmUp'] * 10) % 10}_"
         member = next(n for n in members if n.rsplit("/", 1)[-1].lower().startswith(up.lower()))
@@ -328,6 +362,7 @@ def main() -> None:
             ),
             "elevationReference": "mean-water-flattened",
             "riverKm": [water["kmDown"], water["kmUp"]],
+            "powerPlantKm": {"headWaterBelow": dams[0], "tailWaterAbove": dams[1]},
             "meanWaterTableKm": list(table_range),
             "sourceDatetime": f"{survey.group(1)}-{survey.group(2)}-01T00:00:00Z",
             "method": "published",

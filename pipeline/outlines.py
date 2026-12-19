@@ -153,6 +153,20 @@ def main() -> None:
         )
         print(f"{water['id']}: {sum(len(r) for p in geom['coordinates'] for r in p)} points", flush=True)
 
+    # Danube sections (build_donau.py): the outline comes from the gridded
+    # river bed the build wrote, named in the level file.
+    donau = json.loads((HERE / "waters_donau.json").read_text("utf-8"))
+    for water in donau["waters"]:
+        level_file = folder / f"{water['id']}-level.json"
+        if not (folder / f"{water['id']}.pmtiles").exists() or not level_file.exists():
+            continue
+        grid_zip = Path(json.loads(level_file.read_text("utf-8"))["gridZip"])
+        geom = outline(grid_zip, CRS.from_string(water["crs"]))
+        features.append(
+            {"type": "Feature", "id": water["id"], "properties": {"name": water["name"]}, "geometry": geom}
+        )
+        print(f"{water['id']}: {sum(len(r) for p in geom['coordinates'] for r in p)} points", flush=True)
+
     out = folder / "outlines.geojson"
     out.write_text(
         json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":")),

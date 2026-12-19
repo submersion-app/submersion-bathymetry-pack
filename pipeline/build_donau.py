@@ -320,7 +320,9 @@ def main() -> None:
             )
         # Section zips are named after their upstream km, e.g. KM_2038k0_...
         up = water.get("zipPrefix") or f"KM_{int(water['kmUp'])}k{round(water['kmUp'] * 10) % 10}_"
-        member = next(n for n in members if n.rsplit("/", 1)[-1].lower().startswith(up.lower()))
+        member = next((n for n in members if n.rsplit("/", 1)[-1].lower().startswith(up.lower())), None)
+        if member is None:
+            raise SystemExit(f"{name}: no section zip named {up}... in {outer_path}; set zipPrefix")
         inner = zipfile.ZipFile(io.BytesIO(outer.read(member)))
         txt = next(n for n in inner.namelist() if n.lower().endswith(".txt"))
         if not txt.startswith(water["code"] + "_AB_"):

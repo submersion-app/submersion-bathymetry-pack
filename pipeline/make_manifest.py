@@ -149,7 +149,9 @@ def main() -> None:
     # Waters from other publishers (build_at.py): their level file carries
     # everything the manifest needs, including the publisher's water level.
     sources = list(SOURCES)
-    extra = json.loads((HERE / "waters_at.json").read_text("utf-8"))
+    extra = {"sources": []}
+    for config in ("waters_at.json", "waters_donau.json"):
+        extra["sources"] += json.loads((HERE / config).read_text("utf-8"))["sources"]
     for level_file in sorted(folder.glob("*-level.json")):
         info = json.loads(level_file.read_text("utf-8"))
         if info.get("method") != "published":
@@ -166,6 +168,10 @@ def main() -> None:
         entry = {
             k: info[k] for k in ("id", "name", "country", "sourceId", "bbox", "waterLevelM")
         }
+        # Rivers (build_donau.py): heights relative to a flattened mean water
+        # level, not absolute. Apps that only read depths can ignore it.
+        if "elevationReference" in info:
+            entry["elevationReference"] = info["elevationReference"]
         entry.update(
             sourceDatetime=info.get("sourceDatetime", ""),
             minZoom=h["min_zoom"],

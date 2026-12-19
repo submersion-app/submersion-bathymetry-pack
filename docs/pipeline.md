@@ -164,6 +164,61 @@ shift to WGS84, and read as it is, it lands up to about 100 m off.
 | Achensee (0.5 m) | TIWAG, via data.gv.at | Listed under CC BY 4.0, but none of its files has a download URL (checked again 13.12.2026); requested from the publisher. |
 | Bodensee | Land Vorarlberg (VoGIS) | Only hillshade (WMS/WCS) and contour lines (CC BY 4.0) are downloadable, no elevation grid. Not needed: swissBATHY3D covers the whole lake. |
 | Salzburg lakes | Land Salzburg | Contour lines only (Fuschlsee, Trumer Seen, Wallersee, Wolfgangsee, Zeller See); not used. |
+| Danube (0.5 m) | viadonau, via data.gv.at, CC BY 4.0 | Built with `build_donau.py`, see below. |
+| Traunsee, Mondsee (0.5 m) | Land Oberösterreich (DORIS) | Multibeam 2022 and 2021, viewable as ArcGIS elevation tiles, no licence stated; requested from the publisher (19.12.2026). |
+| Lakes surveyed by universities | Uni Innsbruck, BOKU Wien | Multibeam data of Millstätter See, Fernpass lakes, Hechtsee, Heiterwanger See, Hallstätter See, Altausseer See, Grundlsee exists but is not published; requested (19.12.2026). |
+
+Laser scans (BEV ALS DTM 1 m, tiris DGM 50 cm) do not help for lake beds:
+checked on 31 Austrian lakes on 19.12.2026, they show a flat water surface
+everywhere except in reservoirs and bathing lakes that were drained during
+the flight.
+
+### Danube
+
+viadonau's "Sohlgrundaufnahmen der Donau" come as one zip (1.7 GB) of
+section zips, each an XYZ text file on a regular 0.5 m grid with heights
+above the Adriatic, plus the river's hectometre markers (Web Mercator). The
+reference system is not stated; checked against the markers it is
+EPSG:31255 (M31) from Jochenstein to Ybbs and EPSG:31256 (M34) from Melk to
+the Slovak border. `waters_donau.json` lists the 13 Danube sections and
+the Donaukanal with their river km and CRS; `build_donau.py` verifies the CRS against the markers and
+stops when the points lie far from them.
+
+A river has no single water level. At mean water (KWD 2020, table 2, one
+value per river km) the surface drops by 1 to 22 m inside one section, and
+the app draws one flat water level per water. `build_donau.py` therefore
+shifts every point by (reference level - mean water at its river km), the
+river km being the inverse-distance mean of the four nearest markers. The
+reference level is the mean water at the middle of the section. The marker
+file also holds the mouths of tributaries in their own km (Traun 5200, Enns
+5400, Ybbs 5600, Donaukanal 6100); only markers below km 3000 count for the
+Danube, otherwise a point in a mouth gets the mean water of "km 5200" and
+lands hundreds of metres off. Some section files reach into their neighbour
+(Altenwörth runs on to km 2010), so each is cut to its km range plus 0.5 km.
+As a safety net, points more than 40 m below mean water (the Austrian Danube
+is at most about 30 m deep) are dropped with a 10 m margin and reported; a
+clean build drops none. Depths are
+then right everywhere, but heights are relative to mean water, not absolute:
+the level file and the manifest entry carry `"elevationReference":
+"mean-water-flattened"`. Upstream of the table's first row (Jochenstein
+reaches 9 km into the German stretch) mean water is extrapolated from the
+last 5 km.
+
+```sh
+# download https://cloud.viadonau.org/index.php/s/YzZ2SaLgBtajjyh/download
+#   -> cache/at/donau/OpenData_SGA.zip
+# and viadonau_KWD_2020_Tafel2.csv -> cache/at/donau/KWD2020_Tafel2.csv
+.venv/Scripts/python pipeline/build_donau.py --release v0      # all sections
+```
+
+The Donaukanal is built the same way with two differences. Its markers count
+canal km plus 6100, and its KWD table gives water levels for four discharges
+(80, 120, 160, 200 m³/s) instead of mean water. The level is interpolated at
+132.2 m³/s, the mean of the daily discharges 1997-2020 at gauge Wien
+(Brigittenau), HZB 207209 (eHYD bulk download
+`https://ehyd.gv.at/services/AreaSelection/download?cat=owf&reg=10`,
+`Q-Tagesmittel-207209.csv`). Near the mouth the Danube's backwater governs
+the level: there the table lies up to 0.9 m below Danube mean water.
 
 Heights in the Austrian sources refer to the Adriatic, the Swiss ones to
 LN02. This does not matter for depths, because each water's level is given in

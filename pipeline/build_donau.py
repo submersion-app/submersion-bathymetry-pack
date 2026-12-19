@@ -50,6 +50,12 @@ STRIP_ROWS = 1024
 # A grid whose points lie further than this from the nearest marker (median)
 # is in the wrong reference system.
 MAX_MARKER_DISTANCE_M = 400.0
+# Danube markers count river km up to about 2232; tributary mouths use 5200+.
+DANUBE_KM_MAX = 3000.0
+SECTION_OVERLAP_KM = 0.5
+# Deeper than this below mean water is a data error (see drop_implausible).
+MAX_DEPTH_M = 40.0
+OUTLIER_MARGIN_M = 10.0
 
 
 def read_markers(shp_zip_bytes: bytes) -> tuple[np.ndarray, np.ndarray, list[str]]:
@@ -101,6 +107,28 @@ def read_mean_water(csv_path: Path):
     return mean_water, (float(km[0]), float(km[-1]))
 
 
+def read_canal_water(csv_path: Path, discharge: float):
+    """KWD 2020 table 2, Donaukanal rows: water level at `discharge`, linear
+    between the table's discharge columns (80, 120, 160, 200 m3/s), by canal km."""
+    lines = csv_path.read_bytes().decode("cp1252").splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith("Donaukanal;"))
+    flows = [float(v.split()[0]) for v in lines[start + 1].split(";")[2:] if v.strip()]
+    if not flows[0] <= discharge <= flows[-1]:
+        raise SystemExit(f"discharge {discharge} outside the table's {flows}")
+    j = max(i for i, f in enumerate(flows) if f <= discharge and i < len(flows) - 1)
+    frac = (discharge - flows[j]) / (flows[j + 1] - flows[j])
+    rows = []
+    for line in lines[start + 3 :]:
+        m = re.match(r"^[^;]*;(\d+\.\d+);" + ";".join([r"([\d.]+)"] * len(flows)), line)
+        if m:
+            levels = [float(m.group(k + 2)) for k in range(len(flows))]
+            rows.append((float(m.group(1)), levels[j] + frac * (levels[j + 1] - levels[j])))
+    rows.sort()
+    km = np.array([r[0] for r in rows])
+    level = np.array([r[1] for r in rows])
+    return (lambda x: np.interp(x, km, level)), (float(km[0]), float(km[-1]))
+
+
 def read_xyz(stream) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     xs, ys, zs = [], [], []
     rest = b""
@@ -136,6 +164,34 @@ def river_km(x, y, crs: str, markers_wm: np.ndarray, markers_km: np.ndarray) -> 
         km[s : s + step] = (markers_km[i] * w).sum(axis=1) / w.sum(axis=1)
         nearest[s : s + step] = d[:, 0]
     return km, float(np.median(nearest))
+
+
+def drop_implausible(name: str, x, y, z, level: float):
+    """Safety net: remove patches of impossible heights, with a margin.
+
+    The Austrian Danube is at most about 30 m deep, so a point more than
+    MAX_DEPTH_M below mean water is an error (in the data, or in its river km);
+    every point within OUTLIER_MARGIN_M of one is dropped as well, so no fringe
+    of the patch survives. A clean build drops nothing; anything it does drop
+    is printed and worth a look.
+    """
+    bad = z < level - MAX_DEPTH_M
+    if not bad.any():
+        return x, y, z
+    cell = OUTLIER_MARGIN_M
+    keys = lambda cx, cy: cx.astype(np.int64) * 1_000_003 + cy.astype(np.int64)
+    bx, by = np.floor(x[bad] / cell), np.floor(y[bad] / cell)
+    near = np.unique(np.concatenate(
+        [keys(bx + dx, by + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+    ))
+    drop = np.isin(keys(np.floor(x / cell), np.floor(y / cell)), near)
+    print(
+        f"{name}: dropped {drop.sum():,} points ({bad.sum():,} deeper than {MAX_DEPTH_M:.0f} m "
+        f"below mean water, plus a {cell:.0f} m margin)",
+        flush=True,
+    )
+    keep = ~drop
+    return x[keep], y[keep], z[keep]
 
 
 def write_grid(path: Path, x, y, z, crs: str) -> tuple[float, float, float, float]:
@@ -184,10 +240,9 @@ def main() -> None:
             raise SystemExit(f"{p} missing; download {url}")
     outer = zipfile.ZipFile(outer_path)
     members = [n for n in outer.namelist() if n.endswith(".zip")]
-    markers_wm, markers_km, areas = read_markers(outer.read(next(n for n in members if "Hektometer" in n)))
-    danube = np.array([a != "DKN" for a in areas])  # Donaukanal markers use canal km
-    markers_wm, markers_km = markers_wm[danube], markers_km[danube]
-    mean_water, table_range = read_mean_water(table_path)
+    all_wm, all_km, areas = read_markers(outer.read(next(n for n in members if "Hektometer" in n)))
+    areas = np.array(areas)
+    danube_water = read_mean_water(table_path)
     outer_sha = sha256_of(outer_path)
     grids = args.cache / "grid"
     grids.mkdir(parents=True, exist_ok=True)
@@ -198,9 +253,24 @@ def main() -> None:
         if args.waters and water["id"] not in args.waters:
             continue
         name, crs = water["id"], water["crs"]
+        canal = water.get("canal")
+        # The marker file also holds the tributaries' mouths in their own km
+        # (Traun 5200, Enns 5400, Ybbs 5600, Donaukanal 6100): a point there
+        # must take its km from the Danube markers, or it gets the
+        # extrapolated mean water of km 5200 (hundreds of metres off).
+        if canal:
+            # The Donaukanal: its own markers (canal km + 6100) and its own
+            # table, which gives levels per discharge instead of mean water.
+            pick = (all_km >= 6100) & (all_km < 6200)
+            markers_wm, markers_km = all_wm[pick], all_km[pick] + canal["markerKmOffset"]
+            mean_water, table_range = read_canal_water(table_path, canal["dischargeM3s"])
+        else:
+            pick = all_km < DANUBE_KM_MAX
+            markers_wm, markers_km = all_wm[pick], all_km[pick]
+            mean_water, table_range = danube_water
         # Section zips are named after their upstream km, e.g. KM_2038k0_...
-        up = f"KM_{int(water['kmUp'])}k{round(water['kmUp'] * 10) % 10}_".lower()
-        member = next(n for n in members if n.rsplit("/", 1)[-1].lower().startswith(up))
+        up = water.get("zipPrefix") or f"KM_{int(water['kmUp'])}k{round(water['kmUp'] * 10) % 10}_"
+        member = next(n for n in members if n.rsplit("/", 1)[-1].lower().startswith(up.lower()))
         inner = zipfile.ZipFile(io.BytesIO(outer.read(member)))
         txt = next(n for n in inner.namelist() if n.lower().endswith(".txt"))
         if not txt.startswith(water["code"] + "_AB_"):
@@ -212,6 +282,14 @@ def main() -> None:
         km, distance = river_km(x, y, crs, markers_wm, markers_km)
         if distance > MAX_MARKER_DISTANCE_M:
             raise SystemExit(f"{name}: points lie {distance:.0f} m from the markers; wrong CRS {crs}?")
+        # Some files reach into the neighbouring section (Altenwoerth's runs on
+        # to km 2010); keep each to its own km range plus a small overlap.
+        lo, hi = sorted((water["kmUp"], water["kmDown"]))
+        inside = (km >= lo - SECTION_OVERLAP_KM) & (km <= hi + SECTION_OVERLAP_KM)
+        if not inside.all():
+            print(f"{name}: {(~inside).sum():,} points outside km {lo}..{hi} dropped", flush=True)
+            x, y, z, km = x[inside], y[inside], z[inside], km[inside]
+        del inside
         mid = (water["kmUp"] + water["kmDown"]) / 2
         level = round(float(mean_water(np.array([mid]))[0]), 2)
         shift = (level - mean_water(km)).astype(np.float32)
@@ -222,6 +300,7 @@ def main() -> None:
         )
         z = z + shift
         del km, shift
+        x, y, z = drop_implausible(name, x, y, z, level)
         grid_zip = grids / f"{name}.zip"
         bounds = write_grid(grid_zip, x, y, z, crs)
         del x, y, z
@@ -242,8 +321,10 @@ def main() -> None:
             "verticalDatum": config["verticalDatum"],
             "waterLevelM": level,
             "waterLevelNote": (
-                f"mean water (KWD 2020) at river km {mid:.1f}; heights are shifted per river km so that "
-                "mean water is flat at this level across the section (relative to mean water, not absolute)"
+                (f"KWD 2020 water level at {canal['dischargeM3s']} m3/s ({canal['dischargeNote']}) at canal km {mid:.1f}"
+                 if canal else f"mean water (KWD 2020) at river km {mid:.1f}")
+                + "; heights are shifted per km so that this level is flat across the section "
+                "(relative to mean water, not absolute)"
             ),
             "elevationReference": "mean-water-flattened",
             "riverKm": [water["kmDown"], water["kmUp"]],

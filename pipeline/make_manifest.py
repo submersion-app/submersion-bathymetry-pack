@@ -10,7 +10,7 @@ build/<release>/outlines.geojson present (outlines.py), it is staged as
 outlines-r<revision>.geojson and linked from the manifest.
 
     python pipeline/make_manifest.py --release v0 \\
-        --base-url https://github.com/alpheios-one/submersion-bathymetry-pack/releases/download/v0
+        --base-url https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0
 """
 
 from __future__ import annotations

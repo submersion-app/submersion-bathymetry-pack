@@ -185,6 +185,9 @@ def read_xyz(stream) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
             break
         block = rest + block
         cut = block.rfind(b"\n")
+        if cut < 0:  # no complete line yet: keep it for the next read or EOF
+            rest = block
+            continue
         rest, block = block[cut + 1 :], block[:cut]
         a = parse_xyz_block(block)
         xs.append(a[:, 0])
@@ -291,7 +294,9 @@ def main() -> None:
     areas = np.array(areas)
     danube_rows = read_mean_water(table_path)
     outer_sha = sha256_of(outer_path)
-    grids = args.cache / "grid"
+    # Per release, so a newer build never overwrites the grids an older
+    # release's level files (and outlines.py) refer to.
+    grids = args.cache / "grid" / args.release
     grids.mkdir(parents=True, exist_ok=True)
     out = Path("build") / args.release
     out.mkdir(parents=True, exist_ok=True)

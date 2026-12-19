@@ -150,6 +150,8 @@ def read_canal_water(csv_path: Path, discharge: float):
     frac = (discharge - flows[j]) / (flows[j + 1] - flows[j])
     rows = []
     for line in lines[start + 3 :]:
+        if not line.strip(" ;"):
+            break  # end of the Donaukanal block
         m = re.match(r"^[^;]*;(\d+\.\d+);" + ";".join([r"([\d.]+)"] * len(flows)), line)
         if m:
             levels = [float(m.group(k + 2)) for k in range(len(flows))]
@@ -158,6 +160,20 @@ def read_canal_water(csv_path: Path, discharge: float):
     km = np.array([r[0] for r in rows])
     level = np.array([r[1] for r in rows])
     return (lambda x: np.interp(x, km, level)), (float(km[0]), float(km[-1]))
+
+
+def parse_xyz_block(block: bytes) -> np.ndarray:
+    """Lines of "x,y,z" -> (n, 3). np.fromstring stops silently at the first
+    token it cannot parse, so the count is checked against the lines."""
+    text = block.replace(b"\r", b"").strip(b"\n")
+    lines = text.count(b"\n") + 1
+    try:
+        values = np.fromstring(text.replace(b"\n", b","), sep=",")
+    except ValueError as error:  # newer numpy raises instead of stopping
+        raise SystemExit(f"XYZ block of {lines} lines is malformed: {error}") from error
+    if values.size != 3 * lines:
+        raise SystemExit(f"XYZ block of {lines} lines parsed to {values.size} values, expected {3 * lines}")
+    return values.reshape(-1, 3)
 
 
 def read_xyz(stream) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -170,12 +186,12 @@ def read_xyz(stream) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         block = rest + block
         cut = block.rfind(b"\n")
         rest, block = block[cut + 1 :], block[:cut]
-        a = np.fromstring(block.replace(b"\r", b"").replace(b"\n", b","), sep=",").reshape(-1, 3)
+        a = parse_xyz_block(block)
         xs.append(a[:, 0])
         ys.append(a[:, 1])
         zs.append(a[:, 2].astype(np.float32))
     if rest.strip():
-        a = np.fromstring(rest.replace(b"\r", b""), sep=",").reshape(-1, 3)
+        a = parse_xyz_block(rest)
         xs.append(a[:, 0])
         ys.append(a[:, 1])
         zs.append(a[:, 2].astype(np.float32))
@@ -310,6 +326,8 @@ def main() -> None:
         if not txt.startswith(water["code"] + "_AB_"):
             raise SystemExit(f"{name}: {member} holds {txt}, expected code {water['code']}")
         survey = re.search(r"_AB_MB_(\d{4})(\d{2})_", txt)
+        if not survey:
+            raise SystemExit(f"{name}: no survey month (_AB_MB_YYYYMM_) in {txt}")
         print(f"{name}: reading {txt}", flush=True)
         with inner.open(txt) as stream:
             x, y, z = read_xyz(stream)

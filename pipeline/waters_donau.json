@@ -12,7 +12,7 @@
   "meanWaterTable": "https://www.viadonau.org/fileadmin/content/viadonau/02Infrastruktur/Dokumente/2023/viadonau_KWD_2020_Tafel2.csv",
   "verticalDatum": "Gebrauchshöhen über Adria (metres above the Adriatic)",
   "waters": [
-    {"id": "at-donau-jochenstein", "name": "Donau, Stauraum Jochenstein", "code": "JST", "kmUp": 2232.2, "kmDown": 2203.4, "crs": "EPSG:31255"},
+    {"id": "at-donau-jochenstein", "name": "Donau, Stauraum Jochenstein", "code": "JST", "kmUp": 2223.2, "kmDown": 2203.4, "crs": "EPSG:31255"},
     {"id": "at-donau-aschach", "name": "Donau, Stauraum Aschach", "code": "ASC", "kmUp": 2203.2, "kmDown": 2163.0, "crs": "EPSG:31255"},
     {"id": "at-donau-ottensheim", "name": "Donau, Stauraum Ottensheim-Wilhering", "code": "OHM", "kmUp": 2162.6, "kmDown": 2147.2, "crs": "EPSG:31255"},
     {"id": "at-donau-abwinden", "name": "Donau, Stauraum Abwinden-Asten", "code": "ABW", "kmUp": 2146.7, "kmDown": 2119.7, "crs": "EPSG:31255"},

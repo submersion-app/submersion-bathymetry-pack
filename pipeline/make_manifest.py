@@ -13,7 +13,12 @@ Revisions are per file. The previously published manifest (--previous,
 default <base-url>/manifest.json) is read: a water whose archive has the same
 SHA-256 keeps its file name, so publish.py uploads nothing for it; a changed
 archive gets the next revision of that water only; a new water starts at r1.
-The app caches tiles by URL, so changed bytes must never reuse a name.
+The app caches tiles by URL, so changed bytes must never reuse a name: the
+next revision is one above the highest found in the previous manifest and
+among the assets already in the GitHub release (--published), so a water
+that was dropped and added again, or a file uploaded by an aborted publish,
+never has its name reused. If the previous manifest cannot be read the run
+stops; pass --previous none for a release that has no manifest yet.
 
     python pipeline/make_manifest.py --release v0 \\
         --base-url https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0
@@ -25,6 +30,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import urllib.error
 import urllib.request
 from datetime import date
@@ -86,33 +92,64 @@ SOURCES = [
 ]
 
 
-REVISION = re.compile(r"-r(\d+)\.(?:pmtiles|geojson)$")
 OUTLINES_KEY = "outlines"
+GITHUB_RELEASE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/?$")
 
 
 def load_previous(source: str | None, base_url: str) -> dict | None:
-    """The manifest the new one replaces: a path, a URL, or "none"."""
+    """The manifest the new one replaces: a path, a URL, or "none".
+
+    Any failure stops the run: treating an unreadable manifest as "nothing
+    published yet" would restage every file under -r1, a name an older
+    build may already have used."""
     source = source or f"{base_url.rstrip('/')}/manifest.json"
     if source == "none":
         return None
-    if not source.startswith(("http://", "https://")):
-        return json.loads(Path(source).read_text("utf-8"))
     try:
+        if not source.startswith(("http://", "https://")):
+            return json.loads(Path(source).read_text("utf-8"))
         with urllib.request.urlopen(source, timeout=60) as r:
             return json.load(r)
-    except urllib.error.HTTPError as ex:
-        if ex.code == 404:
-            return None
-        raise
-    except urllib.error.URLError:
-        return None
+    except (OSError, ValueError) as ex:  # URLError and HTTPError are OSErrors
+        raise SystemExit(
+            f"cannot read the previous manifest {source}: {ex}\n"
+            "pass --previous none only for a release that has no manifest yet"
+        )
+
+
+def published_assets(spec: str | None, base_url: str) -> set[str]:
+    """Names of the assets already in the release: spec is "owner/repo@tag",
+    "none", or left out to derive it from a GitHub release --base-url."""
+    if spec == "none":
+        return set()
+    if spec is None:
+        m = GITHUB_RELEASE.match(base_url)
+        if not m:
+            raise SystemExit(
+                "--published owner/repo@tag is needed when --base-url is not a GitHub release "
+                "URL (or --published none if nothing is published)"
+            )
+        repo, tag = m[1], m[2]
+    else:
+        repo, _, tag = spec.partition("@")
+        if not tag:
+            raise SystemExit(f"--published {spec}: expected owner/repo@tag")
+    try:
+        out = subprocess.run(
+            ["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
+            check=True, capture_output=True, text=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as ex:
+        raise SystemExit(f"cannot list the assets of {repo}@{tag}: {ex}")
+    return {a["name"] for a in json.loads(out)["assets"]}
 
 
 class Stager:
     """Stages files under per-file revisions (see the module docstring)."""
 
-    def __init__(self, upload: Path, base_url: str, previous: dict | None):
+    def __init__(self, upload: Path, base_url: str, previous: dict | None, published: set[str]):
         self.upload, self.base_url = upload, base_url.rstrip("/")
+        self.published = published
         self.previous: dict[str, tuple[str, str]] = {}
         for w in (previous or {}).get("waters", []):
             self.previous[w["id"]] = (w["asset"]["url"].rsplit("/", 1)[-1], w["asset"]["sha256"])
@@ -128,8 +165,7 @@ class Stager:
         if old and old[1] == sha:
             name, state = old[0], "unchanged"
         else:
-            m = REVISION.search(old[0]) if old else None
-            name = f"{stem}-r{int(m[1]) + 1 if m else 1}{suffix}"
+            name = f"{stem}-r{self.highest_revision(stem, suffix, old) + 1}{suffix}"
             state = "changed" if old else "new"
         self.counts[state] += 1
         staged = self.upload / name
@@ -138,6 +174,12 @@ class Stager:
         os.link(path, staged)
         self.staged.add(name)
         return {"url": f"{self.base_url}/{name}", "size": path.stat().st_size, "sha256": sha}
+
+    def highest_revision(self, stem: str, suffix: str, old: tuple[str, str] | None) -> int:
+        """Highest -r<n> of stem in the release or the previous manifest, 0 if none."""
+        pattern = re.compile(rf"^{re.escape(stem)}-r(\d+){re.escape(suffix)}$")
+        names = self.published | ({old[0]} if old else set())
+        return max((int(m[1]) for n in names if (m := pattern.match(n))), default=0)
 
     def clean(self) -> None:
         """Drops files of earlier staging runs that this manifest does not list."""
@@ -159,6 +201,11 @@ def main() -> None:
         "--previous",
         help="published manifest to compare with: path, URL or 'none' (default: <base-url>/manifest.json)",
     )
+    parser.add_argument(
+        "--published",
+        help="release whose asset names no new revision may reuse: owner/repo@tag or 'none' "
+        "(default: derived from a GitHub release --base-url)",
+    )
     parser.add_argument("--cache", type=Path, default=Path("cache"))
     args = parser.parse_args()
 
@@ -168,7 +215,8 @@ def main() -> None:
     previous = load_previous(args.previous, args.base_url)
     if previous is None:
         print("no previous manifest: every water starts at r1")
-    stager = Stager(upload, args.base_url, previous)
+    published = published_assets(args.published, args.base_url)
+    stager = Stager(upload, args.base_url, previous, published)
     waters = []
     for pm in sorted(folder.glob("ch-*.pmtiles")):
         name = pm.stem  # ch-<lake>

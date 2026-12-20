@@ -494,7 +494,13 @@ the SHA-256 of every file with it:
 |---|---|---|
 | Same SHA-256 as published | unchanged (e.g. stays `ch-rotsee-r3`) | no |
 | Different SHA-256 | next revision of this file only (`de-helenesee-r1` -> `-r2`) | yes |
-| Not published before | `-r1` | yes |
+| Not in the published manifest | `-r1`, or the next free revision if the release already holds files of this name | yes |
+
+"Next" means one above the highest revision of that file in the published
+manifest and among the assets of the release (`--published`, derived from a
+GitHub release `--base-url`; it lists them with `gh`). So a water that was
+dropped and added again, or a file an aborted `publish.py` uploaded without
+its manifest, never has its name reused for other bytes.
 
 It prints the three counts at the end ("files: 35 unchanged, 1 changed, 2
 new"); check them before publishing. An unexpectedly high "changed" count
@@ -509,8 +515,9 @@ waters again.
   rebuild only that water into the same folder (delete its `.pmtiles` and
   `-level.json` first, the build scripts skip waters that exist), then the
   same three steps. Only that water and the outlines are uploaded.
-- **Without a published manifest** (a new release, or `--previous none`)
-  every file starts at `-r1`.
+- **Without a published manifest** (a new release) pass `--previous none`
+  and every file starts at `-r1`. If the manifest cannot be read (offline, a
+  mistyped URL) `make_manifest.py` stops instead of starting over at `-r1`.
 - `publish.py` compares names and sizes only; it relies on the rule above
   that changed bytes never keep a name.
 - Old revisions stay in the release after an update. They may be deleted
@@ -518,6 +525,8 @@ waters again.
   (before the first app release that is at once; afterwards keep them one
   release cycle). Delete with
   `gh release delete-asset v0 <file> --repo submersion-app/submersion-bathymetry-pack`.
+  Keep at least the highest revision of a water that is dropped from the
+  manifest: it is what tells a later build where to continue counting.
 
 ### Before publishing: test in the app
 
@@ -526,7 +535,8 @@ Serve the staged folder locally and point a Submersion debug build at it:
 ```sh
 .venv/Scripts/python pipeline/make_manifest.py --release v0 \
     --base-url http://127.0.0.1:8765 \
-    --previous https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/manifest.json
+    --previous https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/manifest.json \
+    --published submersion-app/submersion-bathymetry-pack@v0
 .venv/Scripts/python pipeline/serve_local.py build/v0/upload --port 8765
 # in the Submersion checkout:
 flutter run -d windows --dart-define=LAKE_MAP=true \
@@ -535,9 +545,9 @@ flutter run -d windows --dart-define=LAKE_MAP=true \
 ```
 
 `serve_local.py` answers range requests (Python's `http.server` does not) and
-sends CORS headers, so the web build can be tested too. `--previous` points
-at the published manifest, so the file names are the ones that will be
-published. Afterwards run `make_manifest.py` again with the real
+sends CORS headers, so the web build can be tested too. `--previous` and
+`--published` point at the real release, so the file names are the ones that
+will be published. Afterwards run `make_manifest.py` again with the real
 `--base-url` before `publish.py`: the manifest holds absolute URLs.
 
 Checklist (do not publish a water that fails one):

@@ -1,0 +1,3 @@
+# Source data kept byte for byte as published (cp1252, CRLF); the checksum in
+# waters_donau.json depends on it.
+pipeline/data/** -text

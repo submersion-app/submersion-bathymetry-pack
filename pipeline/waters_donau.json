@@ -10,6 +10,8 @@
   ],
   "download": "https://cloud.viadonau.org/index.php/s/YzZ2SaLgBtajjyh/download",
   "meanWaterTable": "https://www.viadonau.org/fileadmin/content/viadonau/02Infrastruktur/Dokumente/2023/viadonau_KWD_2020_Tafel2.csv",
+  "meanWaterTableFile": "data/viadonau_KWD_2020_Tafel2.csv",
+  "meanWaterTableSha256": "4848eae47398c943a994fe27eb423cf435533455cdcd1c7413623d77e8b4cfa4",
   "verticalDatum": "Gebrauchshöhen über Adria (metres above the Adriatic)",
   "waters": [
     {"id": "at-donau-jochenstein", "name": "Donau, Stauraum Jochenstein", "code": "JST", "zipPrefix": "KM_2232k2_", "kmUp": 2223.2, "kmDown": 2203.4, "crs": "EPSG:31255"},

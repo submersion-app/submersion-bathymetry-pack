@@ -213,9 +213,36 @@ last 5 km.
 ```sh
 # download https://cloud.viadonau.org/index.php/s/YzZ2SaLgBtajjyh/download
 #   -> cache/at/donau/OpenData_SGA.zip
-# and viadonau_KWD_2020_Tafel2.csv -> cache/at/donau/KWD2020_Tafel2.csv
+# (the KWD table is already in pipeline/data/)
 .venv/Scripts/python pipeline/build_donau.py --release v0      # all sections
 ```
+
+The KWD 2020 table 2 is kept in the repository,
+`pipeline/data/viadonau_KWD_2020_Tafel2.csv`, byte for byte as viadonau
+publishes it (`meanWaterTable` in `waters_donau.json`, CC BY 4.0,
+"viadonau" as author). It is small, and a copy keeps builds reproducible if
+the file moves or a newer edition replaces it; `build_donau.py` checks it
+against `meanWaterTableSha256` and stops on a mismatch. `.gitattributes`
+keeps git from converting it. The format:
+
+- Encoding cp1252, CRLF line ends, fields separated by `;`.
+- Eleven lines of title, author and notes, then the Danube block with the
+  header `Donau;Strom-km;RNW;MW;HSW` and a units line (`[m ü.A.]`, metres
+  above the Adriatic).
+- One row per river km (2223.05 at Achleiten down to the Slovak border) plus
+  named rows for places, gauges and mouths. A power plant has two named
+  rows, `KW <name> OW` (head water) and `KW <name> UW` (tail water). The
+  first field holds the name and is empty on plain km rows. RNW is low
+  navigable water, MW mean water and HSW highest navigable water level; the
+  build uses MW.
+- After blank lines the Donaukanal block, `Donaukanal;Wasserspiegel bei
+  einem Durchfluss von`, with columns `Kanal-km` and the water level at 80,
+  120, 160 and 200 m³/s, from Nußdorf (km 0.58) to the mouth (km 17.04).
+- The table says values between rows may be interpolated linearly.
+
+To move to a newer edition, replace the file, update `meanWaterTable`,
+`meanWaterTableFile` and `meanWaterTableSha256`, check that the format above
+still holds, and rebuild the Danube under a new revision.
 
 The Donaukanal is built the same way with two differences. Its markers count
 canal km plus 6100, and its KWD table gives water levels for four discharges

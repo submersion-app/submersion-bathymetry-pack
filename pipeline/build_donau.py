@@ -284,10 +284,13 @@ def main() -> None:
     config = json.loads(CONFIG.read_text("utf-8"))
     source = config["sources"][0]
     outer_path = args.cache / "OpenData_SGA.zip"
-    table_path = args.cache / "KWD2020_Tafel2.csv"
-    for p, url in ((outer_path, config["download"]), (table_path, config["meanWaterTable"])):
-        if not p.exists():
-            raise SystemExit(f"{p} missing; download {url}")
+    if not outer_path.exists():
+        raise SystemExit(f"{outer_path} missing; download {config['download']}")
+    # The KWD table is small and lives in the repository, pinned by checksum,
+    # so a build stays reproducible if viadonau moves or replaces the file.
+    table_path = HERE / config["meanWaterTableFile"]
+    if sha256_of(table_path) != config["meanWaterTableSha256"]:
+        raise SystemExit(f"{table_path} does not match meanWaterTableSha256 in {CONFIG.name}")
     outer = zipfile.ZipFile(outer_path)
     members = [n for n in outer.namelist() if n.endswith(".zip")]
     all_wm, all_km, areas = read_markers(outer.read(next(n for n in members if "Hektometer" in n)))

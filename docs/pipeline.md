@@ -289,6 +289,8 @@ waters are not directly comparable to the decimetre.
 .venv/Scripts/python pipeline/build_bb.py --release v0                 # all, a few hours
 .venv/Scripts/python pipeline/build_bb.py --release v0 --min-depth 10  # lakes >= 10 m
 .venv/Scripts/python pipeline/build_bb.py --release v0 de-helenesee    # one lake
+# four processes in parallel (the time goes into tile downloads):
+for i in 0 1 2 3; do .venv/Scripts/python pipeline/build_bb.py --release v0 --shard $i/4 & done; wait
 ```
 
 What `build_bb.py` does per lake:
@@ -311,8 +313,10 @@ What `build_bb.py` does per lake:
    refuses to merge the two.
 4. Takes the water level from DGM1 (most common 0.1 m bin over the lake, as
    for Switzerland), because the shore terrain comes from DGM1 and the two
-   must meet at the water line. It falls back to `DGM2` from the survey when
-   the peak is weak (share below 0.5) or more than 2 m from `DGM2`.
+   must meet at the water line. It falls back to `DGM2` from the survey only
+   when the peak is weak (share below 0.5); a difference of 1 m or more is
+   logged as a warning. Borker See: DGM1 38.85 m with a clear peak, `DGM2`
+   33.85 m, exactly 5 m off and most likely a typo in the survey table.
    Checked: Helenesee 38.65 m against `DGM2` 38.83 m, Großer Stechlinsee
    59.95 m against 59.97 m.
 5. Builds the archive with `build_water.py --crs EPSG:25833 --max-zoom 16`.

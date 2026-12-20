@@ -43,6 +43,7 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+import rasterio.errors
 import shapefile
 from rasterio.crs import CRS
 from rasterio.features import rasterize
@@ -207,9 +208,21 @@ def depth_grid(reader: shapefile.Reader, lake: dict):
 def download(url: str, target: Path) -> None:
     """Download to a .part file and rename it when complete, so an
     interrupted run never leaves a truncated file under the final name."""
-    partial = target.with_name(target.name + ".part")
+    # The process id keeps parallel shards (--shard) apart.
+    partial = target.with_name(f"{target.name}.{os.getpid()}.part")
     urllib.request.urlretrieve(url, partial)
-    partial.replace(target)
+    publish_file(partial, target)
+
+
+def publish_file(partial: Path, target: Path) -> None:
+    """Rename partial to target; if another shard got there first, keep its
+    file (Windows refuses to replace a file that is open elsewhere)."""
+    try:
+        partial.replace(target)
+    except PermissionError:
+        if not target.exists():
+            raise
+        partial.unlink()
 
 
 def fetch_dgm(bounds, cache: Path) -> list[Path]:
@@ -230,7 +243,7 @@ def fetch_dgm(bounds, cache: Path) -> list[Path]:
             if missing.exists():
                 continue
             z = zips / f"dgm_33{e}-{n}.zip"
-            if not z.exists():
+            if not z.exists() and not tif.exists():
                 try:
                     download(SURVEY["dgmTileUrl"].format(e=e, n=n), z)
                 except urllib.error.HTTPError as ex:
@@ -238,18 +251,30 @@ def fetch_dgm(bounds, cache: Path) -> list[Path]:
                         missing.touch()
                         continue
                     raise
-            with zipfile.ZipFile(z) as zf:
-                name = next(n_ for n_ in zf.namelist() if n_.lower().endswith(".tif"))
-            with rasterio.open(f"/vsizip/{z.as_posix()}/{name}") as src:
-                profile = src.profile
-                profile.update(crs=SRC_CRS, compress="deflate", predictor=3, tiled=True,
-                               blockxsize=256, blockysize=256, driver="GTiff")
-                data = src.read()
-            partial = tif.with_suffix(".part.tif")
+            if tif.exists():  # another shard converted it meanwhile
+                out.append(tif)
+                continue
+            try:
+                with zipfile.ZipFile(z) as zf:
+                    name = next(n_ for n_ in zf.namelist() if n_.lower().endswith(".tif"))
+                with rasterio.open(f"/vsizip/{z.as_posix()}/{name}") as src:
+                    profile = src.profile
+                    profile.update(crs=SRC_CRS, compress="deflate", predictor=3, tiled=True,
+                                   blockxsize=256, blockysize=256, driver="GTiff")
+                    data = src.read()
+            except (FileNotFoundError, rasterio.errors.RasterioIOError):
+                if not tif.exists():  # not a shard race: a real problem
+                    raise
+                out.append(tif)
+                continue
+            partial = tif.with_name(f"{tif.stem}.{os.getpid()}.part.tif")
             with rasterio.open(partial, "w", **profile) as dst:
                 dst.write(data)
-            partial.replace(tif)
-            z.unlink()  # the compressed GeoTIFF replaces the zip
+            publish_file(partial, tif)
+            try:
+                z.unlink(missing_ok=True)  # the compressed GeoTIFF replaces the zip
+            except PermissionError:
+                pass  # another shard still reads it; a later run removes it
             out.append(tif)
     return out
 
@@ -324,11 +349,16 @@ def build_lake(lake_id: str, lake: dict, reader, cache: Path, out: Path, survey_
             tif.unlink()
             return
         method = "dgm1-over-lake-mask"
-    elif not (share >= MIN_MODE_SHARE and abs(level - dgm2) < 2.0):
-        print(f"{lake_id}: DGM1 level {level} (share {share}) not trusted, using DGM2 {dgm2}")
+    elif share < MIN_MODE_SHARE:
+        print(f"{lake_id}: DGM1 level {level} (share {share}) not clear, using DGM2 {dgm2}")
         level, method = dgm2, "survey-DGM2-at-lake-centre"
     else:
+        # A clear DGM1 peak wins: the shore ring comes from DGM1 and must meet
+        # the water line. Borker See: DGM1 38.85 m (share 0.9) against DGM2
+        # 33.85 m, exactly 5 m off, most likely a typo in the survey table.
         method = "dgm1-over-lake-mask"
+        if abs(level - dgm2) >= 1.0:
+            print(f"{lake_id}: WARNING DGM1 level {level} differs from DGM2 {dgm2} by {level - dgm2:+.2f} m")
     write_grid(tif, np.where(np.isnan(depth), -9999.0, level - depth).astype("float32"), transform)
     with zipfile.ZipFile(grid_zip, "w", zipfile.ZIP_STORED) as zf:
         zf.write(tif, tif.name)
@@ -404,6 +434,9 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=Path("cache/de/bb"))
     parser.add_argument("--min-depth", type=float, default=0.0, help="skip lakes shallower than this (m)")
     parser.add_argument("--list", action="store_true", help="list the lakes and exit")
+    parser.add_argument(
+        "--shard", default="0/1", help="i/n: build only every n-th lake starting at i, to run n processes in parallel"
+    )
     args = parser.parse_args()
 
     survey_zip = fetch_survey(args.cache)
@@ -422,7 +455,10 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     survey_sha = sha256_of(survey_zip)
     reader = shapefile.Reader(str(shp), encoding="utf-8")
-    for lake_id, lake in sorted(lakes.items()):
+    shard, shards = (int(v) for v in args.shard.split("/"))
+    for index, (lake_id, lake) in enumerate(sorted(lakes.items())):
+        if index % shards != shard:
+            continue
         if args.lakes and lake_id not in args.lakes:
             continue
         if lake_depth_m(lake) < args.min_depth:

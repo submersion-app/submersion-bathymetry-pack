@@ -4,10 +4,21 @@ Reads every build/<release>/ch-<lake>.pmtiles with its ch-<lake>-level.json
 (and the waters of other publishers that build_at.py wrote, see below),
 recomputes the water level with the current water_level.py unless the level
 file already records that method, hard-links each archive as
-build/<release>/upload/ch-<lake>-r<revision>.pmtiles, and writes
+build/<release>/upload/<id>-r<revision>.pmtiles, and writes
 build/<release>/upload/manifest.json in the format of docs/format.md. With
 build/<release>/outlines.geojson present (outlines.py), it is staged as
 outlines-r<revision>.geojson and linked from the manifest.
+
+Revisions are per file. The previously published manifest (--previous,
+default <base-url>/manifest.json) is read: a water whose archive has the same
+SHA-256 keeps its file name, so publish.py uploads nothing for it; a changed
+archive gets the next revision of that water only; a new water starts at r1.
+The app caches tiles by URL, so changed bytes must never reuse a name: the
+next revision is one above the highest found in the previous manifest and
+among the assets already in the GitHub release (--published), so a water
+that was dropped and added again, or a file uploaded by an aborted publish,
+never has its name reused. If the previous manifest cannot be read the run
+stops; pass --previous none for a release that has no manifest yet.
 
     python pipeline/make_manifest.py --release v0 \\
         --base-url https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0
@@ -18,6 +29,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import subprocess
+import urllib.error
+import urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -77,6 +92,102 @@ SOURCES = [
 ]
 
 
+OUTLINES_KEY = "outlines"
+GITHUB_RELEASE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/?$")
+
+
+def load_previous(source: str | None, base_url: str) -> dict | None:
+    """The manifest the new one replaces: a path, a URL, or "none".
+
+    Any failure stops the run: treating an unreadable manifest as "nothing
+    published yet" would restage every file under -r1, a name an older
+    build may already have used."""
+    source = source or f"{base_url.rstrip('/')}/manifest.json"
+    if source == "none":
+        return None
+    try:
+        if not source.startswith(("http://", "https://")):
+            return json.loads(Path(source).read_text("utf-8"))
+        with urllib.request.urlopen(source, timeout=60) as r:
+            return json.load(r)
+    except (OSError, ValueError) as ex:  # URLError and HTTPError are OSErrors
+        raise SystemExit(
+            f"cannot read the previous manifest {source}: {ex}\n"
+            "pass --previous none only for a release that has no manifest yet"
+        )
+
+
+def published_assets(spec: str | None, base_url: str) -> set[str]:
+    """Names of the assets already in the release: spec is "owner/repo@tag",
+    "none", or left out to derive it from a GitHub release --base-url."""
+    if spec == "none":
+        return set()
+    if spec is None:
+        m = GITHUB_RELEASE.match(base_url)
+        if not m:
+            raise SystemExit(
+                "--published owner/repo@tag is needed when --base-url is not a GitHub release "
+                "URL (or --published none if nothing is published)"
+            )
+        repo, tag = m[1], m[2]
+    else:
+        repo, _, tag = spec.partition("@")
+        if not tag:
+            raise SystemExit(f"--published {spec}: expected owner/repo@tag")
+    try:
+        out = subprocess.run(
+            ["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
+            check=True, capture_output=True, text=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as ex:
+        raise SystemExit(f"cannot list the assets of {repo}@{tag}: {ex}")
+    return {a["name"] for a in json.loads(out)["assets"]}
+
+
+class Stager:
+    """Stages files under per-file revisions (see the module docstring)."""
+
+    def __init__(self, upload: Path, base_url: str, previous: dict | None, published: set[str]):
+        self.upload, self.base_url = upload, base_url.rstrip("/")
+        self.published = published
+        self.previous: dict[str, tuple[str, str]] = {}
+        for w in (previous or {}).get("waters", []):
+            self.previous[w["id"]] = (w["asset"]["url"].rsplit("/", 1)[-1], w["asset"]["sha256"])
+        if previous and "outlines" in previous:
+            o = previous["outlines"]
+            self.previous[OUTLINES_KEY] = (o["url"].rsplit("/", 1)[-1], o["sha256"])
+        self.staged: set[str] = set()
+        self.counts = {"unchanged": 0, "changed": 0, "new": 0}
+
+    def stage(self, key: str, path: Path, stem: str, suffix: str) -> dict:
+        sha = sha256_of(path)
+        old = self.previous.get(key)
+        if old and old[1] == sha:
+            name, state = old[0], "unchanged"
+        else:
+            name = f"{stem}-r{self.highest_revision(stem, suffix, old) + 1}{suffix}"
+            state = "changed" if old else "new"
+        self.counts[state] += 1
+        staged = self.upload / name
+        if staged.exists():
+            staged.unlink()
+        os.link(path, staged)
+        self.staged.add(name)
+        return {"url": f"{self.base_url}/{name}", "size": path.stat().st_size, "sha256": sha}
+
+    def highest_revision(self, stem: str, suffix: str, old: tuple[str, str] | None) -> int:
+        """Highest -r<n> of stem in the release or the previous manifest, 0 if none."""
+        pattern = re.compile(rf"^{re.escape(stem)}-r(\d+){re.escape(suffix)}$")
+        names = self.published | ({old[0]} if old else set())
+        return max((int(m[1]) for n in names if (m := pattern.match(n))), default=0)
+
+    def clean(self) -> None:
+        """Drops files of earlier staging runs that this manifest does not list."""
+        for f in [*self.upload.glob("*.pmtiles"), *self.upload.glob("*.geojson")]:
+            if f.name not in self.staged:
+                f.unlink()
+
+
 def header_of(path: Path) -> dict:
     with path.open("rb") as f:
         return Reader(MmapSource(f)).header()
@@ -86,11 +197,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--release", required=True)
     parser.add_argument("--base-url", required=True)
-    parser.add_argument("--revision", type=int, default=1)
     parser.add_argument(
-        "--outlines-revision",
-        type=int,
-        help="revision of the outlines file (default: --revision); bump it alone when waters are added",
+        "--previous",
+        help="published manifest to compare with: path, URL or 'none' (default: <base-url>/manifest.json)",
+    )
+    parser.add_argument(
+        "--published",
+        help="release whose asset names no new revision may reuse: owner/repo@tag or 'none' "
+        "(default: derived from a GitHub release --base-url)",
     )
     parser.add_argument("--cache", type=Path, default=Path("cache"))
     args = parser.parse_args()
@@ -98,6 +212,11 @@ def main() -> None:
     folder = Path("build") / args.release
     upload = folder / "upload"
     upload.mkdir(exist_ok=True)
+    previous = load_previous(args.previous, args.base_url)
+    if previous is None:
+        print("no previous manifest: every water starts at r1")
+    published = published_assets(args.published, args.base_url)
+    stager = Stager(upload, args.base_url, previous, published)
     waters = []
     for pm in sorted(folder.glob("ch-*.pmtiles")):
         name = pm.stem  # ch-<lake>
@@ -119,11 +238,7 @@ def main() -> None:
             print(f"WARNING {lake}: weak water level peak {level}")
 
         h = header_of(pm)
-        asset = f"{name}-r{args.revision}.pmtiles"
-        staged = upload / asset
-        if staged.exists():
-            staged.unlink()
-        os.link(pm, staged)
+        asset = stager.stage(name, pm, name, ".pmtiles")
         waters.append(
             {
                 "id": name,
@@ -142,11 +257,7 @@ def main() -> None:
                 "sourceDatetime": info.get("sourceDatetime", ""),
                 "minZoom": h["min_zoom"],
                 "maxZoom": h["max_zoom"],
-                "asset": {
-                    "url": f"{args.base_url.rstrip('/')}/{asset}",
-                    "size": pm.stat().st_size,
-                    "sha256": sha256_of(pm),
-                },
+                "asset": asset,
             }
         )
         print(f"{lake}: {level['waterLevelM']} m, {pm.stat().st_size / 1e6:.1f} MB", flush=True)
@@ -165,11 +276,7 @@ def main() -> None:
         if not pm.exists():
             continue
         h = header_of(pm)
-        asset = f"{info['id']}-r{args.revision}.pmtiles"
-        staged = upload / asset
-        if staged.exists():
-            staged.unlink()
-        os.link(pm, staged)
+        asset = stager.stage(info["id"], pm, info["id"], ".pmtiles")
         entry = {
             k: info[k] for k in ("id", "name", "country", "sourceId", "bbox", "waterLevelM")
         }
@@ -186,11 +293,7 @@ def main() -> None:
             sourceDatetime=info.get("sourceDatetime", ""),
             minZoom=h["min_zoom"],
             maxZoom=h["max_zoom"],
-            asset={
-                "url": f"{args.base_url.rstrip('/')}/{asset}",
-                "size": pm.stat().st_size,
-                "sha256": sha256_of(pm),
-            },
+            asset=asset,
         )
         waters.append(entry)
         for source_id in (info["sourceId"], info.get("shoreSourceId")):
@@ -212,22 +315,16 @@ def main() -> None:
         ids = {f["id"] for f in json.loads(outlines.read_text("utf-8"))["features"]}
         if listed - ids:
             raise SystemExit(f"outlines.geojson lacks {sorted(listed - ids)}; rerun outlines.py")
-        asset = f"outlines-r{args.outlines_revision or args.revision}.geojson"
-        staged = upload / asset
-        if staged.exists():
-            staged.unlink()
-        os.link(outlines, staged)
-        manifest["outlines"] = {
-            "url": f"{args.base_url.rstrip('/')}/{asset}",
-            "size": outlines.stat().st_size,
-            "sha256": sha256_of(outlines),
-        }
+        manifest["outlines"] = stager.stage(OUTLINES_KEY, outlines, "outlines", ".geojson")
     manifest["sources"] = sources
     manifest["waters"] = waters
     (upload / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+    stager.clean()
+    c = stager.counts
     print(f"{len(waters)} waters -> {upload / 'manifest.json'}")
+    print(f"files: {c['unchanged']} unchanged (not uploaded again), {c['changed']} changed, {c['new']} new")
 
 
 if __name__ == "__main__":

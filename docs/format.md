@@ -72,7 +72,17 @@ source id and pack release.
   sea level), read from the water surface in swissALTI3D (see
   [pipeline.md](pipeline.md#water-level)). Depth = `waterLevelM` - elevation.
 - `shoreSourceId` names the source of the shore terrain, if any; its
-  attribution must be shown as well.
+  attribution must be shown as well. Waters without shore terrain omit it.
+- `bedSurvey` (optional) says that the lake bed was not surveyed area-wide
+  but interpolated from sparse soundings, e.g.
+  `{"method": "single-beam echo sounding ...", "lineSpacingM": 50,
+  "interpolated": true}`. Large forms are reliable; features smaller than
+  `lineSpacingM` are missing or smoothed. Apps may label such a lake as an
+  interpolated depth map. Waters without the field come from area-wide
+  surveys (multibeam or laser).
+- `elevationReference` (optional, rivers): `"mean-water-flattened"` means the
+  heights are shifted so that mean water is flat at `waterLevelM`; depths are
+  right, absolute heights are not.
 - `prototype: true` marks a release whose format and URLs may still change.
 - Asset URLs are absolute and carry a revision, so an unchanged water body is
   never uploaded again; the app detects changes by `sha256`.

@@ -21,8 +21,12 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Fetch shore | `pipeline/fetch_swissalti3d.py` | `cache/swissalti3d/<lake>/*.tif` | no (ignored) |
 | Convert | `pipeline/build_water.py` | `build/<release>/ch-<lake>.pmtiles`, `-report.json` | no (ignored) |
 | All lakes in one go | `pipeline/build_all.py` | the three stages above for every lake | no (ignored) |
+| Austria (fetch + convert) | `pipeline/build_at.py` | `build/<release>/at-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Danube (fetch + convert) | `pipeline/build_donau.py` | `build/<release>/at-donau-<section>.pmtiles`, `-level.json` | no (ignored) |
+| Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
 | Water level, manifest | `pipeline/water_level.py`, `pipeline/make_manifest.py` | `build/<release>/upload/` | no (ignored) |
+| Test in the app | `pipeline/serve_local.py` | serves `build/<release>/upload/` with range requests | no |
 | Publish | `pipeline/publish.py` (uses `gh`) | release assets | no, release only |
 
 Short version, everything for Switzerland:
@@ -258,9 +262,75 @@ LN02. This does not matter for depths, because each water's level is given in
 the same datum as its data, but absolute elevations of Austrian and Swiss
 waters are not directly comparable to the decimetre.
 
-Before adding a source, record in this document: where the files come from,
-the licence and required attribution, the coordinate reference system, the
-vertical reference, the cell size, and how a new revision can be detected.
+### Germany: Brandenburg
+
+- Publisher: Landesamt für Umwelt Brandenburg (LfU), Referat W14; data kept
+  by the Landesvermessung (LGB, Dezernat 42).
+- File: `seenvermessung.zip` (250 MB), one shapefile of depth-band polygons
+  for 258 lakes and lake sections, documentation in `dok/`. Catalogue entry
+  in the GDI-DE catalogue, id `25516a21-3e7d-45ab-999f-62ab45354056`.
+- Licence: Datenlizenz Deutschland – Namensnennung 2.0, with source and date
+  ("Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand
+  22.09.2025").
+- Survey: single-beam echo sounding 1995-2014 (IaG 1995-2007, GFZ 2009-2014,
+  LANAPLAN), lines about 50 m apart, published as depth bands of 1 or 2 m
+  (field `SPOT` = depth at the outer edge of a band, 0 at the shore line).
+  There is no grid; the shore line and the bands refer to mean water.
+- CRS EPSG:25833. Field `DGM2` is the height of the lake centre in the DGM2
+  of 2012, which the documentation names as the water level.
+- Shore terrain: DGM1 of the LGB, 1 km tiles
+  `https://data.geobasis-bb.de/geobasis/daten/dgm/tif/dgm_33<E km>-<N km>.zip`,
+  dl-de/by-2-0 ("GeoBasis-DE/LGB"), heights DHHN2016. Tiles exist only for
+  Brandenburg (404 elsewhere), so lakes on the border get shore terrain on
+  the Brandenburg side only.
+
+```sh
+.venv/Scripts/python pipeline/build_bb.py --release v0 --list          # lakes, max depth
+.venv/Scripts/python pipeline/build_bb.py --release v0                 # all, a few hours
+.venv/Scripts/python pipeline/build_bb.py --release v0 --min-depth 10  # lakes >= 10 m
+.venv/Scripts/python pipeline/build_bb.py --release v0 de-helenesee    # one lake
+```
+
+What `build_bb.py` does per lake:
+
+1. Groups the polygons by lake number and name (`SEE_KZ`, `SEENAME`). Names
+   repeat (several "Haussee"), so a repeated name gets the lake number
+   appended to its id, e.g. `de-haussee-800019...`.
+2. Rasterises the bands at 2 m and interpolates the depth between the band
+   edges: a pixel in band *i* gets
+   `d_i + (d_next - d_i) * d_out / (d_out + d_in)`, with the distances to the
+   shallower and the deeper neighbouring area. The deepest band rises to half
+   a band step below its upper edge at its centre. Without this the lake bed
+   would be a staircase of flat terraces.
+3. Fetches the DGM1 tiles within 1.1 km and stores them as deflate GeoTIFFs
+   in `cache/de/bb/dgm/tif/` with the CRS set to plain EPSG:25833. Some tiles
+   declare "EPSG:25833 + DHHN2016", others only EPSG:25833, and rasterio
+   refuses to merge the two.
+4. Takes the water level from DGM1 (most common 0.1 m bin over the lake, as
+   for Switzerland), because the shore terrain comes from DGM1 and the two
+   must meet at the water line. It falls back to `DGM2` from the survey when
+   the peak is weak (share below 0.5) or more than 2 m from `DGM2`.
+   Checked: Helenesee 38.65 m against `DGM2` 38.83 m, Großer Stechlinsee
+   59.95 m against 59.97 m.
+5. Builds the archive with `build_water.py --crs EPSG:25833 --max-zoom 16`.
+   z16 is about 1.5 m per pixel here; finer levels would only enlarge the
+   interpolated surface (Stechlinsee 9.9 MB at z17, 3.7 MB at z16).
+6. Writes the level file (`"method": "published"`) with the survey date,
+   surveyor, both water levels and `bedSurvey`, which `make_manifest.py`
+   copies into the manifest so the app can tell an interpolated lake bed from
+   a multibeam grid (see [format.md](format.md)).
+
+What the data can and cannot show: basins, slopes, sills and drop-offs that
+cross several survey lines are there, in the right place. Anything smaller
+than the line spacing (single rocks, wrecks, narrow channels, a ledge in a
+wall) is missing or smeared into a gentle bump, and a steep wall may sit some
+tens of metres off. It is a map of the large forms, not of dive targets.
+
+Run time: about 4 minutes to read the shapefile once, then 30 s to 2 min per
+lake plus the DGM1 downloads.
+
+Before adding a source, follow the checklist in
+[Adding a source](#adding-a-source) and record the facts in this section.
 
 ## 3. Convert
 
@@ -385,8 +455,12 @@ never points at a missing file. Running `make_manifest.py` and `publish.py`
 again while `build_all.py` is still working publishes the lakes finished so
 far.
 
-- `v0` is the first release with every Swiss lake. It is a prerelease and the
-  manifest says `"prototype": true`: format and URLs may still change.
+- `v0` is the release the app reads (state 20.12.2026: 37 waters, 22 Swiss
+  lakes, Wörthersee, 14 Danube sections, all at revision r3, 1.42 GB). It is
+  a prerelease and the manifest says `"prototype": true`: format and URLs may
+  still change. The app's manifest URL is
+  `https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/manifest.json`
+  (`lake_pack_client.dart` in the Submersion repository; a test there guards it).
 - Early single-lake tests are tagged `proto-<lake>-<n>`; they may be deleted.
 - Production releases **(planned)** are tagged by date (`2026.12.0`), carry
   one archive per water body named `<country>-<lake>-r<revision>.pmtiles`, and
@@ -396,6 +470,55 @@ far.
 - Release assets serve HTTP range requests, which the app uses to read single
   tiles. They do not send CORS headers, so a browser build cannot read them
   directly (open point in prototype-results.md).
+
+### Revisions
+
+`make_manifest.py --revision <n>` names every staged file `<id>-r<n>`. The
+app caches tiles by URL, so a file whose bytes change must get a new name,
+otherwise the app would mix old and new tiles of one URL.
+
+- Adding waters: build them into the same `build/<release>/` folder as the
+  published ones and stage with the current revision. Only the new files are
+  uploaded; the others keep their names and `publish.py` skips them.
+- Changing published waters (new survey, pipeline fix): stage everything with
+  the next revision. The revision applies to every file, so all of them are
+  uploaded again under new names (a per-water revision is not implemented).
+- Old revisions may be deleted from the release once the manifest no longer
+  lists them and no app version in use reads them (before the first app
+  release that is at once; afterwards keep them one release cycle). Delete with
+  `gh release delete-asset v0 <file> --repo submersion-app/submersion-bathymetry-pack`.
+
+### Before publishing: test in the app
+
+Serve the staged folder locally and point a Submersion debug build at it:
+
+```sh
+.venv/Scripts/python pipeline/make_manifest.py --release v0 --revision 3 \
+    --base-url http://127.0.0.1:8765
+.venv/Scripts/python pipeline/serve_local.py build/v0/upload --port 8765
+# in the Submersion checkout:
+flutter run -d windows --dart-define=LAKE_MAP=true \
+    --dart-define=LAKE_PACK_MANIFEST_URL=http://127.0.0.1:8765/manifest.json
+# Android over USB: adb reverse tcp:8765 tcp:8765, then flutter run -d <device> ...
+```
+
+`serve_local.py` answers range requests (Python's `http.server` does not) and
+sends CORS headers, so the web build can be tested too. Afterwards run
+`make_manifest.py` again with the real `--base-url` before `publish.py`: the
+manifest holds absolute URLs.
+
+Checklist (do not publish a water that fails one):
+
+1. The build finished without error and wrote archive, report and level file.
+2. `elevation_range_m` in the report is plausible: lowest point about
+   water level minus maximum depth, highest point the shore ring.
+3. The water level matches a published mean or the survey's own value
+   within a few decimetres; `modeShare` in the level file is 0.5 or more.
+4. In the app: the lake appears in the lake list and on the map, the depth at
+   the deepest point matches the source, the shore meets the water line
+   without a step or a gap, and the attribution names every source.
+5. `outlines.py` ran after the last build; `make_manifest.py` refuses to
+   stage when an outline is missing.
 
 ## 5. Keep it current (planned)
 
@@ -417,7 +540,89 @@ per source, and the app shows the attribution for the data on screen.
 |---|---|---|
 | swisstopo swissBATHY3D, swissALTI3D | OGD, free use with attribution | (c) swisstopo |
 | Land Kärnten, Tiefenmodell Wörthersee | CC BY | Land Kärnten, data.gv.at; note that the data was modified (reprojected, resampled, tiled) |
-| TIWAG Achensee (planned) | CC BY 4.0 | TIWAG - Tiroler Wasserkraft AG, data.gv.at; licence link; note that the data was modified (reprojected, resampled, tiled) |
+| viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at; note that the data was modified (heights flattened to mean water, resampled, tiled) |
+| LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025; note that the depth bands were interpolated to a grid |
+| GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | GeoBasis-DE/LGB |
+| TIWAG Achensee (not available yet) | listed as CC BY | TIWAG - Tiroler Wasserkraft AG; the files have no download URL, requested from the publisher |
 
-Only original data from the publishers is used, never derived products from
-third parties with restrictive licences.
+The text to show is the `attribution` of each source in the manifest; the
+licence is in its `license` field. Only original data from the publishers is
+used, never derived products from third parties with restrictive licences.
+
+## 6. Maintainer handbook
+
+What a new maintainer needs beyond the steps above.
+
+### Access and workflow
+
+- The repository is `submersion-app/submersion-bathymetry-pack`. Publishing
+  needs write access (role Write or Maintain) and the GitHub CLI logged in
+  (`gh auth login`); `publish.py` and `gh release` use that login.
+- Changes go through pull requests: branch in a fork, push to the fork, open
+  a PR against `main`. There is no CI in this repository, so run the changed
+  scripts on at least one water before asking for review, and describe what
+  was run in the PR.
+- Data never goes into git, only code and documentation (`.gitignore`
+  excludes `cache/`, `build/`, `*.zip`, `*.pmtiles`, `*.tif`). The one
+  exception is a small reference table that a build depends on, kept byte for
+  byte with its checksum (`pipeline/data/`, see the Danube).
+- Commits use the author's GitHub noreply address if the personal address
+  should stay private.
+
+### Adding a source
+
+Brandenburg (`build_bb.py`, `waters_de_bb.json`) is the worked example of a
+source without a grid; Austria (`build_at.py`, `waters_at.json`) of one that
+ships a grid.
+
+1. **Check the licence first.** It must allow redistribution of modified
+   data, also commercially (CC BY, CC0, dl-de/by, dl-de/zero, OGL, NLOD,
+   Licence Ouverte). Not acceptable: non-commercial (NC), no derivatives
+   (ND), "scientific use only", or no licence at all. Share-alike (CC BY-SA)
+   needs a decision first, because it binds the derived archive. Write down
+   the exact licence text and where it was read.
+2. **Record the facts** in section 2 of this document: publisher, download
+   URL, licence and attribution text, CRS (as an EPSG code; do not trust the
+   file), vertical datum, cell size or survey method, survey date, and how a
+   new edition can be detected.
+3. **Describe the source** in a `pipeline/waters_<region>.json`: a
+   `sources` list (id, name, attribution, license, url) that
+   `make_manifest.py` copies into the manifest, plus what the build needs.
+   Add the file name to the list in `make_manifest.py`.
+4. **Write the build** as `pipeline/build_<region>.py`. It must end in what
+   `build_water.py` reads: a zip with GeoTIFF or ESRI ASCII grids of
+   elevation above sea level (not depth), nodata -9999, in one CRS. Then it
+   calls `build_water.py --crs <EPSG> [--shore <folder>] [--max-zoom <z>]`
+   and writes `build/<release>/<id>-level.json` with at least `id`, `name`,
+   `country`, `sourceId`, `bbox` (WGS84), `waterLevelM`, `sourceDatetime`,
+   `"method": "published"`, and `gridZip` + `crs` so `outlines.py` can draw
+   the outline. Optional: `shoreSourceId`, `bedSurvey`,
+   `elevationReference`.
+5. **Water level:** take it from the shore terrain model over the lake when
+   there is one (the shore then meets the water line), otherwise from the
+   publisher. Compare both and note the difference.
+6. **Shore terrain:** use the regional open terrain model (DTM, not surface
+   model), 1 or 2 m, and keep one folder per water (`build_water.py --shore`
+   reads every `*.tif` in it; hard links avoid copies). Check that all tiles
+   declare the same CRS.
+7. **Maximum zoom:** z17 only for grids of 0.5 to 1 m with full coverage
+   (multibeam); z16 for 1 to 2 m grids and for interpolated surveys.
+8. Ids are `<country>-<name>` in lower case ASCII; they are part of the
+   asset names and must not change once published.
+9. Run the [checklist](#before-publishing-test-in-the-app), then
+   `outlines.py`, `make_manifest.py`, `publish.py`.
+
+### Pitfalls
+
+- Run the scripts as `python pipeline/<script>.py` from the repository root,
+  not with `python -I`: they import each other.
+- `make_manifest.py` computes the SHA-256 of every archive and takes more
+  than 10 minutes for the whole release.
+- Release assets above 2 GiB are refused; a release holds at most 1000
+  assets. A water that would exceed 2 GiB has to be split.
+- Windows: `make_manifest.py` stages files as hard links, so `build/` and
+  `upload/` must be on the same drive.
+- A source file's CRS can be incomplete (Wörthersee: MGI without the datum
+  shift, about 100 m off). Always pass `--crs`.
+- Terrain tiles of one publisher can declare different CRS variants (DGM1
+  Brandenburg); normalise them before `build_water.py`.

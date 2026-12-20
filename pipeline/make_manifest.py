@@ -150,7 +150,7 @@ def main() -> None:
     # everything the manifest needs, including the publisher's water level.
     sources = list(SOURCES)
     extra = {"sources": []}
-    for config in ("waters_at.json", "waters_donau.json"):
+    for config in ("waters_at.json", "waters_donau.json", "waters_de_bb.json"):
         extra["sources"] += json.loads((HERE / config).read_text("utf-8"))["sources"]
     for level_file in sorted(folder.glob("*-level.json")):
         info = json.loads(level_file.read_text("utf-8"))
@@ -172,6 +172,11 @@ def main() -> None:
         # level, not absolute. Apps that only read depths can ignore it.
         if "elevationReference" in info:
             entry["elevationReference"] = info["elevationReference"]
+        # Brandenburg (build_bb.py): shore terrain of another source, and a
+        # lake bed interpolated from sparse soundings (see docs/format.md).
+        for key in ("shoreSourceId", "bedSurvey"):
+            if key in info:
+                entry[key] = info[key]
         entry.update(
             sourceDatetime=info.get("sourceDatetime", ""),
             minZoom=h["min_zoom"],
@@ -183,9 +188,10 @@ def main() -> None:
             },
         )
         waters.append(entry)
-        source = next((s for s in extra["sources"] if s["id"] == info["sourceId"]), None)
-        if source and source not in sources:
-            sources.append(source)
+        for source_id in (info["sourceId"], info.get("shoreSourceId")):
+            source = next((s for s in extra["sources"] if s["id"] == source_id), None)
+            if source and source not in sources:
+                sources.append(source)
         print(f"{info['id']}: {info['waterLevelM']} m (published), {pm.stat().st_size / 1e6:.1f} MB")
 
     manifest = {

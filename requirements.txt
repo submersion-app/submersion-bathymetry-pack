@@ -2,5 +2,6 @@ mercantile==1.2.1
 numpy==2.5.5
 pillow==13.0.0
 pmtiles==3.8.2
+pyshp==3.2.0
 rasterio==1.5.2
 scipy==1.18.1

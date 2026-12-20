@@ -1,0 +1,342 @@
+"""Build Finnish lakes from the Syke lake soundings ("luotauspisteet").
+
+Syke publishes about 8 million echo soundings of about 1'900 survey areas
+(EPSG:3067, CC BY 4.0), taken along survey lines some 50 to 100 m apart,
+plus the depth-area polygons derived from them ("syvyysalue"), whose union
+is the surveyed lake surface. There is no grid. Per survey area this script
+
+1. takes the lake surface from the depth areas and the soundings inside it,
+2. triangulates the soundings together with the shore line at depth 0
+   (linear Delaunay, see tin_depth()) on a GRID_M grid,
+3. takes the water level from Ranta10 (Syke's lake polygons from the
+   topographic database of the National Land Survey, field korkeus_m),
+   matched by lake number,
+4. writes lake bed elevation = water level - depth and runs build_water.py
+   without shore terrain (the National Land Survey's terrain model needs a
+   registered API key),
+5. writes a level file with "method": "published" for make_manifest.py.
+
+Survey areas are filtered by maximum depth and by coverage, the share of
+25 m cells of the lake surface that hold at least one sounding.
+
+    python pipeline/build_fi.py --release v0 --list
+    python pipeline/build_fi.py --release v0 --min-depth 20 --min-coverage 0.3
+    python pipeline/build_fi.py --release v0 35.393.1.001.000   # one survey area
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import struct
+import subprocess
+import sys
+import unicodedata
+import urllib.request
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import rasterio
+import shapefile
+from rasterio.crs import CRS
+from rasterio.features import rasterize
+from rasterio.transform import from_origin
+from rasterio.warp import transform_bounds
+from scipy.interpolate import LinearNDInterpolator
+from scipy.ndimage import binary_erosion
+
+from fetch_swisstopo import sha256_of
+from outlines import MIN_AREA_M2
+
+HERE = Path(__file__).resolve().parent
+CONFIG = json.loads((HERE / "waters_fi.json").read_text("utf-8"))
+SURVEY = CONFIG["survey"]
+SRC_CRS = CRS.from_user_input(SURVEY["crs"])
+
+GRID_M = 2.5  # divides the 25 m lake mask and the 10 m outline grid
+GRID_ALIGN = 20  # cells (50 m): whole multiples of both
+MAX_ZOOM = 16
+COVERAGE_CELL_M = 25.0
+SHORE_EVERY = 4  # shore cells used as depth-0 vertices: every n-th
+
+
+# --- inputs --------------------------------------------------------------------
+
+
+def download(url: str, target: Path) -> None:
+    partial = target.with_name(target.name + ".part")
+    urllib.request.urlretrieve(url, partial)
+    partial.replace(target)
+
+
+def extracted(cache: Path, url: str) -> Path:
+    """Download and extract a Syke zip once; returns the extraction folder."""
+    z = cache / url.rsplit("/", 1)[-1]
+    if not z.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        print(f"{z.name}: downloading", flush=True)
+        download(url, z)
+    folder = cache / z.stem
+    done = folder / ".extracted"
+    if not done.exists():
+        with zipfile.ZipFile(z) as zf:
+            zf.extractall(folder)
+        done.touch()
+    return folder
+
+
+def shp_in(folder: Path) -> str:
+    return str(next(folder.glob("*.shp")).with_suffix(""))
+
+
+def read_dbf_column(path: Path, wanted: str) -> np.ndarray:
+    """One column of a large DBF as a numpy byte-string array (pyshp would
+    take minutes for 8 million records)."""
+    with path.open("rb") as f:
+        head = f.read(32)
+        n, hlen, rlen = struct.unpack("<IHH", head[4:12])
+        fields = []
+        while True:
+            d = f.read(32)
+            if d[0] == 0x0D:
+                break
+            fields.append((d[:11].split(b"\0")[0].decode(), d[16]))
+        f.seek(hlen)
+        raw = np.frombuffer(f.read(n * rlen), dtype="u1").reshape(n, rlen)
+    off = 1
+    for name, size in fields:
+        if name == wanted:
+            return np.ascontiguousarray(raw[:, off : off + size]).view(f"S{size}").ravel()
+        off += size
+    raise KeyError(wanted)
+
+
+def read_soundings(folder: Path):
+    """x, y, depth and survey id of every sounding (point shapefile read
+    with numpy: 100-byte header, then 28 bytes per record)."""
+    base = Path(shp_in(folder))
+    shp = np.memmap(base.with_suffix(".shp"), dtype="u1", mode="r", offset=100)
+    rec = np.dtype([("num", ">i4"), ("len", ">i4"), ("type", "<i4"), ("x", "<f8"), ("y", "<f8")])
+    pts = shp.view(rec)
+    survey = np.char.strip(read_dbf_column(base.with_suffix(".dbf"), "SyvMittaus"))
+    depth = read_dbf_column(base.with_suffix(".dbf"), "Syvyys_m").astype(float)
+    return np.asarray(pts["x"]), np.asarray(pts["y"]), depth, survey
+
+
+def read_areas(folder: Path) -> dict[str, dict]:
+    """Survey areas: id -> {name, lake, indices of their depth polygons}."""
+    r = shapefile.Reader(shp_in(folder), encoding="utf-8")
+    fields = [f[0] for f in r.fields[1:]]
+    areas: dict[str, dict] = {}
+    for i, rec in enumerate(r.iterRecords()):
+        d = dict(zip(fields, rec))
+        sid = (d["SyvMittaus"] or "").strip()
+        if not sid:
+            continue
+        a = areas.setdefault(sid, {"name": (d["SyvMitta_1"] or "").strip(), "lake": "", "indices": [], "area": 0.0})
+        # Some areas lack the lake number; it is the survey id without its
+        # last segment (35.393.1.001.000 -> 35.393.1.001).
+        a["lake"] = a["lake"] or (d["JarviTunnu"] or "").strip() or sid.rsplit(".", 1)[0]
+        a["indices"].append(i)
+        a["area"] += float(d["Shape_STAr"] or 0)
+    return areas, r
+
+
+def read_levels(folder: Path) -> dict[str, list[tuple]]:
+    """Ranta10 lakes: lake number -> [(bbox, water level m)] (a large lake
+    is split into parts with their own level)."""
+    r = shapefile.Reader(shp_in(folder), encoding="utf-8")
+    fields = [f[0] for f in r.fields[1:]]
+    k, h = fields.index("jarvitunnu"), fields.index("korkeus_m")
+    levels = defaultdict(list)
+    for sr in r.iterShapeRecords():
+        lake, level = sr.record[k], sr.record[h]
+        if lake and level is not None:
+            levels[lake].append((sr.shape.bbox, float(level)))
+    return levels
+
+
+def level_for(levels: dict, lake: str, x: float, y: float):
+    """Water level of the Ranta10 part whose bbox contains (x, y), else the
+    median over the lake's parts."""
+    parts = levels.get(lake)
+    if not parts:
+        return None
+    inside = [lv for b, lv in parts if b[0] <= x <= b[2] and b[1] <= y <= b[3]]
+    return round(float(np.median(inside or [lv for _, lv in parts])), 2)
+
+
+# --- one survey area -------------------------------------------------------------
+
+
+def slug(text: str) -> str:
+    text = re.sub(r"\(.*?\)", "", text).replace("ß", "ss")
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def grid_for(polys):
+    xs, ys = [], []
+    for g in polys:
+        rings = g["coordinates"] if g["type"] == "Polygon" else [r for p in g["coordinates"] for r in p]
+        for ring in rings:
+            a = np.asarray(ring)
+            xs += [a[:, 0].min(), a[:, 0].max()]
+            ys += [a[:, 1].min(), a[:, 1].max()]
+    pad = 4 * GRID_M
+    left = math.floor((min(xs) - pad) / GRID_M) * GRID_M
+    top = math.ceil((max(ys) + pad) / GRID_M) * GRID_M
+    w = int(math.ceil((max(xs) + pad - left) / GRID_M))
+    h = int(math.ceil((top - (min(ys) - pad)) / GRID_M))
+    w += -w % GRID_ALIGN
+    h += -h % GRID_ALIGN
+    return from_origin(left, top, GRID_M, GRID_M), (h, w)
+
+
+def tin_depth(mask: np.ndarray, transform, x, y, depth) -> np.ndarray:
+    """Linear Delaunay over the soundings plus shore cells at depth 0.
+    Soundings are dense along the survey lines, so the triangles span the
+    gaps between lines; unlike a harmonic fill, a sounding does not become a
+    spike. Cells outside the hull of the vertices stay empty."""
+    left, top = transform.c, transform.f
+    edge = mask & ~binary_erosion(mask)
+    er, ec = np.nonzero(edge)
+    keep = slice(None, None, SHORE_EVERY)
+    sx = left + (ec[keep] + 0.5) * GRID_M
+    sy = top - (er[keep] + 0.5) * GRID_M
+    f = LinearNDInterpolator(
+        np.column_stack([np.concatenate([x, sx]), np.concatenate([y, sy])]),
+        np.concatenate([depth, np.zeros(len(sx))]),
+    )
+    r, c = np.nonzero(mask)
+    out = np.full(mask.shape, np.nan, dtype="float32")
+    out[r, c] = f(left + (c + 0.5) * GRID_M, top - (r + 0.5) * GRID_M)
+    return out
+
+
+def coverage(mask_area_m2: float, x, y) -> float:
+    cells = np.unique(np.stack([(x // COVERAGE_CELL_M).astype(np.int64), (y // COVERAGE_CELL_M).astype(np.int64)]), axis=1)
+    return cells.shape[1] * COVERAGE_CELL_M**2 / mask_area_m2 if mask_area_m2 else 0.0
+
+
+def build_area(sid, area, lake_id, reader, sel, soundings, level, cache, out, sha):
+    x, y, depth = soundings[0][sel], soundings[1][sel], soundings[2][sel]
+    polys = [reader.shape(i).__geo_interface__ for i in area["indices"]]
+    transform, shape = grid_for(polys)
+    mask = rasterize([(g, 1) for g in polys], out_shape=shape, transform=transform, fill=0, dtype="uint8").astype(bool)
+    d = tin_depth(mask, transform, x, y, depth)
+    bed = np.where(np.isnan(d), -9999.0, level - d).astype("float32")
+    grids = cache / "grids"
+    grids.mkdir(parents=True, exist_ok=True)
+    tif, grid_zip = grids / f"{lake_id}.tif", grids / f"{lake_id}.zip"
+    with rasterio.open(
+        tif, "w", driver="GTiff", width=shape[1], height=shape[0], count=1, dtype="float32",
+        crs=SRC_CRS, transform=transform, nodata=-9999.0, compress="deflate", predictor=3, tiled=True,
+    ) as ds:
+        ds.write(bed, 1)
+    with zipfile.ZipFile(grid_zip, "w", zipfile.ZIP_STORED) as zf:
+        zf.write(tif, tif.name)
+    tif.unlink()
+    attribution = next(s["attribution"] for s in CONFIG["sources"] if s["id"] == SURVEY["sourceId"])
+    subprocess.run(
+        [sys.executable, str(HERE / "build_water.py"), str(grid_zip), "--name", lake_id, "--out", str(out),
+         "--crs", SURVEY["crs"], "--max-zoom", str(MAX_ZOOM), "--attribution", attribution],
+        check=True,
+    )
+    h, w = shape
+    bounds = (transform.c, transform.f - h * GRID_M, transform.c + w * GRID_M, transform.f)
+    info = {
+        "id": lake_id,
+        "name": area["name"],
+        "country": "FI",
+        "sourceId": SURVEY["sourceId"],
+        "bbox": [round(v, 5) for v in transform_bounds(SRC_CRS, CRS.from_epsg(4326), *bounds)],
+        "waterLevelM": level,
+        "waterLevelMethod": "ranta10-korkeus",
+        "maxDepthM": round(float(depth.max()), 1),
+        "soundings": int(len(depth)),
+        "surveyId": sid,
+        "lakeNumber": area["lake"],
+        # The soundings carry only a record change date, not the survey date.
+        "sourceDatetime": "",
+        "bedSurvey": SURVEY["bedSurvey"],
+        "method": "published",
+        "href": SURVEY["soundingsUrl"],
+        "sourceSha256": sha,
+        "gridZip": grid_zip.as_posix(),
+        "crs": SURVEY["crs"],
+    }
+    (out / f"{lake_id}-level.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), "utf-8")
+    print(f"{lake_id}: level {level} m, depth {info['maxDepthM']} m, {len(depth)} soundings", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("surveys", nargs="*", help="survey ids (SyvMittaus); default all that pass the filters")
+    parser.add_argument("--release", required=True)
+    parser.add_argument("--cache", type=Path, default=Path("cache/fi"))
+    parser.add_argument("--min-depth", type=float, default=0.0)
+    parser.add_argument("--min-coverage", type=float, default=0.0)
+    parser.add_argument("--list", action="store_true", help="list the survey areas with depth and coverage, then exit")
+    parser.add_argument("--shard", default="0/1", help="i/n: every n-th survey area starting at i")
+    args = parser.parse_args()
+
+    soundings_dir = extracted(args.cache, SURVEY["soundingsUrl"])
+    areas_dir = extracted(args.cache, SURVEY["depthAreasUrl"])
+    lakes_dir = extracted(args.cache, SURVEY["lakesUrl"])
+    print("reading soundings", flush=True)
+    x, y, depth, survey = read_soundings(soundings_dir)
+    order = np.argsort(survey, kind="stable")
+    ids, starts = np.unique(survey[order], return_index=True)
+    ends = np.append(starts[1:], len(order))
+    groups = {i.decode("latin1"): order[s:e] for i, s, e in zip(ids, starts, ends)}
+    areas, reader = read_areas(areas_dir)
+    levels = read_levels(lakes_dir)
+
+    # Ids: fi-<name>; repeated names get the survey id appended.
+    count = defaultdict(int)
+    for a in areas.values():
+        count[slug(a["name"]) or "lake"] += 1
+    ids_of = {}
+    for sid, a in sorted(areas.items()):
+        base = "fi-" + (slug(a["name"]) or "lake")
+        ids_of[sid] = base if count[slug(a["name"]) or "lake"] == 1 else f"{base}-{sid.replace('.', '')}"
+    if len(set(ids_of.values())) != len(ids_of):
+        raise SystemExit("duplicate lake ids")
+
+    out = Path("build") / args.release
+    out.mkdir(parents=True, exist_ok=True)
+    sha = sha256_of(args.cache / SURVEY["soundingsUrl"].rsplit("/", 1)[-1])
+    shard, shards = (int(v) for v in args.shard.split("/"))
+    for index, (sid, area) in enumerate(sorted(areas.items())):
+        if index % shards != shard or (args.surveys and sid not in args.surveys):
+            continue
+        sel = groups.get(sid)
+        if sel is None or len(sel) < 10:
+            continue
+        max_depth = float(depth[sel].max())
+        cov = coverage(area["area"], x[sel], y[sel])
+        lake_id = ids_of[sid]
+        if args.list:
+            print(f"{sid}\t{lake_id}\t{area['name']}\t{max_depth:.1f} m\t{area['area'] / 1e6:.2f} km2\tcoverage {cov:.2f}")
+            continue
+        if not args.surveys and (max_depth < args.min_depth or cov < args.min_coverage):
+            continue
+        if area["area"] < MIN_AREA_M2:
+            continue
+        if (out / f"{lake_id}.pmtiles").exists() and (out / f"{lake_id}-level.json").exists():
+            print(f"{lake_id}: built")
+            continue
+        level = level_for(levels, area["lake"], float(np.median(x[sel])), float(np.median(y[sel])))
+        if level is None:
+            print(f"{lake_id}: no Ranta10 water level for lake {area['lake']}, skipped")
+            continue
+        build_area(sid, area, lake_id, reader, sel, (x, y, depth), level, args.cache, out, sha)
+
+
+if __name__ == "__main__":
+    main()

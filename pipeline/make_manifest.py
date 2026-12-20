@@ -266,7 +266,7 @@ def main() -> None:
     # everything the manifest needs, including the publisher's water level.
     sources = list(SOURCES)
     extra = {"sources": []}
-    for config in ("waters_at.json", "waters_donau.json", "waters_de_bb.json"):
+    for config in ("waters_at.json", "waters_donau.json", "waters_de_bb.json", "waters_fi.json"):
         extra["sources"] += json.loads((HERE / config).read_text("utf-8"))["sources"]
     for level_file in sorted(folder.glob("*-level.json")):
         info = json.loads(level_file.read_text("utf-8"))

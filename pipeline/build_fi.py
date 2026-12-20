@@ -47,7 +47,7 @@ from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from rasterio.warp import transform_bounds
 from scipy.interpolate import LinearNDInterpolator
-from scipy.ndimage import binary_erosion
+from scipy.ndimage import binary_erosion, label
 
 from fetch_swisstopo import sha256_of
 from outlines import MIN_AREA_M2
@@ -61,7 +61,9 @@ GRID_M = 2.5  # divides the 25 m lake mask and the 10 m outline grid
 GRID_ALIGN = 20  # cells (50 m): whole multiples of both
 MAX_ZOOM = 16
 COVERAGE_CELL_M = 25.0
-SHORE_EVERY = 4  # shore cells used as depth-0 vertices: every n-th
+SHORE_BLOCK = 4  # one shore cell per n x n block of cells becomes a depth-0 vertex
+MAX_DEPTH_M = 120.0  # deeper than any Finnish lake (Päijänne 95 m): an entry error
+EVAL_CHUNK = 4_000_000  # cells interpolated at once, to bound memory on large areas
 
 
 # --- inputs --------------------------------------------------------------------
@@ -93,9 +95,9 @@ def shp_in(folder: Path) -> str:
     return str(next(folder.glob("*.shp")).with_suffix(""))
 
 
-def read_dbf_column(path: Path, wanted: str) -> np.ndarray:
-    """One column of a large DBF as a numpy byte-string array (pyshp would
-    take minutes for 8 million records)."""
+def read_dbf(path: Path, wanted: list[str]) -> tuple[dict[str, np.ndarray], np.ndarray]:
+    """Some columns of a large DBF as numpy byte-string arrays, and the
+    deletion flags of the records (pyshp would take minutes for 8 million)."""
     with path.open("rb") as f:
         head = f.read(32)
         n, hlen, rlen = struct.unpack("<IHH", head[4:12])
@@ -106,25 +108,56 @@ def read_dbf_column(path: Path, wanted: str) -> np.ndarray:
                 break
             fields.append((d[:11].split(b"\0")[0].decode(), d[16]))
         f.seek(hlen)
-        raw = np.frombuffer(f.read(n * rlen), dtype="u1").reshape(n, rlen)
-    off = 1
+        data = f.read(n * rlen)
+    if len(data) != n * rlen:
+        raise SystemExit(f"{path}: {n} records announced, file is shorter")
+    raw = np.frombuffer(data, dtype="u1").reshape(n, rlen)
+    columns, off = {}, 1
     for name, size in fields:
-        if name == wanted:
-            return np.ascontiguousarray(raw[:, off : off + size]).view(f"S{size}").ravel()
+        if name in wanted:
+            columns[name] = np.ascontiguousarray(raw[:, off : off + size]).view(f"S{size}").ravel()
         off += size
-    raise KeyError(wanted)
+    missing = set(wanted) - set(columns)
+    if missing:
+        raise SystemExit(f"{path}: no field {sorted(missing)}")
+    return columns, raw[:, 0] == ord("*")
+
+
+def to_float(column: np.ndarray) -> np.ndarray:
+    """Numbers of a DBF column; blanks and malformed entries become NaN."""
+    text = np.char.strip(column)
+    try:
+        return np.where(text == b"", b"nan", text).astype(float)
+    except ValueError:
+        def number(v: bytes) -> float:
+            try:
+                return float(v)
+            except ValueError:
+                return math.nan
+        return np.array([number(v) for v in text], dtype=float)
 
 
 def read_soundings(folder: Path):
-    """x, y, depth and survey id of every sounding (point shapefile read
-    with numpy: 100-byte header, then 28 bytes per record)."""
+    """x, y, depth and survey id of every valid sounding. The point
+    shapefile is read with numpy (100-byte header, then 28 bytes per
+    record), so its layout is checked first."""
     base = Path(shp_in(folder))
     shp = np.memmap(base.with_suffix(".shp"), dtype="u1", mode="r", offset=100)
     rec = np.dtype([("num", ">i4"), ("len", ">i4"), ("type", "<i4"), ("x", "<f8"), ("y", "<f8")])
+    if len(shp) % rec.itemsize:
+        raise SystemExit(f"{base}.shp: not a file of plain point records")
     pts = shp.view(rec)
-    survey = np.char.strip(read_dbf_column(base.with_suffix(".dbf"), "SyvMittaus"))
-    depth = read_dbf_column(base.with_suffix(".dbf"), "Syvyys_m").astype(float)
-    return np.asarray(pts["x"]), np.asarray(pts["y"]), depth, survey
+    if not (pts["type"] == 1).all():
+        raise SystemExit(f"{base}.shp: records other than plain points")
+    columns, deleted = read_dbf(base.with_suffix(".dbf"), ["SyvMittaus", "Syvyys_m"])
+    if len(deleted) != len(pts):
+        raise SystemExit(f"{base}: {len(pts)} points but {len(deleted)} attribute records")
+    depth = to_float(columns["Syvyys_m"])
+    valid = ~deleted & np.isfinite(depth) & (depth >= 0) & (depth <= MAX_DEPTH_M)
+    if not valid.all():
+        print(f"soundings: {int((~valid).sum())} of {len(valid)} dropped (deleted, blank or implausible depth)")
+    survey = np.char.strip(columns["SyvMittaus"])
+    return np.asarray(pts["x"])[valid], np.asarray(pts["y"])[valid], depth[valid], survey[valid]
 
 
 def read_areas(folder: Path) -> dict[str, dict]:
@@ -205,16 +238,21 @@ def tin_depth(mask: np.ndarray, transform, x, y, depth) -> np.ndarray:
     left, top = transform.c, transform.f
     edge = mask & ~binary_erosion(mask)
     er, ec = np.nonzero(edge)
-    keep = slice(None, None, SHORE_EVERY)
+    # Thin the shore by area, not by position in the row-major list: taking
+    # every n-th cell of that list can leave one bank of a narrow lake bare.
+    _, keep = np.unique(np.stack([er // SHORE_BLOCK, ec // SHORE_BLOCK]), axis=1, return_index=True)
     sx = left + (ec[keep] + 0.5) * GRID_M
     sy = top - (er[keep] + 0.5) * GRID_M
     f = LinearNDInterpolator(
         np.column_stack([np.concatenate([x, sx]), np.concatenate([y, sy])]),
         np.concatenate([depth, np.zeros(len(sx))]),
     )
-    r, c = np.nonzero(mask)
     out = np.full(mask.shape, np.nan, dtype="float32")
-    out[r, c] = f(left + (c + 0.5) * GRID_M, top - (r + 0.5) * GRID_M)
+    rows_per_chunk = max(1, EVAL_CHUNK // mask.shape[1])
+    for r0 in range(0, mask.shape[0], rows_per_chunk):
+        r, c = np.nonzero(mask[r0 : r0 + rows_per_chunk])
+        r += r0
+        out[r, c] = f(left + (c + 0.5) * GRID_M, top - (r + 0.5) * GRID_M)
     return out
 
 
@@ -228,6 +266,13 @@ def build_area(sid, area, lake_id, reader, sel, soundings, level, cache, out, sh
     polys = [reader.shape(i).__geo_interface__ for i in area["indices"]]
     transform, shape = grid_for(polys)
     mask = rasterize([(g, 1) for g in polys], out_shape=shape, transform=transform, fill=0, dtype="uint8").astype(bool)
+    # outlines.py needs one connected part of at least MIN_AREA_M2; an area
+    # of scattered small bays would stop it for the whole release.
+    parts, n = label(mask)
+    largest = np.bincount(parts.ravel())[1:].max() * GRID_M**2 if n else 0.0
+    if largest < MIN_AREA_M2:
+        print(f"{lake_id}: largest connected part {largest:.0f} m2, below {MIN_AREA_M2:.0f} m2, skipped")
+        return
     d = tin_depth(mask, transform, x, y, depth)
     bed = np.where(np.isnan(d), -9999.0, level - d).astype("float32")
     grids = cache / "grids"
@@ -251,7 +296,8 @@ def build_area(sid, area, lake_id, reader, sel, soundings, level, cache, out, sh
     bounds = (transform.c, transform.f - h * GRID_M, transform.c + w * GRID_M, transform.f)
     info = {
         "id": lake_id,
-        "name": area["name"],
+        # A few areas have no name; the lake number is the next best label.
+        "name": area["name"] or f"Järvi {area['lake']}",
         "country": "FI",
         "sourceId": SURVEY["sourceId"],
         "bbox": [round(v, 5) for v in transform_bounds(SRC_CRS, CRS.from_epsg(4326), *bounds)],
@@ -297,14 +343,10 @@ def main() -> None:
     areas, reader = read_areas(areas_dir)
     levels = read_levels(lakes_dir)
 
-    # Ids: fi-<name>; repeated names get the survey id appended.
-    count = defaultdict(int)
-    for a in areas.values():
-        count[slug(a["name"]) or "lake"] += 1
-    ids_of = {}
-    for sid, a in sorted(areas.items()):
-        base = "fi-" + (slug(a["name"]) or "lake")
-        ids_of[sid] = base if count[slug(a["name"]) or "lake"] == 1 else f"{base}-{sid.replace('.', '')}"
+    # Ids: fi-<name>-<survey id>. The survey id is always appended, so an id
+    # does not change when a later edition adds another area of that name
+    # (ids are part of the asset names, see "Adding a source").
+    ids_of = {sid: f"fi-{slug(a['name']) or 'lake'}-{sid.replace('.', '')}" for sid, a in areas.items()}
     if len(set(ids_of.values())) != len(ids_of):
         raise SystemExit("duplicate lake ids")
 

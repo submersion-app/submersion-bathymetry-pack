@@ -372,10 +372,19 @@ lake plus the DGM1 downloads.
 `--min-coverage` is the share of 25 m cells of the lake surface that hold at
 least one sounding (median 0.43). With 20 m and 0.3 about 220 areas
 (2'060 km²) are built. The soundings are triangulated (linear Delaunay)
-together with every fourth shore cell at depth 0 on a 2.5 m grid; a harmonic
+together with one shore cell per 4 x 4 cells at depth 0 on a 2.5 m grid; a harmonic
 fill was tried and rejected, because each sounding became a small spike.
 Bays without soundings become flat triangles. Archives are built at z16
 without shore terrain, with `bedSurvey` in the level file.
+
+- Ids are `fi-<name>-<survey id>` (`fi-kuusvesi-1412001001000`): the survey
+  id is always appended, so an id stays the same when a later edition adds
+  another area of the same name. An area without a name is called
+  "Järvi <lake number>".
+- Soundings that are marked deleted, blank, negative or deeper than 120 m
+  are dropped; the run prints how many.
+- An area whose largest connected part is below 2 ha is skipped, like the
+  areas below 2 ha in total.
 
 Before adding a source, follow the checklist in
 [Adding a source](#adding-a-source) and record the facts in this section.

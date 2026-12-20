@@ -34,6 +34,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -69,6 +70,7 @@ MAX_ZOOM = 16  # about 1.5 m per pixel at 52 degrees north
 SHORE_PAD_M = 1100.0  # DGM1 tiles fetched around the lake (shore ring 1 km)
 LEVEL_BIN_M = 0.1
 MIN_MODE_SHARE = 0.5  # below this the DGM1 level is not trusted
+DOWNLOAD_ATTEMPTS = 4  # network hiccups on the LGB server cut downloads short
 
 
 # --- survey ------------------------------------------------------------------
@@ -210,7 +212,18 @@ def download(url: str, target: Path) -> None:
     interrupted run never leaves a truncated file under the final name."""
     # The process id keeps parallel shards (--shard) apart.
     partial = target.with_name(f"{target.name}.{os.getpid()}.part")
-    urllib.request.urlretrieve(url, partial)
+    for attempt in range(1, DOWNLOAD_ATTEMPTS + 1):
+        try:
+            urllib.request.urlretrieve(url, partial)
+            break
+        except urllib.error.HTTPError:
+            raise  # a 404 is an answer, not a network hiccup
+        except (urllib.error.URLError, urllib.error.ContentTooShortError, OSError) as error:
+            partial.unlink(missing_ok=True)
+            if attempt == DOWNLOAD_ATTEMPTS:
+                raise
+            print(f"{url}: {error}, retrying ({attempt}/{DOWNLOAD_ATTEMPTS})", file=sys.stderr)
+            time.sleep(5 * attempt)
     publish_file(partial, target)
 
 

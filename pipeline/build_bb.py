@@ -48,9 +48,10 @@ from rasterio.crs import CRS
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from rasterio.warp import transform_bounds
-from scipy.ndimage import distance_transform_edt
+from scipy.ndimage import binary_dilation, distance_transform_edt, label, maximum
 
 from build_water import MASK_M, LakeMask, open_lake
+from outlines import MIN_AREA_M2
 from fetch_swisstopo import sha256_of
 
 HERE = Path(__file__).resolve().parent
@@ -58,7 +59,10 @@ CONFIG = json.loads((HERE / "waters_de_bb.json").read_text("utf-8"))
 SURVEY = CONFIG["survey"]
 SRC_CRS = CRS.from_user_input(SURVEY["crs"])
 
-GRID_M = 2.0  # interpolated grid; survey lines lie about 50 m apart
+# Interpolated grid; survey lines lie about 50 m apart. It must divide
+# build_water.MASK_M (25 m) and outlines.OUTLINE_M (10 m): both read the grid
+# in whole-cell steps, and 2 m gave round(12.5) = 12, a mask stretched by 4 %.
+GRID_M = 2.5
 MAX_ZOOM = 16  # about 1.5 m per pixel at 52 degrees north
 SHORE_PAD_M = 1100.0  # DGM1 tiles fetched around the lake (shore ring 1 km)
 LEVEL_BIN_M = 0.1
@@ -90,11 +94,22 @@ def read_survey(shp: Path) -> dict[str, dict]:
     for g in groups.values():
         count[slug(g["name"])] += 1
     lakes = {}
-    for g in groups.values():
+    for key in sorted(groups, key=lambda k: (str(k[0]), str(k[1]))):
+        g = groups[key]
         base = "de-" + slug(g["name"])
-        lake_id = base if count[slug(g["name"])] == 1 else f"{base}-{g['see_kz']}"
+        lake_id = base if count[slug(g["name"])] == 1 else f"{base}-{g['see_kz'] or 'x'}"
+        if lake_id in lakes:
+            raise SystemExit(f"two survey groups map to the id {lake_id}: {key}")
         lakes[lake_id] = g
     return lakes
+
+
+def lake_area_m2(lake: dict) -> float:
+    return sum(float(d.get("SHAPE_AREA") or 0) for d in lake["records"])
+
+
+def lake_depth_m(lake: dict) -> float:
+    return max(-float(d["SPOT"]) for d in lake["records"] if d.get("SPOT") is not None)
 
 
 def survey_datetime(records: list[dict]) -> str:
@@ -122,8 +137,10 @@ def interpolate(bands: np.ndarray, levels: list[float], res: float) -> np.ndarra
     (depth levels[i]) and the contour towards deeper water (levels[i + 1]):
         depth = d_i + (d_next - d_i) * d_out / (d_out + d_in)
     with d_out, d_in the distances to the shallower and the deeper
-    neighbouring area. In the deepest band, or a pit with no deeper water,
-    the depth grows towards d_i + step/2 at the point farthest from its edge.
+    neighbouring area. A connected part of band i that touches no deeper
+    band (the deepest band, or the bottom of a side basin) is a pit: its
+    depth grows towards d_i + step/2 at its point farthest from its edge,
+    instead of sloping towards deeper water elsewhere in the lake.
     """
     depth = np.full(bands.shape, np.nan, dtype="float32")
     steps = np.diff(levels) if len(levels) > 1 else np.array([1.0])
@@ -131,14 +148,23 @@ def interpolate(bands: np.ndarray, levels: list[float], res: float) -> np.ndarra
         inside = bands == i
         if not inside.any():
             continue
-        d_out = distance_transform_edt(~(bands < i))[inside] * res
+        step = float(steps[min(i, len(steps) - 1)])
+        d_out = distance_transform_edt(~(bands < i)) * res
         deeper = bands > i
+        parts, n = label(inside, structure=np.ones((3, 3)))
+        sloping = np.zeros(inside.shape, dtype=bool)
         if i + 1 < len(levels) and deeper.any():
-            d_in = distance_transform_edt(~deeper)[inside] * res
-            depth[inside] = d + (levels[i + 1] - d) * d_out / (d_out + d_in)
-        else:
-            step = float(steps[min(i, len(steps) - 1)])
-            depth[inside] = d + 0.5 * step * (d_out / max(float(d_out.max()), res))
+            touching = np.unique(parts[binary_dilation(deeper, structure=np.ones((3, 3))) & inside])
+            sloping = np.isin(parts, touching[touching > 0])
+            if sloping.any():
+                d_in = distance_transform_edt(~deeper)[sloping] * res
+                o = d_out[sloping]
+                depth[sloping] = d + (levels[i + 1] - d) * o / (o + d_in)
+        pits = inside & ~sloping
+        if pits.any():
+            peak = np.asarray(maximum(d_out, labels=parts, index=np.arange(n + 1)))
+            o = d_out[pits]
+            depth[pits] = d + 0.5 * step * o / np.maximum(peak[parts[pits]], res)
     return depth
 
 
@@ -172,6 +198,14 @@ def depth_grid(reader: shapefile.Reader, lake: dict):
 # --- shore terrain and water level --------------------------------------------
 
 
+def download(url: str, target: Path) -> None:
+    """Download to a .part file and rename it when complete, so an
+    interrupted run never leaves a truncated file under the final name."""
+    partial = target.with_name(target.name + ".part")
+    urllib.request.urlretrieve(url, partial)
+    partial.replace(target)
+
+
 def fetch_dgm(bounds, cache: Path) -> list[Path]:
     """DGM1 tiles (1 km, named by UTM km) around bounds, as deflate GeoTIFFs
     with CRS EPSG:25833. Tiles outside Brandenburg do not exist (404)."""
@@ -192,7 +226,7 @@ def fetch_dgm(bounds, cache: Path) -> list[Path]:
             z = zips / f"dgm_33{e}-{n}.zip"
             if not z.exists():
                 try:
-                    urllib.request.urlretrieve(SURVEY["dgmTileUrl"].format(e=e, n=n), z)
+                    download(SURVEY["dgmTileUrl"].format(e=e, n=n), z)
                 except urllib.error.HTTPError as ex:
                     if ex.code == 404:
                         missing.touch()
@@ -276,8 +310,15 @@ def build_lake(lake_id: str, lake: dict, reader, cache: Path, out: Path, survey_
     with zipfile.ZipFile(grid_zip, "w", zipfile.ZIP_STORED) as zf:
         zf.write(tif, tif.name)
     level, share = dgm_level(grid_zip, tiles)
-    dgm2 = float(rec["DGM2"])
-    if not (share >= MIN_MODE_SHARE and abs(level - dgm2) < 2.0):
+    dgm2 = next((float(d["DGM2"]) for d in lake["records"] if d.get("DGM2")), None)
+    if dgm2 is None:
+        if not share >= MIN_MODE_SHARE:
+            print(f"{lake_id}: no DGM2 value and no clear DGM1 level ({level}, share {share}), skipped")
+            grid_zip.unlink()
+            tif.unlink()
+            return
+        method = "dgm1-over-lake-mask"
+    elif not (share >= MIN_MODE_SHARE and abs(level - dgm2) < 2.0):
         print(f"{lake_id}: DGM1 level {level} (share {share}) not trusted, using DGM2 {dgm2}")
         level, method = dgm2, "survey-DGM2-at-lake-centre"
     else:
@@ -320,7 +361,7 @@ def build_lake(lake_id: str, lake: dict, reader, cache: Path, out: Path, survey_
         "surveyWspM": rec.get("WSP") or None,
         "maxDepthBandM": levels[-1],
         "seeKz": lake["see_kz"],
-        "surveyor": sorted({d["VERMESSER"] for d in lake["records"]}),
+        "surveyor": sorted({d["VERMESSER"] for d in lake["records"] if d.get("VERMESSER")}),
         "sourceDatetime": survey_datetime(lake["records"]),
         "bedSurvey": SURVEY["bedSurvey"],
         "method": "published",
@@ -340,7 +381,7 @@ def fetch_survey(cache: Path) -> Path:
     if not z.exists():
         cache.mkdir(parents=True, exist_ok=True)
         print("seenvermessung.zip: downloading (250 MB)", flush=True)
-        urllib.request.urlretrieve(SURVEY["url"], z)
+        download(SURVEY["url"], z)
     x = cache / "x"
     if not (x / "seenvermessung.shp").exists():
         with zipfile.ZipFile(z) as zf:
@@ -362,7 +403,7 @@ def main() -> None:
     lakes = read_survey(shp)
     if args.list:
         for lake_id, lake in sorted(lakes.items()):
-            depth = max(-float(d["SPOT"]) for d in lake["records"])
+            depth = lake_depth_m(lake)
             print(f"{lake_id}\t{lake['name']}\t{depth:g} m")
         return
     unknown = set(args.lakes) - set(lakes)
@@ -376,7 +417,11 @@ def main() -> None:
     for lake_id, lake in sorted(lakes.items()):
         if args.lakes and lake_id not in args.lakes:
             continue
-        if max(-float(d["SPOT"]) for d in lake["records"]) < args.min_depth:
+        if lake_depth_m(lake) < args.min_depth:
+            continue
+        if lake_area_m2(lake) < MIN_AREA_M2:
+            # outlines.py drops areas under MIN_AREA_M2 and could not draw it.
+            print(f"{lake_id}: {lake_area_m2(lake):.0f} m2, below {MIN_AREA_M2:.0f} m2, skipped")
             continue
         if (out / f"{lake_id}.pmtiles").exists() and (out / f"{lake_id}-level.json").exists():
             print(f"{lake_id}: built")

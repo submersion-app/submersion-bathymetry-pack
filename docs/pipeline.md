@@ -296,12 +296,15 @@ What `build_bb.py` does per lake:
 1. Groups the polygons by lake number and name (`SEE_KZ`, `SEENAME`). Names
    repeat (several "Haussee"), so a repeated name gets the lake number
    appended to its id, e.g. `de-haussee-800019...`.
-2. Rasterises the bands at 2 m and interpolates the depth between the band
+2. Rasterises the bands at 2.5 m and interpolates the depth between the band
    edges: a pixel in band *i* gets
    `d_i + (d_next - d_i) * d_out / (d_out + d_in)`, with the distances to the
-   shallower and the deeper neighbouring area. The deepest band rises to half
-   a band step below its upper edge at its centre. Without this the lake bed
-   would be a staircase of flat terraces.
+   shallower and the deeper neighbouring area. Without this the lake bed
+   would be a staircase of flat terraces. A part of a band that touches no
+   deeper band (the deepest band, the bottom of a side basin) is a pit: it
+   deepens by half a band step towards its centre. The cell size 2.5 m
+   divides the 25 m lake mask and the 10 m outline grid, which read the grid
+   in whole cells.
 3. Fetches the DGM1 tiles within 1.1 km and stores them as deflate GeoTIFFs
    in `cache/de/bb/dgm/tif/` with the CRS set to plain EPSG:25833. Some tiles
    declare "EPSG:25833 + DHHN2016", others only EPSG:25833, and rasterio

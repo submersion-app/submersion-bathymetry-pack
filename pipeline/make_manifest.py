@@ -87,6 +87,11 @@ def main() -> None:
     parser.add_argument("--release", required=True)
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--revision", type=int, default=1)
+    parser.add_argument(
+        "--outlines-revision",
+        type=int,
+        help="revision of the outlines file (default: --revision); bump it alone when waters are added",
+    )
     parser.add_argument("--cache", type=Path, default=Path("cache"))
     args = parser.parse_args()
 
@@ -150,7 +155,7 @@ def main() -> None:
     # everything the manifest needs, including the publisher's water level.
     sources = list(SOURCES)
     extra = {"sources": []}
-    for config in ("waters_at.json", "waters_donau.json"):
+    for config in ("waters_at.json", "waters_donau.json", "waters_de_bb.json"):
         extra["sources"] += json.loads((HERE / config).read_text("utf-8"))["sources"]
     for level_file in sorted(folder.glob("*-level.json")):
         info = json.loads(level_file.read_text("utf-8"))
@@ -172,6 +177,11 @@ def main() -> None:
         # level, not absolute. Apps that only read depths can ignore it.
         if "elevationReference" in info:
             entry["elevationReference"] = info["elevationReference"]
+        # Brandenburg (build_bb.py): shore terrain of another source, and a
+        # lake bed interpolated from sparse soundings (see docs/format.md).
+        for key in ("shoreSourceId", "bedSurvey"):
+            if key in info:
+                entry[key] = info[key]
         entry.update(
             sourceDatetime=info.get("sourceDatetime", ""),
             minZoom=h["min_zoom"],
@@ -183,9 +193,10 @@ def main() -> None:
             },
         )
         waters.append(entry)
-        source = next((s for s in extra["sources"] if s["id"] == info["sourceId"]), None)
-        if source and source not in sources:
-            sources.append(source)
+        for source_id in (info["sourceId"], info.get("shoreSourceId")):
+            source = next((s for s in extra["sources"] if s["id"] == source_id), None)
+            if source and source not in sources:
+                sources.append(source)
         print(f"{info['id']}: {info['waterLevelM']} m (published), {pm.stat().st_size / 1e6:.1f} MB")
 
     manifest = {
@@ -201,7 +212,7 @@ def main() -> None:
         ids = {f["id"] for f in json.loads(outlines.read_text("utf-8"))["features"]}
         if listed - ids:
             raise SystemExit(f"outlines.geojson lacks {sorted(listed - ids)}; rerun outlines.py")
-        asset = f"outlines-r{args.revision}.geojson"
+        asset = f"outlines-r{args.outlines_revision or args.revision}.geojson"
         staged = upload / asset
         if staged.exists():
             staged.unlink()

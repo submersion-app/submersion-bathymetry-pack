@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "id": "lfu-bb-seenvermessung",
+      "name": "Seenvermessung mit Tiefenangaben im Land Brandenburg",
+      "attribution": "Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025",
+      "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0); modified: depth bands interpolated to a grid, reprojected, tiled",
+      "url": "https://data.geobasis-bb.de/geofachdaten/Wasser/Hydrologie/seenvermessung.zip"
+    },
+    {
+      "id": "geobasis-bb-dgm1",
+      "name": "Digitales Geländemodell (DGM1) Brandenburg",
+      "attribution": "GeoBasis-DE/LGB",
+      "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0); modified: reprojected, resampled, tiled",
+      "url": "https://data.geobasis-bb.de/geobasis/daten/dgm/tif/"
+    }
+  ],
+  "survey": {
+    "url": "https://data.geobasis-bb.de/geofachdaten/Wasser/Hydrologie/seenvermessung.zip",
+    "crs": "EPSG:25833",
+    "sourceId": "lfu-bb-seenvermessung",
+    "shoreSourceId": "geobasis-bb-dgm1",
+    "dgmTileUrl": "https://data.geobasis-bb.de/geobasis/daten/dgm/tif/dgm_33{e}-{n}.zip",
+    "bedSurvey": {
+      "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+      "lineSpacingM": 50,
+      "interpolated": true
+    }
+  }
+}

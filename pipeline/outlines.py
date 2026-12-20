@@ -167,6 +167,21 @@ def main() -> None:
         )
         print(f"{water['id']}: {sum(len(r) for p in geom['coordinates'] for r in p)} points", flush=True)
 
+    # Other gridded waters (build_bb.py): the level file names the grid and
+    # its CRS.
+    done = {f["id"] for f in features}
+    for level_file in sorted(folder.glob("*-level.json")):
+        info = json.loads(level_file.read_text("utf-8"))
+        if info.get("id") in done or "gridZip" not in info or "crs" not in info:
+            continue
+        if not (folder / f"{info['id']}.pmtiles").exists():
+            continue
+        geom = outline(Path(info["gridZip"]), CRS.from_string(info["crs"]))
+        features.append(
+            {"type": "Feature", "id": info["id"], "properties": {"name": info["name"]}, "geometry": geom}
+        )
+        print(f"{info['id']}: {sum(len(r) for p in geom['coordinates'] for r in p)} points", flush=True)
+
     out = folder / "outlines.geojson"
     out.write_text(
         json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":")),

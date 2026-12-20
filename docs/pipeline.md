@@ -515,8 +515,10 @@ waters again.
   rebuild only that water into the same folder (delete its `.pmtiles` and
   `-level.json` first, the build scripts skip waters that exist), then the
   same three steps. Only that water and the outlines are uploaded.
-- **Without a published manifest** (a new release) pass `--previous none`
-  and every file starts at `-r1`. If the manifest cannot be read (offline, a
+- **A release that does not exist yet:** pass `--previous none --published
+  none`, and every file starts at `-r1`. For a release that exists but has no
+  manifest, pass only `--previous none`: its assets are still looked up, so a
+  file may start above `-r1`. If the manifest cannot be read (offline, a
   mistyped URL) `make_manifest.py` stops instead of starting over at `-r1`.
 - `publish.py` compares names and sizes only; it relies on the rule above
   that changed bytes never keep a name.
@@ -525,8 +527,9 @@ waters again.
   (before the first app release that is at once; afterwards keep them one
   release cycle). Delete with
   `gh release delete-asset v0 <file> --repo submersion-app/submersion-bathymetry-pack`.
-  Keep at least the highest revision of a water that is dropped from the
-  manifest: it is what tells a later build where to continue counting.
+  Never delete the highest revision of any file (archives and outlines,
+  listed in the manifest or not, such as one an aborted publish uploaded):
+  it is what tells a later build where to continue counting.
 
 ### Before publishing: test in the app
 

@@ -354,7 +354,8 @@ lake plus the DGM1 downloads.
   topographic database of the National Land Survey, field `korkeus_m`
   (heights in N2000; checked on Päijänne, whose name still carries its N60
   level). A large lake is split into parts with their own value; the part
-  containing the soundings is used.
+  whose polygon holds most of the soundings is used, and the run says so
+  when the soundings span parts with other levels.
 - CRS EPSG:3067 (ETRS-TM35FIN). All three files come from
   `https://wwwd3.ymparisto.fi/d3/gis_data/spesific/` without registration.
 - Not covered: Päijänne and Pielinen have no survey area; of Saimaa and
@@ -369,10 +370,10 @@ lake plus the DGM1 downloads.
 .venv/Scripts/python pipeline/build_fi.py --release v0 35.393.1.001.000   # one area
 ```
 
-`--min-coverage` is the share of 25 m cells of the lake surface that hold at
-least one sounding (median 0.43). With 20 m and 0.3 about 220 areas
+`--min-coverage` is the share of the 25 m cells touching the lake surface
+that hold at least one sounding. With 20 m and 0.3 about 220 areas
 (2'060 km²) are built. The soundings are triangulated (linear Delaunay)
-together with one shore cell per 4 x 4 cells at depth 0 on a 2.5 m grid; a harmonic
+together with every shore cell at depth 0 on a 2.5 m grid; a harmonic
 fill was tried and rejected, because each sounding became a small spike.
 Bays without soundings become flat triangles. Archives are built at z16
 without shore terrain, with `bedSurvey` in the level file.
@@ -383,8 +384,10 @@ without shore terrain, with `bedSurvey` in the level file.
   "Järvi <lake number>".
 - Soundings that are marked deleted, blank, negative or deeper than 120 m
   are dropped; the run prints how many.
-- An area whose largest connected part is below 2 ha is skipped, like the
-  areas below 2 ha in total.
+- An area is skipped when `outlines.py` would find no part of 2 ha or more
+  in its grid; the build runs the same outline code before publishing it.
+- With `--shard`, fill the cache first with one run without it (`--list` is
+  enough), so parallel runs do not download and extract the same files.
 
 Before adding a source, follow the checklist in
 [Adding a source](#adding-a-source) and record the facts in this section.

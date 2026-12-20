@@ -46,11 +46,12 @@ from rasterio.crs import CRS
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from rasterio.warp import transform_bounds
+from matplotlib.path import Path as MplPath
 from scipy.interpolate import LinearNDInterpolator
 from scipy.ndimage import binary_erosion, label
 
 from fetch_swisstopo import sha256_of
-from outlines import MIN_AREA_M2
+from outlines import MIN_AREA_M2, outline
 
 HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "waters_fi.json").read_text("utf-8"))
@@ -61,7 +62,7 @@ GRID_M = 2.5  # divides the 25 m lake mask and the 10 m outline grid
 GRID_ALIGN = 20  # cells (50 m): whole multiples of both
 MAX_ZOOM = 16
 COVERAGE_CELL_M = 25.0
-SHORE_BLOCK = 4  # one shore cell per n x n block of cells becomes a depth-0 vertex
+LEVEL_SAMPLE = 500  # soundings tested against the Ranta10 polygons
 MAX_DEPTH_M = 120.0  # deeper than any Finnish lake (Päijänne 95 m): an entry error
 EVAL_CHUNK = 4_000_000  # cells interpolated at once, to bound memory on large areas
 
@@ -180,8 +181,9 @@ def read_areas(folder: Path) -> dict[str, dict]:
 
 
 def read_levels(folder: Path) -> dict[str, list[tuple]]:
-    """Ranta10 lakes: lake number -> [(bbox, water level m)] (a large lake
-    is split into parts with their own level)."""
+    """Ranta10 lakes: lake number -> [(rings, water level m)]. A large lake
+    is split into parts with their own level; rings keeps each part's
+    outline and islands for a point-in-polygon test."""
     r = shapefile.Reader(shp_in(folder), encoding="utf-8")
     fields = [f[0] for f in r.fields[1:]]
     k, h = fields.index("jarvitunnu"), fields.index("korkeus_m")
@@ -189,18 +191,35 @@ def read_levels(folder: Path) -> dict[str, list[tuple]]:
     for sr in r.iterShapeRecords():
         lake, level = sr.record[k], sr.record[h]
         if lake and level is not None:
-            levels[lake].append((sr.shape.bbox, float(level)))
+            pts, starts = sr.shape.points, [*sr.shape.parts, len(sr.shape.points)]
+            rings = [MplPath(pts[a:b]) for a, b in zip(starts, starts[1:]) if b - a >= 3]
+            levels[lake].append((rings, float(level)))
     return levels
 
 
-def level_for(levels: dict, lake: str, x: float, y: float):
-    """Water level of the Ranta10 part whose bbox contains (x, y), else the
-    median over the lake's parts."""
+def level_for(levels: dict, lake: str, x: np.ndarray, y: np.ndarray, lake_id: str):
+    """Water level of the Ranta10 part that holds most of the soundings.
+    A point is inside a part when an odd number of its rings (outline and
+    islands) contain it. None when no part holds any sounding."""
     parts = levels.get(lake)
     if not parts:
         return None
-    inside = [lv for b, lv in parts if b[0] <= x <= b[2] and b[1] <= y <= b[3]]
-    return round(float(np.median(inside or [lv for _, lv in parts])), 2)
+    step = max(1, len(x) // LEVEL_SAMPLE)
+    pts = np.column_stack([x[::step], y[::step]])
+    votes = []
+    for rings, level in parts:
+        inside = np.zeros(len(pts), dtype=int)
+        for ring in rings:
+            inside += ring.contains_points(pts)
+        votes.append((int((inside % 2).sum()), level))
+    votes.sort(reverse=True)
+    if votes[0][0] == 0:
+        return None
+    others = {lv for n, lv in votes[1:] if n and lv != votes[0][1]}
+    if others:
+        print(f"{lake_id}: soundings span Ranta10 parts with levels {sorted(others)}; "
+              f"using {votes[0][1]} of the part holding most of them")
+    return round(votes[0][1], 2)
 
 
 # --- one survey area -------------------------------------------------------------
@@ -236,13 +255,12 @@ def tin_depth(mask: np.ndarray, transform, x, y, depth) -> np.ndarray:
     gaps between lines; unlike a harmonic fill, a sounding does not become a
     spike. Cells outside the hull of the vertices stay empty."""
     left, top = transform.c, transform.f
-    edge = mask & ~binary_erosion(mask)
-    er, ec = np.nonzero(edge)
-    # Thin the shore by area, not by position in the row-major list: taking
-    # every n-th cell of that list can leave one bank of a narrow lake bare.
-    _, keep = np.unique(np.stack([er // SHORE_BLOCK, ec // SHORE_BLOCK]), axis=1, return_index=True)
-    sx = left + (ec[keep] + 0.5) * GRID_M
-    sy = top - (er[keep] + 0.5) * GRID_M
+    # Every shore cell becomes a vertex: thinning them can leave one bank of
+    # a narrow channel without one, and even a long shore adds only some
+    # 10'000s of points to the soundings.
+    er, ec = np.nonzero(mask & ~binary_erosion(mask))
+    sx = left + (ec + 0.5) * GRID_M
+    sy = top - (er + 0.5) * GRID_M
     f = LinearNDInterpolator(
         np.column_stack([np.concatenate([x, sx]), np.concatenate([y, sy])]),
         np.concatenate([depth, np.zeros(len(sx))]),
@@ -256,9 +274,29 @@ def tin_depth(mask: np.ndarray, transform, x, y, depth) -> np.ndarray:
     return out
 
 
-def coverage(mask_area_m2: float, x, y) -> float:
-    cells = np.unique(np.stack([(x // COVERAGE_CELL_M).astype(np.int64), (y // COVERAGE_CELL_M).astype(np.int64)]), axis=1)
-    return cells.shape[1] * COVERAGE_CELL_M**2 / mask_area_m2 if mask_area_m2 else 0.0
+def coverage(polys, x, y) -> float:
+    """Share of the 25 m cells touching the lake that hold a sounding."""
+    c = COVERAGE_CELL_M
+    left, bottom = math.floor(x.min() / c) * c, math.floor(y.min() / c) * c
+    for g in polys:
+        rings = g["coordinates"] if g["type"] == "Polygon" else [r for p in g["coordinates"] for r in p]
+        for ring in rings:
+            a = np.asarray(ring)
+            left, bottom = min(left, math.floor(a[:, 0].min() / c) * c), min(bottom, math.floor(a[:, 1].min() / c) * c)
+    col = ((x - left) // c).astype(np.int64)
+    row = ((y - bottom) // c).astype(np.int64)
+    w, h = int(col.max()) + 1, int(row.max()) + 1
+    for g in polys:
+        rings = g["coordinates"] if g["type"] == "Polygon" else [r for p in g["coordinates"] for r in p]
+        for ring in rings:
+            a = np.asarray(ring)
+            w = max(w, int((a[:, 0].max() - left) // c) + 1)
+            h = max(h, int((a[:, 1].max() - bottom) // c) + 1)
+    lake = rasterize([(g, 1) for g in polys], out_shape=(h, w), transform=from_origin(left, bottom + h * c, c, c),
+                     fill=0, dtype="uint8", all_touched=True).astype(bool)
+    hit = np.zeros((h, w), dtype=bool)
+    hit[h - 1 - row, col] = True
+    return float((hit & lake).sum() / lake.sum()) if lake.any() else 0.0
 
 
 def build_area(sid, area, lake_id, reader, sel, soundings, level, cache, out, sha):
@@ -286,6 +324,14 @@ def build_area(sid, area, lake_id, reader, sel, soundings, level, cache, out, sh
     with zipfile.ZipFile(grid_zip, "w", zipfile.ZIP_STORED) as zf:
         zf.write(tif, tif.name)
     tif.unlink()
+    # outlines.py must find a lake in the grid (resampled to 10 m and sieved
+    # at 2 ha), or it stops for the whole release: check it here.
+    try:
+        outline(grid_zip, SRC_CRS)
+    except SystemExit:
+        print(f"{lake_id}: no outline of 2 ha or more in the grid, skipped")
+        grid_zip.unlink()
+        return
     attribution = next(s["attribution"] for s in CONFIG["sources"] if s["id"] == SURVEY["sourceId"])
     subprocess.run(
         [sys.executable, str(HERE / "build_water.py"), str(grid_zip), "--name", lake_id, "--out", str(out),
@@ -331,6 +377,11 @@ def main() -> None:
     parser.add_argument("--shard", default="0/1", help="i/n: every n-th survey area starting at i")
     args = parser.parse_args()
 
+    shard, shards = (int(v) for v in args.shard.split("/"))
+    urls = (SURVEY["soundingsUrl"], SURVEY["depthAreasUrl"], SURVEY["lakesUrl"])
+    if shards > 1 and not all((args.cache / Path(u.rsplit("/", 1)[-1]).stem / ".extracted").exists() for u in urls):
+        # Parallel shards would download and extract the same files at once.
+        raise SystemExit("fill the cache first: run once without --shard (e.g. with --list)")
     soundings_dir = extracted(args.cache, SURVEY["soundingsUrl"])
     areas_dir = extracted(args.cache, SURVEY["depthAreasUrl"])
     lakes_dir = extracted(args.cache, SURVEY["lakesUrl"])
@@ -353,7 +404,6 @@ def main() -> None:
     out = Path("build") / args.release
     out.mkdir(parents=True, exist_ok=True)
     sha = sha256_of(args.cache / SURVEY["soundingsUrl"].rsplit("/", 1)[-1])
-    shard, shards = (int(v) for v in args.shard.split("/"))
     for index, (sid, area) in enumerate(sorted(areas.items())):
         if index % shards != shard or (args.surveys and sid not in args.surveys):
             continue
@@ -361,8 +411,10 @@ def main() -> None:
         if sel is None or len(sel) < 10:
             continue
         max_depth = float(depth[sel].max())
-        cov = coverage(area["area"], x[sel], y[sel])
         lake_id = ids_of[sid]
+        if not args.list and not args.surveys and max_depth < args.min_depth:
+            continue
+        cov = coverage([reader.shape(i).__geo_interface__ for i in area["indices"]], x[sel], y[sel])
         if args.list:
             print(f"{sid}\t{lake_id}\t{area['name']}\t{max_depth:.1f} m\t{area['area'] / 1e6:.2f} km2\tcoverage {cov:.2f}")
             continue
@@ -373,9 +425,9 @@ def main() -> None:
         if (out / f"{lake_id}.pmtiles").exists() and (out / f"{lake_id}-level.json").exists():
             print(f"{lake_id}: built")
             continue
-        level = level_for(levels, area["lake"], float(np.median(x[sel])), float(np.median(y[sel])))
+        level = level_for(levels, area["lake"], x[sel], y[sel], lake_id)
         if level is None:
-            print(f"{lake_id}: no Ranta10 water level for lake {area['lake']}, skipped")
+            print(f"{lake_id}: no Ranta10 part of lake {area['lake']} holds the soundings, skipped")
             continue
         build_area(sid, area, lake_id, reader, sel, (x, y, depth), level, args.cache, out, sha)
 

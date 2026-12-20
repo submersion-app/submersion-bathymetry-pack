@@ -481,8 +481,13 @@ app caches tiles by URL, so a file whose bytes change must get a new name,
 otherwise the app would mix old and new tiles of one URL.
 
 - Adding waters: build them into the same `build/<release>/` folder as the
-  published ones and stage with the current revision. Only the new files are
-  uploaded; the others keep their names and `publish.py` skips them.
+  published ones and stage with the current revision, but the next outlines
+  revision: `make_manifest.py --revision 3 --outlines-revision 4`. The new
+  archives and the new outlines file are uploaded; the other archives keep
+  their names and `publish.py` skips them. The outlines file changes whenever
+  a water is added, and `publish.py` only compares sizes, so under its old
+  name it would either replace the file that older manifests describe with
+  their SHA-256, or be skipped when the size happens to match.
 - Changing published waters (new survey, pipeline fix): stage everything with
   the next revision. The revision applies to every file, so all of them are
   uploaded again under new names (a per-water revision is not implemented).

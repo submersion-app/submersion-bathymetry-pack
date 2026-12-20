@@ -87,6 +87,11 @@ def main() -> None:
     parser.add_argument("--release", required=True)
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--revision", type=int, default=1)
+    parser.add_argument(
+        "--outlines-revision",
+        type=int,
+        help="revision of the outlines file (default: --revision); bump it alone when waters are added",
+    )
     parser.add_argument("--cache", type=Path, default=Path("cache"))
     args = parser.parse_args()
 
@@ -207,7 +212,7 @@ def main() -> None:
         ids = {f["id"] for f in json.loads(outlines.read_text("utf-8"))["features"]}
         if listed - ids:
             raise SystemExit(f"outlines.geojson lacks {sorted(listed - ids)}; rerun outlines.py")
-        asset = f"outlines-r{args.revision}.geojson"
+        asset = f"outlines-r{args.outlines_revision or args.revision}.geojson"
         staged = upload / asset
         if staged.exists():
             staged.unlink()

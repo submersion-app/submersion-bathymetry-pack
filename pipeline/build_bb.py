@@ -63,6 +63,7 @@ SRC_CRS = CRS.from_user_input(SURVEY["crs"])
 # build_water.MASK_M (25 m) and outlines.OUTLINE_M (10 m): both read the grid
 # in whole-cell steps, and 2 m gave round(12.5) = 12, a mask stretched by 4 %.
 GRID_M = 2.5
+GRID_ALIGN = 20  # cells; 50 m, a multiple of both 25 m and 10 m
 MAX_ZOOM = 16  # about 1.5 m per pixel at 52 degrees north
 SHORE_PAD_M = 1100.0  # DGM1 tiles fetched around the lake (shore ring 1 km)
 LEVEL_BIN_M = 0.1
@@ -187,6 +188,11 @@ def depth_grid(reader: shapefile.Reader, lake: dict):
     top = math.ceil((max(ys) + pad) / GRID_M) * GRID_M
     w = int(math.ceil((max(xs) + pad - left) / GRID_M))
     h = int(math.ceil((top - (min(ys) - pad)) / GRID_M))
+    # Whole multiples of GRID_ALIGN cells: the 25 m lake mask rounds the grid
+    # down and the 10 m outline rounds it up, so any remainder would shorten
+    # the one and stretch the other.
+    w += -w % GRID_ALIGN
+    h += -h % GRID_ALIGN
     transform = from_origin(left, top, GRID_M, GRID_M)
     bands = rasterize(
         [(g, index[d]) for g, d in sorted(shapes, key=lambda s: s[1])],
@@ -383,9 +389,11 @@ def fetch_survey(cache: Path) -> Path:
         print("seenvermessung.zip: downloading (250 MB)", flush=True)
         download(SURVEY["url"], z)
     x = cache / "x"
-    if not (x / "seenvermessung.shp").exists():
+    done = x / ".extracted"  # written only after a complete extraction
+    if not done.exists():
         with zipfile.ZipFile(z) as zf:
             zf.extractall(x)
+        done.touch()
     return z
 
 

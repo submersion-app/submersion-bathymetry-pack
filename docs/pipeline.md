@@ -24,6 +24,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Austria (fetch + convert) | `pipeline/build_at.py` | `build/<release>/at-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Danube (fetch + convert) | `pipeline/build_donau.py` | `build/<release>/at-donau-<section>.pmtiles`, `-level.json` | no (ignored) |
 | Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Finland (fetch + convert) | `pipeline/build_fi.py` | `build/<release>/fi-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
 | Water level, manifest | `pipeline/water_level.py`, `pipeline/make_manifest.py` | `build/<release>/upload/` | no (ignored) |
 | Test in the app | `pipeline/serve_local.py` | serves `build/<release>/upload/` with range requests | no |
@@ -336,6 +337,58 @@ tens of metres off. It is a map of the large forms, not of dive targets.
 Run time: about 4 minutes to read the shapefile once, then 30 s to 2 min per
 lake plus the DGM1 downloads.
 
+### Finland: Syke lake soundings
+
+- Publisher: Finnish Environment Institute (Suomen ympäristökeskus, Syke).
+  Licence CC BY 4.0, attribution "Suomen ympäristökeskus (Syke)"
+  (`https://www.syke.fi/fi/ymparistotieto/kayttolupa-ja-vastuut`).
+- Soundings: `luotauspisteet.zip` (140 MB), about 8 million points of about
+  1'900 survey areas, fields `SyvMittaus` (survey id), `Syvyys_m` (depth),
+  `MuutosPvm` (record change date, not the survey date). Taken with an echo
+  sounder along survey lines some 50 to 100 m apart.
+- Depth areas: `syvyysalue.zip` (220 MB), polygons per survey area; their
+  union is the surveyed lake surface (`SyvMitta_1` name, `JarviTunnu` lake
+  number; 54 areas lack it, it is then the survey id without its last
+  segment).
+- Water level: `ranta10jarvet.zip` (340 MB), Syke's lake polygons from the
+  topographic database of the National Land Survey, field `korkeus_m`
+  (heights in N2000; checked on Päijänne, whose name still carries its N60
+  level). A large lake is split into parts with their own value; the part
+  whose polygon holds most of the soundings is used, and the run says so
+  when the soundings span parts with other levels.
+- CRS EPSG:3067 (ETRS-TM35FIN). All three files come from
+  `https://wwwd3.ymparisto.fi/d3/gis_data/spesific/` without registration.
+- Not covered: Päijänne and Pielinen have no survey area; of Saimaa and
+  Kallavesi only single basins or bays are surveyed.
+- No shore terrain yet: the National Land Survey's 2 m terrain model
+  (CC BY 4.0) needs a registered API key. Copernicus GLO-30 is open but a
+  30 m surface model (trees and buildings), too coarse for a shore ring.
+
+```sh
+.venv/Scripts/python pipeline/build_fi.py --release v0 --list     # survey areas, depth, coverage
+.venv/Scripts/python pipeline/build_fi.py --release v0 --min-depth 20 --min-coverage 0.3
+.venv/Scripts/python pipeline/build_fi.py --release v0 35.393.1.001.000   # one area
+```
+
+`--min-coverage` is the share of the 25 m cells touching the lake surface
+that hold at least one sounding. With 20 m and 0.3 about 220 areas
+(2'060 km²) are built. The soundings are triangulated (linear Delaunay)
+together with every shore cell at depth 0 on a 2.5 m grid; a harmonic
+fill was tried and rejected, because each sounding became a small spike.
+Bays without soundings become flat triangles. Archives are built at z16
+without shore terrain, with `bedSurvey` in the level file.
+
+- Ids are `fi-<name>-<survey id>` (`fi-kuusvesi-1412001001000`): the survey
+  id is always appended, so an id stays the same when a later edition adds
+  another area of the same name. An area without a name is called
+  "Järvi <lake number>".
+- Soundings that are marked deleted, blank, negative or deeper than 120 m
+  are dropped; the run prints how many.
+- An area is skipped when `outlines.py` would find no part of 2 ha or more
+  in its grid; the build runs the same outline code before publishing it.
+- With `--shard`, fill the cache first with one run without it (`--list` is
+  enough), so parallel runs do not download and extract the same files.
+
 Before adding a source, follow the checklist in
 [Adding a source](#adding-a-source) and record the facts in this section.
 
@@ -589,6 +642,7 @@ per source, and the app shows the attribution for the data on screen.
 | viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at; note that the data was modified (heights flattened to mean water, resampled, tiled) |
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025; note that the depth bands were interpolated to a grid |
 | GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | GeoBasis-DE/LGB |
+| Syke, lake soundings and Ranta10 | CC BY 4.0 | Suomen ympäristökeskus (Syke); note that the soundings were triangulated to a grid |
 | TIWAG Achensee (not available yet) | listed as CC BY | TIWAG - Tiroler Wasserkraft AG; the files have no download URL, requested from the publisher |
 
 The text to show is the `attribution` of each source in the manifest; the

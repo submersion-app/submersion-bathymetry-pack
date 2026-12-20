@@ -51,6 +51,7 @@ from the prototype are in [docs/prototype-results.md](docs/prototype-results.md)
 | Austria, Danube | viadonau, Sohlgrundaufnahmen der Donau (0.5 m) and KWD 2020 | CC BY 4.0 | viadonau, data.gv.at |
 | Germany, Brandenburg | LfU Brandenburg, Seenvermessung (depth bands, interpolated) | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025 |
 | Germany, Brandenburg (shore) | GeoBasis-DE/LGB, DGM1 | dl-de/by-2-0 | GeoBasis-DE/LGB |
+| Finland | Syke, lake soundings (triangulated) and Ranta10 water levels | CC BY 4.0 | Suomen ympäristökeskus (Syke) |
 
 Further sources are added one conversion stage at a time; how to add one is
 described in [docs/pipeline.md](docs/pipeline.md#adding-a-source).

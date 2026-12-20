@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "id": "syke-syvyys",
+      "name": "Järvien ja jokien luotauspisteet ja syvyysaineisto; Ranta10 (water level)",
+      "attribution": "Suomen ympäristökeskus (Syke)",
+      "license": "Creative Commons Attribution 4.0 (CC BY 4.0); modified: soundings triangulated to a grid, reprojected, tiled",
+      "url": "https://www.syke.fi/fi/ymparistotieto/kayttolupa-ja-vastuut"
+    }
+  ],
+  "survey": {
+    "crs": "EPSG:3067",
+    "sourceId": "syke-syvyys",
+    "soundingsUrl": "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/luotauspisteet.zip",
+    "depthAreasUrl": "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/syvyysalue.zip",
+    "lakesUrl": "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/ranta10jarvet.zip",
+    "bedSurvey": {
+      "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+      "lineSpacingM": 75,
+      "interpolated": true
+    }
+  }
+}

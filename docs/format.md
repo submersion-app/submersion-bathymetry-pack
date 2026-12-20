@@ -84,8 +84,10 @@ source id and pack release.
   heights are shifted so that mean water is flat at `waterLevelM`; depths are
   right, absolute heights are not.
 - `prototype: true` marks a release whose format and URLs may still change.
-- Asset URLs are absolute and carry a revision, so an unchanged water body is
-  never uploaded again; the app detects changes by `sha256`.
+- Asset URLs are absolute and carry a revision per file (`<id>-r<n>`): a
+  file keeps its URL while its bytes stay the same and gets a new one when
+  they change, so a URL never serves two different files. The app detects
+  changes by `sha256`.
 - `outlines` points at one GeoJSON `FeatureCollection` with the outline of
   every water body: one `Feature` per water, `id` = the water's `id`,
   `properties.name`, geometry a WGS84 `MultiPolygon` (islands as holes),

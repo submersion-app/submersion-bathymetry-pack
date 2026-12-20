@@ -446,9 +446,10 @@ at 10 m has to round its size up, otherwise a strip is lost at every file
 seam and the lake falls apart along it.
 
 `make_manifest.py` recomputes every water level, hard-links each archive as
-`build/<release>/upload/ch-<lake>-r<revision>.pmtiles` (and the outlines as
-`outlines-r<revision>.geojson`) and writes
-`build/<release>/upload/manifest.json`. Then:
+`build/<release>/upload/<id>-r<revision>.pmtiles` (and the outlines as
+`outlines-r<revision>.geojson`), choosing each revision as described in
+[Revisions](#revisions), and writes `build/<release>/upload/manifest.json`.
+Then:
 
 ```sh
 gh release create v0 --repo <owner>/submersion-bathymetry-pack \
@@ -463,7 +464,7 @@ again while `build_all.py` is still working publishes the lakes finished so
 far.
 
 - `v0` is the release the app reads (state 20.12.2026: 37 waters, 22 Swiss
-  lakes, Wörthersee, 14 Danube sections, all at revision r3, 1.42 GB). It is
+  lakes, Wörthersee, 14 Danube sections, each at revision r3, 1.42 GB). It is
   a prerelease and the manifest says `"prototype": true`: format and URLs may
   still change. The app's manifest URL is
   `https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/manifest.json`
@@ -480,24 +481,42 @@ far.
 
 ### Revisions
 
-`make_manifest.py --revision <n>` names every staged file `<id>-r<n>`. The
-app caches tiles by URL, so a file whose bytes change must get a new name,
-otherwise the app would mix old and new tiles of one URL.
+Every published file carries its own revision: `<id>-r<n>.pmtiles`, and
+`outlines-r<n>.geojson`. The app caches tiles by URL, so a file whose bytes
+change must get a new name; a file whose bytes stay the same should keep its
+name, so neither the upload nor the app's download is repeated.
 
-- Adding waters: build them into the same `build/<release>/` folder as the
-  published ones and stage with the current revision, but the next outlines
-  revision: `make_manifest.py --revision 3 --outlines-revision 4`. The new
-  archives and the new outlines file are uploaded; the other archives keep
-  their names and `publish.py` skips them. The outlines file changes whenever
-  a water is added, and `publish.py` only compares sizes, so under its old
-  name it would either replace the file that older manifests describe with
-  their SHA-256, or be skipped when the size happens to match.
-- Changing published waters (new survey, pipeline fix): stage everything with
-  the next revision. The revision applies to every file, so all of them are
-  uploaded again under new names (a per-water revision is not implemented).
-- Old revisions may be deleted from the release once the manifest no longer
-  lists them and no app version in use reads them (before the first app
-  release that is at once; afterwards keep them one release cycle). Delete with
+`make_manifest.py` does this by itself. It reads the manifest that is
+published now (`--previous`, default `<base-url>/manifest.json`) and compares
+the SHA-256 of every file with it:
+
+| Case | Name | Uploaded by `publish.py` |
+|---|---|---|
+| Same SHA-256 as published | unchanged (e.g. stays `ch-rotsee-r3`) | no |
+| Different SHA-256 | next revision of this file only (`de-helenesee-r1` -> `-r2`) | yes |
+| Not published before | `-r1` | yes |
+
+It prints the three counts at the end ("files: 35 unchanged, 1 changed, 2
+new"); check them before publishing. An unexpectedly high "changed" count
+means a rebuild changed bytes that should not change (a different library
+version, other build settings) and every app user would download those
+waters again.
+
+- **Adding waters:** build them into the `build/<release>/` folder that holds
+  the published waters, run `outlines.py` (the outlines file changes, so it
+  gets the next revision too), `make_manifest.py` and `publish.py`.
+- **Updating a water** (new survey, new edition of a source, pipeline fix):
+  rebuild only that water into the same folder (delete its `.pmtiles` and
+  `-level.json` first, the build scripts skip waters that exist), then the
+  same three steps. Only that water and the outlines are uploaded.
+- **Without a published manifest** (a new release, or `--previous none`)
+  every file starts at `-r1`.
+- `publish.py` compares names and sizes only; it relies on the rule above
+  that changed bytes never keep a name.
+- Old revisions stay in the release after an update. They may be deleted
+  once the manifest no longer lists them and no app version in use reads them
+  (before the first app release that is at once; afterwards keep them one
+  release cycle). Delete with
   `gh release delete-asset v0 <file> --repo submersion-app/submersion-bathymetry-pack`.
 
 ### Before publishing: test in the app
@@ -505,8 +524,9 @@ otherwise the app would mix old and new tiles of one URL.
 Serve the staged folder locally and point a Submersion debug build at it:
 
 ```sh
-.venv/Scripts/python pipeline/make_manifest.py --release v0 --revision 3 \
-    --base-url http://127.0.0.1:8765
+.venv/Scripts/python pipeline/make_manifest.py --release v0 \
+    --base-url http://127.0.0.1:8765 \
+    --previous https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/manifest.json
 .venv/Scripts/python pipeline/serve_local.py build/v0/upload --port 8765
 # in the Submersion checkout:
 flutter run -d windows --dart-define=LAKE_MAP=true \
@@ -515,9 +535,10 @@ flutter run -d windows --dart-define=LAKE_MAP=true \
 ```
 
 `serve_local.py` answers range requests (Python's `http.server` does not) and
-sends CORS headers, so the web build can be tested too. Afterwards run
-`make_manifest.py` again with the real `--base-url` before `publish.py`: the
-manifest holds absolute URLs.
+sends CORS headers, so the web build can be tested too. `--previous` points
+at the published manifest, so the file names are the ones that will be
+published. Afterwards run `make_manifest.py` again with the real
+`--base-url` before `publish.py`: the manifest holds absolute URLs.
 
 Checklist (do not publish a water that fails one):
 
@@ -622,7 +643,11 @@ ships a grid.
 8. Ids are `<country>-<name>` in lower case ASCII; they are part of the
    asset names and must not change once published.
 9. Run the [checklist](#before-publishing-test-in-the-app), then
-   `outlines.py`, `make_manifest.py`, `publish.py`.
+   `outlines.py`, `make_manifest.py`, `publish.py`. Check the file counts
+   `make_manifest.py` prints: only the new waters and the outlines may be
+   "new" or "changed" (see [Revisions](#revisions)).
+10. To update a water later, rebuild just that water; the same steps upload
+    only it (see [Revisions](#revisions)).
 
 ### Pitfalls
 

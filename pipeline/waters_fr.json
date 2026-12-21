@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "id": "ofb-bathy",
+      "name": "Bathymétrie plans d'eau (OFB); BD TOPO plan_d_eau and RGE ALTI (IGN, shore line and water level)",
+      "attribution": "OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified",
+      "license": "Licence Ouverte / Open Licence 2.0 (Etalab), https://www.etalab.gouv.fr/licence-ouverte-open-licence/; modified: soundings filtered and triangulated to a grid, shore line from BD TOPO, water level from RGE ALTI, reprojected, tiled",
+      "url": "https://www.data.gouv.fr/datasets/bathymetrie-plans-deau"
+    }
+  ],
+  "survey": {
+    "crs": "EPSG:2154",
+    "sourceId": "ofb-bathy",
+    "soundingsUrl": "https://www.data.gouv.fr/api/1/datasets/r/57624ad2-7309-4bcc-afed-72334224a835",
+    "soundingsFile": "points_bruts_bathy_20161020.zip",
+    "lakesWfs": "https://data.geopf.fr/wfs/ows",
+    "lakesLayer": "BDTOPO_V3:plan_d_eau",
+    "surfacesLayer": "BDTOPO_V3:surface_hydrographique",
+    "altimetry": "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json",
+    "altimetryResource": "ign_rge_alti_wld",
+    "bedSurvey": {
+      "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+      "lineSpacingM": 50,
+      "interpolated": true
+    }
+  }
+}

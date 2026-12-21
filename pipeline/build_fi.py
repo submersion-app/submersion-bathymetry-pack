@@ -29,12 +29,9 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
 import struct
 import subprocess
 import sys
-import unicodedata
-import urllib.request
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -44,14 +41,13 @@ import rasterio
 import shapefile
 from rasterio.crs import CRS
 from rasterio.features import rasterize
-from rasterio.transform import from_origin
 from rasterio.warp import transform_bounds
 from matplotlib.path import Path as MplPath
-from scipy.interpolate import LinearNDInterpolator
-from scipy.ndimage import binary_erosion, label
+from scipy.ndimage import label
 
 from fetch_swisstopo import sha256_of
 from outlines import MIN_AREA_M2, outline
+from soundings import coverage as survey_coverage, download, grid_for as survey_grid, slug, tin_depth as survey_tin
 
 HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "waters_fi.json").read_text("utf-8"))
@@ -64,16 +60,9 @@ MAX_ZOOM = 16
 COVERAGE_CELL_M = 25.0
 LEVEL_SAMPLE = 500  # soundings tested against the Ranta10 polygons
 MAX_DEPTH_M = 120.0  # deeper than any Finnish lake (Päijänne 95 m): an entry error
-EVAL_CHUNK = 4_000_000  # cells interpolated at once, to bound memory on large areas
 
 
 # --- inputs --------------------------------------------------------------------
-
-
-def download(url: str, target: Path) -> None:
-    partial = target.with_name(target.name + ".part")
-    urllib.request.urlretrieve(url, partial)
-    partial.replace(target)
 
 
 def extracted(cache: Path, url: str) -> Path:
@@ -225,84 +214,10 @@ def level_for(levels: dict, lake: str, x: np.ndarray, y: np.ndarray, lake_id: st
 # --- one survey area -------------------------------------------------------------
 
 
-def slug(text: str) -> str:
-    text = re.sub(r"\(.*?\)", "", text).replace("ß", "ss")
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-
-
-def grid_for(polys):
-    xs, ys = [], []
-    for g in polys:
-        rings = g["coordinates"] if g["type"] == "Polygon" else [r for p in g["coordinates"] for r in p]
-        for ring in rings:
-            a = np.asarray(ring)
-            xs += [a[:, 0].min(), a[:, 0].max()]
-            ys += [a[:, 1].min(), a[:, 1].max()]
-    pad = 4 * GRID_M
-    left = math.floor((min(xs) - pad) / GRID_M) * GRID_M
-    top = math.ceil((max(ys) + pad) / GRID_M) * GRID_M
-    w = int(math.ceil((max(xs) + pad - left) / GRID_M))
-    h = int(math.ceil((top - (min(ys) - pad)) / GRID_M))
-    w += -w % GRID_ALIGN
-    h += -h % GRID_ALIGN
-    return from_origin(left, top, GRID_M, GRID_M), (h, w)
-
-
-def tin_depth(mask: np.ndarray, transform, x, y, depth) -> np.ndarray:
-    """Linear Delaunay over the soundings plus shore cells at depth 0.
-    Soundings are dense along the survey lines, so the triangles span the
-    gaps between lines; unlike a harmonic fill, a sounding does not become a
-    spike. Cells outside the hull of the vertices stay empty."""
-    left, top = transform.c, transform.f
-    # Every shore cell becomes a vertex: thinning them can leave one bank of
-    # a narrow channel without one, and even a long shore adds only some
-    # 10'000s of points to the soundings.
-    er, ec = np.nonzero(mask & ~binary_erosion(mask))
-    sx = left + (ec + 0.5) * GRID_M
-    sy = top - (er + 0.5) * GRID_M
-    f = LinearNDInterpolator(
-        np.column_stack([np.concatenate([x, sx]), np.concatenate([y, sy])]),
-        np.concatenate([depth, np.zeros(len(sx))]),
-    )
-    out = np.full(mask.shape, np.nan, dtype="float32")
-    rows_per_chunk = max(1, EVAL_CHUNK // mask.shape[1])
-    for r0 in range(0, mask.shape[0], rows_per_chunk):
-        r, c = np.nonzero(mask[r0 : r0 + rows_per_chunk])
-        r += r0
-        out[r, c] = f(left + (c + 0.5) * GRID_M, top - (r + 0.5) * GRID_M)
-    return out
-
-
-def coverage(polys, x, y) -> float:
-    """Share of the 25 m cells touching the lake that hold a sounding."""
-    c = COVERAGE_CELL_M
-    left, bottom = math.floor(x.min() / c) * c, math.floor(y.min() / c) * c
-    for g in polys:
-        rings = g["coordinates"] if g["type"] == "Polygon" else [r for p in g["coordinates"] for r in p]
-        for ring in rings:
-            a = np.asarray(ring)
-            left, bottom = min(left, math.floor(a[:, 0].min() / c) * c), min(bottom, math.floor(a[:, 1].min() / c) * c)
-    col = ((x - left) // c).astype(np.int64)
-    row = ((y - bottom) // c).astype(np.int64)
-    w, h = int(col.max()) + 1, int(row.max()) + 1
-    for g in polys:
-        rings = g["coordinates"] if g["type"] == "Polygon" else [r for p in g["coordinates"] for r in p]
-        for ring in rings:
-            a = np.asarray(ring)
-            w = max(w, int((a[:, 0].max() - left) // c) + 1)
-            h = max(h, int((a[:, 1].max() - bottom) // c) + 1)
-    lake = rasterize([(g, 1) for g in polys], out_shape=(h, w), transform=from_origin(left, bottom + h * c, c, c),
-                     fill=0, dtype="uint8", all_touched=True).astype(bool)
-    hit = np.zeros((h, w), dtype=bool)
-    hit[h - 1 - row, col] = True
-    return float((hit & lake).sum() / lake.sum()) if lake.any() else 0.0
-
-
 def build_area(sid, area, lake_id, reader, sel, soundings, level, cache, out, sha):
     x, y, depth = soundings[0][sel], soundings[1][sel], soundings[2][sel]
     polys = [reader.shape(i).__geo_interface__ for i in area["indices"]]
-    transform, shape = grid_for(polys)
+    transform, shape = survey_grid(polys, GRID_M, GRID_ALIGN)
     mask = rasterize([(g, 1) for g in polys], out_shape=shape, transform=transform, fill=0, dtype="uint8").astype(bool)
     # outlines.py needs one connected part of at least MIN_AREA_M2; an area
     # of scattered small bays would stop it for the whole release.
@@ -311,7 +226,7 @@ def build_area(sid, area, lake_id, reader, sel, soundings, level, cache, out, sh
     if largest < MIN_AREA_M2:
         print(f"{lake_id}: largest connected part {largest:.0f} m2, below {MIN_AREA_M2:.0f} m2, skipped")
         return
-    d = tin_depth(mask, transform, x, y, depth)
+    d = survey_tin(mask, transform, x, y, depth, GRID_M)
     bed = np.where(np.isnan(d), -9999.0, level - d).astype("float32")
     grids = cache / "grids"
     grids.mkdir(parents=True, exist_ok=True)
@@ -414,7 +329,7 @@ def main() -> None:
         lake_id = ids_of[sid]
         if not args.list and not args.surveys and max_depth < args.min_depth:
             continue
-        cov = coverage([reader.shape(i).__geo_interface__ for i in area["indices"]], x[sel], y[sel])
+        cov = survey_coverage([reader.shape(i).__geo_interface__ for i in area["indices"]], x[sel], y[sel], COVERAGE_CELL_M)
         if args.list:
             print(f"{sid}\t{lake_id}\t{area['name']}\t{max_depth:.1f} m\t{area['area'] / 1e6:.2f} km2\tcoverage {cov:.2f}")
             continue

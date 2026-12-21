@@ -269,13 +269,15 @@ def water_level(code: str, mask: np.ndarray, grid, cache: Path):
 
 
 def line_spacing(mask: np.ndarray, grid, x, y) -> int:
-    """Typical gap between survey lines: twice the median distance from a
-    lake cell to its nearest sounding, in whole 10 m."""
+    """Gap between survey lines: twice the distance from a lake cell to its
+    nearest sounding that 90 % of the lake stays within, in whole 10 m. The
+    median would hide the gaps: soundings crowd along the shore and where
+    zigzag lines meet, so most cells are close to one."""
     r, c = np.nonzero(mask)
     pick = np.random.default_rng(1).choice(len(r), min(5000, len(r)), replace=False)
     d, _ = cKDTree(np.column_stack([x, y])).query(
         np.column_stack([grid.c + (c[pick] + 0.5) * GRID_M, grid.f - (r[pick] + 0.5) * GRID_M]))
-    return int(max(10, round(2 * float(np.median(d)) / 10) * 10))
+    return int(max(10, round(2 * float(np.percentile(d, 90)) / 10) * 10))
 
 
 # --- one lake ----------------------------------------------------------------------

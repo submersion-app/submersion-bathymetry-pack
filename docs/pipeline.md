@@ -458,8 +458,9 @@ Per lake the build
    it was being filled or drained),
 5. triangulates like Finland (`soundings.py`, shared with `build_fi.py`)
    and builds at z16 without shore terrain. `bedSurvey.lineSpacingM` is
-   estimated per lake: twice the median distance from a lake cell to its
-   nearest sounding.
+   estimated per lake: twice the distance from a lake cell to its nearest
+   sounding that 90 % of the lake stays within (the median hides the gaps,
+   because soundings crowd along the shore and where zigzag lines meet).
 
 - Ids are `fr-<OFB name>-<code_gene>` (`fr-lac-de-gerardmer-a4305683`); the
   shown name is the BD TOPO `toponyme` (with accents), else the OFB name.

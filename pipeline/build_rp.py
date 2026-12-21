@@ -142,14 +142,13 @@ def write_grid_zip(path: Path, bed: np.ndarray, transform) -> Path:
     return path
 
 
-def build(water: dict, sources: dict, cache: Path, out: Path) -> None:
+def build(water: dict, sources: dict, cache: Path, out: Path, grids: Path) -> None:
     wid = water["id"]
     depth_path = fetch_depth(water, cache)
     depth, transform = depth_on_grid(depth_path)
     h, w = depth.shape
     bounds = (transform.c, transform.f - h * GRID_M, transform.c + w * GRID_M, transform.f)
     tiles = fetch_dgm(bounds, cache)
-    grids = cache / "grids"
     grids.mkdir(parents=True, exist_ok=True)
     grid_zip = grids / f"{wid}.zip"
 
@@ -224,10 +223,13 @@ def main() -> None:
     sources = {s["id"]: s for s in CONFIG["sources"]}
     out = Path("build") / args.release
     out.mkdir(parents=True, exist_ok=True)
+    # Per release, so a newer build never overwrites the grids an older release's
+    # level files point to (outlines.py reads them from there).
+    grids = args.cache / "grids" / args.release
     for water in CONFIG["waters"]:
         if args.waters and water["id"] not in args.waters:
             continue
-        build(water, sources, args.cache, out)
+        build(water, sources, args.cache, out, grids)
 
 
 if __name__ == "__main__":

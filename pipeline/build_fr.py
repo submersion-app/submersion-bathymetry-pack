@@ -141,17 +141,20 @@ def latest_date(dates: set[str]) -> str:
     return max(days).strftime("%Y-%m-%dT00:00:00Z") if days else ""
 
 
-def fetch_json(url: str, data: bytes | None = None, key: str = "", attempts: int = 4):
-    """JSON answer of a service that holds key; retries busy servers and
-    broken answers, and raises Skip when it never gets one."""
+def fetch_json(url: str, data: bytes | None = None, key: str = "", attempts: int = 4, items: type | tuple = object):
+    """JSON answer of a service whose key holds a list whose entries are all
+    of type items; retries busy servers and broken answers (also a null or
+    mistyped key), and raises Skip when it never gets one."""
     for attempt in range(1, attempts + 1):
         req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"} if data else {})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 answer = json.load(r)
             time.sleep(REQUEST_PAUSE_S)
-            if not isinstance(answer, dict) or key not in answer:
-                raise ValueError(f"answer without {key!r}")
+            if not isinstance(answer, dict) or not isinstance(answer.get(key), list):
+                raise ValueError(f"answer without a list {key!r}")
+            if not all(isinstance(item, items) for item in answer[key]):
+                raise ValueError(f"unexpected entries in {key!r}")
             return answer
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500 or attempt == attempts:
@@ -191,7 +194,7 @@ def bd_topo(layer: str, code: str, bounds, cache: Path) -> list[dict]:
                 "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:2154", "BBOX": box,
                 "SORTBY": "cleabs", "COUNT": str(WFS_PAGE), "STARTINDEX": str(len(features)),
             }
-            page = fetch_json(SURVEY["lakesWfs"] + "?" + urllib.parse.urlencode(params), key="features")
+            page = fetch_json(SURVEY["lakesWfs"] + "?" + urllib.parse.urlencode(params), key="features", items=dict)
             features += page["features"]
             if len(page["features"]) < WFS_PAGE:
                 return {"features": features}
@@ -259,7 +262,7 @@ def water_level(code: str, mask: np.ndarray, grid, cache: Path):
     }).encode()
     # The key holds the points, so a changed outline asks again.
     key = hashlib.sha256(body).hexdigest()[:12]
-    answer = cached(cache / "level" / f"{slug(code)}-{key}.json", lambda: fetch_json(SURVEY["altimetry"], body, key="elevations"))
+    answer = cached(cache / "level" / f"{slug(code)}-{key}.json", lambda: fetch_json(SURVEY["altimetry"], body, key="elevations", items=(int, float, type(None))))
     z = np.asarray(answer["elevations"], dtype=float)
     z = z[z > -1000]  # -99999 outside the coverage
     if len(z) < 20:

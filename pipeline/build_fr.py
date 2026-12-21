@@ -324,6 +324,7 @@ def prepare(code: str, lake: dict, cache: Path):
     row = np.floor((grid.f - y) / GRID_M).astype(np.int64)
     inside = (col >= 0) & (row >= 0) & (col < shape[1]) & (row < shape[0])
     inside[inside] = keep_zone[row[inside], col[inside]]
+    inside &= near  # the lookup box is rectangular: drop soundings beyond the radius
     outside = int((~inside).sum())
     x, y, depth = x[inside], y[inside], depth[inside]
     bad = depth_outliers(x, y, depth)

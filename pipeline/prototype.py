@@ -189,12 +189,12 @@ def encode_terrarium(block: np.ndarray, fmt: str) -> bytes:
         # much better lossless compression.
         data = np.round(data / QUANT_M) * QUANT_M
     v = np.where(np.isnan(block), NODATA_TERRARIUM, data) + 32768.0
-    r = np.floor(v / 256)
-    g = np.floor(v - r * 256)
-    b = np.round((v - np.floor(v)) * 256)
-    carry = b == 256  # rounding overflow
-    b[carry] = 0
-    g[carry] += 1
+    # Round once to the 1/256 m step, then split into bytes: a carry out of
+    # blue propagates through green into red, so 255.99899 m becomes 256 m.
+    units = np.round(v * 256).astype("int64")
+    r = units // 65536
+    g = (units // 256) % 256
+    b = units % 256
     rgb = np.stack([r, g, b], axis=-1).clip(0, 255).astype("uint8")
     buf = io.BytesIO()
     img = Image.fromarray(rgb, "RGB")

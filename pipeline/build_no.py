@@ -116,7 +116,8 @@ def cached(path: Path, fetch):
             path.unlink()  # cut short by an interrupted run: fetch again
     answer = fetch()
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
+    # Per process: shards that start on a cold cache must not share one temporary file.
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     tmp.write_text(json.dumps(answer), "utf-8")
     tmp.replace(path)
     return answer
@@ -321,11 +322,14 @@ def dtm_level(lake: np.ndarray, transform, tiles: list[Path]) -> tuple[float, fl
 def shore_chunks(lake: np.ndarray, transform, cache: Path, lake_id: str, nr: int) -> Path:
     """DTM chunks within SHORE_M of the lake, except those wholly inside it."""
     reach = int(SHORE_M / GRID_M) + 1
-    near = binary_dilation(lake, iterations=reach)
-    deep = binary_erosion(lake, iterations=2, border_value=0)
+    # The lake grid has only a few cells of margin; pad it by the shore distance,
+    # or the dilation is cut off at its edge and the chunks beyond are never fetched.
+    padded = np.pad(lake, reach)
+    near = binary_dilation(padded, iterations=reach)
+    deep = binary_erosion(padded, iterations=2, border_value=0)
     r, c = np.nonzero(near & ~deep)
-    xs = transform.c + (c + 0.5) * GRID_M
-    ys = transform.f - (r + 0.5) * GRID_M
+    xs = transform.c + (c - reach + 0.5) * GRID_M
+    ys = transform.f - (r - reach + 0.5) * GRID_M
     keys = sorted(set(zip((xs // CHUNK_M).astype(int).tolist(), (ys // CHUNK_M).astype(int).tolist())))
     folder = cache / "shore" / str(nr)  # by lake number: a renamed lake keeps its chunks
     folder.mkdir(parents=True, exist_ok=True)

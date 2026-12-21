@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import subprocess
 import sys
 import time
@@ -62,7 +63,7 @@ CHUNK_M = 1000
 DTM_RES_M = 2.0  # z15 shows about 2.4 m per pixel in Norway: 1 m would be four times the download
 CHUNK_PX = int(CHUNK_M / DTM_RES_M)
 SHORE_M = 1000.0
-WORKERS = 4
+WORKERS = 3  # per process; two shards run side by side
 NODATA = -9999.0
 MIN_CONTOURS = 3
 BORDER_SHARE = 0.05  # of a region's border cells, for a level to bound it
@@ -246,7 +247,7 @@ def fetch_chunk(key, folder: Path) -> str:
               "CRS": "EPSG:25833", "BBOX": f"{west},{south},{west + CHUNK_M},{south + CHUNK_M}",
               "WIDTH": str(CHUNK_PX), "HEIGHT": str(CHUNK_PX), "FORMAT": "GeoTIFF"}
     url = SURVEY["dtmWcs"] + "?" + urllib.parse.urlencode(params)
-    raw = target.with_name(target.name + ".raw")
+    raw = target.with_name(f"{target.name}.{os.getpid()}.raw")  # two shards may fetch one chunk
     for attempt in range(1, 5):
         try:
             with urllib.request.urlopen(url, timeout=180) as r:
@@ -271,12 +272,15 @@ def fetch_chunk(key, folder: Path) -> str:
     if not valid.any():
         empty.touch()
         return "no data"
-    partial = target.with_name(target.name + ".part")
+    partial = target.with_name(f"{target.name}.{os.getpid()}.part")
     with rasterio.open(partial, "w", driver="GTiff", width=CHUNK_PX, height=CHUNK_PX, count=1, dtype="float32",
                        crs=SRC_CRS, transform=from_origin(west, south + CHUNK_M, DTM_RES_M, DTM_RES_M), nodata=NODATA,
                        compress="deflate", predictor=3, tiled=True) as out:
         out.write(np.where(valid, a, NODATA).astype("float32"), 1)
-    partial.replace(target)
+    try:
+        partial.replace(target)
+    except PermissionError:  # the other shard wrote it first and has it open
+        partial.unlink(missing_ok=True)
     return "written"
 
 
@@ -463,13 +467,17 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=Path("cache/no"))
     parser.add_argument("--min-depth", type=float, default=0.0)
     parser.add_argument("--list", action="store_true", help="list the depth maps, then exit")
+    parser.add_argument("--shard", default="0/1", help="i/n: every n-th lake starting at i (run n side by side)")
     args = parser.parse_args()
 
     maps = depth_maps(args.cache)
+    shard, shards = (int(v) for v in args.shard.split("/"))
     out = Path("build") / args.release
     out.mkdir(parents=True, exist_ok=True)
-    for nr, meta in sorted(maps.items()):
+    for index, (nr, meta) in enumerate(sorted(maps.items())):
         if args.lakes and nr not in args.lakes:
+            continue
+        if index % shards != shard:
             continue
         lake_id = f"no-{lake_slug(meta.get('innsjonavn') or '') or 'innsjo'}-{nr}"
         if meta.get("digitaltprodukt") == SCANNED:

@@ -25,6 +25,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Danube (fetch + convert) | `pipeline/build_donau.py` | `build/<release>/at-donau-<section>.pmtiles`, `-level.json` | no (ignored) |
 | Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Norway (fetch + convert) | `pipeline/build_no.py` | `build/<release>/no-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Azores (fetch + convert) | `pipeline/build_az.py` | `build/<release>/pt-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Finland (fetch + convert) | `pipeline/build_fi.py` | `build/<release>/fi-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | France (fetch + convert) | `pipeline/build_fr.py` | `build/<release>/fr-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
@@ -386,6 +387,38 @@ terrain; `bedSurvey` names the survey and the contour interval
 
 - Ids are `no-<name>-<vatnLnr>`; ø, æ, đ, ŋ and ŧ are spelled o, ae, d, n
   and t, since they do not decompose.
+
+### Portugal: Azores crater lakes
+
+- Publisher: Secretaria Regional do Ambiente e Ação Climática, Governo dos
+  Açores (SRAAC). "Batimetria das Lagoas" (metadata
+  2827d9cb-7bfd-45b7-8cad-0ae35f6a9d5f): 42'465 depth contours of the lakes,
+  surveyed by contractors about 2001, WFS layer
+  `el-bat:EL.ContourLine_Batimetria_Lagoas` on
+  `https://wssig3.azores.gov.pt/geoserver`, CC BY 4.0. "Lagoas" (metadata
+  fd254cb9-0181-40ee-8e49-1a1ed5ddb7c2): the 97 lakes with name and water
+  surface elevation in whole metres from the 1:25 000 map, INSPIRE layer
+  `hy-p:HY.PhysicalWaters.StandingWater`, CC BY 4.0. Credit "© SRAAC/GRA".
+- The contours carry no lake name: a contour belongs to the lake polygon
+  that holds most of a sample of its vertices. About half of them lie in no
+  lake polygon and are not used.
+- Pitfalls: the WFS 2.0 shapefile export writes lat/lon (the build swaps it
+  back when the file's extent says so); the server refuses Python's default
+  user agent; on Pico and Flores (Caiado, Capitão, Lomba) the values are bed
+  elevations, not depths: the highest contour is taken as the water level
+  and stray zeros are dropped.
+- No shore terrain: the Azores terrain models (10 m per island, 50 cm
+  regional) restrict access and forbid commercial use without written
+  consent.
+
+```sh
+.venv/Scripts/python pipeline/build_az.py --release v0 --list
+.venv/Scripts/python pipeline/build_az.py --release v0
+```
+
+The contours are banded and interpolated as for Norway (`build_no.py`,
+5 m grid, z15). The water level is the lake's published elevation, so
+absolute heights are good to about a metre; depths do not depend on it.
 
 ### Finland: Syke lake soundings
 
@@ -774,6 +807,7 @@ per source, and the app shows the attribution for the data on screen.
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |
 | GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | © GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert |
 | Syke, lake soundings, depth areas and Ranta10 | CC BY 4.0 | Lähde: Syke, MML (Ranta10), CC BY 4.0, modified |
+| SRAAC/Governo dos Açores, Batimetria das Lagoas and Lagoas | CC BY 4.0 | © SRAAC/GRA, Batimetria das Lagoas, Lagoas, CC BY 4.0, modified |
 | NVE, Innsjødatabase Dybdekart | NLOD 1.0 | Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av NVE, modified |
 | Kartverket, national DTM 1 m (shore, water level) | CC BY 4.0 | © Kartverket, CC BY 4.0, modified |
 | OFB, Bathymétrie plans d'eau; IGN, BD TOPO and RGE ALTI | Licence Ouverte 2.0 | OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified |

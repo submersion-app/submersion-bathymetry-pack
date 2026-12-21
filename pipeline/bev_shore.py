@@ -17,6 +17,7 @@ edition of every square is used.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -166,17 +167,20 @@ def shore_folder(water_id: str, zip_path: Path, crs: str, cache: Path, shift: Sh
     """Fetch the BEV shore chunks around a water into cache/shore/<water_id>/
     and return that folder (for build_water.py --shore).
 
-    variant names what the shift depends on (the Danube's level and mean
-    water table): when it or the CRS differs from what the folder was built
-    with (meta.json), the folder is emptied, so stale heights are never
-    reused. A folder without meta.json is taken as current."""
+    variant names what the shift depends on (the Danube's level, mean water
+    table and hectometre markers). The BEV tile list (bev_dtm_tiles.json) is
+    part of the identity as well: when the variant, the tile list or the CRS
+    differs from what the folder was built with (meta.json), the folder is
+    emptied, so stale heights and missing-data marks are never reused. A
+    folder without meta.json is taken as current."""
     crs_obj = CRS.from_user_input(crs)
     tiles = tile_index(cache)
     keys = sorted(wet_chunks(zip_path, crs_obj))
     folder = cache / "shore" / water_id
     folder.mkdir(parents=True, exist_ok=True)
     meta_path = folder / "meta.json"
-    meta = {"crs": crs, "variant": variant}
+    tiles_sha = hashlib.sha256((cache / "bev_dtm_tiles.json").read_bytes()).hexdigest()[:12]
+    meta = {"crs": crs, "variant": variant, "tiles": tiles_sha}
     if meta_path.exists() and json.loads(meta_path.read_text("utf-8")) != meta:
         print(f"{water_id}: shore cache built for {meta_path.read_text('utf-8')}, emptied", flush=True)
         for old in folder.iterdir():

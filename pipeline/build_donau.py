@@ -380,7 +380,8 @@ def main() -> None:
             return level - mean_water(k)
 
         shore = shore_folder(name, grid_zip, crs, args.cache.parent, shift=shift_at,
-                             variant=f"level {level}, table {config['meanWaterTableSha256'][:12]}")
+                             variant=f"level {level}, table {config['meanWaterTableSha256'][:12]}, "
+                                     f"archive {outer_sha[:12]}")
         subprocess.run(
             [
                 sys.executable, str(HERE / "build_water.py"), str(grid_zip),

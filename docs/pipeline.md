@@ -400,13 +400,17 @@ terrain; `bedSurvey` names the survey and the contour interval
   surface elevation in whole metres from the 1:25 000 map, INSPIRE layer
   `hy-p:HY.PhysicalWaters.StandingWater`, CC BY 4.0. Credit "© SRAAC/GRA".
 - The contours carry no lake name: a contour belongs to the lake polygon
-  that holds most of a sample of its vertices. About half of them lie in no
-  lake polygon and are not used.
+  that holds most of a sample of its vertices, or, as a depth line just
+  outside the slightly smaller 1:25 000 polygon, to a polygon within 50 m
+  (elevation-valued lines there are terrain above the water and stay out).
+  Depths are rounded to 0.1 m, and lines under 0.5 m (shore lines, stray
+  decimals) are dropped: the outline is the shore.
 - Pitfalls: the WFS 2.0 shapefile export writes lat/lon (the build swaps it
   back when the file's extent says so); the server refuses Python's default
   user agent; on Pico and Flores (Caiado, Capitão, Lomba) the values are bed
   elevations, not depths: the highest contour is taken as the water level
-  and stray zeros are dropped.
+  and stray zeros are dropped. These tops lie 6 to 11 m below the map's
+  whole-metre elevations on both islands; the survey's own level is kept.
 - No shore terrain: the Azores terrain models (10 m per island, 50 cm
   regional) restrict access and forbid commercial use without written
   consent.

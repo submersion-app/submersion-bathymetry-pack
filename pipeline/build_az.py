@@ -47,6 +47,11 @@ SURVEY = CONFIG["survey"]
 MAX_ZOOM = 15
 MIN_CONTOURS = 3
 ELEVATION_VALUES_M = 100.0  # contour values above this are bed elevations, not depths
+LEVEL_RESOLUTION_M = 0.1  # contour depths rounded to this, so stray decimals add no bands
+MIN_DEPTH_M = 0.5  # shallower contours are shore lines (0 m) and stray entries
+MAX_DEPTH_M = 150.0  # deeper than any Azores lake: an entry error
+NEAR_M = 50.0  # a line outside every polygon goes to a polygon this close
+LEVEL_WARN_M = 3.0
 SAMPLE = 20  # vertices of a contour tested against a lake polygon
 
 
@@ -102,11 +107,30 @@ def inside(rings: list[np.ndarray], pts: np.ndarray) -> np.ndarray:
     return count % 2 == 1
 
 
+def nearest_lake(sample: np.ndarray, rings_of: dict, boxes: dict):
+    """The lake whose outline lies within NEAR_M of the line's sample, if any."""
+    lat = float(np.mean(sample[:, 1]))
+    mx, my = 111320.0 * np.cos(np.radians(lat)), 110540.0
+    pad_x, pad_y = NEAR_M / mx, NEAR_M / my
+    best, dist = None, NEAR_M
+    for k, (x0, y0, x1, y1) in boxes.items():
+        if sample[:, 0].max() < x0 - pad_x or sample[:, 0].min() > x1 + pad_x or \
+           sample[:, 1].max() < y0 - pad_y or sample[:, 1].min() > y1 + pad_y:
+            continue
+        for ring in rings_of[k]:
+            dx = (sample[:, None, 0] - ring[None, :, 0]) * mx
+            dy = (sample[:, None, 1] - ring[None, :, 1]) * my
+            d = float(np.sqrt(dx * dx + dy * dy).min())
+            if d < dist:
+                best, dist = k, d
+    return best
+
+
 class Skip(Exception):
     pass
 
 
-def build_lake(feature: dict, lines: list, lake_id: str, cache: Path, out: Path, sha: str) -> None:
+def build_lake(feature: dict, lines: list, lake_id: str, cache: Path, out: Path, sha: str) -> None:  # noqa: C901
     p = feature["properties"]
     rings_ll = lake_rings(feature["geometry"])
     level = p.get("elevation")
@@ -115,11 +139,22 @@ def build_lake(feature: dict, lines: list, lake_id: str, cache: Path, out: Path,
     if np.median(values) > ELEVATION_VALUES_M:
         # Some lakes (Pico, Flores) carry bed elevations, not depths: the
         # highest contour is the shore line and gives the level. Values far
-        # below the rest (0) are entry errors.
+        # below the rest (0) are entry errors. These tops lie 8 to 11 m below
+        # the map's whole-metre elevations, consistently on two islands, so
+        # the survey's own level is kept and the difference reported.
         lines = [(a, d) for a, d in lines if d > ELEVATION_VALUES_M]
-        level = round(max(d for _, d in lines), 2)
-        lines = [(a, level - d) for a, d in lines]
+        top = max(d for _, d in lines)
+        if level is not None and abs(top - level) > LEVEL_WARN_M:
+            print(f"{lake_id}: highest contour {top:.2f} m against the map's {level} m", flush=True)
+        lines = [(a, max(0.0, top - d)) for a, d in lines]
+        level = round(top, 2)
         level_method = "highest-contour"
+    else:
+        lines = [(a, d) for a, d in lines if d <= MAX_DEPTH_M]
+    # Depths to LEVEL_RESOLUTION_M; the near-zero lines (stray decimals such
+    # as 0.049) are dropped, the outline is the shore line.
+    lines = [(a, round(d / LEVEL_RESOLUTION_M) * LEVEL_RESOLUTION_M) for a, d in lines]
+    lines = [(a, d) for a, d in lines if d >= MIN_DEPTH_M]
     if level is None:
         raise Skip("no published water surface elevation")
     if len(lines) < MIN_CONTOURS:
@@ -158,6 +193,8 @@ def build_lake(feature: dict, lines: list, lake_id: str, cache: Path, out: Path,
     )
     steps = np.diff(levels[1:])
     interval = float(np.median(steps)) if len(steps) else None
+    if interval is not None and interval < LEVEL_RESOLUTION_M:
+        interval = None
     h, w = shape
     bounds = (grid.c, grid.f - h * build_no.GRID_M, grid.c + w * build_no.GRID_M, grid.f)
     info = {
@@ -217,6 +254,12 @@ def main() -> None:
             n = int(inside(rings_of[k], sample).sum())
             if n > hits:
                 best, hits = k, n
+        if best is None and depth <= ELEVATION_VALUES_M:
+            # The 1:25 000 polygons are a little smaller than the surveyed
+            # shore: a depth line just outside goes to the nearest polygon.
+            # Elevation-valued lines just outside are terrain contours above
+            # the water (Capitão: 778 to 784 m around a 779.5 m shore line).
+            best = nearest_lake(sample, rings_of, boxes)
         if best is None:
             unassigned += 1
         else:

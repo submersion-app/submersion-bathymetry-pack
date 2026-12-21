@@ -25,6 +25,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Danube (fetch + convert) | `pipeline/build_donau.py` | `build/<release>/at-donau-<section>.pmtiles`, `-level.json` | no (ignored) |
 | Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Finland (fetch + convert) | `pipeline/build_fi.py` | `build/<release>/fi-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| France (fetch + convert) | `pipeline/build_fr.py` | `build/<release>/fr-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
 | Water level, manifest | `pipeline/water_level.py`, `pipeline/make_manifest.py` | `build/<release>/upload/` | no (ignored) |
 | Test in the app | `pipeline/serve_local.py` | serves `build/<release>/upload/` with range requests | no |
@@ -394,6 +395,78 @@ without shore terrain, with `bedSurvey` in the level file.
 - With `--shard`, fill the cache first with one run without it (`--list` is
   enough), so parallel runs do not download and extract the same files.
 
+### France: OFB lake soundings
+
+- Publisher: Office français de la biodiversité (OFB, formerly Onema),
+  dataset "Bathymétrie plans d'eau" on data.gouv.fr
+  (`https://www.data.gouv.fr/datasets/bathymetrie-plans-deau`). Licence
+  Ouverte 2.0 (Etalab): name the source and the date of its last update
+  (2023-08-01); a change note is not required but given.
+- File: `points_bruts_bathy_20161020.zip` (15 MB), one tab-separated text
+  file (UTF-8 with BOM, decimal comma) of 1'513'412 raw soundings of 206
+  lakes and reservoirs, fields `code_gene` (water body code), `nom_bdcarthage`
+  (name), `dtg_bathy` (survey date, missing for about half), `lon`, `lat`
+  (WGS84) and `prof` (depth in metres), surveyed 2002 to 2013.
+- The depths refer to the water level on the survey day, which is not
+  given. On a reservoir it can differ by metres from the level used here,
+  so `bedSurvey` says so for every water that BD TOPO marks as a reservoir
+  (`nature` "Retenue...") or whose name starts with Barrage, Retenue or
+  Complexe.
+- Raw data: some soundings lie far from their lake (up to 400 km, about
+  8'300 of the Retenue de l'Estrade), a few depths are negative or far off
+  (133 m in a reservoir some 20 m deep).
+- Lake outline: IGN BD TOPO over the Géoplateforme WFS
+  (`https://data.geopf.fr/wfs/ows`, no key), Licence Ouverte 2.0. The water
+  surfaces of layer `BDTOPO_V3:surface_hydrographique` form the outline: a
+  reservoir in a valley is mapped partly as lake and partly as river
+  surface (Grandval: only half of its soundings lie in the lake polygon).
+  Name and kind come from layer `BDTOPO_V3:plan_d_eau`, whose
+  `altitude_moyenne` is empty for the lakes checked.
+- Water level: IGN RGE ALTI through the Géoplateforme altimetry service
+  (`https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json`,
+  resource `ign_rge_alti_wld`, no key, at most 5 requests per second,
+  5'000 points per request), Licence Ouverte 2.0. RGE ALTI holds lakes flat,
+  so the median of 300 points inside the outline is the level; it differs
+  from published lake altitudes by a few metres on some lakes (Gérardmer
+  663.0 m, often given as 660 m). Depths do not depend on it: they are the
+  level minus the stored elevation, which is the sounded depth.
+- CRS EPSG:2154 (Lambert-93) for the build.
+- No shore terrain: RGE ALTI 1 m is a download of about 7 GB per département.
+
+```sh
+.venv/Scripts/python pipeline/build_fr.py --release v0 --list     # lakes, depth, area, coverage
+.venv/Scripts/python pipeline/build_fr.py --release v0 --min-depth 5 --min-coverage 0.15
+.venv/Scripts/python pipeline/build_fr.py --release v0 A4305683   # one lake (code_gene)
+```
+
+Per lake the build
+
+1. keeps the soundings within 25 km of their median point and asks BD TOPO
+   for the water surfaces in their extent; the surfaces holding at least
+   0.5 % of them (and 20 or more) form the outline, the grid reaches at
+   most 500 m beyond the soundings, and soundings more than three cells
+   (7.5 m) outside the outline are dropped,
+2. drops a sounding that differs from the median of its neighbours within
+   30 m by more than 3 m, 30 % of that median and four robust standard
+   deviations of the neighbours (steep walls keep their soundings),
+3. keeps the lake surface within 250 m of a sounding, so a river arm that
+   was never surveyed does not show as 0 m deep,
+4. takes the water level as above and skips the lake when fewer than half
+   of the points lie within 0.25 m of it (a reservoir RGE ALTI caught while
+   it was being filled or drained),
+5. triangulates like Finland (`soundings.py`, shared with `build_fi.py`)
+   and builds at z16 without shore terrain. `bedSurvey.lineSpacingM` is
+   estimated per lake: twice the median distance from a lake cell to its
+   nearest sounding.
+
+- Ids are `fr-<OFB name>-<code_gene>` (`fr-lac-de-gerardmer-a4305683`); the
+  shown name is the BD TOPO `toponyme` (with accents), else the OFB name.
+- WFS and altimetry answers are cached in `cache/fr/` per lake and request
+  (the file name holds a hash of the box or the points), so a changed
+  outline asks again; delete the folder to ask everything again.
+- The level file records the dropped soundings (`droppedOutside`,
+  `droppedOutliers`), the BD TOPO ids of the outline and `reservoir`.
+
 Before adding a source, follow the checklist in
 [Adding a source](#adding-a-source) and record the facts in this section.
 
@@ -648,6 +721,7 @@ per source, and the app shows the attribution for the data on screen.
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |
 | GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | © GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert |
 | Syke, lake soundings, depth areas and Ranta10 | CC BY 4.0 | Lähde: Syke, MML (Ranta10), CC BY 4.0, modified |
+| OFB, Bathymétrie plans d'eau; IGN, BD TOPO and RGE ALTI | Licence Ouverte 2.0 | OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified |
 | TIWAG Achensee (not available yet) | listed as CC BY | TIWAG - Tiroler Wasserkraft AG; the files have no download URL, requested from the publisher |
 
 The text to show is the `attribution` of each source in the manifest, and

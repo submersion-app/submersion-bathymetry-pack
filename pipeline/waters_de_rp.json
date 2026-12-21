@@ -1,0 +1,37 @@
+{
+  "sources": [
+    {
+      "id": "pangaea-laacher-see",
+      "name": "Multibeam bathymetry processed data (NORBIT WBMS entire dataset) from 2021, Laacher See, Germany",
+      "attribution": "Albers, Vandorpe, De Batist (2026), PANGAEA, CC BY 4.0, modified",
+      "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; cite as: Albers, Stijn; Vandorpe, Thomas; De Batist, Marc (2026): Multibeam bathymetry processed data (NORBIT WBMS entire dataset) from 2021, Laacher See, Germany [dataset]. PANGAEA, https://doi.org/10.1594/PANGAEA.997464; modified: reprojected, depths turned into elevations below the water level, the unsurveyed nearshore zone interpolated to the shore line, tiled",
+      "url": "https://doi.org/10.1594/PANGAEA.997464"
+    },
+    {
+      "id": "geobasis-rp-dgm1",
+      "name": "Digitales Geländemodell DGM1 Rheinland-Pfalz",
+      "attribution": "©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]",
+      "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0), https://www.govdata.de/dl-de/by-2-0; Daten bearbeitet (modified): water level read over the lake, shore ring cut to 1 km, reprojected, tiled",
+      "url": "https://geoshop.rlp.de/opendata-dgm1.html"
+    }
+  ],
+  "dgm": {
+    "crs": "EPSG:25832",
+    "tileUrl": "https://geobasis-rlp.de/data/dgm1/current/tif/",
+    "tileList": "https://geobasis-rlp.de/data/dgm1/current/meta4/dgm1_tif_07.meta4",
+    "verticalDatum": "DHHN2016"
+  },
+  "waters": [
+    {
+      "id": "de-laacher-see",
+      "name": "Laacher See",
+      "country": "DE",
+      "sourceId": "pangaea-laacher-see",
+      "shoreSourceId": "geobasis-rp-dgm1",
+      "url": "https://download.pangaea.de/dataset/997464/files/LaacherSee_1m.tif",
+      "md5": "97bd2ae7f69d537d616c5b486cff65db",
+      "sourceDatetime": "2021-09-13T00:00:00Z",
+      "maxZoom": 17
+    }
+  ]
+}

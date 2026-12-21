@@ -24,6 +24,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Austria (fetch + convert) | `pipeline/build_at.py` | `build/<release>/at-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Danube (fetch + convert) | `pipeline/build_donau.py` | `build/<release>/at-donau-<section>.pmtiles`, `-level.json` | no (ignored) |
 | Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Rhineland-Palatinate (fetch + convert) | `pipeline/build_rp.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Finland (fetch + convert) | `pipeline/build_fi.py` | `build/<release>/fi-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | France (fetch + convert) | `pipeline/build_fr.py` | `build/<release>/fr-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
@@ -365,6 +366,33 @@ tens of metres off. It is a map of the large forms, not of dive targets.
 
 Run time: about 4 minutes to read the shapefile once, then 30 s to 2 min per
 lake plus the DGM1 downloads.
+
+### Germany: Rhineland-Palatinate (Laacher See)
+
+- Lake bed: "Multibeam bathymetry processed data (NORBIT WBMS entire
+  dataset) from 2021, Laacher See, Germany" by Albers, Vandorpe and De
+  Batist (Univ. Gent, VLIZ), PANGAEA, https://doi.org/10.1594/PANGAEA.997464,
+  CC BY 4.0. `LaacherSee_1m.tif` (28 MB, MD5 in the config), depths in metres
+  below the water level, WGS84, surveyed 13-14 September 2021. It covers
+  about 84 % of the lake: the vegetated nearshore zone (down to about 2 m)
+  was not surveyed.
+- Shore and water level: DGM1 of LVermGeo RLP, 1 km tiles, EPSG:25832,
+  heights DHHN2016, dl-de/by-2-0 with the credit "©GeoBasis-DE /
+  LVermGeoRP<year>, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]".
+  File names carry the tile's year (`dgm1_32_<E km>_<N km>_1_rp_<year>.tif`);
+  `build_rp.py` reads them from the state-wide Metalink list
+  `meta4/dgm1_tif_07.meta4`.
+
+```sh
+.venv/Scripts/python pipeline/build_rp.py --release v0
+```
+
+The water level is the most common 0.1 m bin of DGM1 over the surveyed area
+(275.55 m, share 0.6), as for Brandenburg. The whole water surface is the
+DGM1 cells within 0.15 m of it that connect to the survey; the unsurveyed
+nearshore zone (17 % of the surface) is filled by triangulating the surveyed
+cells within 15 m of it with the shore line at depth 0. Built at z17 with
+the DGM1 tiles as shore terrain.
 
 ### Finland: Syke lake soundings
 
@@ -753,6 +781,8 @@ per source, and the app shows the attribution for the data on screen.
 | viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at, CC BY 4.0, modified |
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |
 | GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | © GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert |
+| PANGAEA, Laacher See multibeam 2021 (Albers, Vandorpe, De Batist) | CC BY 4.0 | Albers, Vandorpe, De Batist (2026), PANGAEA, CC BY 4.0, modified |
+| GeoBasis-DE / LVermGeoRP, DGM1 Rheinland-Pfalz (shore, water level) | dl-de/by-2-0 | ©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet] |
 | Syke, lake soundings, depth areas and Ranta10 | CC BY 4.0 | Lähde: Syke, MML (Ranta10), CC BY 4.0, modified |
 | OFB, Bathymétrie plans d'eau; IGN, BD TOPO and RGE ALTI | Licence Ouverte 2.0 | OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified |
 | TIWAG Achensee (not available yet) | listed as CC BY | TIWAG - Tiroler Wasserkraft AG; the files have no download URL, requested from the publisher |

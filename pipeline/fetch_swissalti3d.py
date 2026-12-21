@@ -122,6 +122,16 @@ def list_tiles(bounds_lv95, resolution: str) -> dict[tuple[int, int], tuple[int,
     return best
 
 
+def drop_superseded(cache: Path, tx: int, ty: int, keep: Path) -> None:
+    """Remove other cached versions (older survey, other resolution) of one
+    tile. The builders and the water-level estimator read every TIFF in the
+    folder, so a leftover would be merged in as a second copy of the tile."""
+    for old in cache.glob(f"swissalti3d_????_{tx:04d}-{ty:04d}_*.tif"):
+        if old != keep:
+            print(f"removing superseded {old.name}")
+            old.unlink()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("lake_zip", type=Path)
@@ -146,6 +156,7 @@ def main() -> None:
         if args.dry_run:
             continue
         if target.exists() and expected and sha256_of(target) == expected:
+            drop_superseded(args.cache, tx, ty, target)
             continue
         partial = target.with_suffix(".part")
         with _get(href) as response, partial.open("wb") as out:
@@ -155,6 +166,7 @@ def main() -> None:
             partial.unlink()
             raise SystemExit(f"checksum mismatch for {href}")
         partial.replace(target)
+        drop_superseded(args.cache, tx, ty, target)
     print(f"{'would download' if args.dry_run else 'done,'} {total / 1e6:.0f} MB")
 
 

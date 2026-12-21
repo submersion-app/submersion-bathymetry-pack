@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import time
 import zipfile
 from pathlib import Path
@@ -225,6 +226,8 @@ def build(
     shore: list[Path],
     attribution: str | None = None,
 ):
+    if min_zoom > max_zoom:
+        raise SystemExit(f"--min-zoom {min_zoom} is above --max-zoom {max_zoom}")
     t_start = time.perf_counter()
     lake = open_lake(zip_path)
     land = [rasterio.open(p) for p in shore]
@@ -271,6 +274,8 @@ def build(
     } if land else bed_blocks
 
     def emit(level: Level):
+        if level.zoom < min_zoom:
+            return  # below the requested minimum zoom
         for z, x, y, block in tiles(level, 256):
             data = encode_terrarium(block, "webp")
             entries.append((zxy_to_tileid(z, x, y), data))
@@ -346,7 +351,11 @@ def write(path: Path, entries, per_zoom, top: Level, name: str, attribution: str
     entries.sort(key=lambda e: e[0])
     west, south, east, north = bounds_lat_lon(top)
     zooms = sorted(per_zoom)
-    with open(path, "wb") as f:
+    # Write next to the archive and replace it atomically: a hard link staged
+    # by make_manifest.py keeps the old bytes, and a reader never sees a
+    # half-written archive.
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "wb") as f:
         writer = Writer(f)
         for tile_id, data in entries:
             writer.write_tile(tile_id, data)
@@ -371,6 +380,7 @@ def write(path: Path, entries, per_zoom, top: Level, name: str, attribution: str
                 "attribution": attribution,
             },
         )
+    os.replace(tmp, path)
 
 
 def main():

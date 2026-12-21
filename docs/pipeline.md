@@ -832,8 +832,10 @@ waters again.
   manifest, pass only `--previous none`: its assets are still looked up, so a
   file may start above `-r1`. If the manifest cannot be read (offline, a
   mistyped URL) `make_manifest.py` stops instead of starting over at `-r1`.
-- `publish.py` compares names and sizes only; it relies on the rule above
-  that changed bytes never keep a name.
+- `publish.py` skips an asset only when the release reports the same SHA-256
+  digest as the manifest; an asset with a different or no digest is uploaded
+  again. The rule above (changed bytes never keep a name) still holds, so a
+  re-upload of an unchanged name only happens for a missing digest.
 - Old revisions stay in the release after an update. They may be deleted
   once the manifest no longer lists them and no app version in use reads them
   (before the first app release that is at once; afterwards keep them one

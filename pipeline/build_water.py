@@ -226,6 +226,8 @@ def build(
     shore: list[Path],
     attribution: str | None = None,
 ):
+    if min_zoom > max_zoom:
+        raise SystemExit(f"--min-zoom {min_zoom} is above --max-zoom {max_zoom}")
     t_start = time.perf_counter()
     lake = open_lake(zip_path)
     land = [rasterio.open(p) for p in shore]
@@ -272,6 +274,8 @@ def build(
     } if land else bed_blocks
 
     def emit(level: Level):
+        if level.zoom < min_zoom:
+            return  # below the requested minimum zoom
         for z, x, y, block in tiles(level, 256):
             data = encode_terrarium(block, "webp")
             entries.append((zxy_to_tileid(z, x, y), data))

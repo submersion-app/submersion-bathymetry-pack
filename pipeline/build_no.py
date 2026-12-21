@@ -1,0 +1,441 @@
+"""Build Norwegian lakes from the NVE depth maps ("Innsjødatabase, Dybdekart").
+
+The NVE publishes depth maps of 686 lakes (NLOD) as depth contours and a few
+spot depths, digitised from surveys between about 1900 and 2020 (hand lead,
+echo sounder), through its ArcGIS REST service; 159 exist only as scanned
+paper maps and are left out. Per lake this script
+
+1. reads the lake polygon with its islands (layer Innsjodatabase) and the
+   depth contours (layer DybdeKurve) in EPSG:25833, cached under cache/no,
+2. cuts the lake surface along the contours into bands and interpolates
+   between neighbouring contours (build_bb.interpolate, as for the
+   Brandenburg depth bands), the shore at depth 0,
+3. reads the Kartverket DTM (1 m, CC BY 4.0) around the lake in 1 km chunks
+   over WCS, takes the water level from it over the lake (the most common
+   0.1 m bin, as for Brandenburg) and uses the chunks as shore terrain,
+4. writes lake bed elevation = level - depth and runs build_water.py.
+
+    python pipeline/build_no.py --release v0 --list
+    python pipeline/build_no.py --release v0 --min-depth 20
+    python pipeline/build_no.py --release v0 118     # one lake (vatnLnr)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import rasterio
+from rasterio.crs import CRS
+from rasterio.enums import MergeAlg
+from rasterio.features import rasterize
+from rasterio.transform import from_origin
+from rasterio.warp import transform_bounds
+from scipy.ndimage import binary_dilation, binary_erosion, label
+
+from build_bb import LEVEL_BIN_M, MIN_MODE_SHARE, interpolate
+from outlines import MIN_AREA_M2, outline
+from soundings import slug
+
+HERE = Path(__file__).resolve().parent
+CONFIG = json.loads((HERE / "waters_no.json").read_text("utf-8"))
+SURVEY = CONFIG["survey"]
+SRC_CRS = CRS.from_user_input(SURVEY["crs"])
+
+GRID_M = 5.0  # contours lie metres to tens of metres apart
+GRID_ALIGN = 10  # cells; 50 m, a multiple of the 25 m lake mask and the 10 m outline grid
+MAX_ZOOM = 15
+PAGE = 2000  # the service's maxRecordCount
+CHUNK_M = 1000
+SHORE_M = 1000.0
+WORKERS = 4
+NODATA = -9999.0
+MIN_CONTOURS = 3
+LEVEL_INSET = 4  # cells (20 m) kept off the shore when reading the water level
+LEVEL_TOLERANCE_M = 0.5  # a water surface from several flights can differ this much
+LEVEL_MIN_SHARE = 0.6
+SCANNED = "Skannet fra papirkart"
+
+
+# --- service ---------------------------------------------------------------------
+
+
+def fetch_json(url: str, attempts: int = 4) -> dict:
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r:
+                answer = json.load(r)
+            if "error" in answer:
+                raise ValueError(answer["error"])
+            return answer
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            if attempt == attempts:
+                raise
+            time.sleep(5 * attempt)
+    raise AssertionError("unreachable")
+
+
+def query(layer: int, where: str, fields: str, geometry: bool) -> list[dict]:
+    """All features of a layer matching where (Esri JSON, EPSG:25833), paged."""
+    features: list[dict] = []
+    while True:
+        params = {"where": where, "outFields": fields, "returnGeometry": str(geometry).lower(),
+                  "outSR": "25833", "f": "json", "orderByFields": "objectid",
+                  "resultOffset": str(len(features)), "resultRecordCount": str(PAGE)}
+        page = fetch_json(f"{SURVEY['service']}/{layer}/query?" + urllib.parse.urlencode(params))
+        features += page.get("features", [])
+        if len(page.get("features", [])) < PAGE:
+            return features
+
+
+def cached(path: Path, fetch):
+    if path.exists():
+        return json.loads(path.read_text("utf-8"))
+    answer = fetch()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(answer), "utf-8")
+    return answer
+
+
+def depth_maps(cache: Path) -> dict[int, dict]:
+    rows = cached(cache / "depthmaps.json", lambda: query(
+        SURVEY["depthMapLayer"], "1=1",
+        "objectid,vatnlnr,innsjonavn,maksdyp_m,oppmaltaar,oppmaltmetode,digitaltprodukt,ekvidistanse_m", False))
+    return {r["attributes"]["vatnlnr"]: r["attributes"] for r in rows}
+
+
+def lake_data(nr: int, cache: Path) -> tuple[list, list, dict]:
+    """(lake polygon rings, contours as (paths, depth), lake attributes)."""
+    lake = cached(cache / "lakes" / f"{nr}.json", lambda: query(
+        SURVEY["lakeLayer"], f"vatnlnr={nr}", "objectid,vatnlnr,navn,hoyde,areal_km2,magasinnr", True))
+    contours = cached(cache / "contours" / f"{nr}.json", lambda: query(
+        SURVEY["contourLayer"], f"vatnlnr={nr}", "objectid,dybde_m", True))
+    rings = [ring for f in lake for ring in f["geometry"]["rings"]]
+    lines = [(f["geometry"]["paths"], float(f["attributes"]["dybde_m"])) for f in contours
+             if f.get("geometry") and f["attributes"].get("dybde_m") is not None]
+    return rings, lines, (lake[0]["attributes"] if lake else {})
+
+
+# --- depth grid --------------------------------------------------------------------
+
+
+def grid_around(rings):
+    pts = np.array([p for ring in rings for p in ring])
+    pad = 4 * GRID_M
+    left = math.floor((pts[:, 0].min() - pad) / GRID_M) * GRID_M
+    top = math.ceil((pts[:, 1].max() + pad) / GRID_M) * GRID_M
+    w = int(math.ceil((pts[:, 0].max() + pad - left) / GRID_M))
+    h = int(math.ceil((top - (pts[:, 1].min() - pad)) / GRID_M))
+    w += -w % GRID_ALIGN
+    h += -h % GRID_ALIGN
+    return from_origin(left, top, GRID_M, GRID_M), (h, w)
+
+
+def lake_mask(rings, transform, shape) -> np.ndarray:
+    """Inside an odd number of rings: outlines and islands, any orientation."""
+    count = rasterize([({"type": "Polygon", "coordinates": [r]}, 1) for r in rings if len(r) >= 4],
+                      out_shape=shape, transform=transform, fill=0, dtype="int16", merge_alg=MergeAlg.add)
+    return (count % 2).astype(bool)
+
+
+def contour_depth(lines, transform, shape) -> np.ndarray:
+    """Depth of the contour through a cell, NaN elsewhere; the deeper wins
+    where two cross."""
+    out = np.full(shape, np.nan, dtype="float32")
+    for d in sorted({d for _, d in lines}):
+        geoms = [{"type": "MultiLineString", "coordinates": paths} for paths, dd in lines if dd == d]
+        hit = rasterize([(g, 1) for g in geoms], out_shape=shape, transform=transform, fill=0,
+                        dtype="uint8", all_touched=True).astype(bool)
+        out[hit] = d
+    return out
+
+
+def depth_grid(lake: np.ndarray, contours: np.ndarray) -> tuple[np.ndarray, list[float]]:
+    """Bands between the contours, interpolated (build_bb.interpolate).
+
+    The contours cut the lake into regions. A region's band is the depth of
+    the shallowest contour (or the shore, depth 0) along its edge: it lies
+    between that contour and the next deeper one, or is a pit below it."""
+    on_line = lake & np.isfinite(contours)
+    regions, n = label(lake & ~on_line)
+    levels = sorted({0.0} | {float(d) for d in np.unique(contours[on_line])})
+    index = {d: i for i, d in enumerate(levels)}
+    outer = np.full(n + 1, np.inf)
+    h, w = lake.shape
+    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)):
+        src = regions[max(0, -dy) : h - max(0, dy), max(0, -dx) : w - max(0, dx)]
+        nb_lake = lake[max(0, dy) : h - max(0, -dy), max(0, dx) : w - max(0, -dx)]
+        nb_depth = contours[max(0, dy) : h - max(0, -dy), max(0, dx) : w - max(0, -dx)]
+        touch = src > 0
+        shore = touch & ~nb_lake
+        np.minimum.at(outer, src[shore], 0.0)
+        line = touch & nb_lake & np.isfinite(nb_depth)
+        np.minimum.at(outer, src[line], nb_depth[line])
+    outer[np.isinf(outer)] = 0.0
+    bands = np.full(lake.shape, -1, dtype="int16")
+    band_of = np.array([index.get(float(d), 0) for d in outer], dtype="int16")
+    inside = regions > 0
+    bands[inside] = band_of[regions[inside]]
+    bands[on_line] = np.array([index[float(d)] for d in contours[on_line]], dtype="int16")
+    depth = interpolate(bands, levels, GRID_M)
+    depth[on_line] = contours[on_line]
+    return depth, levels
+
+
+# --- terrain ---------------------------------------------------------------------
+
+
+def fetch_chunk(key, folder: Path) -> str:
+    target = folder / f"dtm_{key[0]}_{key[1]}.tif"
+    empty = target.with_suffix(".empty")
+    if target.exists() or empty.exists():
+        return "cached"
+    west, south = key[0] * CHUNK_M, key[1] * CHUNK_M
+    params = {"service": "WCS", "version": "1.0.0", "request": "GetCoverage", "coverage": SURVEY["dtmCoverage"],
+              "CRS": "EPSG:25833", "BBOX": f"{west},{south},{west + CHUNK_M},{south + CHUNK_M}",
+              "WIDTH": str(CHUNK_M), "HEIGHT": str(CHUNK_M), "FORMAT": "GeoTIFF"}
+    url = SURVEY["dtmWcs"] + "?" + urllib.parse.urlencode(params)
+    raw = target.with_name(target.name + ".raw")
+    for attempt in range(1, 5):
+        try:
+            with urllib.request.urlopen(url, timeout=180) as r:
+                if "tiff" not in (r.headers.get("Content-Type") or ""):
+                    raise ValueError(f"not a GeoTIFF: {r.headers.get('Content-Type')}")
+                raw.write_bytes(r.read())
+            break
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            raw.unlink(missing_ok=True)
+            if attempt == 4:
+                raise
+            time.sleep(10 * attempt)
+    with rasterio.open(raw) as ds:
+        a = ds.read(1).astype("float32")
+        nod = ds.nodata
+    raw.unlink()
+    valid = np.isfinite(a) & (a > -1000) & (a != (nod if nod is not None else NODATA))
+    if not valid.any():
+        empty.touch()
+        return "no data"
+    partial = target.with_name(target.name + ".part")
+    with rasterio.open(partial, "w", driver="GTiff", width=CHUNK_M, height=CHUNK_M, count=1, dtype="float32",
+                       crs=SRC_CRS, transform=from_origin(west, south + CHUNK_M, 1.0, 1.0), nodata=NODATA,
+                       compress="deflate", predictor=3, tiled=True) as out:
+        out.write(np.where(valid, a, NODATA).astype("float32"), 1)
+    partial.replace(target)
+    return "written"
+
+
+def dtm_level(lake: np.ndarray, transform, tiles: list[Path]) -> tuple[float, float, str]:
+    """Water level from the DTM over the lake, 20 m off the shore: the most
+    common 0.1 m bin when it holds MIN_MODE_SHARE (as for Brandenburg),
+    else the median when LEVEL_MIN_SHARE lie within LEVEL_TOLERANCE_M of it
+    (a lake flown in parts, whose surface differs by a few decimetres).
+    Returns (level, share, method); NaN when neither holds."""
+    inner = binary_erosion(lake, iterations=LEVEL_INSET)
+    r, c = np.nonzero(inner if inner.any() else lake)
+    xs = transform.c + (c + 0.5) * GRID_M
+    ys = transform.f - (r + 0.5) * GRID_M
+    values = []
+    for path in tiles:
+        with rasterio.open(path) as ds:
+            a = ds.read(1)
+            col, row = ~ds.transform * (xs, ys)
+            col, row = np.floor(col).astype(int), np.floor(row).astype(int)
+            ok = (col >= 0) & (row >= 0) & (col < ds.width) & (row < ds.height)
+            v = a[row[ok], col[ok]]
+            values.append(v[v > NODATA])
+    v = np.concatenate(values) if values else np.array([])
+    if v.size < 50:
+        return math.nan, 0.0, "none"
+    edges = np.arange(math.floor(v.min()), math.ceil(v.max()) + LEVEL_BIN_M, LEVEL_BIN_M)
+    hist = np.histogram(v, bins=edges)[0] if len(edges) > 1 else np.array([v.size])
+    i = int(hist.argmax())
+    share = float(hist[i]) / v.size
+    if share >= MIN_MODE_SHARE:
+        return round(float(edges[i] + LEVEL_BIN_M / 2), 2), round(share, 3), "dtm-mode-over-lake"
+    median = float(np.median(v))
+    share = float(np.mean(np.abs(v - median) <= LEVEL_TOLERANCE_M))
+    if share >= LEVEL_MIN_SHARE:
+        return round(median, 2), round(share, 3), "dtm-median-over-lake"
+    return round(median, 2), round(share, 3), "none"
+
+
+def shore_chunks(lake: np.ndarray, transform, cache: Path, lake_id: str) -> Path:
+    """DTM chunks within SHORE_M of the lake, except those wholly inside it."""
+    reach = int(SHORE_M / GRID_M) + 1
+    near = binary_dilation(lake, iterations=reach)
+    deep = binary_erosion(lake, iterations=2, border_value=0)
+    r, c = np.nonzero(near & ~deep)
+    xs = transform.c + (c + 0.5) * GRID_M
+    ys = transform.f - (r + 0.5) * GRID_M
+    keys = sorted(set(zip((xs // CHUNK_M).astype(int).tolist(), (ys // CHUNK_M).astype(int).tolist())))
+    folder = cache / "shore" / lake_id
+    folder.mkdir(parents=True, exist_ok=True)
+    counts: dict[str, int] = {}
+    pool = ThreadPoolExecutor(WORKERS)
+    try:
+        for result in pool.map(lambda k: fetch_chunk(k, folder), keys):
+            counts[result] = counts.get(result, 0) + 1
+    except BaseException:
+        pool.shutdown(wait=True, cancel_futures=True)
+        raise
+    pool.shutdown()
+    print(f"{lake_id}: DTM chunks {counts}", flush=True)
+    return folder
+
+
+# --- one lake ----------------------------------------------------------------------
+
+
+def write_grid_zip(path: Path, values: np.ndarray, transform) -> None:
+    tif = path.with_suffix(".tif")
+    with rasterio.open(tif, "w", driver="GTiff", width=values.shape[1], height=values.shape[0], count=1,
+                       dtype="float32", crs=SRC_CRS, transform=transform, nodata=NODATA,
+                       compress="deflate", predictor=3, tiled=True) as ds:
+        ds.write(np.where(np.isnan(values), NODATA, values).astype("float32"), 1)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as zf:
+        zf.write(tif, tif.name)
+    tif.unlink()
+
+
+# Letters NFKD does not decompose, which slug() would drop (Bjørkedalsvatnet,
+# Skuođđojávri); ids are part of the asset names and must read well.
+NORDIC = str.maketrans({"ø": "o", "Ø": "O", "æ": "ae", "Æ": "Ae", "đ": "d", "Đ": "D", "ŋ": "n", "Ŋ": "N",
+                        "ŧ": "t", "Ŧ": "T", "ʒ": "z", "Ʒ": "Z"})
+
+
+def lake_slug(name: str) -> str:
+    return slug(name.translate(NORDIC))
+
+
+class Skip(Exception):
+    pass
+
+
+def build_lake(nr: int, meta: dict, lake_id: str, cache: Path, out: Path) -> None:
+    rings, lines, attrs = lake_data(nr, cache)
+    if not rings:
+        raise Skip("no lake polygon")
+    if len(lines) < MIN_CONTOURS:
+        raise Skip(f"{len(lines)} contours")
+    transform, shape = grid_around(rings)
+    lake = lake_mask(rings, transform, shape)
+    parts, n = label(lake)
+    if not n or np.bincount(parts.ravel())[1:].max() * GRID_M**2 < MIN_AREA_M2:
+        raise Skip("lake smaller than the outline minimum")
+    depth, levels = depth_grid(lake, contour_depth(lines, transform, shape))
+    # A pit is extrapolated half a contour interval below its last contour;
+    # the NVE's stated maximum depth caps it.
+    deepest = meta.get("maksdyp_m")
+    if deepest and deepest >= levels[-1]:
+        depth = np.minimum(depth, np.float32(deepest))
+    grids = cache / "grids"
+    grids.mkdir(parents=True, exist_ok=True)
+    grid_zip = grids / f"{lake_id}.zip"
+    write_grid_zip(grid_zip, -depth, transform)
+    shore = shore_chunks(lake, transform, cache, lake_id)
+    tiles = sorted(shore.glob("*.tif"))
+    if not tiles:
+        raise Skip("no DTM around the lake")
+    level, share, level_method = dtm_level(lake, transform, tiles)
+    if level_method == "none":
+        raise Skip(f"no clear DTM water level ({level} m, share {share})")
+    if attrs.get("hoyde") is not None and abs(level - attrs["hoyde"]) > 3:
+        print(f"{lake_id}: WARNING DTM level {level} m against NVE height {attrs['hoyde']} m", flush=True)
+    write_grid_zip(grid_zip, level - depth, transform)
+    try:
+        outline(grid_zip, SRC_CRS)
+    except SystemExit:
+        raise Skip("no outline of 2 ha or more in the grid")
+    sources = {s["id"]: s for s in CONFIG["sources"]}
+    ids = [SURVEY["sourceId"], SURVEY["shoreSourceId"]]
+    subprocess.run(
+        [sys.executable, str(HERE / "build_water.py"), str(grid_zip), "--name", lake_id, "--out", str(out),
+         "--crs", SURVEY["crs"], "--max-zoom", str(MAX_ZOOM), "--shore", str(shore),
+         "--attribution", "; ".join(sources[i]["attribution"] for i in ids)],
+        check=True,
+    )
+    h, w = shape
+    bounds = (transform.c, transform.f - h * GRID_M, transform.c + w * GRID_M, transform.f)
+    year = meta.get("oppmaltaar")
+    method = (meta.get("oppmaltmetode") or "unknown method").lower()
+    interval = meta.get("ekvidistanse_m")
+    info = {
+        "id": lake_id,
+        "name": attrs.get("navn") or meta.get("innsjonavn") or f"Innsjø {nr}",
+        "country": "NO",
+        "sourceId": SURVEY["sourceId"],
+        "shoreSourceId": SURVEY["shoreSourceId"],
+        "bbox": [round(v, 5) for v in transform_bounds(SRC_CRS, CRS.from_epsg(4326), *bounds)],
+        "waterLevelM": level,
+        "waterLevelMethod": level_method,
+        "waterLevelShare": share,
+        "nveHeightM": attrs.get("hoyde"),
+        "regulated": bool(attrs.get("magasinnr")),
+        "maxDepthM": round(float(np.nanmax(depth)), 1),
+        "contours": len(lines),
+        "contourLevels": len(levels) - 1,
+        "vatnLnr": nr,
+        "sourceDatetime": f"{year}-01-01T00:00:00Z" if year and year > 1800 else "",
+        "bedSurvey": {
+            "method": f"{method}{f', {year}' if year and year > 1800 else ''}; NVE depth contours"
+                      f"{f' every {interval:g} m' if interval else ''}, interpolated between the contours",
+            "interpolated": True,
+        },
+        "method": "published",
+        "href": SURVEY["service"],
+        "gridZip": grid_zip.as_posix(),
+        "crs": SURVEY["crs"],
+    }
+    if interval:
+        info["bedSurvey"]["contourIntervalM"] = interval
+    (out / f"{lake_id}-level.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), "utf-8")
+    print(f"{lake_id}: level {level} m (share {share}), depth {info['maxDepthM']} m, {len(lines)} contours", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("lakes", nargs="*", type=int, help="lake numbers (vatnLnr); default all that pass the filters")
+    parser.add_argument("--release", required=True)
+    parser.add_argument("--cache", type=Path, default=Path("cache/no"))
+    parser.add_argument("--min-depth", type=float, default=0.0)
+    parser.add_argument("--list", action="store_true", help="list the depth maps, then exit")
+    args = parser.parse_args()
+
+    maps = depth_maps(args.cache)
+    out = Path("build") / args.release
+    out.mkdir(parents=True, exist_ok=True)
+    for nr, meta in sorted(maps.items()):
+        if args.lakes and nr not in args.lakes:
+            continue
+        lake_id = f"no-{lake_slug(meta.get('innsjonavn') or '') or 'innsjo'}-{nr}"
+        if meta.get("digitaltprodukt") == SCANNED:
+            continue
+        if not args.lakes and (meta.get("maksdyp_m") or 0) < args.min_depth:
+            continue
+        if args.list:
+            print(f"{nr}\t{lake_id}\t{meta.get('innsjonavn')}\t{meta.get('maksdyp_m')} m\t{meta.get('oppmaltaar')}\t"
+                  f"{meta.get('oppmaltmetode')}\t{meta.get('ekvidistanse_m')}")
+            continue
+        if (out / f"{lake_id}.pmtiles").exists() and (out / f"{lake_id}-level.json").exists():
+            print(f"{lake_id}: built")
+            continue
+        try:
+            build_lake(nr, meta, lake_id, args.cache, out)
+        except Skip as reason:
+            print(f"{lake_id}: {reason}, skipped", flush=True)
+
+
+if __name__ == "__main__":
+    main()

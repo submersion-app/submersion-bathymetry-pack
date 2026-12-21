@@ -58,16 +58,22 @@ def grid_for(polys, grid_m: float, align: int):
     return from_origin(left, top, grid_m, grid_m), (h, w)
 
 
-def tin_depth(mask: np.ndarray, transform, x, y, depth, grid_m: float) -> np.ndarray:
-    """Linear Delaunay over the soundings plus shore cells at depth 0.
-    Soundings are dense along the survey lines, so the triangles span the
-    gaps between lines; unlike a harmonic fill, a sounding does not become a
-    spike. Cells outside the hull of the vertices stay empty."""
+def tin_depth(mask: np.ndarray, transform, x, y, depth, grid_m: float, shore: np.ndarray | None = None) -> np.ndarray:
+    """Linear Delaunay over the soundings plus shore cells at depth 0, on
+    the cells of mask. Soundings are dense along the survey lines, so the
+    triangles span the gaps between lines; unlike a harmonic fill, a
+    sounding does not become a spike. Cells outside the hull of the
+    vertices stay empty.
+
+    shore is the full lake surface when mask is only part of it: its edge
+    is the shore, and the grid border does not count as one. Without it the
+    edge of mask is the shore."""
     left, top = transform.c, transform.f
     # Every shore cell becomes a vertex: thinning them can leave one bank of
     # a narrow channel without one, and even a long shore adds only some
     # 10'000s of points to the soundings.
-    er, ec = np.nonzero(mask & ~binary_erosion(mask))
+    edge = mask & ~binary_erosion(mask) if shore is None else shore & ~binary_erosion(shore, border_value=1)
+    er, ec = np.nonzero(edge)
     sx = left + (ec + 0.5) * grid_m
     sy = top - (er + 0.5) * grid_m
     f = LinearNDInterpolator(

@@ -450,7 +450,9 @@ Per lake the build
    30 m by more than 3 m, 30 % of that median and four robust standard
    deviations of the neighbours (steep walls keep their soundings),
 3. keeps the lake surface within 250 m of a sounding, so a river arm that
-   was never surveyed does not show as 0 m deep,
+   was never surveyed does not show as 0 m deep; the shore at depth 0 is
+   still the edge of the whole surface, so the cut leaves cells beyond the
+   soundings empty instead of sloping to 0 m,
 4. takes the water level as above and skips the lake when fewer than half
    of the points lie within 0.25 m of it (a reservoir RGE ALTI caught while
    it was being filled or drained),
@@ -461,6 +463,10 @@ Per lake the build
 
 - Ids are `fr-<OFB name>-<code_gene>` (`fr-lac-de-gerardmer-a4305683`); the
   shown name is the BD TOPO `toponyme` (with accents), else the OFB name.
+- The WFS is read in pages of 500 features (sorted by `cleabs`); a box in a
+  dense river network can hold more than 500 water surfaces.
+- `--min-coverage` is measured on the surface as built (clipped to the box
+  and the 250 m reach), in 25 m blocks.
 - WFS and altimetry answers are cached in `cache/fr/` per lake and request
   (the file name holds a hash of the box or the points), so a changed
   outline asks again; delete the folder to ask everything again.

@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import io
 import json
 import subprocess
@@ -61,7 +62,7 @@ from scipy.spatial import cKDTree
 
 from fetch_swisstopo import sha256_of
 from outlines import MIN_AREA_M2, outline
-from soundings import coverage as survey_coverage, download, grid_for, rings_of, slug, tin_depth
+from soundings import download, grid_for, rings_of, slug, tin_depth
 
 HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "waters_fr.json").read_text("utf-8"))
@@ -87,6 +88,8 @@ OUTLIER_MAD = 4.0
 LEVEL_POINTS = 300  # altimetry points per lake (the service takes 5000 per request)
 LEVEL_TOLERANCE_M = 0.25
 LEVEL_MIN_SHARE = 0.5
+WFS_PAGE = 500
+WFS_MAX = 10_000
 REQUEST_PAUSE_S = 0.3  # the Géoplateforme allows 5 requests per second
 RESERVOIR_WORDS = ("BARRAGE", "RETENUE", "COMPLEXE")
 
@@ -138,25 +141,30 @@ def latest_date(dates: set[str]) -> str:
     return max(days).strftime("%Y-%m-%dT00:00:00Z") if days else ""
 
 
-def fetch_json(url: str, data: bytes | None = None, attempts: int = 4):
+def fetch_json(url: str, data: bytes | None = None, key: str = "", attempts: int = 4):
+    """JSON answer of a service that holds key; retries busy servers and
+    broken answers, and raises Skip when it never gets one."""
     for attempt in range(1, attempts + 1):
         req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"} if data else {})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 answer = json.load(r)
             time.sleep(REQUEST_PAUSE_S)
+            if not isinstance(answer, dict) or key not in answer:
+                raise ValueError(f"answer without {key!r}")
             return answer
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500 or attempt == attempts:
-                raise
+                raise Skip(f"service answered HTTP {e.code}") from e
             try:
                 wait = float(e.headers.get("Retry-After") or 5)
             except ValueError:  # an HTTP date instead of seconds
                 wait = 5.0
             time.sleep(min(wait, 60.0) + 1)
-        except (urllib.error.URLError, TimeoutError, OSError):
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as e:
+            # ValueError: not JSON (an XML exception report) or not the expected answer.
             if attempt == attempts:
-                raise
+                raise Skip(f"no usable answer from the service ({e})") from e
             time.sleep(5 * attempt)
     raise AssertionError("unreachable")
 
@@ -171,18 +179,28 @@ def cached(path: Path, fetch):
 
 
 def bd_topo(layer: str, code: str, bounds, cache: Path) -> list[dict]:
-    """BD TOPO features of a layer in a Lambert-93 box, as GeoJSON features."""
-    params = {
-        "SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature", "TYPENAMES": layer,
-        "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:2154", "COUNT": "500",
-        "BBOX": ",".join(f"{v:.1f}" for v in bounds) + ",urn:ogc:def:crs:EPSG::2154",
-    }
-    url = SURVEY["lakesWfs"] + "?" + urllib.parse.urlencode(params)
-    key = hashlib.sha256(params["BBOX"].encode()).hexdigest()[:12]
+    """BD TOPO features of a layer in a Lambert-93 box, as GeoJSON features,
+    fetched in pages of WFS_PAGE (sorted, so pages do not overlap)."""
+    box = ",".join(f"{v:.1f}" for v in bounds) + ",urn:ogc:def:crs:EPSG::2154"
+
+    def fetch_all() -> dict:
+        features: list[dict] = []
+        while True:
+            params = {
+                "SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature", "TYPENAMES": layer,
+                "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:2154", "BBOX": box,
+                "SORTBY": "cleabs", "COUNT": str(WFS_PAGE), "STARTINDEX": str(len(features)),
+            }
+            page = fetch_json(SURVEY["lakesWfs"] + "?" + urllib.parse.urlencode(params), key="features")
+            features += page["features"]
+            if len(page["features"]) < WFS_PAGE:
+                return {"features": features}
+            if len(features) >= WFS_MAX:
+                raise Skip(f"more than {WFS_MAX} BD TOPO features in the box")
+
     folder = "bdtopo" if layer == SURVEY["lakesLayer"] else slug(layer.split(":")[-1])
-    answer = cached(cache / folder / f"{slug(code)}-{key}.json", lambda: fetch_json(url))
-    if answer.get("numberMatched", 0) > len(answer["features"]):
-        raise SystemExit(f"{code}: more than {len(answer['features'])} BD TOPO features in the box")
+    key = hashlib.sha256(box.encode()).hexdigest()[:12]
+    answer = cached(cache / folder / f"{slug(code)}-{key}.json", fetch_all)
     return [f for f in answer["features"] if f.get("geometry")]
 
 
@@ -241,7 +259,7 @@ def water_level(code: str, mask: np.ndarray, grid, cache: Path):
     }).encode()
     # The key holds the points, so a changed outline asks again.
     key = hashlib.sha256(body).hexdigest()[:12]
-    answer = cached(cache / "level" / f"{slug(code)}-{key}.json", lambda: fetch_json(SURVEY["altimetry"], body))
+    answer = cached(cache / "level" / f"{slug(code)}-{key}.json", lambda: fetch_json(SURVEY["altimetry"], body, key="elevations"))
     z = np.asarray(answer["elevations"], dtype=float)
     z = z[z > -1000]  # -99999 outside the coverage
     if len(z) < 20:
@@ -307,8 +325,9 @@ def prepare(code: str, lake: dict, cache: Path):
     x, y, depth = x[~bad], y[~bad], depth[~bad]
     if len(depth) < 10:
         raise Skip("fewer than 10 soundings inside the outline")
-    mask &= surveyed(mask, grid, x, y)
-    return x, y, depth, surfaces, geoms, grid, shape, mask, outside, int(bad.sum()), feature
+    shore = mask
+    mask = mask & surveyed(mask, grid, x, y)
+    return x, y, depth, surfaces, geoms, grid, shape, mask, outside, int(bad.sum()), feature, shore
 
 
 def surveyed(mask: np.ndarray, grid, x, y) -> np.ndarray:
@@ -320,8 +339,24 @@ def surveyed(mask: np.ndarray, grid, x, y) -> np.ndarray:
     row = np.clip(((grid.f - y) / COVERAGE_CELL_M).astype(np.int64), 0, h - 1)
     hit = np.zeros((h, w), dtype=bool)
     hit[row, col] = True
-    near = binary_dilation(hit, iterations=int(REACH_M / COVERAGE_CELL_M))
+    n = int(REACH_M / COVERAGE_CELL_M)
+    yy, xx = np.mgrid[-n : n + 1, -n : n + 1]
+    near = binary_dilation(hit, structure=xx**2 + yy**2 <= n * n)
     return np.repeat(np.repeat(near, block, axis=0), block, axis=1)
+
+
+def mask_coverage(mask: np.ndarray, grid, x, y) -> float:
+    """Share of the 25 m blocks of the lake surface that hold a sounding
+    (the surface as built: clipped to the box and the reach)."""
+    block = int(COVERAGE_CELL_M / GRID_M)
+    h, w = mask.shape[0] // block, mask.shape[1] // block
+    lake = mask.reshape(h, block, w, block).any(axis=(1, 3))
+    col = ((x - grid.c) / COVERAGE_CELL_M).astype(np.int64)
+    row = ((grid.f - y) / COVERAGE_CELL_M).astype(np.int64)
+    ok = (col >= 0) & (row >= 0) & (col < w) & (row < h)
+    hit = np.zeros((h, w), dtype=bool)
+    hit[row[ok], col[ok]] = True
+    return float((hit & lake).sum() / lake.sum()) if lake.any() else 0.0
 
 
 def display_name(ofb_name: str, feature: dict) -> str:
@@ -335,16 +370,18 @@ def display_name(ofb_name: str, feature: dict) -> str:
 
 def is_reservoir(ofb_name: str, feature: dict) -> bool:
     nature = (feature.get("nature") or "").lower()
-    return nature.startswith("retenue") or ofb_name.upper().startswith(RESERVOIR_WORDS)
+    return nature.startswith(("retenue", "réservoir")) or ofb_name.upper().startswith(RESERVOIR_WORDS)
 
 
 def build_lake(code, lake, lake_id, prepared, level, cache, out, sha):
-    x, y, depth, polys, geoms, grid, shape, mask, outside, outliers, feature = prepared
+    x, y, depth, polys, geoms, grid, shape, mask, outside, outliers, feature, shore = prepared
     parts, n = label(mask)
     largest = np.bincount(parts.ravel())[1:].max() * GRID_M**2 if n else 0.0
     if largest < MIN_AREA_M2:
         raise Skip(f"largest connected part {largest:.0f} m2, below {MIN_AREA_M2:.0f} m2")
-    d = tin_depth(mask, grid, x, y, depth, GRID_M)
+    # The shore is the edge of the whole surface; where the reach cuts it,
+    # cells beyond the soundings' hull stay empty instead of sloping to 0 m.
+    d = tin_depth(mask, grid, x, y, depth, GRID_M, shore=shore)
     bed = np.where(np.isnan(d), -9999.0, level - d).astype("float32")
     grids = cache / "grids"
     grids.mkdir(parents=True, exist_ok=True)
@@ -444,7 +481,7 @@ def main() -> None:
             prepared = prepare(code, lake, args.cache)
             x, y, depth, _polys, geoms = prepared[:5]
             max_depth = float(depth.max())
-            cov = survey_coverage(geoms, x, y, COVERAGE_CELL_M)
+            cov = mask_coverage(prepared[7], prepared[5], x, y)
             if args.list:
                 area = prepared[7].sum() * GRID_M**2 / 1e6
                 print(f"{code}\t{lake_id}\t{display_name(lake['name'], prepared[10])}\t{max_depth:.1f} m\t"

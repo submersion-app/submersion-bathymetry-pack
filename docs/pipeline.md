@@ -270,9 +270,11 @@ waters are not directly comparable to the decimetre.
 - File: `seenvermessung.zip` (250 MB), one shapefile of depth-band polygons
   for 258 lakes and lake sections, documentation in `dok/`. Catalogue entry
   in the GDI-DE catalogue, id `25516a21-3e7d-45ab-999f-62ab45354056`.
-- Licence: Datenlizenz Deutschland – Namensnennung 2.0, with source and date
-  ("Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand
-  22.09.2025").
+- Licence: Datenlizenz Deutschland – Namensnennung 2.0. The documentation
+  asks for source and date of the data; the licence adds the licence with a
+  link and a note that the data was changed ("Landesamt für Umwelt
+  Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten
+  geändert").
 - Survey: single-beam echo sounding 1995-2014 (IaG 1995-2007, GFZ 2009-2014,
   LANAPLAN), lines about 50 m apart, published as depth bands of 1 or 2 m
   (field `SPOT` = depth at the outer edge of a band, 0 at the shore line).
@@ -281,7 +283,8 @@ waters are not directly comparable to the decimetre.
   of 2012, which the documentation names as the water level.
 - Shore terrain: DGM1 of the LGB, 1 km tiles
   `https://data.geobasis-bb.de/geobasis/daten/dgm/tif/dgm_33<E km>-<N km>.zip`,
-  dl-de/by-2-0 ("GeoBasis-DE/LGB"), heights DHHN2016. Tiles exist only for
+  dl-de/by-2-0 ("© GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert", the
+  form the LGB terms of use ask for), heights DHHN2016. Tiles exist only for
   Brandenburg (404 elsewhere), so lakes on the border get shore terrain on
   the Brandenburg side only.
 
@@ -340,8 +343,10 @@ lake plus the DGM1 downloads.
 ### Finland: Syke lake soundings
 
 - Publisher: Finnish Environment Institute (Suomen ympäristökeskus, Syke).
-  Licence CC BY 4.0, attribution "Suomen ympäristökeskus (Syke)"
-  (`https://www.syke.fi/fi/ymparistotieto/kayttolupa-ja-vastuut`).
+  Licence CC BY 4.0
+  (`https://www.syke.fi/fi/ymparistotieto/kayttolupa-ja-vastuut`): name the
+  licensor and the data ("Lähde: Syke"). Ranta10 is based on the topographic
+  database of the National Land Survey (MML), so its credit adds MML.
 - Soundings: `luotauspisteet.zip` (140 MB), about 8 million points of about
   1'900 survey areas, fields `SyvMittaus` (survey id), `Syvyys_m` (depth),
   `MuutosPvm` (record change date, not the survey date). Taken with an echo
@@ -638,15 +643,21 @@ per source, and the app shows the attribution for the data on screen.
 | Source | Licence | Attribution to show |
 |---|---|---|
 | swisstopo swissBATHY3D, swissALTI3D | OGD, free use with attribution | (c) swisstopo |
-| Land Kärnten, Tiefenmodell Wörthersee | CC BY | Land Kärnten, data.gv.at; note that the data was modified (reprojected, resampled, tiled) |
-| viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at; note that the data was modified (heights flattened to mean water, resampled, tiled) |
-| LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025; note that the depth bands were interpolated to a grid |
-| GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | GeoBasis-DE/LGB |
-| Syke, lake soundings and Ranta10 | CC BY 4.0 | Suomen ympäristökeskus (Syke); note that the soundings were triangulated to a grid |
+| Land Kärnten, Tiefenmodell Wörthersee | CC BY (no version given) | Land Kärnten, data.gv.at, CC BY, modified |
+| viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at, CC BY 4.0, modified |
+| LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |
+| GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | © GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert |
+| Syke, lake soundings, depth areas and Ranta10 | CC BY 4.0 | Lähde: Syke, MML (Ranta10), CC BY 4.0, modified |
 | TIWAG Achensee (not available yet) | listed as CC BY | TIWAG - Tiroler Wasserkraft AG; the files have no download URL, requested from the publisher |
 
-The text to show is the `attribution` of each source in the manifest; the
-licence is in its `license` field. Only original data from the publishers is
+The text to show is the `attribution` of each source in the manifest, and
+apps show only that text. So it holds the complete credit the licence asks
+for: the provider in the form the publisher asks for, the licence (code or
+name) and a note that the data was changed ("modified", "Daten geändert"
+for dl-de). The `license` field adds the licence URL and what was changed,
+`url` points at the dataset, and the release notes repeat every credit with
+both links. Read the terms of use at the source for every new source: some
+publishers ask for a fixed form (LGB) or for source and date (LfU). Only original data from the publishers is
 used, never derived products from third parties with restrictive licences.
 
 ## 6. Maintainer handbook

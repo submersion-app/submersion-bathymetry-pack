@@ -2,10 +2,10 @@
   "sources": [
     {
       "id": "syke-syvyys",
-      "name": "Järvien ja jokien luotauspisteet ja syvyysaineisto; Ranta10 (water level)",
-      "attribution": "Suomen ympäristökeskus (Syke)",
-      "license": "Creative Commons Attribution 4.0 (CC BY 4.0); modified: soundings triangulated to a grid, reprojected, tiled",
-      "url": "https://www.syke.fi/fi/ymparistotieto/kayttolupa-ja-vastuut"
+      "name": "Järvien ja jokien luotauspisteet; Järvien ja jokien syvyys; Ranta10 - rantaviiva 1:10 000 (water level)",
+      "attribution": "Lähde: Syke, MML (Ranta10), CC BY 4.0, modified",
+      "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; Ranta10 is based on the topographic database of the National Land Survey of Finland (MML); modified: soundings triangulated to a grid, reprojected, tiled",
+      "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7B80B4FB0F-C60E-4290-8183-1309E8AD8B76%7D"
     }
   ],
   "survey": {

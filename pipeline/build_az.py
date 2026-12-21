@@ -107,6 +107,21 @@ def inside(rings: list[np.ndarray], pts: np.ndarray) -> np.ndarray:
     return count % 2 == 1
 
 
+def distance_to_outline(pts: np.ndarray, ring: np.ndarray, mx: float, my: float) -> np.ndarray:
+    """Metres from each point to the outline: to the nearest point of a segment,
+    not to the nearest vertex, so the result does not depend on how densely the
+    shore is digitised."""
+    ax, ay = ring[None, :, 0] * mx, ring[None, :, 1] * my
+    nxt = np.roll(ring, -1, axis=0)
+    bx, by = nxt[None, :, 0] * mx, nxt[None, :, 1] * my
+    px, py = pts[:, None, 0] * mx, pts[:, None, 1] * my
+    abx, aby = bx - ax, by - ay
+    length2 = abx * abx + aby * aby
+    t = np.clip(((px - ax) * abx + (py - ay) * aby) / np.where(length2 == 0, 1.0, length2), 0.0, 1.0)
+    dx, dy = px - (ax + t * abx), py - (ay + t * aby)
+    return np.sqrt(dx * dx + dy * dy).min(axis=1)
+
+
 def nearest_lake(sample: np.ndarray, rings_of: dict, boxes: dict):
     """The lake whose outline lies within NEAR_M of the line's sample, if any."""
     lat = float(np.mean(sample[:, 1]))
@@ -118,9 +133,7 @@ def nearest_lake(sample: np.ndarray, rings_of: dict, boxes: dict):
            sample[:, 1].max() < y0 - pad_y or sample[:, 1].min() > y1 + pad_y:
             continue
         for ring in rings_of[k]:
-            dx = (sample[:, None, 0] - ring[None, :, 0]) * mx
-            dy = (sample[:, None, 1] - ring[None, :, 1]) * my
-            d = float(np.sqrt(dx * dx + dy * dy).min())
+            d = float(distance_to_outline(sample, ring, mx, my).min())
             if d < dist:
                 best, dist = k, d
     return best

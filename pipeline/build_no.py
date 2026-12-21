@@ -37,6 +37,7 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+import rasterio.errors
 from rasterio.crs import CRS
 from rasterio.enums import MergeAlg
 from rasterio.features import rasterize
@@ -62,6 +63,8 @@ SHORE_M = 1000.0
 WORKERS = 4
 NODATA = -9999.0
 MIN_CONTOURS = 3
+BORDER_SHARE = 0.05  # of a region's border cells, for a level to bound it
+MAX_DTM_M = 9000.0  # above any Norwegian terrain: a fill value, not a height
 LEVEL_INSET = 4  # cells (20 m) kept off the shore when reading the water level
 LEVEL_TOLERANCE_M = 0.5  # a water surface from several flights can differ this much
 LEVEL_MIN_SHARE = 0.6
@@ -94,17 +97,25 @@ def query(layer: int, where: str, fields: str, geometry: bool) -> list[dict]:
                   "outSR": "25833", "f": "json", "orderByFields": "objectid",
                   "resultOffset": str(len(features)), "resultRecordCount": str(PAGE)}
         page = fetch_json(f"{SURVEY['service']}/{layer}/query?" + urllib.parse.urlencode(params))
-        features += page.get("features", [])
-        if len(page.get("features", [])) < PAGE:
+        got = page.get("features", [])
+        features += got
+        # Page on until the service returns nothing more: its real page
+        # size may be below PAGE, and a short page is not the last one.
+        if not got:
             return features
 
 
 def cached(path: Path, fetch):
     if path.exists():
-        return json.loads(path.read_text("utf-8"))
+        try:
+            return json.loads(path.read_text("utf-8"))
+        except ValueError:
+            path.unlink()  # cut short by an interrupted run: fetch again
     answer = fetch()
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(answer), "utf-8")
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(answer), "utf-8")
+    tmp.replace(path)
     return answer
 
 
@@ -121,9 +132,20 @@ def lake_data(nr: int, cache: Path) -> tuple[list, list, dict]:
         SURVEY["lakeLayer"], f"vatnlnr={nr}", "objectid,vatnlnr,navn,hoyde,areal_km2,magasinnr", True))
     contours = cached(cache / "contours" / f"{nr}.json", lambda: query(
         SURVEY["contourLayer"], f"vatnlnr={nr}", "objectid,dybde_m", True))
-    rings = [ring for f in lake for ring in f["geometry"]["rings"]]
-    lines = [(f["geometry"]["paths"], float(f["attributes"]["dybde_m"])) for f in contours
-             if f.get("geometry") and f["attributes"].get("dybde_m") is not None]
+    # One copy of every ring: a ring listed twice would cancel itself in the
+    # even-odd parity of lake_mask().
+    seen, rings = set(), []
+    for f in lake:
+        for ring in (f.get("geometry") or {}).get("rings", []):
+            key = tuple(map(tuple, ring))
+            if len(ring) >= 4 and key not in seen:
+                seen.add(key)
+                rings.append(ring)
+    lines = []
+    for f in contours:
+        paths = [p for p in (f.get("geometry") or {}).get("paths", []) if len(p) >= 2]
+        if paths and f["attributes"].get("dybde_m") is not None:
+            lines.append((paths, float(f["attributes"]["dybde_m"])))
     return rings, lines, (lake[0]["attributes"] if lake else {})
 
 
@@ -144,7 +166,7 @@ def grid_around(rings):
 
 def lake_mask(rings, transform, shape) -> np.ndarray:
     """Inside an odd number of rings: outlines and islands, any orientation."""
-    count = rasterize([({"type": "Polygon", "coordinates": [r]}, 1) for r in rings if len(r) >= 4],
+    count = rasterize([({"type": "Polygon", "coordinates": [r]}, 1) for r in rings],
                       out_shape=shape, transform=transform, fill=0, dtype="int16", merge_alg=MergeAlg.add)
     return (count % 2).astype(bool)
 
@@ -171,20 +193,35 @@ def depth_grid(lake: np.ndarray, contours: np.ndarray) -> tuple[np.ndarray, list
     regions, n = label(lake & ~on_line)
     levels = sorted({0.0} | {float(d) for d in np.unique(contours[on_line])})
     index = {d: i for i, d in enumerate(levels)}
-    outer = np.full(n + 1, np.inf)
+    # Border cells of every region per level (the shore is level 0), over the
+    # four direct neighbours: a contour that only grazes a region diagonally,
+    # or crosses its border for a cell or two, must not set its band.
+    pairs_region, pairs_level = [], []
     h, w = lake.shape
-    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)):
+    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
         src = regions[max(0, -dy) : h - max(0, dy), max(0, -dx) : w - max(0, dx)]
         nb_lake = lake[max(0, dy) : h - max(0, -dy), max(0, dx) : w - max(0, -dx)]
         nb_depth = contours[max(0, dy) : h - max(0, -dy), max(0, dx) : w - max(0, -dx)]
         touch = src > 0
         shore = touch & ~nb_lake
-        np.minimum.at(outer, src[shore], 0.0)
         line = touch & nb_lake & np.isfinite(nb_depth)
-        np.minimum.at(outer, src[line], nb_depth[line])
-    outer[np.isinf(outer)] = 0.0
+        pairs_region += [src[shore], src[line]]
+        pairs_level += [np.zeros(int(shore.sum()), dtype=np.int64),
+                        np.array([index[float(d)] for d in nb_depth[line]], dtype=np.int64)]
+    band_of = np.zeros(n + 1, dtype="int16")
+    if n:
+        reg = np.concatenate(pairs_region).astype(np.int64)
+        lev = np.concatenate(pairs_level)
+        counts = np.zeros((n + 1, len(levels)), dtype=np.int64)
+        np.add.at(counts, (reg, lev), 1)
+        total = counts.sum(axis=1, keepdims=True)
+        share = counts / np.maximum(total, 1)
+        # The shallowest level with a real share of the border is the band;
+        # a region with no such level takes the level with most border cells.
+        real = share >= BORDER_SHARE
+        first = np.where(real.any(axis=1), real.argmax(axis=1), counts.argmax(axis=1))
+        band_of[:] = first.astype("int16")
     bands = np.full(lake.shape, -1, dtype="int16")
-    band_of = np.array([index.get(float(d), 0) for d in outer], dtype="int16")
     inside = regions > 0
     bands[inside] = band_of[regions[inside]]
     bands[on_line] = np.array([index[float(d)] for d in contours[on_line]], dtype="int16")
@@ -222,8 +259,12 @@ def fetch_chunk(key, folder: Path) -> str:
     with rasterio.open(raw) as ds:
         a = ds.read(1).astype("float32")
         nod = ds.nodata
+        bounds_ok = all(abs(v - e) < 1e-6 for v, e in zip(ds.bounds, (west, south, west + CHUNK_M, south + CHUNK_M)))
+        shape_ok = ds.shape == (CHUNK_M, CHUNK_M)
     raw.unlink()
-    valid = np.isfinite(a) & (a > -1000) & (a != (nod if nod is not None else NODATA))
+    if not (bounds_ok and shape_ok):
+        raise ValueError(f"WCS answered another grid than {west},{south} 1 km at 1 m")
+    valid = np.isfinite(a) & (a > -1000) & (a < MAX_DTM_M) & (a != (nod if nod is not None else NODATA))
     if not valid.any():
         empty.touch()
         return "no data"
@@ -254,7 +295,7 @@ def dtm_level(lake: np.ndarray, transform, tiles: list[Path]) -> tuple[float, fl
             col, row = np.floor(col).astype(int), np.floor(row).astype(int)
             ok = (col >= 0) & (row >= 0) & (col < ds.width) & (row < ds.height)
             v = a[row[ok], col[ok]]
-            values.append(v[v > NODATA])
+            values.append(v[(v > NODATA) & (v < MAX_DTM_M)])
     v = np.concatenate(values) if values else np.array([])
     if v.size < 50:
         return math.nan, 0.0, "none"
@@ -271,7 +312,7 @@ def dtm_level(lake: np.ndarray, transform, tiles: list[Path]) -> tuple[float, fl
     return round(median, 2), round(share, 3), "none"
 
 
-def shore_chunks(lake: np.ndarray, transform, cache: Path, lake_id: str) -> Path:
+def shore_chunks(lake: np.ndarray, transform, cache: Path, lake_id: str, nr: int) -> Path:
     """DTM chunks within SHORE_M of the lake, except those wholly inside it."""
     reach = int(SHORE_M / GRID_M) + 1
     near = binary_dilation(lake, iterations=reach)
@@ -280,7 +321,7 @@ def shore_chunks(lake: np.ndarray, transform, cache: Path, lake_id: str) -> Path
     xs = transform.c + (c + 0.5) * GRID_M
     ys = transform.f - (r + 0.5) * GRID_M
     keys = sorted(set(zip((xs // CHUNK_M).astype(int).tolist(), (ys // CHUNK_M).astype(int).tolist())))
-    folder = cache / "shore" / lake_id
+    folder = cache / "shore" / str(nr)  # by lake number: a renamed lake keeps its chunks
     folder.mkdir(parents=True, exist_ok=True)
     counts: dict[str, int] = {}
     pool = ThreadPoolExecutor(WORKERS)
@@ -335,6 +376,8 @@ def build_lake(nr: int, meta: dict, lake_id: str, cache: Path, out: Path) -> Non
     if not n or np.bincount(parts.ravel())[1:].max() * GRID_M**2 < MIN_AREA_M2:
         raise Skip("lake smaller than the outline minimum")
     depth, levels = depth_grid(lake, contour_depth(lines, transform, shape))
+    if len(levels) < 3:
+        raise Skip(f"{len(levels) - 1} contour levels inside the lake polygon")
     # A pit is extrapolated half a contour interval below its last contour;
     # the NVE's stated maximum depth caps it.
     deepest = meta.get("maksdyp_m")
@@ -344,7 +387,10 @@ def build_lake(nr: int, meta: dict, lake_id: str, cache: Path, out: Path) -> Non
     grids.mkdir(parents=True, exist_ok=True)
     grid_zip = grids / f"{lake_id}.zip"
     write_grid_zip(grid_zip, -depth, transform)
-    shore = shore_chunks(lake, transform, cache, lake_id)
+    try:
+        shore = shore_chunks(lake, transform, cache, lake_id, nr)
+    except (OSError, ValueError, rasterio.errors.RasterioIOError) as error:
+        raise Skip(f"DTM fetch failed ({error})") from error
     tiles = sorted(shore.glob("*.tif"))
     if not tiles:
         raise Skip("no DTM around the lake")

@@ -370,7 +370,9 @@ lake plus the DGM1 downloads.
 ```
 
 The contours cut the lake surface (5 m grid) into regions; a region's band
-is the shallowest contour along its edge (the shore counts as 0 m), and
+is the shallowest contour that makes up at least 5 % of its edge, counted
+over direct neighbours (the shore counts as 0 m; a contour that grazes a
+region for a cell or two does not set its band), and
 `build_bb.interpolate` interpolates between neighbouring contours as for the
 Brandenburg depth bands. A pit below the deepest contour is capped at the
 NVE's stated maximum depth when that is deeper than the contour. The water

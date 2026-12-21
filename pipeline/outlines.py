@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -183,10 +184,14 @@ def main() -> None:
         print(f"{info['id']}: {sum(len(r) for p in geom['coordinates'] for r in p)} points", flush=True)
 
     out = folder / "outlines.geojson"
-    out.write_text(
+    # Temporary file plus atomic replace: a hard link staged by
+    # make_manifest.py keeps the old bytes.
+    tmp = out.with_name(out.name + ".tmp")
+    tmp.write_text(
         json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    os.replace(tmp, out)
     print(f"{len(features)} outlines -> {out} ({out.stat().st_size / 1e6:.2f} MB)")
 
 

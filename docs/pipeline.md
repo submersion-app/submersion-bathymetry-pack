@@ -373,6 +373,10 @@ LiDAR leaves water surfaces unflattened, so the water level is the most
 common 0.1 m bin over the lake (20 m off the shore) only when it holds half
 of the values, otherwise the median when 60 % lie within 0.5 m of it (as
 for Norway). 18 lakes are below the 2 ha outline minimum and left out.
+The bands are cut from rasters of 2 to 60 m, so every outline is stepped; a
+lake from a raster coarser than 10 m is kept only when it is at least 10 m
+deep (Tegid 30 m and Cwellyn 60 m cells stay, five shallow ponds such as
+Coron, a rectangle, are left out).
 Built at z16 with the LiDAR tiles as shore terrain.
 
 ### Finland: Syke lake soundings

@@ -33,11 +33,12 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+import rasterio.errors
 from rasterio.crs import CRS
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from rasterio.warp import transform_bounds
-from scipy.ndimage import binary_erosion
+from scipy.ndimage import binary_erosion, binary_fill_holes, distance_transform_edt, label
 
 from build_bb import LEVEL_BIN_M, MIN_MODE_SHARE, interpolate
 from outlines import MIN_AREA_M2, outline
@@ -55,6 +56,8 @@ NODATA = -9999.0
 LEVEL_INSET = 8  # cells (20 m) kept off the shore when reading the water level
 LEVEL_TOLERANCE_M = 0.5
 LEVEL_MIN_SHARE = 0.6
+COARSE_CELL_M = 10.0  # bands cut from a raster coarser than this have a stepped shore
+COARSE_MIN_DEPTH_M = 10.0  # such a lake is kept only when it is at least this deep
 INTERVAL = re.compile(r"^\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\]$")
 
 
@@ -104,6 +107,21 @@ def read_bands(cache: Path) -> dict[int, dict]:
     return lakes
 
 
+def band_cell_m(bands) -> float:
+    """Cell size of the raster the bands were cut from: the shortest edge of
+    their (always axis-parallel) outlines."""
+    edges = []
+    for g, _, _ in bands:
+        polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        for poly in polys:
+            for ring in poly:
+                d = np.abs(np.diff(np.asarray(ring)[:, :2], axis=0))
+                edges.append(np.maximum(d[:, 0], d[:, 1]))
+    e = np.concatenate(edges) if edges else np.array([0.0])
+    e = e[e > 0.01]
+    return float(e.min()) if e.size else 0.0
+
+
 def grid_around(geoms):
     xs, ys = [], []
     for g in geoms:
@@ -123,13 +141,49 @@ def grid_around(geoms):
     return from_origin(left, top, GRID_M, GRID_M), (h, w)
 
 
+def fill_gaps(raster: np.ndarray) -> int:
+    """Holes inside the bands that are not islands: a band missing from the
+    data (Cwellyn has no band starting at 5, 7 or 9.5 m) leaves a ring
+    without polygon, which interpolate() would treat as land. A hole is an
+    island when it touches the shallowest band; any other hole takes the
+    band of its nearest band cell. Returns the number of cells filled."""
+    water = raster >= 0
+    holes = binary_fill_holes(water) & ~water
+    parts, n = label(holes)
+    if not n:
+        return 0
+    near_shore = np.zeros(n + 1, dtype=bool)
+    ring = binary_fill_holes(water) & ~holes  # band cells; mark holes next to band 0
+    shallow = ring & (raster == 0)
+    h, w = raster.shape
+    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        src = parts[max(0, -dy) : h - max(0, dy), max(0, -dx) : w - max(0, dx)]
+        nb = shallow[max(0, dy) : h - max(0, -dy), max(0, dx) : w - max(0, -dx)]
+        near_shore[src[(src > 0) & nb]] = True
+    fill = holes & ~near_shore[parts]
+    if not fill.any():
+        return 0
+    _, (ri, ci) = distance_transform_edt(~water, return_indices=True)
+    raster[fill] = raster[ri[fill], ci[fill]]
+    return int(fill.sum())
+
+
 def depth_grid(bands):
     levels = sorted({lo for _, lo, _ in bands})
+    # The outline is the shore: when the shallowest band does not start at
+    # 0 m (24 lakes), it starts there anyway, or the bed would begin with a
+    # wall as high as that band's upper edge.
+    if levels[0] > 0:
+        bands = [(g, 0.0 if lo == levels[0] else lo, hi) for g, lo, hi in bands]
+        levels[0] = 0.0
     index = {d: i for i, d in enumerate(levels)}
     transform, shape = grid_around([g for g, _, _ in bands])
     # Shallow bands first, so a deeper band drawn over a shared edge wins.
     raster = rasterize([(g, index[lo]) for g, lo, _ in sorted(bands, key=lambda b: b[1])],
                        out_shape=shape, transform=transform, fill=-1, dtype="int16")
+    filled = fill_gaps(raster)
+    if filled:
+        print(f"  {filled * GRID_M**2 / 1e4:.2f} ha of missing bands filled from their neighbours", flush=True)
     depth = interpolate(raster, levels, GRID_M)
     # The deepest band's pit stops at its own lower edge (the survey's maximum).
     deepest = max(hi for _, _, hi in bands)
@@ -226,7 +280,10 @@ def build_lake(nr: int, lake: dict, lake_id: str, cache: Path, out: Path) -> Non
         raise Skip(f"DTM tiles failed ({error})") from error
     if not tiles:
         raise Skip("no LiDAR tiles")
-    level, share, level_method = dtm_level(np.isfinite(depth), transform, tiles)
+    try:
+        level, share, level_method = dtm_level(np.isfinite(depth), transform, tiles)
+    except (OSError, rasterio.errors.RasterioIOError) as error:
+        raise Skip(f"unreadable LiDAR tile ({error})") from error
     if level_method == "none":
         raise Skip(f"no clear DTM water level ({level} m, share {share})")
     write_grid_zip(grid_zip, level - depth, transform)
@@ -292,6 +349,12 @@ def main() -> None:
             print(f"{nr}\t{lake_id}\t{lake['name']}\t{deepest} m\t{len(lake['bands'])} bands")
             continue
         if not args.lakes and deepest < args.min_depth:
+            continue
+        cell = band_cell_m(lake["bands"])
+        if not args.lakes and cell > COARSE_CELL_M and deepest < COARSE_MIN_DEPTH_M:
+            # Cut from a raster of 20 to 60 m and only a few metres deep (Coron
+            # is a rectangle): a stepped outline that shows nothing.
+            print(f"{lake_id}: bands from a {cell:g} m raster and {deepest:g} m deep, skipped", flush=True)
             continue
         if (out / f"{lake_id}.pmtiles").exists() and (out / f"{lake_id}-level.json").exists():
             print(f"{lake_id}: built")

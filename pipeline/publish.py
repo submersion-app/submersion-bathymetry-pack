@@ -2,7 +2,8 @@
 
 Uploads every archive (and the outlines file) in build/<release>/upload/
 that the manifest lists and the release does not
-hold yet, or holds with a different size, and always replaces manifest.json,
+hold yet, or holds with different content (compared by SHA-256; an asset the
+release reports no digest for is uploaded again), and always replaces manifest.json,
 so lakes can be published one by one while a long build is still running.
 Needs the GitHub CLI (`gh`), logged in with write access to the repository.
 
@@ -32,17 +33,20 @@ def main() -> None:
     if not manifest.exists():
         raise SystemExit(f"{manifest} missing; run make_manifest.py first")
     data = json.loads(manifest.read_text("utf-8"))
-    listed = {w["asset"]["url"].rsplit("/", 1)[-1] for w in data["waters"]}
+    # asset name -> SHA-256 the manifest promises for it
+    listed = {w["asset"]["url"].rsplit("/", 1)[-1]: w["asset"]["sha256"] for w in data["waters"]}
     if "outlines" in data:
-        listed.add(data["outlines"]["url"].rsplit("/", 1)[-1])
+        listed[data["outlines"]["url"].rsplit("/", 1)[-1]] = data["outlines"]["sha256"]
+    # asset name -> "sha256:<hex>" digest the release API reports (may be missing)
     remote = {
-        a["name"]: a["size"]
+        a["name"]: a.get("digest")
         for a in json.loads(gh("release", "view", args.release, "--repo", args.repo, "--json", "assets"))["assets"]
     }
     for path in sorted([*upload.glob("*.pmtiles"), *upload.glob("*.geojson")]):
         if path.name not in listed:
             continue
-        if remote.get(path.name) == path.stat().st_size:
+        # Equal sizes prove nothing: only an identical digest skips the upload.
+        if remote.get(path.name) == f"sha256:{listed[path.name]}":
             continue
         print(f"uploading {path.name} ({path.stat().st_size / 1e6:.0f} MB)", flush=True)
         gh("release", "upload", args.release, str(path), "--repo", args.repo, "--clobber")

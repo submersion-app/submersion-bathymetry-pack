@@ -85,6 +85,10 @@ source id and pack release.
   inside an archive is only a fallback for other PMTiles viewers).
   `make_manifest.py` stops when a source lacks one of these fields or one of
   the links is not https.
+  What an app has to show with them is listed in
+  [pipeline.md](pipeline.md#what-an-app-has-to-show): the credit line of every
+  source of the water on screen, and a list of sources with the licence and
+  the data set as links.
 - `bedSurvey` (optional) says that the lake bed was not surveyed area-wide
   but interpolated from sparse soundings, e.g.
   `{"method": "single-beam echo sounding ...", "lineSpacingM": 50,

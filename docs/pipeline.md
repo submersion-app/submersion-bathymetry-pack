@@ -915,15 +915,52 @@ per source, and the app shows the attribution for the data on screen.
 | OFB, Bathymétrie plans d'eau; IGN, BD TOPO and RGE ALTI | Licence Ouverte 2.0 | OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified |
 | TIWAG Achensee (not available yet) | listed as CC BY | TIWAG - Tiroler Wasserkraft AG; the files have no download URL, requested from the publisher |
 
-The text to show is the `attribution` of each source in the manifest, and
-apps show only that text. So it holds the complete credit the licence asks
-for: the provider in the form the publisher asks for, the licence (code or
-name) and a note that the data was changed ("modified", "Daten geändert"
-for dl-de). The `license` field adds the licence URL and what was changed,
-`url` points at the dataset, and the release notes repeat every credit with
-both links. Read the terms of use at the source for every new source: some
-publishers ask for a fixed form (LGB) or for source and date (LfU). Only original data from the publishers is
-used, never derived products from third parties with restrictive licences.
+### How a credit is kept
+
+The manifest's `sources` list is the only place apps read credits from. Each
+entry holds everything a complete credit needs, and `make_manifest.py` stops
+when one field is missing or a link is not https:
+
+| Field | Holds | Shown by the app |
+|---|---|---|
+| `attribution` | the short credit line: the provider in the form the publisher asks for, the licence (code or name) and a note that the data was changed ("modified", "Daten geändert" for dl-de) | on the map, whenever the data is on screen |
+| `license` | the licence name and what was changed | in the list of sources |
+| `licenseUrl` | link to the licence text | in the list of sources, as a link |
+| `url` | link to the data set | in the list of sources, as a link |
+
+A water names its bed source in `sourceId` and its shore source in
+`shoreSourceId`; the credits of both are shown. A credit is corrected by
+publishing a new manifest (publishing always replaces it); no archive needs a
+new revision, because the `attribution` stored inside an archive is only a
+fallback for other PMTiles viewers. The release notes repeat every credit
+with both links.
+
+### What the licences ask for
+
+A working summary for the credit line and the links; read the terms at the
+source for every new source (some publishers ask for a fixed form, LGB, or for
+source and date, LfU). It is not legal advice.
+
+| Licence | The credit holds | Links |
+|---|---|---|
+| CC BY 4.0 | the provider as the publisher names it, a copyright notice if there is one, the licence name, a note that the data was changed | licence text; the data set where reasonable |
+| dl-de/by-2-0 | the provider in the form the publisher asks for ("Quellenvermerk"), the licence name, "Daten bearbeitet" or "geändert" | licence text and data set |
+| OGL v3.0 | the statement the provider gives, otherwise "Contains public sector information licensed under the Open Government Licence v3.0" | licence text |
+| NLOD 1.0 | "Contains data under the Norwegian licence for Open Government data (NLOD) made available by <provider>" | licence text |
+| Licence Ouverte 2.0 | the provider and the date of the last update of the data | licence text |
+| swisstopo OGD | (c) swisstopo | terms of use |
+
+### What an app has to show
+
+1. The credit line (`attribution`) of every source of the water on screen,
+   bed and shore, wherever its data is drawn.
+2. A list of sources reachable from the map, with for each source its name,
+   the credit line, the licence (`license`) as a link to `licenseUrl` and the
+   data set as a link to `url`.
+3. The same for a pack taken offline.
+
+Only original data from the publishers is used, never derived products from
+third parties with restrictive licences.
 
 ## 6. Maintainer handbook
 
@@ -962,9 +999,12 @@ ships a grid.
    file), vertical datum, cell size or survey method, survey date, and how a
    new edition can be detected.
 3. **Describe the source** in a `pipeline/waters_<region>.json`: a
-   `sources` list (id, name, attribution, license, url) that
-   `make_manifest.py` copies into the manifest, plus what the build needs.
-   Add the file name to the list in `make_manifest.py`.
+   `sources` list (id, name, attribution, license, licenseUrl, url; see
+   [how a credit is kept](#how-a-credit-is-kept)) that `make_manifest.py`
+   copies into the manifest, plus what the build needs. Add the file name to
+   the list in `make_manifest.py`; it stops when a field is missing, so a
+   source cannot be published without a complete credit. Add a row to the
+   table above.
 4. **Write the build** as `pipeline/build_<region>.py`. It must end in what
    `build_water.py` reads: a zip with GeoTIFF or ESRI ASCII grids of
    elevation above sea level (not depth), nodata -9999, in one CRS. Then it

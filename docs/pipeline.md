@@ -24,6 +24,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Austria (fetch + convert) | `pipeline/build_at.py` | `build/<release>/at-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Danube (fetch + convert) | `pipeline/build_donau.py` | `build/<release>/at-donau-<section>.pmtiles`, `-level.json` | no (ignored) |
 | Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Wales (fetch + convert) | `pipeline/build_wales.py` | `build/<release>/gb-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Norway (fetch + convert) | `pipeline/build_no.py` | `build/<release>/no-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Rhineland-Palatinate (fetch + convert) | `pipeline/build_rp.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Finland (fetch + convert) | `pipeline/build_fi.py` | `build/<release>/fi-<lake>.pmtiles`, `-level.json` | no (ignored) |
@@ -367,6 +368,43 @@ tens of metres off. It is a map of the large forms, not of dive targets.
 
 Run time: about 4 minutes to read the shapefile once, then 30 s to 2 min per
 lake plus the DGM1 downloads.
+
+### Wales: NRW lake bathymetry
+
+- Publisher: Natural Resources Wales, "Welsh Lakes Bathymetry Data"
+  (data.gov.uk, NRW_DS102203): surveys of 74 Welsh lakes collated by NRW,
+  UKCEH and UCL from documentary and electronic sources (from 1902 on, the
+  quality varies), as 0.5 m depth-band polygons. Licence Open Government
+  Licence, acknowledging the source and NRW's copyright; credit "Contains
+  Natural Resources Wales information © Natural Resources Wales and Database
+  Right. All rights Reserved. Centre for Ecology & Hydrology © UKRI (CEH).
+  © ENSIS-ECRC, University College London." DataMapWales, which serves the
+  data, lists the licence as "not specified"; NRW's own record above states
+  it.
+- Access: WFS `https://datamap.gov.wales/geoserver/geonode/ows`, layer
+  `geonode:nrw_wales_lakes_bathy_poly` (1'323 polygons, EPSG:27700, fields
+  `lakes_id`, `lake_name` without "Llyn", `depth_interval` like "(0.5,1]");
+  4'791 spot depths in `..._bathy_pts` are not used.
+- Shore and water level: Welsh Government LiDAR DTM 2020-2023 (1 km tiles,
+  1 m, EPSG:27700, OGL), listed with download links in the WFS layer
+  `geonode:welsh_government_lidar_tile_catalogue_2020_2023`.
+
+```sh
+.venv/Scripts/python pipeline/build_wales.py --release v0 --list
+.venv/Scripts/python pipeline/build_wales.py --release v0
+```
+
+The bands are rasterised on a 2.5 m grid and interpolated with
+`build_bb.interpolate`, the deepest band capped at its lower edge. The
+LiDAR leaves water surfaces unflattened, so the water level is the most
+common 0.1 m bin over the lake (20 m off the shore) only when it holds half
+of the values, otherwise the median when 60 % lie within 0.5 m of it (as
+for Norway). 18 lakes are below the 2 ha outline minimum and left out.
+The bands are cut from rasters of 2 to 60 m, so every outline is stepped; a
+lake from a raster coarser than 10 m is kept only when it is at least 10 m
+deep (Tegid 30 m and Cwellyn 60 m cells stay, five shallow ponds such as
+Coron, a rectangle, are left out).
+Built at z16 with the LiDAR tiles as shore terrain.
 
 ### Norway: NVE depth maps
 
@@ -830,6 +868,8 @@ per source, and the app shows the attribution for the data on screen.
 | PANGAEA, Laacher See multibeam 2021 (Albers, Vandorpe, De Batist) | CC BY 4.0 | Albers, Vandorpe, De Batist (2026), PANGAEA, CC BY 4.0, modified |
 | GeoBasis-DE / LVermGeoRP, DGM1 Rheinland-Pfalz (shore, water level) | dl-de/by-2-0 | ©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet] |
 | Syke, lake soundings, depth areas and Ranta10 | CC BY 4.0 | Lähde: Syke, MML (Ranta10), CC BY 4.0, modified |
+| NRW, Welsh Lakes Bathymetry Data | OGL v3.0 | Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved. Centre for Ecology & Hydrology © UKRI (CEH). © ENSIS-ECRC, University College London. OGL, modified |
+| Welsh Government LiDAR DTM 2020-2023 (shore, water level) | OGL v3.0 | Contains public sector information licensed under the Open Government Licence v3.0 (Welsh Government LiDAR), modified |
 | NVE, Innsjødatabase Dybdekart | NLOD 1.0 | Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av NVE, modified |
 | Kartverket, national DTM 1 m (shore, water level) | CC BY 4.0 | © Kartverket, CC BY 4.0, modified |
 | OFB, Bathymétrie plans d'eau; IGN, BD TOPO and RGE ALTI | Licence Ouverte 2.0 | OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified |

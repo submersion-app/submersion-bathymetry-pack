@@ -153,12 +153,32 @@ source entry for the manifest) and built with `build_at.py`:
 It downloads into `cache/at/`, builds `build/<release>/<id>.pmtiles` with
 `build_water.py --crs <EPSG> --attribution <text>`, and writes a level file
 with `"method": "published"` that `make_manifest.py` turns into a manifest
-entry as it is. No shore terrain is added for Austria yet. The Austria-wide
-terrain model on data.gv.at ("Digitales Geländemodell (DGM) Österreich",
-dataset d88a1246-9684-480b-a480-ff63286b35b7) has 10 m cells and comes as one
-deflate-compressed 1.96 GB GeoTIFF in a zip, which cannot be read in parts;
-state 1 m models (Steiermark, Salzburg, Vorarlberg) exist, but none was found
-for Kärnten yet.
+entry as it is.
+
+Shore terrain comes from the BEV ALS DTM (`bev_shore.py`), for every water
+with a `shoreSourceId` in its config:
+
+- The BEV publishes the airborne laser terrain model with 1 m cells as one
+  GeoTIFF per 50 km square (EPSG:3035, named after the square's south-west
+  corner, internally tiled with overviews), several GB each and in several
+  editions. The newest edition of every square is taken from the
+  data.gv.at catalogue (cached in `cache/at/bev_dtm_tiles.json`).
+- Only 1 km chunks within reach of the water are read, over HTTP range
+  requests (GDAL `/vsicurl/`), about 2.5 s each and six at a time. Each is
+  reprojected to the water's own CRS (build_water.py reads shore terrain in
+  the lake's CRS) and kept in `cache/at/shore/<id>/`.
+- Heights are above the Adriatic like the Austrian lake and river data: over
+  Wörthersee the model shows the water at 439.89 m, 0.3 m below the
+  publisher's reference level.
+- Licence CC BY 4.0, credit "© BEV, CC BY 4.0". The BEV product page shows
+  only a copyright notice, so this was confirmed in writing by BEV customer
+  service on 2026-12-21 (ticket IN-0066193): free external use under the
+  standard licence CC BY 4.0, no further permission, credit "© BEV, CC BY
+  4.0".
+
+The Austria-wide 10 m model on data.gv.at ("Digitales Geländemodell (DGM)
+Österreich", dataset d88a1246-9684-480b-a480-ff63286b35b7) comes as one
+deflate-compressed 1.96 GB GeoTIFF in a zip, which cannot be read in parts.
 
 The source CRS is always given as an EPSG code instead of being read from the
 file: the Wörthersee GeoTIFF describes MGI / Austria GK M31 without the datum
@@ -166,7 +186,7 @@ shift to WGS84, and read as it is, it lands up to about 100 m off.
 
 | Water | Publisher | Status |
 |---|---|---|
-| Wörthersee (1 m) | Land Kärnten, via data.gv.at, CC BY | Built. GeoTIFF in a 52 MB zip, EPSG:31258, heights above the Adriatic (Gebrauchshöhen), survey October 2017. Reference level 440.2 m stated by the publisher. A 0.25 m COG (920 MB) exists as well. |
+| Wörthersee (1 m) | Land Kärnten, via data.gv.at, CC BY | Built, with BEV shore terrain. GeoTIFF in a 52 MB zip, EPSG:31258, heights above the Adriatic (Gebrauchshöhen), survey October 2017. Reference level 440.2 m stated by the publisher. A 0.25 m COG (920 MB) exists as well. |
 | Achensee (0.5 m) | TIWAG, via data.gv.at | Listed under CC BY 4.0, but none of its files has a download URL (checked again 13.12.2026); requested from the publisher. |
 | Bodensee | Land Vorarlberg (VoGIS) | Only hillshade (WMS/WCS) and contour lines (CC BY 4.0) are downloadable, no elevation grid. Not needed: swissBATHY3D covers the whole lake. |
 | Salzburg lakes | Land Salzburg | Contour lines only (Fuschlsee, Trumer Seen, Wallersee, Wolfgangsee, Zeller See); not used. |
@@ -258,6 +278,11 @@ canal km plus 6100, and its KWD table gives water levels for four discharges
 `https://ehyd.gv.at/services/AreaSelection/download?cat=owf&reg=10`,
 `Q-Tagesmittel-207209.csv`). Near the mouth the Danube's backwater governs
 the level: there the table lies up to 0.9 m below Danube mean water.
+
+Every section and the Donaukanal get a 1 km shore ring from the BEV ALS DTM
+(see Austria above). Its heights get the same shift as the river bed: each
+1 km chunk takes its river km on a 25 m grid from the same markers, so the
+banks meet the flattened water and the land tilts by the same at most 0.05 %.
 
 Heights in the Austrian sources refer to the Adriatic, the Swiss ones to
 LN02. This does not matter for depths, because each water's level is given in
@@ -724,6 +749,7 @@ per source, and the app shows the attribution for the data on screen.
 |---|---|---|
 | swisstopo swissBATHY3D, swissALTI3D | OGD, free use with attribution | (c) swisstopo |
 | Land Kärnten, Tiefenmodell Wörthersee | CC BY (no version given) | Land Kärnten, data.gv.at, CC BY, modified |
+| BEV, ALS DTM 1 m (shore of the Austrian waters) | CC BY 4.0, confirmed by BEV customer service on 2026-12-21 (ticket IN-0066193) | © BEV, CC BY 4.0, modified |
 | viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at, CC BY 4.0, modified |
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |
 | GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | © GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert |

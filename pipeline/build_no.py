@@ -70,7 +70,9 @@ BORDER_SHARE = 0.05  # of a region's border cells, for a level to bound it
 MAX_DTM_M = 9000.0  # above any Norwegian terrain: a fill value, not a height
 LEVEL_INSET = 4  # cells (20 m) kept off the shore when reading the water level
 LEVEL_TOLERANCE_M = 0.5  # a water surface from several flights can differ this much
-LEVEL_MIN_SHARE = 0.6
+LEVEL_MIN_SHARE = 0.5
+LEVEL_SURE_SHARE = 0.6  # below this the DTM level must agree with the NVE height
+LEVEL_NVE_TOLERANCE_M = 3.0
 SCANNED = "Skannet fra papirkart"
 
 
@@ -287,7 +289,7 @@ def fetch_chunk(key, folder: Path) -> str:
 def dtm_level(lake: np.ndarray, transform, tiles: list[Path]) -> tuple[float, float, str]:
     """Water level from the DTM over the lake, 20 m off the shore: the most
     common 0.1 m bin when it holds MIN_MODE_SHARE (as for Brandenburg),
-    else the median when LEVEL_MIN_SHARE lie within LEVEL_TOLERANCE_M of it
+    else the median when LEVEL_MIN_SHARE (LEVEL_SURE_SHARE unless the NVE height confirms it) lie within LEVEL_TOLERANCE_M of it
     (a lake flown in parts, whose surface differs by a few decimetres).
     Returns (level, share, method); NaN when neither holds."""
     inner = binary_erosion(lake, iterations=LEVEL_INSET)
@@ -407,8 +409,13 @@ def build_lake(nr: int, meta: dict, lake_id: str, cache: Path, out: Path) -> Non
     level, share, level_method = dtm_level(lake, transform, tiles)
     if level_method == "none":
         raise Skip(f"no clear DTM water level ({level} m, share {share})")
-    if attrs.get("hoyde") is not None and abs(level - attrs["hoyde"]) > 3:
-        print(f"{lake_id}: WARNING DTM level {level} m against NVE height {attrs['hoyde']} m", flush=True)
+    nve = attrs.get("hoyde")
+    if nve is not None and abs(level - nve) > LEVEL_NVE_TOLERANCE_M:
+        print(f"{lake_id}: WARNING DTM level {level} m against NVE height {nve} m", flush=True)
+        if share < LEVEL_SURE_SHARE:
+            raise Skip(f"weak DTM water level ({level} m, share {share}) disagrees with NVE height {nve} m")
+    elif nve is None and share < LEVEL_SURE_SHARE:
+        raise Skip(f"weak DTM water level ({level} m, share {share}) and no NVE height to confirm it")
     write_grid_zip(grid_zip, level - depth, transform)
     try:
         outline(grid_zip, SRC_CRS)

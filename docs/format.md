@@ -77,7 +77,9 @@ source id and pack release.
   but interpolated from sparse soundings, e.g.
   `{"method": "single-beam echo sounding ...", "lineSpacingM": 50,
   "interpolated": true}`. Large forms are reliable; features smaller than
-  `lineSpacingM` are missing or smoothed. Apps may label such a lake as an
+  `lineSpacingM` are missing or smoothed. A bed interpolated from depth
+  contours gives `contourIntervalM` (the contour spacing in depth) instead
+  of `lineSpacingM`. Apps may label such a lake as an
   interpolated depth map. Waters without the field come from area-wide
   surveys (multibeam or laser).
 - `elevationReference` (optional, rivers): `"mean-water-flattened"` means the

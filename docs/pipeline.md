@@ -24,6 +24,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Austria (fetch + convert) | `pipeline/build_at.py` | `build/<release>/at-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Danube (fetch + convert) | `pipeline/build_donau.py` | `build/<release>/at-donau-<section>.pmtiles`, `-level.json` | no (ignored) |
 | Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Norway (fetch + convert) | `pipeline/build_no.py` | `build/<release>/no-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Finland (fetch + convert) | `pipeline/build_fi.py` | `build/<release>/fi-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | France (fetch + convert) | `pipeline/build_fr.py` | `build/<release>/fr-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
@@ -340,6 +341,48 @@ tens of metres off. It is a map of the large forms, not of dive targets.
 
 Run time: about 4 minutes to read the shapefile once, then 30 s to 2 min per
 lake plus the DGM1 downloads.
+
+### Norway: NVE depth maps
+
+- Publisher: Norges vassdrags- og energidirektorat (NVE), "Innsjødatabase,
+  Dybdekart" (Geonorge metadata 9285f93e-d6d7-498c-a289-35700d795fc1),
+  licence NLOD 1.0, credit "Inneholder data under Norsk lisens for
+  offentlige data (NLOD) tilgjengeliggjort av NVE".
+- Access: the ArcGIS REST service
+  `https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer`
+  (no key, 2'000 features per request, paged): layer 4 lists the 686 lakes
+  with a depth map (survey year and method, contour interval), layer 2 holds
+  27'886 depth contours of 526 lakes, layer 5 the lake polygons with islands
+  and the NVE's height in whole metres. 159 depth maps exist only as scanned
+  paper maps (`digitaltprodukt` "Skannet fra papirkart") and are left out.
+- Surveys date from about 1900 (hand lead) to 2020 (echo sounder); the
+  contour interval runs from 1 to 50 m. Quality differs a lot: Mjøsa was
+  sounded by hand in 1900 with contours every 20 m.
+- Shore and water level: Kartverket's national DTM, 1 m, CC BY 4.0, credit
+  "© Kartverket", over its WCS `https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833`
+  (coverage `nhm_dtm_topo_25833`, EPSG:25833, no key), read in 1 km chunks
+  within 1 km of the lake, except chunks wholly over water.
+
+```sh
+.venv/Scripts/python pipeline/build_no.py --release v0 --list --min-depth 30
+.venv/Scripts/python pipeline/build_no.py --release v0 --min-depth 30
+.venv/Scripts/python pipeline/build_no.py --release v0 118   # one lake (vatnLnr)
+```
+
+The contours cut the lake surface (5 m grid) into regions; a region's band
+is the shallowest contour along its edge (the shore counts as 0 m), and
+`build_bb.interpolate` interpolates between neighbouring contours as for the
+Brandenburg depth bands. A pit below the deepest contour is capped at the
+NVE's stated maximum depth when that is deeper than the contour. The water
+level is the most common 0.1 m bin of the DTM over the lake (20 m off the
+shore), as for Brandenburg; a lake flown in parts can differ by a few
+decimetres, so when no bin holds half of the values the median is taken if
+60 % lie within 0.5 m of it. Built at z15 with the DTM chunks as shore
+terrain; `bedSurvey` names the survey and the contour interval
+(`contourIntervalM`).
+
+- Ids are `no-<name>-<vatnLnr>`; ø, æ, đ, ŋ and ŧ are spelled o, ae, d, n
+  and t, since they do not decompose.
 
 ### Finland: Syke lake soundings
 
@@ -728,6 +771,8 @@ per source, and the app shows the attribution for the data on screen.
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |
 | GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | © GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert |
 | Syke, lake soundings, depth areas and Ranta10 | CC BY 4.0 | Lähde: Syke, MML (Ranta10), CC BY 4.0, modified |
+| NVE, Innsjødatabase Dybdekart | NLOD 1.0 | Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av NVE, modified |
+| Kartverket, national DTM 1 m (shore, water level) | CC BY 4.0 | © Kartverket, CC BY 4.0, modified |
 | OFB, Bathymétrie plans d'eau; IGN, BD TOPO and RGE ALTI | Licence Ouverte 2.0 | OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified |
 | TIWAG Achensee (not available yet) | listed as CC BY | TIWAG - Tiroler Wasserkraft AG; the files have no download URL, requested from the publisher |
 

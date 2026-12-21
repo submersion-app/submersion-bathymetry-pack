@@ -361,7 +361,8 @@ lake plus the DGM1 downloads.
 - Shore and water level: Kartverket's national DTM, 1 m, CC BY 4.0, credit
   "© Kartverket", over its WCS `https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833`
   (coverage `nhm_dtm_topo_25833`, EPSG:25833, no key), read in 1 km chunks
-  within 1 km of the lake, except chunks wholly over water.
+  at 2 m (enough for z15, a quarter of the 1 m download) within 1 km of the
+  lake, except chunks wholly over water.
 
 ```sh
 .venv/Scripts/python pipeline/build_no.py --release v0 --list --min-depth 30

@@ -59,6 +59,8 @@ GRID_ALIGN = 10  # cells; 50 m, a multiple of the 25 m lake mask and the 10 m ou
 MAX_ZOOM = 15
 PAGE = 2000  # the service's maxRecordCount
 CHUNK_M = 1000
+DTM_RES_M = 2.0  # z15 shows about 2.4 m per pixel in Norway: 1 m would be four times the download
+CHUNK_PX = int(CHUNK_M / DTM_RES_M)
 SHORE_M = 1000.0
 WORKERS = 4
 NODATA = -9999.0
@@ -234,14 +236,14 @@ def depth_grid(lake: np.ndarray, contours: np.ndarray) -> tuple[np.ndarray, list
 
 
 def fetch_chunk(key, folder: Path) -> str:
-    target = folder / f"dtm_{key[0]}_{key[1]}.tif"
+    target = folder / f"dtm{DTM_RES_M:g}m_{key[0]}_{key[1]}.tif"
     empty = target.with_suffix(".empty")
     if target.exists() or empty.exists():
         return "cached"
     west, south = key[0] * CHUNK_M, key[1] * CHUNK_M
     params = {"service": "WCS", "version": "1.0.0", "request": "GetCoverage", "coverage": SURVEY["dtmCoverage"],
               "CRS": "EPSG:25833", "BBOX": f"{west},{south},{west + CHUNK_M},{south + CHUNK_M}",
-              "WIDTH": str(CHUNK_M), "HEIGHT": str(CHUNK_M), "FORMAT": "GeoTIFF"}
+              "WIDTH": str(CHUNK_PX), "HEIGHT": str(CHUNK_PX), "FORMAT": "GeoTIFF"}
     url = SURVEY["dtmWcs"] + "?" + urllib.parse.urlencode(params)
     raw = target.with_name(target.name + ".raw")
     for attempt in range(1, 5):
@@ -260,17 +262,17 @@ def fetch_chunk(key, folder: Path) -> str:
         a = ds.read(1).astype("float32")
         nod = ds.nodata
         bounds_ok = all(abs(v - e) < 1e-6 for v, e in zip(ds.bounds, (west, south, west + CHUNK_M, south + CHUNK_M)))
-        shape_ok = ds.shape == (CHUNK_M, CHUNK_M)
+        shape_ok = ds.shape == (CHUNK_PX, CHUNK_PX)
     raw.unlink()
     if not (bounds_ok and shape_ok):
-        raise ValueError(f"WCS answered another grid than {west},{south} 1 km at 1 m")
+        raise ValueError(f"WCS answered another grid than {west},{south} 1 km at {DTM_RES_M:g} m")
     valid = np.isfinite(a) & (a > -1000) & (a < MAX_DTM_M) & (a != (nod if nod is not None else NODATA))
     if not valid.any():
         empty.touch()
         return "no data"
     partial = target.with_name(target.name + ".part")
-    with rasterio.open(partial, "w", driver="GTiff", width=CHUNK_M, height=CHUNK_M, count=1, dtype="float32",
-                       crs=SRC_CRS, transform=from_origin(west, south + CHUNK_M, 1.0, 1.0), nodata=NODATA,
+    with rasterio.open(partial, "w", driver="GTiff", width=CHUNK_PX, height=CHUNK_PX, count=1, dtype="float32",
+                       crs=SRC_CRS, transform=from_origin(west, south + CHUNK_M, DTM_RES_M, DTM_RES_M), nodata=NODATA,
                        compress="deflate", predictor=3, tiled=True) as out:
         out.write(np.where(valid, a, NODATA).astype("float32"), 1)
     partial.replace(target)
@@ -391,7 +393,7 @@ def build_lake(nr: int, meta: dict, lake_id: str, cache: Path, out: Path) -> Non
         shore = shore_chunks(lake, transform, cache, lake_id, nr)
     except (OSError, ValueError, rasterio.errors.RasterioIOError) as error:
         raise Skip(f"DTM fetch failed ({error})") from error
-    tiles = sorted(shore.glob("*.tif"))
+    tiles = sorted(shore.glob(f"dtm{DTM_RES_M:g}m_*.tif"))
     if not tiles:
         raise Skip("no DTM around the lake")
     level, share, level_method = dtm_level(lake, transform, tiles)

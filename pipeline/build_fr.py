@@ -141,6 +141,12 @@ def latest_date(dates: set[str]) -> str:
     return max(days).strftime("%Y-%m-%dT00:00:00Z") if days else ""
 
 
+def usable(answer, key: str, items: type | tuple = object) -> bool:
+    """Whether a service answer holds a list under key whose entries are all of type items."""
+    return isinstance(answer, dict) and isinstance(answer.get(key), list) \
+        and all(isinstance(item, items) for item in answer[key])
+
+
 def fetch_json(url: str, data: bytes | None = None, key: str = "", attempts: int = 4, items: type | tuple = object):
     """JSON answer of a service whose key holds a list whose entries are all
     of type items; retries busy servers and broken answers (also a null or
@@ -151,10 +157,8 @@ def fetch_json(url: str, data: bytes | None = None, key: str = "", attempts: int
             with urllib.request.urlopen(req, timeout=120) as r:
                 answer = json.load(r)
             time.sleep(REQUEST_PAUSE_S)
-            if not isinstance(answer, dict) or not isinstance(answer.get(key), list):
-                raise ValueError(f"answer without a list {key!r}")
-            if not all(isinstance(item, items) for item in answer[key]):
-                raise ValueError(f"unexpected entries in {key!r}")
+            if not usable(answer, key, items):
+                raise ValueError(f"answer without a list of the expected entries in {key!r}")
             return answer
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500 or attempt == attempts:
@@ -172,9 +176,16 @@ def fetch_json(url: str, data: bytes | None = None, key: str = "", attempts: int
     raise AssertionError("unreachable")
 
 
-def cached(path: Path, fetch):
+def cached(path: Path, fetch, check=None):
+    """The answer stored at path, or a fresh one. An entry that is not JSON or
+    that check rejects (cached before the checks existed) is fetched again."""
     if path.exists():
-        return json.loads(path.read_text("utf-8"))
+        try:
+            answer = json.loads(path.read_text("utf-8"))
+        except ValueError:
+            answer = None
+        if answer is not None and (check is None or check(answer)):
+            return answer
     answer = fetch()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(answer), "utf-8")
@@ -203,7 +214,7 @@ def bd_topo(layer: str, code: str, bounds, cache: Path) -> list[dict]:
 
     folder = "bdtopo" if layer == SURVEY["lakesLayer"] else slug(layer.split(":")[-1])
     key = hashlib.sha256(box.encode()).hexdigest()[:12]
-    answer = cached(cache / folder / f"{slug(code)}-{key}.json", fetch_all)
+    answer = cached(cache / folder / f"{slug(code)}-{key}.json", fetch_all, lambda a: usable(a, "features", dict))
     return [f for f in answer["features"] if f.get("geometry")]
 
 
@@ -262,7 +273,10 @@ def water_level(code: str, mask: np.ndarray, grid, cache: Path):
     }).encode()
     # The key holds the points, so a changed outline asks again.
     key = hashlib.sha256(body).hexdigest()[:12]
-    answer = cached(cache / "level" / f"{slug(code)}-{key}.json", lambda: fetch_json(SURVEY["altimetry"], body, key="elevations", items=(int, float, type(None))))
+    numbers = (int, float, type(None))
+    answer = cached(cache / "level" / f"{slug(code)}-{key}.json",
+                    lambda: fetch_json(SURVEY["altimetry"], body, key="elevations", items=numbers),
+                    lambda a: usable(a, "elevations", numbers))
     z = np.asarray(answer["elevations"], dtype=float)
     z = z[z > -1000]  # -99999 outside the coverage
     if len(z) < 20:

@@ -25,6 +25,8 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Danube (fetch + convert) | `pipeline/build_donau.py` | `build/<release>/at-donau-<section>.pmtiles`, `-level.json` | no (ignored) |
 | Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Wales (fetch + convert) | `pipeline/build_wales.py` | `build/<release>/gb-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Norway (fetch + convert) | `pipeline/build_no.py` | `build/<release>/no-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Rhineland-Palatinate (fetch + convert) | `pipeline/build_rp.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Finland (fetch + convert) | `pipeline/build_fi.py` | `build/<release>/fi-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | France (fetch + convert) | `pipeline/build_fr.py` | `build/<release>/fr-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
@@ -154,12 +156,32 @@ source entry for the manifest) and built with `build_at.py`:
 It downloads into `cache/at/`, builds `build/<release>/<id>.pmtiles` with
 `build_water.py --crs <EPSG> --attribution <text>`, and writes a level file
 with `"method": "published"` that `make_manifest.py` turns into a manifest
-entry as it is. No shore terrain is added for Austria yet. The Austria-wide
-terrain model on data.gv.at ("Digitales Geländemodell (DGM) Österreich",
-dataset d88a1246-9684-480b-a480-ff63286b35b7) has 10 m cells and comes as one
-deflate-compressed 1.96 GB GeoTIFF in a zip, which cannot be read in parts;
-state 1 m models (Steiermark, Salzburg, Vorarlberg) exist, but none was found
-for Kärnten yet.
+entry as it is.
+
+Shore terrain comes from the BEV ALS DTM (`bev_shore.py`), for every water
+with a `shoreSourceId` in its config:
+
+- The BEV publishes the airborne laser terrain model with 1 m cells as one
+  GeoTIFF per 50 km square (EPSG:3035, named after the square's south-west
+  corner, internally tiled with overviews), several GB each and in several
+  editions. The newest edition of every square is taken from the
+  data.gv.at catalogue (cached in `cache/at/bev_dtm_tiles.json`).
+- Only 1 km chunks within reach of the water are read, over HTTP range
+  requests (GDAL `/vsicurl/`), about 2.5 s each and six at a time. Each is
+  reprojected to the water's own CRS (build_water.py reads shore terrain in
+  the lake's CRS) and kept in `cache/at/shore/<id>/`.
+- Heights are above the Adriatic like the Austrian lake and river data: over
+  Wörthersee the model shows the water at 439.89 m, 0.3 m below the
+  publisher's reference level.
+- Licence CC BY 4.0, credit "© BEV, CC BY 4.0". The BEV product page shows
+  only a copyright notice, so this was confirmed in writing by BEV customer
+  service on 2026-12-21 (ticket IN-0066193): free external use under the
+  standard licence CC BY 4.0, no further permission, credit "© BEV, CC BY
+  4.0".
+
+The Austria-wide 10 m model on data.gv.at ("Digitales Geländemodell (DGM)
+Österreich", dataset d88a1246-9684-480b-a480-ff63286b35b7) comes as one
+deflate-compressed 1.96 GB GeoTIFF in a zip, which cannot be read in parts.
 
 The source CRS is always given as an EPSG code instead of being read from the
 file: the Wörthersee GeoTIFF describes MGI / Austria GK M31 without the datum
@@ -167,7 +189,7 @@ shift to WGS84, and read as it is, it lands up to about 100 m off.
 
 | Water | Publisher | Status |
 |---|---|---|
-| Wörthersee (1 m) | Land Kärnten, via data.gv.at, CC BY | Built. GeoTIFF in a 52 MB zip, EPSG:31258, heights above the Adriatic (Gebrauchshöhen), survey October 2017. Reference level 440.2 m stated by the publisher. A 0.25 m COG (920 MB) exists as well. |
+| Wörthersee (1 m) | Land Kärnten, via data.gv.at, CC BY | Built, with BEV shore terrain. GeoTIFF in a 52 MB zip, EPSG:31258, heights above the Adriatic (Gebrauchshöhen), survey October 2017. Reference level 440.2 m stated by the publisher. A 0.25 m COG (920 MB) exists as well. |
 | Achensee (0.5 m) | TIWAG, via data.gv.at | Listed under CC BY 4.0, but none of its files has a download URL (checked again 13.12.2026); requested from the publisher. |
 | Bodensee | Land Vorarlberg (VoGIS) | Only hillshade (WMS/WCS) and contour lines (CC BY 4.0) are downloadable, no elevation grid. Not needed: swissBATHY3D covers the whole lake. |
 | Salzburg lakes | Land Salzburg | Contour lines only (Fuschlsee, Trumer Seen, Wallersee, Wolfgangsee, Zeller See); not used. |
@@ -259,6 +281,11 @@ canal km plus 6100, and its KWD table gives water levels for four discharges
 `https://ehyd.gv.at/services/AreaSelection/download?cat=owf&reg=10`,
 `Q-Tagesmittel-207209.csv`). Near the mouth the Danube's backwater governs
 the level: there the table lies up to 0.9 m below Danube mean water.
+
+Every section and the Donaukanal get a 1 km shore ring from the BEV ALS DTM
+(see Austria above). Its heights get the same shift as the river bed: each
+1 km chunk takes its river km on a 25 m grid from the same markers, so the
+banks meet the flattened water and the land tilts by the same at most 0.05 %.
 
 Heights in the Austrian sources refer to the Adriatic, the Swiss ones to
 LN02. This does not matter for depths, because each water's level is given in
@@ -378,6 +405,78 @@ lake from a raster coarser than 10 m is kept only when it is at least 10 m
 deep (Tegid 30 m and Cwellyn 60 m cells stay, five shallow ponds such as
 Coron, a rectangle, are left out).
 Built at z16 with the LiDAR tiles as shore terrain.
+
+### Norway: NVE depth maps
+
+- Publisher: Norges vassdrags- og energidirektorat (NVE), "Innsjødatabase,
+  Dybdekart" (Geonorge metadata 9285f93e-d6d7-498c-a289-35700d795fc1),
+  licence NLOD 1.0, credit "Inneholder data under Norsk lisens for
+  offentlige data (NLOD) tilgjengeliggjort av NVE".
+- Access: the ArcGIS REST service
+  `https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer`
+  (no key, 2'000 features per request, paged): layer 4 lists the 686 lakes
+  with a depth map (survey year and method, contour interval), layer 2 holds
+  27'886 depth contours of 526 lakes, layer 5 the lake polygons with islands
+  and the NVE's height in whole metres. 159 depth maps exist only as scanned
+  paper maps (`digitaltprodukt` "Skannet fra papirkart") and are left out.
+- Surveys date from about 1900 (hand lead) to 2020 (echo sounder); the
+  contour interval runs from 1 to 50 m. Quality differs a lot: Mjøsa was
+  sounded by hand in 1900 with contours every 20 m.
+- Shore and water level: Kartverket's national DTM, 1 m, CC BY 4.0, credit
+  "© Kartverket", over its WCS `https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833`
+  (coverage `nhm_dtm_topo_25833`, EPSG:25833, no key), read in 1 km chunks
+  at 2 m (enough for z15, a quarter of the 1 m download) within 1 km of the
+  lake, except chunks wholly over water.
+
+```sh
+.venv/Scripts/python pipeline/build_no.py --release v0 --list --min-depth 30
+.venv/Scripts/python pipeline/build_no.py --release v0 --min-depth 30
+.venv/Scripts/python pipeline/build_no.py --release v0 118   # one lake (vatnLnr)
+```
+
+The contours cut the lake surface (5 m grid) into regions; a region's band
+is the shallowest contour that makes up at least 5 % of its edge, counted
+over direct neighbours (the shore counts as 0 m; a contour that grazes a
+region for a cell or two does not set its band), and
+`build_bb.interpolate` interpolates between neighbouring contours as for the
+Brandenburg depth bands. A pit below the deepest contour is capped at the
+NVE's stated maximum depth when that is deeper than the contour. The water
+level is the most common 0.1 m bin of the DTM over the lake (20 m off the
+shore), as for Brandenburg; a lake flown in parts can differ by a few
+decimetres, so when no bin holds half of the values the median is taken if
+60 % lie within 0.5 m of it. Built at z15 with the DTM chunks as shore
+terrain; `bedSurvey` names the survey and the contour interval
+(`contourIntervalM`).
+
+- Ids are `no-<name>-<vatnLnr>`; ø, æ, đ, ŋ and ŧ are spelled o, ae, d, n
+  and t, since they do not decompose.
+
+### Germany: Rhineland-Palatinate (Laacher See)
+
+- Lake bed: "Multibeam bathymetry processed data (NORBIT WBMS entire
+  dataset) from 2021, Laacher See, Germany" by Albers, Vandorpe and De
+  Batist (Univ. Gent, VLIZ), PANGAEA, https://doi.org/10.1594/PANGAEA.997464,
+  CC BY 4.0. `LaacherSee_1m.tif` (28 MB, MD5 in the config), depths in metres
+  below the water level, WGS84, surveyed 13-14 September 2021. It covers
+  about 84 % of the lake: the vegetated nearshore zone (down to about 2 m)
+  was not surveyed.
+- Shore and water level: DGM1 of LVermGeo RLP, 1 km tiles, EPSG:25832,
+  heights DHHN2016, dl-de/by-2-0 with the credit "©GeoBasis-DE /
+  LVermGeoRP<year>, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]".
+  File names carry the tile's year (`dgm1_32_<E km>_<N km>_1_rp_<year>.tif`);
+  `build_rp.py` reads them from the state-wide Metalink list
+  `meta4/dgm1_tif_07.meta4`.
+
+```sh
+.venv/Scripts/python pipeline/build_rp.py --release v0
+```
+
+The water level is the most common 0.1 m bin of DGM1 over the surveyed area
+(275.55 m, share 0.6), as for Brandenburg. The whole water surface is the
+DGM1 cells within 0.15 m of it that connect to the survey; the unsurveyed
+nearshore zone (17 % of the surface) is filled by triangulating the surveyed
+cells within 15 m of it with the shore line at depth 0. Built at z17 with
+the DGM1 tiles as shore terrain.
 
 ### Finland: Syke lake soundings
 
@@ -762,12 +861,17 @@ per source, and the app shows the attribution for the data on screen.
 |---|---|---|
 | swisstopo swissBATHY3D, swissALTI3D | OGD, free use with attribution | (c) swisstopo |
 | Land Kärnten, Tiefenmodell Wörthersee | CC BY (no version given) | Land Kärnten, data.gv.at, CC BY, modified |
+| BEV, ALS DTM 1 m (shore of the Austrian waters) | CC BY 4.0, confirmed by BEV customer service on 2026-12-21 (ticket IN-0066193) | © BEV, CC BY 4.0, modified |
 | viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at, CC BY 4.0, modified |
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |
 | GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | © GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert |
+| PANGAEA, Laacher See multibeam 2021 (Albers, Vandorpe, De Batist) | CC BY 4.0 | Albers, Vandorpe, De Batist (2026), PANGAEA, CC BY 4.0, modified |
+| GeoBasis-DE / LVermGeoRP, DGM1 Rheinland-Pfalz (shore, water level) | dl-de/by-2-0 | ©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet] |
 | Syke, lake soundings, depth areas and Ranta10 | CC BY 4.0 | Lähde: Syke, MML (Ranta10), CC BY 4.0, modified |
 | NRW, Welsh Lakes Bathymetry Data | OGL v3.0 | Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved. Centre for Ecology & Hydrology © UKRI (CEH). © ENSIS-ECRC, University College London. OGL, modified |
 | Welsh Government LiDAR DTM 2020-2023 (shore, water level) | OGL v3.0 | Contains public sector information licensed under the Open Government Licence v3.0 (Welsh Government LiDAR), modified |
+| NVE, Innsjødatabase Dybdekart | NLOD 1.0 | Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av NVE, modified |
+| Kartverket, national DTM 1 m (shore, water level) | CC BY 4.0 | © Kartverket, CC BY 4.0, modified |
 | OFB, Bathymétrie plans d'eau; IGN, BD TOPO and RGE ALTI | Licence Ouverte 2.0 | OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified |
 | TIWAG Achensee (not available yet) | listed as CC BY | TIWAG - Tiroler Wasserkraft AG; the files have no download URL, requested from the publisher |
 

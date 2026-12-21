@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "id": "nve-dybdekart",
+      "name": "Innsjødatabase, Dybdekart (NVE)",
+      "attribution": "Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av NVE, modified",
+      "license": "Norsk lisens for offentlige data (NLOD) 1.0, https://data.norge.no/nlod/no/1.0; modified: depth contours interpolated to a grid, reprojected, tiled",
+      "url": "https://kartkatalog.geonorge.no/metadata/9285f93e-d6d7-498c-a289-35700d795fc1"
+    },
+    {
+      "id": "kartverket-dtm",
+      "name": "Nasjonal høydemodell DTM 1 m (Kartverket)",
+      "attribution": "© Kartverket, CC BY 4.0, modified",
+      "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; modified: water level read over the lake, shore ring cut to 1 km, tiled",
+      "url": "https://www.kartverket.no/api-og-data/terrengdata"
+    }
+  ],
+  "survey": {
+    "crs": "EPSG:25833",
+    "sourceId": "nve-dybdekart",
+    "shoreSourceId": "kartverket-dtm",
+    "service": "https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer",
+    "depthMapLayer": 4,
+    "contourLayer": 2,
+    "lakeLayer": 5,
+    "dtmWcs": "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833",
+    "dtmCoverage": "nhm_dtm_topo_25833"
+  }
+}

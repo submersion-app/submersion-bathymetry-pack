@@ -5,6 +5,7 @@
       "name": "Multibeam bathymetry processed data (NORBIT WBMS entire dataset) from 2021, Laacher See, Germany",
       "attribution": "Albers, Vandorpe, De Batist (2026), PANGAEA, CC BY 4.0, modified",
       "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; cite as: Albers, Stijn; Vandorpe, Thomas; De Batist, Marc (2026): Multibeam bathymetry processed data (NORBIT WBMS entire dataset) from 2021, Laacher See, Germany [dataset]. PANGAEA, https://doi.org/10.1594/PANGAEA.997464; modified: reprojected, depths turned into elevations below the water level, the unsurveyed nearshore zone interpolated to the shore line, tiled",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://doi.org/10.1594/PANGAEA.997464"
     },
     {
@@ -12,6 +13,7 @@
       "name": "Digitales Geländemodell DGM1 Rheinland-Pfalz",
       "attribution": "©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]",
       "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0), https://www.govdata.de/dl-de/by-2-0; Daten bearbeitet (modified): water level read over the lake, shore ring cut to 1 km, reprojected, tiled",
+      "licenseUrl": "https://www.govdata.de/dl-de/by-2-0",
       "url": "https://geoshop.rlp.de/opendata-dgm1.html"
     }
   ],

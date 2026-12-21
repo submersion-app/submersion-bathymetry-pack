@@ -5,6 +5,7 @@
       "name": "Sohlgrundaufnahmen der Donau (multibeam, 0.5 m) and KWD 2020",
       "attribution": "viadonau, data.gv.at, CC BY 4.0, modified",
       "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; modified: gridded, heights shifted so the mean water level (KWD 2020) is flat per section, reprojected, resampled, tiled",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.data.gv.at/katalog/datasets/sohlgrundaufnahmen-der-donau"
     }
   ],

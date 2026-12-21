@@ -5,6 +5,7 @@
       "name": "Seenvermessung mit Tiefenangaben im Land Brandenburg",
       "attribution": "Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert",
       "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0), https://www.govdata.de/dl-de/by-2-0; Daten geändert (modified): depth bands interpolated to a grid, reprojected, tiled",
+      "licenseUrl": "https://www.govdata.de/dl-de/by-2-0",
       "url": "https://data.geobasis-bb.de/geofachdaten/Wasser/Hydrologie/seenvermessung.zip"
     },
     {
@@ -12,6 +13,7 @@
       "name": "Digitales Geländemodell (DGM1) Brandenburg",
       "attribution": "© GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert",
       "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0), https://www.govdata.de/dl-de/by-2-0; Daten geändert (modified): reprojected, resampled, tiled",
+      "licenseUrl": "https://www.govdata.de/dl-de/by-2-0",
       "url": "https://data.geobasis-bb.de/geobasis/daten/dgm/tif/"
     }
   ],

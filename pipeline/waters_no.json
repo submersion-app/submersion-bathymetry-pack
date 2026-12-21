@@ -5,6 +5,7 @@
       "name": "Innsjødatabase, Dybdekart (NVE)",
       "attribution": "Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av NVE, modified",
       "license": "Norsk lisens for offentlige data (NLOD) 1.0, https://data.norge.no/nlod/no/1.0; modified: depth contours interpolated to a grid, reprojected, tiled",
+      "licenseUrl": "https://data.norge.no/nlod/no/1.0",
       "url": "https://kartkatalog.geonorge.no/metadata/9285f93e-d6d7-498c-a289-35700d795fc1"
     },
     {
@@ -12,6 +13,7 @@
       "name": "Nasjonal høydemodell DTM 1 m (Kartverket)",
       "attribution": "© Kartverket, CC BY 4.0, modified",
       "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; modified: water level read over the lake, shore ring cut to 1 km, tiled",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.kartverket.no/api-og-data/terrengdata"
     }
   ],

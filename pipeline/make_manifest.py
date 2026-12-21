@@ -80,6 +80,7 @@ SOURCES = [
         "name": "swissBATHY3D",
         "attribution": "© swisstopo",
         "license": "Open Government Data (OGD), free use with attribution",
+        "licenseUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
         "url": "https://www.swisstopo.admin.ch/en/height-model-swissbathy3d",
     },
     {
@@ -87,9 +88,35 @@ SOURCES = [
         "name": "swissALTI3D",
         "attribution": "© swisstopo",
         "license": "Open Government Data (OGD), free use with attribution",
+        "licenseUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
         "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
     },
 ]
+
+
+SOURCE_FIELDS = ("id", "name", "attribution", "license", "licenseUrl", "url")
+
+
+def check_sources(sources: list[dict], waters: list[dict]) -> None:
+    """Stop when a source cannot be credited completely: every one names the
+    credit line, the licence, a link to the licence text and a link to the
+    data set, and every water points at sources the manifest holds. Apps show
+    these links (the credit line alone does not carry them)."""
+    ids = {s["id"] for s in sources}
+    problems = []
+    for s in sources:
+        for field in SOURCE_FIELDS:
+            if not str(s.get(field, "")).strip():
+                problems.append(f"source {s.get('id', '?')}: {field} missing")
+        for field in ("licenseUrl", "url"):
+            if s.get(field) and not str(s[field]).startswith("https://"):
+                problems.append(f"source {s['id']}: {field} is not an https link")
+    for w in waters:
+        for key in ("sourceId", "shoreSourceId"):
+            if w.get(key) and w[key] not in ids:
+                problems.append(f"water {w['id']}: {key} {w[key]!r} is not in the sources")
+    if problems:
+        raise SystemExit("incomplete credits:\n  " + "\n  ".join(problems))
 
 
 OUTLINES_KEY = "outlines"
@@ -317,6 +344,7 @@ def main() -> None:
         if listed - ids:
             raise SystemExit(f"outlines.geojson lacks {sorted(listed - ids)}; rerun outlines.py")
         manifest["outlines"] = stager.stage(OUTLINES_KEY, outlines, "outlines", ".geojson")
+    check_sources(sources, waters)
     manifest["sources"] = sources
     manifest["waters"] = waters
     (upload / "manifest.json").write_text(

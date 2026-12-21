@@ -26,6 +26,7 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Brandenburg (fetch + convert) | `pipeline/build_bb.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Wales (fetch + convert) | `pipeline/build_wales.py` | `build/<release>/gb-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Norway (fetch + convert) | `pipeline/build_no.py` | `build/<release>/no-<lake>.pmtiles`, `-level.json` | no (ignored) |
+| Azores (fetch + convert) | `pipeline/build_az.py` | `build/<release>/pt-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Rhineland-Palatinate (fetch + convert) | `pipeline/build_rp.py` | `build/<release>/de-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | Finland (fetch + convert) | `pipeline/build_fi.py` | `build/<release>/fi-<lake>.pmtiles`, `-level.json` | no (ignored) |
 | France (fetch + convert) | `pipeline/build_fr.py` | `build/<release>/fr-<lake>.pmtiles`, `-level.json` | no (ignored) |
@@ -451,6 +452,42 @@ terrain; `bedSurvey` names the survey and the contour interval
 - Ids are `no-<name>-<vatnLnr>`; ø, æ, đ, ŋ and ŧ are spelled o, ae, d, n
   and t, since they do not decompose.
 
+### Portugal: Azores crater lakes
+
+- Publisher: Secretaria Regional do Ambiente e Ação Climática, Governo dos
+  Açores (SRAAC). "Batimetria das Lagoas" (metadata
+  2827d9cb-7bfd-45b7-8cad-0ae35f6a9d5f): 42'465 depth contours of the lakes,
+  surveyed by contractors about 2001, WFS layer
+  `el-bat:EL.ContourLine_Batimetria_Lagoas` on
+  `https://wssig3.azores.gov.pt/geoserver`, CC BY 4.0. "Lagoas" (metadata
+  fd254cb9-0181-40ee-8e49-1a1ed5ddb7c2): the 97 lakes with name and water
+  surface elevation in whole metres from the 1:25 000 map, INSPIRE layer
+  `hy-p:HY.PhysicalWaters.StandingWater`, CC BY 4.0. Credit "© SRAAC/GRA".
+- The contours carry no lake name: a contour belongs to the lake polygon
+  that holds most of a sample of its vertices, or, as a depth line just
+  outside the slightly smaller 1:25 000 polygon, to a polygon within 50 m
+  (elevation-valued lines there are terrain above the water and stay out).
+  Depths are rounded to 0.1 m, and lines under 0.5 m (shore lines, stray
+  decimals) are dropped: the outline is the shore.
+- Pitfalls: the WFS 2.0 shapefile export writes lat/lon (the build swaps it
+  back when the file's extent says so); the server refuses Python's default
+  user agent; on Pico and Flores (Caiado, Capitão, Lomba) the values are bed
+  elevations, not depths: the highest contour is taken as the water level
+  and stray zeros are dropped. These tops lie 6 to 11 m below the map's
+  whole-metre elevations on both islands; the survey's own level is kept.
+- No shore terrain: the Azores terrain models (10 m per island, 50 cm
+  regional) restrict access and forbid commercial use without written
+  consent.
+
+```sh
+.venv/Scripts/python pipeline/build_az.py --release v0 --list
+.venv/Scripts/python pipeline/build_az.py --release v0
+```
+
+The contours are banded and interpolated as for Norway (`build_no.py`,
+5 m grid, z15). The water level is the lake's published elevation, so
+absolute heights are good to about a metre; depths do not depend on it.
+
 ### Germany: Rhineland-Palatinate (Laacher See)
 
 - Lake bed: "Multibeam bathymetry processed data (NORBIT WBMS entire
@@ -868,6 +905,7 @@ per source, and the app shows the attribution for the data on screen.
 | PANGAEA, Laacher See multibeam 2021 (Albers, Vandorpe, De Batist) | CC BY 4.0 | Albers, Vandorpe, De Batist (2026), PANGAEA, CC BY 4.0, modified |
 | GeoBasis-DE / LVermGeoRP, DGM1 Rheinland-Pfalz (shore, water level) | dl-de/by-2-0 | ©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet] |
 | Syke, lake soundings, depth areas and Ranta10 | CC BY 4.0 | Lähde: Syke, MML (Ranta10), CC BY 4.0, modified |
+| SRAAC/Governo dos Açores, Batimetria das Lagoas and Lagoas | CC BY 4.0 | © SRAAC/GRA, Batimetria das Lagoas, Lagoas, CC BY 4.0, modified |
 | NRW, Welsh Lakes Bathymetry Data | OGL v3.0 | Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved. Centre for Ecology & Hydrology © UKRI (CEH). © ENSIS-ECRC, University College London. OGL, modified |
 | Welsh Government LiDAR DTM 2020-2023 (shore, water level) | OGL v3.0 | Contains public sector information licensed under the Open Government Licence v3.0 (Welsh Government LiDAR), modified |
 | NVE, Innsjødatabase Dybdekart | NLOD 1.0 | Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av NVE, modified |

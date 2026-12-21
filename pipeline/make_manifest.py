@@ -267,7 +267,7 @@ def main() -> None:
     sources = list(SOURCES)
     extra = {"sources": []}
     for config in ("waters_at.json", "waters_donau.json", "waters_de_bb.json", "waters_fi.json", "waters_fr.json",
-                   "waters_de_rp.json", "waters_no.json", "waters_wales.json"):
+                   "waters_de_rp.json", "waters_no.json", "waters_wales.json", "waters_az.json"):
         extra["sources"] += json.loads((HERE / config).read_text("utf-8"))["sources"]
     for level_file in sorted(folder.glob("*-level.json")):
         info = json.loads(level_file.read_text("utf-8"))

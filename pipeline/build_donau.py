@@ -10,6 +10,9 @@ surface is then flat at the reference level and every depth is right; the
 heights are relative to mean water, not absolute, which the level file
 records. The land tilts by at most 0.05 %, which is not visible.
 
+The shore ring comes from the BEV ALS DTM (bev_shore.py, source in
+waters_at.json), shifted the same way, so it meets the flattened water.
+
 River km of a point: inverse-distance mean of the four nearest hectometre
 markers (they stand on both banks every 100 m). Mean water at that km:
 linear interpolation in KWD 2020 table 2; upstream of its first row
@@ -40,6 +43,7 @@ from rasterio.warp import transform, transform_bounds
 from rasterio.windows import Window
 from scipy.spatial import cKDTree
 
+from bev_shore import BEV_CRS, shore_folder
 from fetch_swisstopo import sha256_of
 
 HERE = Path(__file__).resolve().parent
@@ -283,6 +287,8 @@ def main() -> None:
 
     config = json.loads(CONFIG.read_text("utf-8"))
     source = config["sources"][0]
+    shore_source = next(s for s in json.loads((HERE / "waters_at.json").read_text("utf-8"))["sources"]
+                        if s["id"] == "bev-als-dtm")
     outer_path = args.cache / "OpenData_SGA.zip"
     if not outer_path.exists():
         raise SystemExit(f"{outer_path} missing; download {config['download']}")
@@ -366,11 +372,21 @@ def main() -> None:
         grid_zip = grids / f"{name}.zip"
         bounds = write_grid(grid_zip, x, y, z, crs)
         del x, y, z
+
+        def shift_at(ex, ey, crs=crs, level=level, mean_water=mean_water, markers=(markers_wm, markers_km)):
+            # The shore's heights get the same shift as the river bed's.
+            sx, sy = transform(BEV_CRS, crs, list(ex), list(ey))
+            k, _ = river_km(np.asarray(sx), np.asarray(sy), crs, *markers)
+            return level - mean_water(k)
+
+        shore = shore_folder(name, grid_zip, crs, args.cache.parent, shift=shift_at,
+                             variant=f"level {level}, table {config['meanWaterTableSha256'][:12]}, "
+                                     f"archive {outer_sha[:12]}")
         subprocess.run(
             [
                 sys.executable, str(HERE / "build_water.py"), str(grid_zip),
-                "--name", name, "--out", str(out), "--crs", crs,
-                "--attribution", source["attribution"],
+                "--name", name, "--out", str(out), "--crs", crs, "--shore", str(shore),
+                "--attribution", f"{source['attribution']}; {shore_source['attribution']}",
             ],
             check=True,
         )
@@ -379,6 +395,7 @@ def main() -> None:
             "name": water["name"],
             "country": "AT",
             "sourceId": source["id"],
+            "shoreSourceId": shore_source["id"],
             "crs": crs,
             "verticalDatum": config["verticalDatum"],
             "waterLevelM": level,

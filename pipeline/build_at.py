@@ -4,7 +4,8 @@ Austrian publishers each use their own portal, reference system and height
 datum, so every water is described in waters_at.json: download URL, source
 CRS (given as an EPSG code, because the files may lack the datum shift to
 WGS84), the publisher's reference water level, and its source entry for the
-manifest. No shore terrain is added yet.
+manifest. A water with a shoreSourceId gets a 1 km shore ring from the BEV
+ALS DTM (bev_shore.py).
 
 The servers send no checksum, so a download is kept when its size matches the
 server's Content-Length; the SHA-256 of the file used is recorded in the
@@ -25,6 +26,7 @@ from pathlib import Path
 from rasterio.crs import CRS
 from rasterio.warp import transform_bounds
 
+from bev_shore import shore_folder
 from build_water import open_lake, union_bounds
 from fetch_swisstopo import _get, sha256_of
 
@@ -76,14 +78,15 @@ def main() -> None:
             continue
         name = water["id"]
         zip_path = fetch(water["url"], args.cache / water["url"].rsplit("/", 1)[-1])
-        subprocess.run(
-            [
-                sys.executable, str(HERE / "build_water.py"), str(zip_path),
-                "--name", name, "--out", str(out), "--crs", water["crs"],
-                "--attribution", sources[water["sourceId"]]["attribution"],
-            ],
-            check=True,
-        )
+        ids = [water["sourceId"]] + ([water["shoreSourceId"]] if water.get("shoreSourceId") else [])
+        cmd = [
+            sys.executable, str(HERE / "build_water.py"), str(zip_path),
+            "--name", name, "--out", str(out), "--crs", water["crs"],
+            "--attribution", "; ".join(sources[i]["attribution"] for i in ids),
+        ]
+        if water.get("shoreSourceId"):
+            cmd += ["--shore", str(shore_folder(name, zip_path, water["crs"], args.cache))]
+        subprocess.run(cmd, check=True)
         level = {k: v for k, v in water.items() if k not in ("url",)}
         level.update(
             method="published",

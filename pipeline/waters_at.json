@@ -6,6 +6,13 @@
       "attribution": "Land Kärnten, data.gv.at, CC BY, modified",
       "license": "CC BY (as listed on data.gv.at, no version given); modified: reprojected, resampled, tiled",
       "url": "https://www.data.gv.at/katalog/datasets/106c4955-616d-4b11-97eb-8e4a64169306"
+    },
+    {
+      "id": "bev-als-dtm",
+      "name": "ALS DTM Höhenraster 1 m (BEV)",
+      "attribution": "© BEV, CC BY 4.0, modified",
+      "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, as listed on data.gv.at and confirmed by BEV customer service on 2026-12-21 (ticket IN-0066193); modified: reprojected, resampled, cut to a 1 km shore ring, tiled; along the Danube heights shifted per river km like the river bed (relative to mean water)",
+      "url": "https://data.bev.gv.at/download/ALS/DTM/"
     }
   ],
   "waters": [
@@ -14,6 +21,7 @@
       "name": "Wörthersee",
       "country": "AT",
       "sourceId": "ktn-woerthersee",
+      "shoreSourceId": "bev-als-dtm",
       "url": "https://gis.ktn.gv.at/OGD/Geographie_Planung/Woerthersee_Tiefenmodell_1m.zip",
       "crs": "EPSG:31258",
       "verticalDatum": "Gebrauchshöhen über Adria (metres above the Adriatic)",

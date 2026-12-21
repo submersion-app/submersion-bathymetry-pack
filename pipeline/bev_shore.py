@@ -47,7 +47,8 @@ WORKERS = 6
 CATALOGUE = "https://www.data.gv.at/api/hub/search/search"
 QUERY = "ALS DTM Höhenraster 1m"
 GDAL_ENV = dict(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif",
-                GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="5")
+                GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="5", GDAL_HTTP_TIMEOUT="60")
+SHIFT_STEP = 25  # pixels (metres) between the points where a shift is computed
 
 Shift = Callable[[np.ndarray, np.ndarray], np.ndarray]  # EPSG:3035 x, y -> metres to add
 
@@ -66,13 +67,15 @@ def tile_index(cache: Path) -> dict[tuple[int, int], str]:
                     for u in (dist.get("access_url") or []) + (dist.get("download_url") or []):
                         if re.search(r"/ALS/DTM/\d{8}/(ALS_DTM_)?CRS3035RES50000mN\d+E\d+\.tif$", u):
                             urls.add(u)
-            if len(results) < 100:
+            if not results:  # page on until the catalogue has nothing more
                 break
             page += 1
-        newest: dict[str, str] = {}
-        for u in sorted(urls):  # the edition folder is a date, so sorted order ends on the newest
+        editions: dict[str, list[tuple[str, str]]] = {}
+        for u in urls:
             m = re.search(r"/(\d{8})/(?:ALS_DTM_)?CRS3035RES50000mN(\d+)E(\d+)\.tif$", u)
-            newest[f"{m.group(2)},{m.group(3)}"] = u
+            editions.setdefault(f"{m.group(2)},{m.group(3)}", []).append((m.group(1), u))
+        # The edition folder is a date: the newest one per square wins.
+        newest = {square: max(found)[1] for square, found in editions.items()}
         if not newest:
             raise SystemExit("BEV ALS DTM: no tiles found in the data.gv.at catalogue")
         cache.mkdir(parents=True, exist_ok=True)
@@ -131,11 +134,14 @@ def write_chunk(key, tiles, crs: CRS, folder: Path, shift: Shift | None) -> str:
         return "no data"
     src = np.where(valid, src, np.nan).astype("float32")
     if shift is not None:
-        rows, cols = np.mgrid[0 : src.shape[0] : 25, 0 : src.shape[1] : 25]
+        # Computed at the centre of every SHIFT_STEP block and applied to it.
+        half = SHIFT_STEP // 2
+        rows, cols = np.mgrid[half : src.shape[0] + SHIFT_STEP : SHIFT_STEP, half : src.shape[1] + SHIFT_STEP : SHIFT_STEP]
         xs, ys = src_transform * (cols + 0.5, rows + 0.5)
-        coarse = shift(xs.ravel(), ys.ravel()).reshape(rows.shape).astype("float32")
-        fine = np.repeat(np.repeat(coarse, 25, axis=0), 25, axis=1)[: src.shape[0], : src.shape[1]]
-        src = src + fine
+        coarse = shift(np.ravel(xs), np.ravel(ys)).reshape(rows.shape).astype("float32")
+        ri = np.minimum(np.arange(src.shape[0]) // SHIFT_STEP, coarse.shape[0] - 1)
+        ci = np.minimum(np.arange(src.shape[1]) // SHIFT_STEP, coarse.shape[1] - 1)
+        src = src + coarse[np.ix_(ri, ci)]
     left, bottom, right, top = transform_bounds(BEV_CRS, crs, west, south, west + CHUNK_M, south + CHUNK_M)
     left, bottom, right, top = math.floor(left), math.floor(bottom), math.ceil(right), math.ceil(top)
     dst_transform = from_origin(left, top, 1.0, 1.0)
@@ -146,7 +152,7 @@ def write_chunk(key, tiles, crs: CRS, folder: Path, shift: Shift | None) -> str:
     if np.isnan(dst).all():
         empty.touch()
         return "no data"
-    partial = target.with_suffix(".part.tif")
+    partial = target.with_name(target.name + ".part")  # not *.tif, so build_water never reads it
     with rasterio.open(partial, "w", driver="GTiff", width=dst.shape[1], height=dst.shape[0], count=1,
                        dtype="float32", crs=crs, transform=dst_transform, nodata=NODATA,
                        compress="deflate", predictor=3, tiled=True) as out:
@@ -155,21 +161,39 @@ def write_chunk(key, tiles, crs: CRS, folder: Path, shift: Shift | None) -> str:
     return "written"
 
 
-def shore_folder(water_id: str, zip_path: Path, crs: str, cache: Path, shift: Shift | None = None) -> Path:
+def shore_folder(water_id: str, zip_path: Path, crs: str, cache: Path, shift: Shift | None = None,
+                 variant: str = "") -> Path:
     """Fetch the BEV shore chunks around a water into cache/shore/<water_id>/
-    and return that folder (for build_water.py --shore)."""
+    and return that folder (for build_water.py --shore).
+
+    variant names what the shift depends on (the Danube's level and mean
+    water table): when it or the CRS differs from what the folder was built
+    with (meta.json), the folder is emptied, so stale heights are never
+    reused. A folder without meta.json is taken as current."""
     crs_obj = CRS.from_user_input(crs)
     tiles = tile_index(cache)
     keys = sorted(wet_chunks(zip_path, crs_obj))
     folder = cache / "shore" / water_id
     folder.mkdir(parents=True, exist_ok=True)
+    meta_path = folder / "meta.json"
+    meta = {"crs": crs, "variant": variant}
+    if meta_path.exists() and json.loads(meta_path.read_text("utf-8")) != meta:
+        print(f"{water_id}: shore cache built for {meta_path.read_text('utf-8')}, emptied", flush=True)
+        for old in folder.iterdir():
+            old.unlink()
+    meta_path.write_text(json.dumps(meta), "utf-8")
     print(f"{water_id}: {len(keys)} BEV chunks of 1 km", flush=True)
     counts: dict[str, int] = {}
-    with ThreadPoolExecutor(WORKERS) as pool:
+    pool = ThreadPoolExecutor(WORKERS)
+    try:
         for n, result in enumerate(pool.map(lambda k: write_chunk(k, tiles, crs_obj, folder, shift), keys), 1):
             counts[result] = counts.get(result, 0) + 1
             if n % 100 == 0:
                 print(f"{water_id}: {n}/{len(keys)} chunks", flush=True)
+    except BaseException:
+        pool.shutdown(wait=True, cancel_futures=True)
+        raise
+    pool.shutdown()
     print(f"{water_id}: shore chunks {counts}", flush=True)
     if not any(folder.glob("*.tif")):
         raise SystemExit(f"{water_id}: no BEV terrain around the water")

@@ -379,7 +379,8 @@ def main() -> None:
             k, _ = river_km(np.asarray(sx), np.asarray(sy), crs, *markers)
             return level - mean_water(k)
 
-        shore = shore_folder(name, grid_zip, crs, args.cache.parent, shift=shift_at)
+        shore = shore_folder(name, grid_zip, crs, args.cache.parent, shift=shift_at,
+                             variant=f"level {level}, table {config['meanWaterTableSha256'][:12]}")
         subprocess.run(
             [
                 sys.executable, str(HERE / "build_water.py"), str(grid_zip),

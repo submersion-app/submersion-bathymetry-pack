@@ -89,6 +89,9 @@ source id and pack release.
   [pipeline.md](pipeline.md#what-an-app-has-to-show): the credit line of every
   source of the water on screen, and a list of sources with the licence and
   the data set as links.
+  The licences differ per source. The waters of the Mecklenburg-Vorpommern
+  source (`de-mv-*`) are share-alike (CC BY-SA 3.0): their `license` and
+  `attribution` say so, and an app keeps that statement with the credit.
 - `bedSurvey` (optional) says that the lake bed was not surveyed area-wide
   but interpolated from sparse soundings, e.g.
   `{"method": "single-beam echo sounding ...", "lineSpacingM": 50,

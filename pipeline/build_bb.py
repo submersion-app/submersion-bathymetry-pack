@@ -134,7 +134,9 @@ def survey_datetime(records: list[dict]) -> str:
 # --- interpolation -----------------------------------------------------------
 
 
-def interpolate(bands: np.ndarray, levels: list[float], res: float) -> np.ndarray:
+def interpolate(
+    bands: np.ndarray, levels: list[float], res: float, full_pit_band: int | None = None
+) -> np.ndarray:
     """Depth grid from band indices (-1 outside the lake).
 
     A pixel in band i lies between the contour towards shallower water
@@ -144,7 +146,9 @@ def interpolate(bands: np.ndarray, levels: list[float], res: float) -> np.ndarra
     neighbouring area. A connected part of band i that touches no deeper
     band (the deepest band, or the bottom of a side basin) is a pit: its
     depth grows towards d_i + step/2 at its point farthest from its edge,
-    instead of sloping towards deeper water elsewhere in the lake.
+    instead of sloping towards deeper water elsewhere in the lake. The pits of
+    band full_pit_band, if given, grow by the whole step (the publisher states
+    the depth the band ends at, as the Mecklenburg-Vorpommern areas do).
     """
     depth = np.full(bands.shape, np.nan, dtype="float32")
     steps = np.diff(levels) if len(levels) > 1 else np.array([1.0])
@@ -168,7 +172,8 @@ def interpolate(bands: np.ndarray, levels: list[float], res: float) -> np.ndarra
         if pits.any():
             peak = np.asarray(maximum(d_out, labels=parts, index=np.arange(n + 1)))
             o = d_out[pits]
-            depth[pits] = d + 0.5 * step * o / np.maximum(peak[parts[pits]], res)
+            share = 1.0 if i == full_pit_band else 0.5
+            depth[pits] = d + share * step * o / np.maximum(peak[parts[pits]], res)
     return depth
 
 
@@ -292,8 +297,8 @@ def fetch_dgm(bounds, cache: Path) -> list[Path]:
     return out
 
 
-def dgm_level(grid_zip: Path, tiles: list[Path]) -> tuple[float, float]:
-    """Most common 0.1 m bin of DGM1 inside the lake mask, and its share."""
+def dgm_samples(grid_zip: Path, tiles: list[Path]) -> np.ndarray:
+    """DGM1 heights inside the lake mask."""
     lake = open_lake(grid_zip)
     try:
         mask = LakeMask(lake)
@@ -316,7 +321,12 @@ def dgm_level(grid_zip: Path, tiles: list[Path]) -> tuple[float, float]:
             sel &= ~np.ma.getmaskarray(a)
             v = a.data[sel]
             values.append(v[np.isfinite(v)])
-    v = np.concatenate(values) if values else np.array([])
+    return np.concatenate(values) if values else np.array([])
+
+
+def dgm_level(grid_zip: Path, tiles: list[Path]) -> tuple[float, float]:
+    """Most common 0.1 m bin of DGM1 inside the lake mask, and its share."""
+    v = dgm_samples(grid_zip, tiles)
     if v.size == 0:
         return math.nan, 0.0
     edges = np.arange(math.floor(v.min()), math.ceil(v.max()) + LEVEL_BIN_M, LEVEL_BIN_M)

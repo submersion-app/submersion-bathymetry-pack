@@ -1,0 +1,33 @@
+{
+  "sources": [
+    {
+      "id": "lung-mv-tiefenflaechen",
+      "name": "Standgewässer Mecklenburg-Vorpommern: Tiefenflächen (FIS Gewässer)",
+      "attribution": "© LUNG MV (CC BY-SA 3.0), Standgewässer Tiefenflächen, Daten geändert (modified); abgeleitete Archive dieser Gewässer / derived archives of these waters: CC BY-SA 3.0",
+      "license": "Creative Commons Namensnennung - Weitergabe unter gleichen Bedingungen 3.0 Deutschland (CC BY-SA 3.0 DE), https://creativecommons.org/licenses/by-sa/3.0/de/legalcode; Daten geändert (modified): depth areas rasterised and interpolated to a grid, reprojected, tiled. Share-alike: the archives derived from these data (every water of this source, with its shore ring) are made available under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/de/legalcode), unlike the other waters of the pack",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/legalcode",
+      "url": "https://metaver.de/trefferanzeige?docuuid=9297986c-07e3-427d-9165-5dd830ed8ebf"
+    },
+    {
+      "id": "geobasis-mv-dgm1",
+      "name": "Digitales Geländemodell (DGM1) Mecklenburg-Vorpommern",
+      "attribution": "© GeoBasis-DE/M-V 2026, CC BY 4.0, Daten geändert (modified)",
+      "license": "Creative Commons Namensnennung 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; Daten geändert (modified): reprojected, resampled, tiled; part of an archive that is shared under CC BY-SA 3.0 (see the lake data source)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_atom"
+    }
+  ],
+  "survey": {
+    "url": "https://umweltkarten.lung-mv.de/dienste/wg_gewaesser",
+    "wfsUrl": "https://umweltkarten.lung-mv.de/dienste/wg_gewaesser",
+    "crs": "EPSG:25833",
+    "sourceId": "lung-mv-tiefenflaechen",
+    "shoreSourceId": "geobasis-mv-dgm1",
+    "sourceDatetime": "2025-08-20T00:00:00Z",
+    "dgmTileUrl": "https://www.geodaten-mv.de/dienste/dgm_download?index=4&dataset=ca268792-s2q1-4a39-b34c-9ec5bf9a4469&file={name}_gtiff.tif",
+    "bedSurvey": {
+      "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+      "interpolated": true
+    }
+  }
+}

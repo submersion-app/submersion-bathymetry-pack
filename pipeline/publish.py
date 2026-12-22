@@ -39,9 +39,14 @@ def main() -> None:
         listed[data["outlines"]["url"].rsplit("/", 1)[-1]] = data["outlines"]["sha256"]
     # A release holds at most 1000 assets, so the manifest may spread its assets over
     # several releases of the repository: each asset goes to the release its URL names.
-    tag_of = {w["asset"]["url"].rsplit("/", 1)[-1]: w["asset"]["url"].split("/")[-2] for w in data["waters"]}
-    if "outlines" in data:
-        tag_of[data["outlines"]["url"].rsplit("/", 1)[-1]] = data["outlines"]["url"].split("/")[-2]
+    urls = [w["asset"]["url"] for w in data["waters"]] + ([data["outlines"]["url"]] if "outlines" in data else [])
+    tag_of = {}
+    for url in urls:
+        # https://github.com/<owner>/<repo>/releases/download/<tag>/<name>: the repository must be --repo
+        parts = url.split("/")
+        if parts[:3] != ["https:", "", "github.com"] or "/".join(parts[3:5]) != args.repo or parts[5:7] != ["releases", "download"]:
+            raise SystemExit(f"{url} is not a release asset of {args.repo}; publish.py uploads to that repository only")
+        tag_of[parts[-1]] = parts[-2]
     # tag -> asset name -> "sha256:<hex>" digest the release API reports (may be missing)
     remote: dict[str, dict[str, str | None]] = {}
     for tag in {args.release, *tag_of.values()}:

@@ -269,9 +269,13 @@ def main() -> None:
     routes = []
     for spec in args.extra_release:
         prefixes, sep, url = spec.partition("=")
-        if not sep or not prefixes or not GITHUB_RELEASE.match(url):
-            raise SystemExit(f"--extra-release {spec}: expected PREFIXES=<GitHub release download URL>")
-        routes.append((tuple(prefixes.split(",")), url.rstrip("/")))
+        names = tuple(p.strip() for p in prefixes.split(","))
+        if not sep or not all(names) or not GITHUB_RELEASE.match(url):
+            raise SystemExit(
+                f"--extra-release {spec}: expected PREFIXES=<GitHub release download URL>, "
+                "with no empty prefix (an empty one matches every water)"
+            )
+        routes.append((names, url.rstrip("/")))
 
     folder = Path("build") / args.release
     upload = folder / "upload"

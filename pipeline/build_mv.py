@@ -252,9 +252,9 @@ def lake_level(grid_zip: Path, tiles: list[Path]) -> tuple[float, float]:
         return math.nan, 0.0
     fine = 0.01
     lo = math.floor(v.min() / fine) * fine - fine
-    edges = lo + fine * np.arange(int(math.ceil((v.max() - lo) / fine)) + 2)
-    hist = np.histogram(v, bins=edges)[0]
     width = int(round(LEVEL_BIN_M / fine))
+    edges = lo + fine * np.arange(int(math.ceil((v.max() - lo) / fine)) + width + 2)
+    hist = np.histogram(v, bins=edges)[0]
     window = np.convolve(hist, np.ones(width, dtype=int), mode="valid")
     i = int(window.argmax())
     inside = v[(v >= edges[i]) & (v < edges[i + width])]

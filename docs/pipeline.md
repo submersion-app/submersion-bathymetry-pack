@@ -475,6 +475,23 @@ elevation = level - depth and runs `build_water.py --crs EPSG:25833
 --max-zoom 16`. A lake under 2 ha (`MIN_AREA_M2`) or without a clear level is
 skipped.
 
+Result of the first full run (22.12.2026, six shards, about 2.5 h with a warm
+DGM1 cache): of 859 lakes, 796 were built (927 MB in total, the largest
+archive 20 MB; 621 are 3 m or deeper, 202 are 10 m or deeper), 57 are under
+2 ha and left out, and 6 have no clear level (the share of DGM1 cells within
+0.1 m of the peak is 0.45 to 0.50: Flachsee 28040, Großer See 27141, Großer
+Strumminsee, See bei Warnkenhagen, Sprockfitz, Waldsee im Forst Gramzow). 12
+built lakes have a share between 0.54 and 0.70 (Großer Krebssee, Borgermoor,
+Horstsee, Breesensee and others); their level is the median of the cells in
+the best window and may be off by a few decimetres. Checked: Schaalsee 72 m
+deep, level 35.0 m (the Wikipedia value is 34.8 m, a Zarrentin source says
+35 m); Breiter Luzin 59 m, 84.2 m; Müritz 31 m, 61.8 m; Kummerower See 0.58 m.
+`check_mv_ring.py` found the 900 m shore ring complete for 795 of 796 lakes;
+only the Schaalsee lacks 21 % of it, on the Schleswig-Holstein side, where the
+state's DGM1 has no tiles. For a few lakes the deepest band ends above the
+LUNG's maximum depth (`sg_tmax`), e.g. Langhagensee 6 m against 7.3 m: the
+level file carries both (`maxDepthM`, `surveyMaxDepthM`).
+
 ### Wales: NRW lake bathymetry
 
 - Publisher: Natural Resources Wales, "Welsh Lakes Bathymetry Data"

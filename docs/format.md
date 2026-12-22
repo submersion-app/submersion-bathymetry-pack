@@ -42,9 +42,11 @@ source id and pack release.
   "sources": [
     { "id": "swissbathy3d", "name": "swissBATHY3D", "attribution": "© swisstopo",
       "license": "Open Government Data (OGD), free use with attribution",
+      "licenseUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
       "url": "https://www.swisstopo.admin.ch/en/height-model-swissbathy3d" },
     { "id": "swissalti3d", "name": "swissALTI3D", "attribution": "© swisstopo",
       "license": "Open Government Data (OGD), free use with attribution",
+      "licenseUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
       "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d" }
   ],
   "waters": [
@@ -73,6 +75,20 @@ source id and pack release.
   [pipeline.md](pipeline.md#water-level)). Depth = `waterLevelM` - elevation.
 - `shoreSourceId` names the source of the shore terrain, if any; its
   attribution must be shown as well. Waters without shore terrain omit it.
+- Each entry of `sources` carries what a complete credit needs: `attribution`
+  (the short credit line for the map), `license` (name and the change note),
+  `licenseUrl` (link to the licence text) and `url` (link to the data set).
+  The credit line alone does not hold the links; apps show the two links
+  next to it (a list of sources). The manifest is the only place the app
+  reads them from, so a credit can be corrected by publishing a new
+  manifest, without a new revision of any archive (the `attribution` stored
+  inside an archive is only a fallback for other PMTiles viewers).
+  `make_manifest.py` stops when a source lacks one of these fields or one of
+  the links is not https.
+  What an app has to show with them is listed in
+  [pipeline.md](pipeline.md#what-an-app-has-to-show): the credit line of every
+  source of the water on screen, and a list of sources with the licence and
+  the data set as links.
 - `bedSurvey` (optional) says that the lake bed was not surveyed area-wide
   but interpolated from sparse soundings, e.g.
   `{"method": "single-beam echo sounding ...", "lineSpacingM": 50,

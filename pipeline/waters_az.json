@@ -5,6 +5,7 @@
       "name": "Batimetria das Lagoas; Lagoas (Secretaria Regional do Ambiente e Ação Climática, Governo dos Açores)",
       "attribution": "© SRAAC/GRA, Batimetria das Lagoas, Lagoas, CC BY 4.0, modified",
       "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ (metadata 2827d9cb-7bfd-45b7-8cad-0ae35f6a9d5f and fd254cb9-0181-40ee-8e49-1a1ed5ddb7c2); modified: depth contours interpolated to a grid, reprojected, tiled; water level = the lake's elevation on the 1:25 000 map",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://sma.idea.azores.gov.pt/geonetwork/srv/por/catalog.search#/metadata/2827d9cb-7bfd-45b7-8cad-0ae35f6a9d5f"
     }
   ],

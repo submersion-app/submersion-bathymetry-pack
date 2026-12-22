@@ -5,6 +5,7 @@
       "name": "Bathymétrie plans d'eau (OFB); BD TOPO plan_d_eau and RGE ALTI (IGN, shore line and water level)",
       "attribution": "OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified",
       "license": "Licence Ouverte / Open Licence 2.0 (Etalab), https://www.etalab.gouv.fr/licence-ouverte-open-licence/; modified: soundings filtered and triangulated to a grid, shore line from BD TOPO, water level from RGE ALTI, reprojected, tiled",
+      "licenseUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
       "url": "https://www.data.gouv.fr/datasets/bathymetrie-plans-deau"
     }
   ],

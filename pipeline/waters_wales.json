@@ -5,6 +5,7 @@
       "name": "Welsh Lakes Bathymetry Data (NRW)",
       "attribution": "Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved. Centre for Ecology & Hydrology © UKRI (CEH). © ENSIS-ECRC, University College London. OGL, modified",
       "license": "Open Government Licence v3.0, https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/, acknowledging the source and NRW's copyright (NRW metadata NRW_DS102203); modified: 0.5 m depth bands interpolated to a grid, reprojected, tiled",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "url": "https://www.data.gov.uk/dataset/welsh-lakes-bathymetry-data"
     },
     {
@@ -12,6 +13,7 @@
       "name": "Welsh Government LiDAR DTM 1 m (2020-2023)",
       "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (Welsh Government LiDAR), modified",
       "license": "Open Government Licence v3.0, https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/; modified: water level read over the lake, shore ring cut to 1 km, reprojected, tiled",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "url": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023"
     }
   ],

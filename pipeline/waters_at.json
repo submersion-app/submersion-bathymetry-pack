@@ -3,9 +3,9 @@
     {
       "id": "ktn-woerthersee",
       "name": "Tiefenmodell (1m) - Wörthersee",
-      "attribution": "Land Kärnten, data.gv.at, CC BY, modified",
-      "license": "CC BY (as listed on data.gv.at, no version given); modified: reprojected, resampled, tiled",
-      "licenseUrl": "https://www.data.gv.at/katalog/datasets/106c4955-616d-4b11-97eb-8e4a64169306",
+      "attribution": "Land Kärnten, data.gv.at, CC BY (version not stated: 4.0 or 3.0 AT), modified",
+      "license": "CC BY, version not stated by the publisher (data.gv.at lists only CC BY), so both candidate texts are given: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, or CC BY 3.0 AT, https://creativecommons.org/licenses/by/3.0/at/; modified: reprojected, resampled, tiled",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.data.gv.at/katalog/datasets/106c4955-616d-4b11-97eb-8e4a64169306"
     },
     {

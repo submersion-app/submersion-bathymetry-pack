@@ -180,8 +180,17 @@ def published_assets(spec: str | None, base_url: str) -> set[str]:
 class Stager:
     """Stages files under per-file revisions (see the module docstring)."""
 
-    def __init__(self, upload: Path, base_url: str, previous: dict | None, published: set[str]):
+    def __init__(
+        self,
+        upload: Path,
+        base_url: str,
+        previous: dict | None,
+        published: set[str],
+        routes: list[tuple[tuple[str, ...], str]] | None = None,
+    ):
         self.upload, self.base_url = upload, base_url.rstrip("/")
+        # (id prefixes, release URL): where a water's asset lives when not in the main release
+        self.routes = routes or []
         self.published = published
         self.previous: dict[str, tuple[str, str]] = {}
         for w in (previous or {}).get("waters", []):
@@ -191,6 +200,13 @@ class Stager:
             self.previous[OUTLINES_KEY] = (o["url"].rsplit("/", 1)[-1], o["sha256"])
         self.staged: set[str] = set()
         self.counts = {"unchanged": 0, "changed": 0, "new": 0}
+
+    def base_for(self, key: str) -> str:
+        """Release URL that holds the asset of this water (the main one unless a route matches)."""
+        for prefixes, url in self.routes:
+            if key.startswith(prefixes):
+                return url
+        return self.base_url
 
     def stage(self, key: str, path: Path, stem: str, suffix: str) -> dict:
         sha = sha256_of(path)
@@ -206,7 +222,7 @@ class Stager:
             staged.unlink()
         os.link(path, staged)
         self.staged.add(name)
-        return {"url": f"{self.base_url}/{name}", "size": path.stat().st_size, "sha256": sha}
+        return {"url": f"{self.base_for(key)}/{name}", "size": path.stat().st_size, "sha256": sha}
 
     def highest_revision(self, stem: str, suffix: str, old: tuple[str, str] | None) -> int:
         """Highest -r<n> of stem in the release or the previous manifest, 0 if none."""
@@ -239,8 +255,27 @@ def main() -> None:
         help="release whose asset names no new revision may reuse: owner/repo@tag or 'none' "
         "(default: derived from a GitHub release --base-url)",
     )
+    parser.add_argument(
+        "--extra-release",
+        action="append",
+        default=[],
+        metavar="PREFIXES=URL",
+        help="a GitHub release holds at most 1000 assets: waters whose id starts with one of the "
+        "comma-separated PREFIXES (e.g. no-,gb-) are staged under this release URL instead of "
+        "--base-url; the manifest lists their absolute asset URLs; repeatable",
+    )
     parser.add_argument("--cache", type=Path, default=Path("cache"))
     args = parser.parse_args()
+    routes = []
+    for spec in args.extra_release:
+        prefixes, sep, url = spec.partition("=")
+        names = tuple(p.strip() for p in prefixes.split(","))
+        if not sep or not all(names) or not GITHUB_RELEASE.match(url):
+            raise SystemExit(
+                f"--extra-release {spec}: expected PREFIXES=<GitHub release download URL>, "
+                "with no empty prefix (an empty one matches every water)"
+            )
+        routes.append((names, url.rstrip("/")))
 
     folder = Path("build") / args.release
     upload = folder / "upload"
@@ -249,7 +284,10 @@ def main() -> None:
     if previous is None:
         print("no previous manifest: every water starts at r1")
     published = published_assets(args.published, args.base_url)
-    stager = Stager(upload, args.base_url, previous, published)
+    if args.published != "none":
+        for _, url in routes:
+            published |= published_assets(None, url)
+    stager = Stager(upload, args.base_url, previous, published, routes)
     waters = []
     for pm in sorted(folder.glob("ch-*.pmtiles")):
         name = pm.stem  # ch-<lake>

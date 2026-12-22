@@ -486,9 +486,13 @@ Horstsee, Breesensee and others); their level is the median of the cells in
 the best window and may be off by a few decimetres. Checked: Schaalsee 72 m
 deep, level 35.0 m (the Wikipedia value is 34.8 m, a Zarrentin source says
 35 m); Breiter Luzin 59 m, 84.2 m; Müritz 31 m, 61.8 m; Kummerower See 0.58 m.
-`check_mv_ring.py` found the 900 m shore ring complete for 795 of 796 lakes;
-only the Schaalsee lacks 21 % of it, on the Schleswig-Holstein side, where the
-state's DGM1 has no tiles. For a few lakes the deepest band ends above the
+`check_mv_ring.py` found the 900 m shore ring complete for 784 of 796 lakes. The
+other 12 lie at the state border, where the neighbouring state's DGM1 does not
+exist: Schaalsee 21 % of the ring missing (Schleswig-Holstein side), Lankower
+See 17 %, Langhagensee 16 %, Großer Mechowsee 11 %, Goldensee 6 %, Ziernsee,
+Großer Palitzsee and Kleiner Mechowsee 2 to 3 %, Sewekowsee 1 %, and Großer
+Mützelburger See, Großer Brückentinsee and Carwitzer See under 1 %. A second
+method (the tiles of the archives) gave the same list. For a few lakes the deepest band ends above the
 LUNG's maximum depth (`sg_tmax`), e.g. Langhagensee 6 m against 7.3 m: the
 level file carries both (`maxDepthM`, `surveyMaxDepthM`).
 

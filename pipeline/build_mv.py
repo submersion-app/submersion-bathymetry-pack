@@ -259,7 +259,7 @@ def lake_level(grid_zip: Path, tiles: list[Path]) -> tuple[float, float]:
     window = np.convolve(hist, np.ones(width, dtype=int), mode="valid")
     i = int(window.argmax())
     inside = v[(v >= edges[i]) & (v < edges[i + width])]
-    return round(float(np.median(inside)), 2), round(float(window[i]) / v.size, 3)
+    return round(float(np.median(inside)), 2), float(window[i]) / v.size
 
 
 # --- one lake ----------------------------------------------------------------
@@ -281,7 +281,7 @@ def build_lake(lake_id: str, entry: dict, cache: Path, out: Path, source_sha: st
         zf.write(tif, tif.name)
     level, share = lake_level(grid_zip, tiles)
     if not share >= MIN_MODE_SHARE:
-        print(f"{lake_id}: no clear DGM1 level ({level}, share {share}, {len(tiles)} tiles), skipped", flush=True)
+        print(f"{lake_id}: no clear DGM1 level ({level}, share {share:.3f}, {len(tiles)} tiles), skipped", flush=True)
         grid_zip.unlink()
         tif.unlink()
         return
@@ -319,7 +319,7 @@ def build_lake(lake_id: str, entry: dict, cache: Path, out: Path, source_sha: st
         "bbox": [round(v, 5) for v in transform_bounds(SRC_CRS, CRS.from_epsg(4326), *bounds)],
         "waterLevelM": level,
         "waterLevelMethod": "dgm1-over-lake-mask",
-        "modeShare": share,
+        "modeShare": round(share, 3),
         "maxDepthM": levels[-1],
         "surveyMaxDepthM": entry.get("surveyMaxDepthM"),
         "seeSp": entry["seeSp"],
@@ -335,7 +335,7 @@ def build_lake(lake_id: str, entry: dict, cache: Path, out: Path, source_sha: st
     if tiles:
         info["shoreSourceId"] = SURVEY["shoreSourceId"]
     (out / f"{lake_id}-level.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), "utf-8")
-    print(f"{lake_id}: level {level} m (share {share}), depth {levels[-1]} m, {len(tiles)} shore tiles", flush=True)
+    print(f"{lake_id}: level {level} m (share {share:.3f}), depth {levels[-1]} m, {len(tiles)} shore tiles", flush=True)
 
 
 def main() -> None:

@@ -775,6 +775,16 @@ never points at a missing file. Running `make_manifest.py` and `publish.py`
 again while `build_all.py` is still working publishes the lakes finished so
 far.
 
+A GitHub release holds at most 1000 assets (the upload fails with HTTP 422
+"file_count limited to 1000 assets per release"), so a pack of more than about
+1000 waters spreads over several releases. `v0` keeps `manifest.json`, the
+outlines and the first countries; further releases (`v0-b`, created like `v0`)
+hold the rest. Pass `--extra-release no-,gb-,pt-=<URL of that release>` to
+`make_manifest.py` (repeatable): waters whose id starts with one of the
+prefixes are staged under that URL, and the manifest lists their absolute asset
+URLs, which the app reads as they are. `publish.py` sends each asset to the
+release its URL names.
+
 - `v0` is the release the app reads (state 20.12.2026: 37 waters, 22 Swiss
   lakes, Wörthersee, 14 Danube sections, each at revision r3, 1.42 GB). It is
   a prerelease and the manifest says `"prototype": true`: format and URLs may

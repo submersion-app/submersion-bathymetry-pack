@@ -370,6 +370,111 @@ tens of metres off. It is a map of the large forms, not of dive targets.
 Run time: about 4 minutes to read the shapefile once, then 30 s to 2 min per
 lake plus the DGM1 downloads.
 
+### Germany: Mecklenburg-Vorpommern
+
+- Publisher: Landesamt für Umwelt, Naturschutz und Geologie
+  Mecklenburg-Vorpommern (LUNG MV), FIS Gewässer. "Standgewässer:
+  Tiefenflächen" (layer `sg_tf`; metadata record
+  `9297986c-07e3-427d-9165-5dd830ed8ebf` on metaver.de, creation 2018, revision
+  2025-08-20 in the catalogue): 8143 depth-step polygons of 859 surveyed lakes
+  (about 95 % of the lake area of the state, lakes over 10 ha almost
+  completely), through the WFS
+  `https://umweltkarten.lung-mv.de/dienste/wg_gewaesser` (layers `sg_tf`,
+  depth lines `sg_tl`, maximum depth `sg_tmax`). Fields `SEE_GN` (name),
+  `SEE_SP` (lake key of the Seekataster, unique), `SEE_LAWA`, `TIEFE_VON`,
+  `TIEFE_BIS` (steps of 1 m, 0.5 m or 0.25 m). The metadata sheet gives
+  "Quelle: TIN aus Rohdaten": the LUNG cut the bands from a TIN of the survey
+  data; the survey method and dates are not stated.
+- CRS: the service's default is EPSG:5650 (ETRS89 / UTM 33N with the zone
+  number in front of the easting, 33 321 224 for 321 224). Checked by
+  requesting one feature in EPSG:5650, 25833 and 4326: the 5650 easting is the
+  25833 easting plus 33 000 000, and the 4326 position matches the lake. The
+  build requests `srsName=EPSG:25833`.
+- Shore terrain and water level: DGM1 of the LAiV MV (1 m, 2 km tiles,
+  EPSG:25833, DHHN2016, float32 GeoTIFF "gtiff" of the ATOM service
+  `https://www.geodaten-mv.de/dienste/dgm_atom`, dataset
+  `ca268792-s2q1-4a39-b34c-9ec5bf9a4469`, tiles named
+  `dgm1_33_<E km>_<N km>_2`), CC BY 4.0, credit "© GeoBasis-DE/M-V <year of the
+  last data delivery>". Tiles exist only for the state (404 elsewhere), so lakes
+  on the border get shore terrain on the Mecklenburg-Vorpommern side only.
+- The lake surface in this DGM1 is one exact height (Breiter Luzin: 99 % of the
+  cells at 84.20 m). `build_mv.py` therefore slides a 0.1 m window over 0.01 m
+  bins instead of using fixed 0.1 m bins, which would split a peak lying on a
+  bin edge (share 0.53 at 84.25 m); a lake without a window holding half of
+  the cells is skipped.
+
+**Licence (share-alike, unlike the rest of the pack).** Read on 2026-12-22:
+
+- AGB für den Bezug von Geodaten und Geodaten-Diensten des LUNG M-V,
+  `https://www.umweltkarten.mv-regierung.de/agb_lung_de.pdf` (the host did not
+  answer from the build machine; read in the Internet Archive copy of the same URL): "Für das Kartenportal Umwelt MV
+  (https://www.umweltkarten.mv-regierung.de/script/) gilt: Alle Daten sowie
+  deren Darstellung in Karten, Bildern, Texten, Tabellen, Grafiken unterliegen
+  der freien Lizenz Creative Commons CC BY-SA 3.0
+  (http://creativecommons.org/licenses/by-sa/3.0/de/legalcode ). Bei
+  Weiterverarbeitung der Daten ist folgender Quellenvermerk zu verwenden:
+  Quelle: © LUNG MV (CC BY-SA 3.0). Eine Vervielfältigung, Verbreitung und
+  öffentliche Zugänglichmachung, auch auszugsweise, ist mit Quellenangabe
+  gestattet."
+- Metadata sheet `fisg_sg_tl.pdf` and `fisg_sg_tf.pdf` of the layers (same
+  host, Internet Archive copies): "Rechte: LUNG MV (CC BY-SA 3.0)".
+- Catalogue records (metaver.de CSW, read live): "Creative Commons
+  Namensnennung - Weitergabe unter gleichen Bedingungen (CC-BY-SA)",
+  "Quellenvermerk: LUNG MV Jahr", licence link
+  `https://www.opendefinition.org/licenses/cc-by-sa`. The catalogue names no
+  version; the AGB and the metadata sheets name 3.0, and the AGB links the
+  German legal code (3.0 DE).
+- The Open Data download of the layer
+  (`https://umweltportal.mv-regierung.de/download/wasser/fis_gewaesser/gewaesser/sg/sg_tf_dl.zip`)
+  could not be reached from the build machine (connection timeout); the build
+  uses the WFS.
+- Not to be confused with the separate LUNG service "Tiefenkarten der Seen in
+  Mecklenburg-Vorpommern" (GeoPortal MV), which carries other terms (private
+  use only, no passing on to third parties). Only the `wg_gewaesser` layers
+  above are used.
+
+How the credit is meant to meet the licence (a working reading of CC BY-SA, the
+legal code itself was not reviewed; not legal advice): *attribution* (BY): the
+publisher's own form "© LUNG MV (CC BY-SA 3.0)", the licence with a link to its
+legal code in `licenseUrl`, and a note that the data was changed ("Daten
+geändert (modified)": rasterised, interpolated, reprojected, tiled), in the
+`attribution` and `license` fields of the source `lung-mv-tiefenflaechen`.
+*Share-alike* (SA): both fields say that the archives derived from these data
+are made available under CC BY-SA 3.0, with the link. Consequences:
+
+- The archives of the waters of this source (`de-mv-*`) are an adaptation of
+  the LUNG data and are CC BY-SA 3.0, with their shore ring of CC BY 4.0 data
+  (compatible; its credit stays in the `attribution`). Everything else in the
+  pack keeps its own licence; the `de-mv-*` waters are the only share-alike
+  ones. An app that shows or redistributes them must keep both credits and the
+  share-alike statement, and a derived data set of these archives (not the app
+  that merely displays them) must again be CC BY-SA 3.0 or a licence the legal
+  code names as compatible.
+- The credit gives "© LUNG MV (CC BY-SA 3.0)" as the AGB asks. The version
+  3.0 comes from the AGB and the metadata sheets; the catalogue record names
+  none (see above).
+- The AGB's general "Nutzungsrecht" paragraph speaks of a "einfaches, nicht
+  übertragbares Nutzungsrecht" for acquirers of data; the CC BY-SA sentence
+  quoted above is the one the AGB gives for the Kartenportal data. No
+  confirmation from the LUNG was requested (metadata contact: the LUNG,
+  Abteilung 3, Dezernat 320).
+
+```sh
+.venv/Scripts/python pipeline/build_mv.py --release v0 --cache cache/de_mv --prepare   # once: 450 MB layer, split per lake
+.venv/Scripts/python pipeline/build_mv.py --release v0 --cache cache/de_mv --list
+# six processes side by side (the time goes into tile downloads and build_water):
+for i in 0 1 2 3 4 5; do .venv/Scripts/python pipeline/build_mv.py --release v0 --cache cache/de_mv --shard $i/6 & done; wait
+```
+
+What `build_mv.py` does per lake: rasterises the bands at 2.5 m (5 m when the
+2.5 m grid would exceed 40 million cells: Müritz, Schweriner See) and
+interpolates with `build_bb.interpolate`; the deepest band's pits grow by the
+whole step, so the deepest cell is the published `TIEFE_BIS`. Then it fetches
+the DGM1 tiles within 1.1 km, takes the water level (above), writes lake bed
+elevation = level - depth and runs `build_water.py --crs EPSG:25833
+--max-zoom 16`. A lake under 2 ha (`MIN_AREA_M2`) or without a clear level is
+skipped.
+
 ### Wales: NRW lake bathymetry
 
 - Publisher: Natural Resources Wales, "Welsh Lakes Bathymetry Data"
@@ -912,6 +1017,8 @@ per source, and the app shows the attribution for the data on screen.
 | Land Kärnten, Tiefenmodell Wörthersee | CC BY (no version given; the credit names both 4.0 and 3.0 AT, licence link 4.0) | Land Kärnten, data.gv.at, CC BY (version not stated: 4.0 or 3.0 AT), modified |
 | BEV, ALS DTM 1 m (shore of the Austrian waters) | CC BY 4.0, confirmed by BEV customer service on 2026-12-21 (ticket IN-0066193) | © BEV, CC BY 4.0, modified |
 | viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at, CC BY 4.0, modified |
+| LUNG MV, Standgewässer Tiefenflächen (lake bed, **share-alike**) | CC BY-SA 3.0 (DE legal code); the derived `de-mv-*` archives are shared under CC BY-SA 3.0 | © LUNG MV (CC BY-SA 3.0), Standgewässer Tiefenflächen, Daten geändert (modified); abgeleitete Archive dieser Gewässer / derived archives of these waters: CC BY-SA 3.0 |
+| GeoBasis-DE/M-V (LAiV), DGM1 Mecklenburg-Vorpommern (shore, water level) | CC BY 4.0 | © GeoBasis-DE/M-V 2026, CC BY 4.0, Daten geändert (modified) |
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |
 | GeoBasis-DE/LGB, DGM1 Brandenburg (shore) | dl-de/by-2-0 | © GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert |
 | PANGAEA, Laacher See multibeam 2021 (Albers, Vandorpe, De Batist) | CC BY 4.0 | Albers, Vandorpe, De Batist (2026), PANGAEA, CC BY 4.0, modified |
@@ -958,6 +1065,7 @@ source and date, LfU). It is not legal advice.
 | OGL v3.0 | the statement the provider gives, otherwise "Contains public sector information licensed under the Open Government Licence v3.0" | licence text |
 | NLOD 1.0 | "Contains data under the Norwegian licence for Open Government data (NLOD) made available by <provider>" | licence text |
 | Licence Ouverte 2.0 | the provider and the date of the last update of the data | licence text |
+| CC BY-SA 3.0 (DE) | the provider's form ("© LUNG MV (CC BY-SA 3.0)"), the licence name, a note that the data was changed, and that the derived archives are shared under the same licence | licence text (legal code) |
 | swisstopo OGD | (c) swisstopo | terms of use |
 
 ### What an app has to show

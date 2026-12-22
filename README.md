@@ -57,3 +57,6 @@ licences.
 
 Code: GPL-3.0 (see [LICENSE](LICENSE)). Data in the releases keeps the licence
 of its source, listed per source in the manifest; attribution is mandatory.
+One group is share-alike: the Mecklenburg-Vorpommern lakes (`de-mv-*`, LUNG MV
+depth areas) are CC BY-SA 3.0, and so are their derived archives; see
+[docs/pipeline.md](docs/pipeline.md#germany-mecklenburg-vorpommern).

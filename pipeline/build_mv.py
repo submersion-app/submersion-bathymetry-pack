@@ -37,7 +37,6 @@ import os
 import subprocess
 import sys
 import urllib.error
-import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -248,11 +247,11 @@ def lake_level(grid_zip: Path, tiles: list[Path]) -> tuple[float, float]:
     (share 0.53 at 84.25 m), so a 0.1 m window slides over 0.01 m bins; the
     level is the median of the cells in the best window.
     """
-    v = dgm_samples(grid_zip, tiles)
+    v = dgm_samples(grid_zip, tiles).astype("float64")  # float32 sums would drop cells at the first edge
     if v.size == 0:
         return math.nan, 0.0
     fine = 0.01
-    lo = math.floor(v.min() / fine) * fine
+    lo = math.floor(v.min() / fine) * fine - fine
     edges = lo + fine * np.arange(int(math.ceil((v.max() - lo) / fine)) + 2)
     hist = np.histogram(v, bins=edges)[0]
     width = int(round(LEVEL_BIN_M / fine))

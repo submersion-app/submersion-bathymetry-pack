@@ -33,6 +33,7 @@ import re
 import subprocess
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 from datetime import date
 from pathlib import Path
 
@@ -106,15 +107,20 @@ def check_sources(sources: list[dict], waters: list[dict]) -> None:
     problems = []
     for s in sources:
         for field in SOURCE_FIELDS:
-            if not str(s.get(field, "")).strip():
+            value = s.get(field)
+            if not isinstance(value, str) or not value.strip():
                 problems.append(f"source {s.get('id', '?')}: {field} missing")
         for field in ("licenseUrl", "url"):
-            if s.get(field) and not str(s[field]).startswith("https://"):
-                problems.append(f"source {s['id']}: {field} is not an https link")
+            value = s.get(field)
+            if isinstance(value, str) and value.strip():
+                parsed = urlparse(value)
+                if parsed.scheme != "https" or not parsed.hostname:
+                    problems.append(f"source {s['id']}: {field} is not an https link with a host")
     for w in waters:
-        for key in ("sourceId", "shoreSourceId"):
-            if w.get(key) and w[key] not in ids:
-                problems.append(f"water {w['id']}: {key} {w[key]!r} is not in the sources")
+        if not isinstance(w.get("sourceId"), str) or w["sourceId"] not in ids:
+            problems.append(f"water {w['id']}: sourceId {w.get('sourceId')!r} is not in the sources")
+        if "shoreSourceId" in w and w["shoreSourceId"] not in ids:
+            problems.append(f"water {w['id']}: shoreSourceId {w['shoreSourceId']!r} is not in the sources")
     if problems:
         raise SystemExit("incomplete credits:\n  " + "\n  ".join(problems))
 

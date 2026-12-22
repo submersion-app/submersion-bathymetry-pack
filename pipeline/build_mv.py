@@ -93,7 +93,8 @@ def ring_area(ring: list) -> float:
 
 def geometry_area(geom: dict) -> float:
     total = 0.0
-    for poly in geom["coordinates"]:
+    polygons = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+    for poly in polygons:
         total += ring_area(poly[0]) - sum(ring_area(r) for r in poly[1:])
     return total
 
@@ -112,11 +113,11 @@ def prepare(cache: Path) -> None:
     groups: dict[str, dict] = {}
     for f in data["features"]:
         p, g = f["properties"], f["geometry"]
-        if not g or not g.get("coordinates") or p.get("TIEFE_VON") is None or p.get("TIEFE_BIS") is None:
+        if not g or not g.get("coordinates") or p.get("SEE_SP") is None or p.get("TIEFE_VON") is None or p.get("TIEFE_BIS") is None:
             continue
         lake = groups.setdefault(
             str(p["SEE_SP"]),
-            {"seeSp": str(p["SEE_SP"]), "seeLawa": p.get("SEE_LAWA"), "name": p["SEE_GN"], "bands": []},
+            {"seeSp": str(p["SEE_SP"]), "seeLawa": p.get("SEE_LAWA"), "name": p.get("SEE_GN") or f"see-{p['SEE_SP']}", "bands": []},
         )
         lake["bands"].append({"von": float(p["TIEFE_VON"]), "bis": float(p["TIEFE_BIS"]), "geometry": g})
     del data
@@ -369,6 +370,8 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     source_sha = sha256_of(args.cache / "sg_tf_25833.geojson")
     shard, shards = (int(v) for v in args.shard.split("/"))
+    if shards < 1 or not 0 <= shard < shards:
+        raise SystemExit(f"--shard {args.shard}: expected i/n with 0 <= i < n")
     for index, (lake_id, e) in enumerate(sorted(lakes.items())):
         if index % shards != shard:
             continue
@@ -385,7 +388,7 @@ def main() -> None:
             continue
         try:
             build_lake(lake_id, e, args.cache, out, source_sha)
-        except (OSError, ValueError, subprocess.CalledProcessError, rasterio.errors.RasterioError) as error:
+        except (OSError, ValueError, LookupError, MemoryError, subprocess.CalledProcessError, rasterio.errors.RasterioError) as error:
             # One bad lake must not stop a shard that runs for hours; rerun resumes.
             print(f"{lake_id}: FAILED {type(error).__name__}: {error}", flush=True)
 

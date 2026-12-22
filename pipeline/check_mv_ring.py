@@ -31,7 +31,10 @@ def ring_coverage(grid_zip: Path, tiles: list[Path]) -> tuple[int, int]:
     finally:
         for ds in lake:
             ds.close()
-    wet = mask.wet.astype(bool)
+    # The mask only spans the lake: pad it by the ring, or the ring would be cut at its edge.
+    pad = int(np.ceil(RING_M / MASK_M)) + 2
+    wet = np.pad(mask.wet.astype(bool), pad)
+    left, top = mask.left - pad * MASK_M, mask.top + pad * MASK_M
     near = distance_transform_edt(~wet) * MASK_M <= RING_M
     ring = near & ~wet
     h, w = wet.shape
@@ -39,12 +42,12 @@ def ring_coverage(grid_zip: Path, tiles: list[Path]) -> tuple[int, int]:
     for path in tiles:
         with rasterio.open(path) as ds:
             b = ds.bounds
-            c0, c1 = int(max((b.left - mask.left) // MASK_M, 0)), int(min((b.right - mask.left) // MASK_M + 1, w))
-            r0, r1 = int(max((mask.top - b.top) // MASK_M, 0)), int(min((mask.top - b.bottom) // MASK_M + 1, h))
+            c0, c1 = int(max((b.left - left) // MASK_M, 0)), int(min((b.right - left) // MASK_M + 1, w))
+            r0, r1 = int(max((top - b.top) // MASK_M, 0)), int(min((top - b.bottom) // MASK_M + 1, h))
             if c0 >= c1 or r0 >= r1:
                 continue
-            xs = mask.left + (np.arange(c0, c1) + 0.5) * MASK_M
-            ys = mask.top - (np.arange(r0, r1) + 0.5) * MASK_M
+            xs = left + (np.arange(c0, c1) + 0.5) * MASK_M
+            ys = top - (np.arange(r0, r1) + 0.5) * MASK_M
             cols = np.clip(((xs - b.left) / ds.res[0]).astype(int), 0, ds.width - 1)
             rows = np.clip(((b.top - ys) / ds.res[1]).astype(int), 0, ds.height - 1)
             inside = ((xs >= b.left) & (xs < b.right))[None, :] & ((ys > b.bottom) & (ys <= b.top))[:, None]

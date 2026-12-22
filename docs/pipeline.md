@@ -909,7 +909,7 @@ per source, and the app shows the attribution for the data on screen.
 | Source | Licence | Attribution to show |
 |---|---|---|
 | swisstopo swissBATHY3D, swissALTI3D | OGD, free use with attribution | (c) swisstopo |
-| Land Kärnten, Tiefenmodell Wörthersee | CC BY (no version given) | Land Kärnten, data.gv.at, CC BY, modified |
+| Land Kärnten, Tiefenmodell Wörthersee | CC BY (no version given; the credit names both 4.0 and 3.0 AT, licence link 4.0) | Land Kärnten, data.gv.at, CC BY (version not stated: 4.0 or 3.0 AT), modified |
 | BEV, ALS DTM 1 m (shore of the Austrian waters) | CC BY 4.0, confirmed by BEV customer service on 2026-12-21 (ticket IN-0066193) | © BEV, CC BY 4.0, modified |
 | viadonau, Sohlgrundaufnahmen der Donau, KWD 2020 | CC BY 4.0 | viadonau, data.gv.at, CC BY 4.0, modified |
 | LfU Brandenburg, Seenvermessung | dl-de/by-2-0 | Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert |

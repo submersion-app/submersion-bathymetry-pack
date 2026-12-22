@@ -317,8 +317,8 @@ def dtm_level(lake: np.ndarray, transform, tiles: list[Path]) -> tuple[float, fl
     median = float(np.median(v))
     share = float(np.mean(np.abs(v - median) <= LEVEL_TOLERANCE_M))
     if share >= LEVEL_MIN_SHARE:
-        return round(median, 2), round(share, 3), "dtm-median-over-lake"
-    return round(median, 2), round(share, 3), "none"
+        return round(median, 2), share, "dtm-median-over-lake"  # unrounded: it is compared with LEVEL_SURE_SHARE
+    return round(median, 2), share, "none"
 
 
 def shore_chunks(lake: np.ndarray, transform, cache: Path, lake_id: str, nr: int) -> Path:
@@ -410,11 +410,12 @@ def build_lake(nr: int, meta: dict, lake_id: str, cache: Path, out: Path) -> Non
     if level_method == "none":
         raise Skip(f"no clear DTM water level ({level} m, share {share})")
     nve = attrs.get("hoyde")
+    weak = level_method == "dtm-median-over-lake" and share < LEVEL_SURE_SHARE  # a modal level is not weak
     if nve is not None and abs(level - nve) > LEVEL_NVE_TOLERANCE_M:
         print(f"{lake_id}: WARNING DTM level {level} m against NVE height {nve} m", flush=True)
-        if share < LEVEL_SURE_SHARE:
+        if weak:
             raise Skip(f"weak DTM water level ({level} m, share {share}) disagrees with NVE height {nve} m")
-    elif nve is None and share < LEVEL_SURE_SHARE:
+    elif nve is None and weak:
         raise Skip(f"weak DTM water level ({level} m, share {share}) and no NVE height to confirm it")
     write_grid_zip(grid_zip, level - depth, transform)
     try:
@@ -443,7 +444,7 @@ def build_lake(nr: int, meta: dict, lake_id: str, cache: Path, out: Path) -> Non
         "bbox": [round(v, 5) for v in transform_bounds(SRC_CRS, CRS.from_epsg(4326), *bounds)],
         "waterLevelM": level,
         "waterLevelMethod": level_method,
-        "waterLevelShare": share,
+        "waterLevelShare": round(share, 3),
         "nveHeightM": attrs.get("hoyde"),
         "regulated": bool(attrs.get("magasinnr")),
         "maxDepthM": round(float(np.nanmax(depth)), 1),
@@ -464,7 +465,7 @@ def build_lake(nr: int, meta: dict, lake_id: str, cache: Path, out: Path) -> Non
     if interval:
         info["bedSurvey"]["contourIntervalM"] = interval
     (out / f"{lake_id}-level.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), "utf-8")
-    print(f"{lake_id}: level {level} m (share {share}), depth {info['maxDepthM']} m, {len(lines)} contours", flush=True)
+    print(f"{lake_id}: level {level} m (share {share:.3f}), depth {info['maxDepthM']} m, {len(lines)} contours", flush=True)
 
 
 def main() -> None:

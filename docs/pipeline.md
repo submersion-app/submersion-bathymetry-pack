@@ -1016,17 +1016,6 @@ Checklist (do not publish a water that fails one):
 5. `outlines.py` ran after the last build; `make_manifest.py` refuses to
    stage when an outline is missing.
 
-## 5. Keep it current (planned)
-
-A scheduled GitHub Actions workflow will, once a week:
-
-1. list the lakes of every source (`fetch_swisstopo.py --list` and its
-   counterparts) and compare each lake's checksum or update date with the last
-   manifest;
-2. fetch and convert only the lakes that changed;
-3. publish a new release whose manifest points to the new archives and keeps
-   the URLs of unchanged ones, so the app downloads only what changed.
-
 ## Licences and attribution
 
 Every source keeps its own licence. The manifest lists licence and attribution
@@ -1101,7 +1090,7 @@ source and date, LfU). It is not legal advice.
 Only original data from the publishers is used, never derived products from
 third parties with restrictive licences.
 
-## 6. Maintainer handbook
+## 5. Maintainer handbook
 
 What a new maintainer needs beyond the steps above.
 

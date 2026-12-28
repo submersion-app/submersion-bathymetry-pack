@@ -85,6 +85,14 @@ class GitHub:
         out = self._gh("api", "--paginate", f"repos/{self.repository}/git/matching-refs/tags/{prefix}", "--jq", ".[].ref")
         return [line.removeprefix("refs/tags/") for line in out.splitlines() if line.strip()]
 
+    def is_ancestor(self, older: str, newer: str) -> bool:
+        """Whether the commit `newer` holds everything `older` does. Each is
+        a tag or a commit."""
+        status = self._gh("api", f"repos/{self.repository}/compare/{older}...{newer}?per_page=1", "--jq", ".status").strip()
+        if status not in ("ahead", "identical", "behind", "diverged"):
+            raise GitHubError(f"GitHub did not say how {older} and {newer} are related: {status!r}")
+        return status in ("ahead", "identical")
+
     def download(self, tag: str, name: str, folder: Path) -> Path:
         """Fetches one asset of a release into folder; returns its path."""
         folder = Path(folder)

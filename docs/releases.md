@@ -70,17 +70,21 @@ wrong:
    API whether every archive the catalogue names is published with the
    stated size and SHA-256. No archive is downloaded.
 2. Picks the tag from today's date (UTC). A tag name that a draft or a
-   bare git tag already uses is skipped.
+   bare git tag already uses is skipped. It stops if the commit does not
+   hold the one the previous dated release was cut from: releasing it would
+   take changes back.
 3. Assembles `manifest.json` (schema version 1) and `outlines.geojson`, and
    writes the notes by comparing with the previous dated release: lakes
    added, updated and removed by country, new sources, totals, and every
    source's credit with its two links. If no lake, outline or source
-   changed, it stops: there is nothing to release.
+   changed, it stops: there is nothing to release. The first dated release
+   also stops if `v0/manifest.json` lists a lake, or a newer archive of one,
+   that the catalogue does not have.
 4. Creates the release as a draft holding the two files, and compares the
    size and SHA-256 GitHub reports for each with what was assembled.
 5. Publishes the draft as a full release marked Latest.
 6. Replaces `v0/manifest.json` (unless switched off) and reads back its
-   checksum.
+   checksum. A file that is already right is not uploaded again.
 
 Nothing on GitHub changes before step 4, and nothing public before step 5.
 
@@ -104,19 +108,26 @@ python pipeline/release.py --dry-run          # writes build/release/, changes n
 
 The run's log and summary say which step stopped and why.
 
+To run again, always start a new run with **Run workflow**. **Re-run jobs**
+on the failed run uses the commit that run had, without anything merged
+since.
+
 | It says | What happened | What to do |
 | --- | --- | --- |
 | a list of problems, then "nothing was published" | The catalogue failed a check, or an archive is not published as the catalogue states. | Fix the catalogue in a pull request (or publish the missing archive), then run again. |
 | "nothing to release" | No lake, outline or source changed since the last release. | Nothing. To repair the mirror alone, use `mirror_only`. |
-| "release v0 or its manifest.json is missing" | The mirror has nowhere to go. | Run with `mirror_v0` unticked, and find out why it is missing. |
-| "the draft ... was not published" | The upload of the two files went wrong. Nothing public changed. | Delete the draft on the releases page and run again. The new run takes the next number of the day. |
+| "releasing it would take changes back" | The run used an older commit than the newest release, most often through **Re-run jobs**. Nothing was published. | Start a new run from `main`. |
+| "lists lakes ... that the catalogue does not have" | A lake was published the old way after the catalogue was split. The mirror would drop it. | See [Before the first dated release](#before-the-first-dated-release). |
+| "release v0 has no manifest.json" | An earlier mirror failed and left the address empty, or someone deleted the file. | Run with `mirror_only` ticked, which puts it back. Before the first dated release there is nothing to put back from: run with `mirror_v0` unticked, and find out why it is missing. |
+| "the draft ... was not published" | The upload of the two files went wrong, or could not be checked. Nothing public changed. | Delete the draft on the releases page, if there is one, and run again. |
 | "published but is not shown as ... Latest" | The release is public, but GitHub does not show it as Latest. | Open the release, choose **Edit**, tick **Set as the latest release**. Then run with `mirror_only`. |
 | "publishing ... did not finish cleanly" | GitHub did not answer while the draft was being published, so the script cannot tell whether it is public. | Look at the releases page. If the release is there as Latest, run with `mirror_only`. If it is still a draft, delete the draft and run again. |
 | "was uploaded but could not be checked" | The new `v0/manifest.json` was uploaded, but GitHub could not be read afterwards. | Open `releases/download/v0/manifest.json` in a browser. If it does not name the new release, run with `mirror_only`. |
 | "is published and Latest, but the mirror failed" | The release is fine. `v0/manifest.json` may be missing or old. | Run again with `mirror_only` ticked. Do this soon: while the file is missing, older app builds cannot refresh their lake list. |
 
 A draft left behind by a failed run is harmless: it is not public and has no
-tag. Its tag name counts as used, so the next run does not collide with it.
+tag. While it is there its tag name counts as used, and the next run takes
+the next number of the day. Once it is deleted, the name is free again.
 
 ## Rolling back
 
@@ -164,15 +175,16 @@ script here.
    - **Restrict updates** and **Restrict deletions**: safe to switch on at
      once. No workflow moves or deletes a tag, and a published tag then
      stays where it is.
-   - **Restrict creations** is what turns "no release from a laptop" from a
-     convention into a rule: without it, anyone with the Maintain role can
-     create a release or replace a file with `gh`. It needs a bypass entry
-     for whatever creates the tags. GitHub's documentation lists roles,
-     teams, GitHub Apps and Dependabot as possible bypass entries; it does
-     not list the token a workflow runs with. So either the Release workflow
-     is given the token of a GitHub App that is on the bypass list, or the
-     bypass is the repository admin role and releases are cut by an admin's
-     run. Try it with a dry run and one real release before relying on it.
+   - Leave **Restrict creations** off. It would turn "no release from a
+     laptop" from a convention into a rule, but it would stop the Release
+     workflow too: the workflow creates the tag with its own token, whoever
+     started the run, and GitHub's documentation does not list that token
+     among the possible bypass entries (roles, teams, GitHub Apps and
+     Dependabot). So creating a tag stays open to anyone with the Maintain
+     role. Two ways around it can be added later: a GitHub App on the bypass
+     list whose token the workflow uses, or the admin role on the list, with
+     an admin creating each tag by hand and `release.py` changed to publish
+     onto a tag that exists.
 3. **Immutable releases** (Settings, General, Releases) are optional. With
    them on, the files and the tag of every release published from then on
    are locked. The design does not depend on it, and it fits: stores and
@@ -195,7 +207,9 @@ python pipeline/split_manifest.py --compare
 ```
 
 It must report that the catalogue has the same content as the published
-manifest. After the first dated release, do not publish with
+manifest. The Release workflow stops by itself when a lake or a newer archive
+is missing from the catalogue; the command also finds smaller differences,
+such as a corrected water level or outline. After the first dated release, do not publish with
 `make_manifest.py` and `publish.py` any more: they would overwrite
 `v0/manifest.json` from a local folder, and the next release's mirror would
 overwrite it back. Until the command that adds a lake to the catalogue

@@ -15,6 +15,9 @@ name: Release
 #      manifest in schema version 0 form, for app builds that still read
 #      that address.
 #
+# To try again after a failure, start a new run. "Re-run jobs" uses the
+# commit of the old run; release.py stops when a newer release exists.
+#
 # docs/releases.md is the runbook: when to run this, what each input does,
 # how to roll back.
 
@@ -38,14 +41,19 @@ on:
 permissions:
   contents: write
 
+# One release at a time. Only one run can wait in a group, and a newer one
+# cancels it, so a dry run has a group of its own.
 concurrency:
-  group: release
+  group: ${{ inputs.dry_run && 'release-dry-run' || 'release' }}
   cancel-in-progress: false
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    # A run takes a few minutes. Without a limit, a call that hangs would
+    # hold back every other release for six hours.
+    timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
       DRY_RUN: ${{ inputs.dry_run }}

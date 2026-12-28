@@ -40,7 +40,10 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Assemble a release | `pipeline/assemble.py` | `manifest.json`, `outlines.geojson` | no (built from the catalogue) |
 | Release | `pipeline/release.py`, run by `.github/workflows/release.yml` | a dated release, and `v0/manifest.json` | no, release only |
 
-Short version, everything for Switzerland:
+Short version, everything for Switzerland. The last two commands publish the
+previous way: **do not run them after the first dated release**, they replace
+`v0/manifest.json` from the local folder. A lake then goes in through the
+catalogue ([releases.md](releases.md)).
 
 ```sh
 .venv/Scripts/python pipeline/build_all.py --release v0          # hours; resumes if interrupted
@@ -1074,14 +1077,12 @@ waters again.
   digest as the manifest; an asset with a different or no digest is uploaded
   again. The rule above (changed bytes never keep a name) still holds, so a
   re-upload of an unchanged name only happens for a missing digest.
-- Old revisions stay in the release after an update. They may be deleted
-  once the manifest no longer lists them and no app version in use reads them
-  (before the first app release that is at once; afterwards keep them one
-  release cycle). Delete with
-  `gh release delete-asset v0 <file> --repo submersion-app/submersion-bathymetry-pack`.
-  Never delete the highest revision of any file (archives and outlines,
-  listed in the manifest or not, such as one an aborted publish uploaded):
-  it is what tells a later build where to continue counting.
+- Old revisions stay for good. A dated release keeps naming the archives it
+  was cut with, and a rollback makes the app read it again
+  ([releases.md](releases.md#rolling-back)), so no published archive or
+  outlines file is ever deleted. That holds for a file no manifest lists too,
+  such as one an aborted publish uploaded: it is what tells a later build
+  where to continue counting.
 
 ### Before publishing: test in the app
 
@@ -1262,7 +1263,9 @@ ships a grid.
    (multibeam); z16 for 1 to 2 m grids and for interpolated surveys.
 8. Ids are `<country>-<name>` in lower case ASCII; they are part of the
    asset names and must not change once published.
-9. Run the [checklist](#before-publishing-test-in-the-app), then
+9. Run the [checklist](#before-publishing-test-in-the-app). After the first
+   dated release, add the waters through the catalogue
+   ([releases.md](releases.md)) and do not run `publish.py`. Before it, run
    `outlines.py`, `make_manifest.py`, `publish.py`. Check the file counts
    `make_manifest.py` prints: only the new waters and the outlines may be
    "new" or "changed" (see [Revisions](#revisions)).

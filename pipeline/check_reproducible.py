@@ -15,6 +15,8 @@ changed. CI runs this for the Rotsee on every pull request.
 from __future__ import annotations
 
 import argparse
+import http.client
+import json
 import mmap
 import re
 import sys
@@ -69,8 +71,13 @@ def _part_sizes(built: Path, published: Path) -> list[str]:
     ]
 
 
-def _short(value) -> str:
-    text = repr(value)
+def _json_text(value) -> str:
+    """A value as the content checksum sees it: as JSON text, in which 256
+    and 256.0 differ although they are equal in Python."""
+    return json.dumps(value, sort_keys=True, ensure_ascii=False)
+
+
+def _short(text: str) -> str:
     return text if len(text) <= 120 else text[:117] + "..."
 
 
@@ -85,14 +92,15 @@ def _content_details(built: Path, published: Path) -> list[str]:
     ]
 
     ours, theirs = archive.metadata(built), archive.metadata(published)
-    if ours != theirs:
+    if _json_text(ours) != _json_text(theirs):
         lines.append("  the metadata differs:")
         if isinstance(ours, dict) and isinstance(theirs, dict):
             for key in sorted(set(ours) | set(theirs)):
-                if ours.get(key) != theirs.get(key):
-                    lines.append(f"    {key}: built {_short(ours.get(key))}, published {_short(theirs.get(key))}")
+                one, two = (_json_text(side[key]) if key in side else "(missing)" for side in (ours, theirs))
+                if one != two:
+                    lines.append(f"    {key}: built {_short(one)}, published {_short(two)}")
         else:
-            lines.append(f"    built {_short(ours)}, published {_short(theirs)}")
+            lines.append(f"    built {_short(_json_text(ours))}, published {_short(_json_text(theirs))}")
 
     # Both archives give their tiles in ascending tile id, so they are read side by side.
     equal = 0
@@ -177,9 +185,15 @@ def _fetch(source: str, folder: Path) -> Path:
         return Path(source)
     target = folder / source.rsplit("/", 1)[-1]
     request = urllib.request.Request(source, headers={"User-Agent": USER_AGENT})
+    received = 0
     with urllib.request.urlopen(request, timeout=120) as response, target.open("wb") as out:
+        expected = response.headers.get("Content-Length")
         while block := response.read(CHUNK):
             out.write(block)
+            received += len(block)
+    # A connection that closes early ends the loop without an error.
+    if expected is not None and received != int(expected):
+        raise OSError(f"the download ended after {received} of {expected} bytes")
     return target
 
 
@@ -213,7 +227,8 @@ def run(argv: list[str] | None = None) -> int:
                     print(f"{args.published} does not have the expected checksum either; nothing to compare with")
                 else:
                     print("\n".join(differences(args.built, published)))
-            except (OSError, ValueError) as ex:  # a failed download is an OSError
+            except (OSError, ValueError, http.client.HTTPException) as ex:
+                # A download fails with an OSError or, when the answer is no proper HTTP, an HTTPException.
                 print(f"the published archive {args.published} could not be read, so the difference is not explained: {ex}")
     return 1
 

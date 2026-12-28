@@ -66,6 +66,83 @@ class TestRelease:
             GitHub("owner/pack", run=gh).release("v0")
 
 
+class TestReleases:
+    def test_every_release_is_listed_drafts_included(self):
+        listed = [
+            {"tagName": "2026.12.28", "isDraft": False, "isPrerelease": False, "isLatest": True},
+            {"tagName": "v0", "isDraft": False, "isPrerelease": True, "isLatest": False},
+            {"tagName": "2026.12.29", "isDraft": True, "isPrerelease": False, "isLatest": False},
+        ]
+        gh = FakeGh({("release", "list"): (0, json.dumps(listed), "")})
+        assert GitHub("owner/pack", run=gh).releases() == [
+            {"tag_name": "2026.12.28", "draft": False, "prerelease": False, "latest": True},
+            {"tag_name": "v0", "draft": False, "prerelease": True, "latest": False},
+            {"tag_name": "2026.12.29", "draft": True, "prerelease": False, "latest": False},
+        ]
+        assert gh.calls == [
+            ["release", "list", "--repo", "owner/pack", "--limit", "10000", "--json", "tagName,isDraft,isPrerelease,isLatest"]
+        ]
+
+
+class TestDownload:
+    def test_one_asset_is_fetched_into_a_folder(self, tmp_path):
+        def gh(args):
+            (tmp_path / "manifest.json").write_text("{}", "utf-8")
+            return 0, "", ""
+
+        calls = FakeGh()
+        calls.answers[("release", "download")] = (0, "", "")
+        github = GitHub("owner/pack", run=lambda args: (calls(args), gh(args))[1])
+        assert github.download("2026.12.28", "manifest.json", tmp_path) == tmp_path / "manifest.json"
+        assert calls.calls == [
+            ["release", "download", "2026.12.28", "--repo", "owner/pack", "--pattern", "manifest.json", "--dir", str(tmp_path), "--clobber"]
+        ]
+
+    def test_an_asset_that_did_not_arrive_stops(self, tmp_path):
+        gh = FakeGh({("release", "download"): (0, "", "")})
+        with pytest.raises(GitHubError, match="manifest.json"):
+            GitHub("owner/pack", run=gh).download("2026.12.28", "manifest.json", tmp_path)
+
+
+class TestWrites:
+    """What the three calls that change GitHub send to gh. They run only in
+    the Release workflow; here gh is a stand-in."""
+
+    def test_a_draft_is_created_with_its_files(self, tmp_path):
+        gh = FakeGh({("release", "create"): (0, "https://github.com/owner/pack/releases/tag/untagged-1", "")})
+        files = [tmp_path / "manifest.json", tmp_path / "outlines.geojson"]
+        GitHub("owner/pack", run=gh).create_draft("2026.12.28", "Lake pack 2026.12.28", tmp_path / "notes.md", "abc123", files)
+        assert gh.calls == [
+            [
+                "release", "create", "2026.12.28", "--repo", "owner/pack", "--draft",
+                "--title", "Lake pack 2026.12.28", "--notes-file", str(tmp_path / "notes.md"),
+                "--target", "abc123", str(files[0]), str(files[1]),
+            ]
+        ]
+
+    def test_without_a_target_gh_uses_the_default_branch(self, tmp_path):
+        gh = FakeGh({("release", "create"): (0, "", "")})
+        GitHub("owner/pack", run=gh).create_draft("2026.12.28", "t", tmp_path / "notes.md", None, [])
+        assert "--target" not in gh.calls[0]
+
+    def test_publishing_makes_it_a_full_release_marked_latest(self):
+        gh = FakeGh({("release", "edit"): (0, "", "")})
+        GitHub("owner/pack", run=gh).publish("2026.12.28")
+        assert gh.calls == [
+            ["release", "edit", "2026.12.28", "--repo", "owner/pack", "--draft=false", "--prerelease=false", "--latest"]
+        ]
+
+    def test_an_asset_is_replaced_under_its_name(self, tmp_path):
+        gh = FakeGh({("release", "upload"): (0, "", "")})
+        GitHub("owner/pack", run=gh).upload_replacing("v0", tmp_path / "manifest.json")
+        assert gh.calls == [["release", "upload", "v0", str(tmp_path / "manifest.json"), "--repo", "owner/pack", "--clobber"]]
+
+    def test_a_failure_stops_with_what_gh_said(self):
+        gh = FakeGh({("release", "edit"): (1, "", "HTTP 403: Resource not accessible by integration")})
+        with pytest.raises(GitHubError, match="Resource not accessible"):
+            GitHub("owner/pack", run=gh).publish("2026.12.28")
+
+
 def test_a_missing_gh_is_explained(monkeypatch):
     def no_gh(*args, **kwargs):
         raise FileNotFoundError("gh")

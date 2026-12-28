@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import json
 import subprocess
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
+from pathlib import Path
 
 Runner = Callable[[list[str]], tuple[int, str, str]]
 
@@ -65,3 +66,45 @@ class GitHub:
             "prerelease": data["isPrerelease"],
             "assets": {a["name"]: {"size": a.get("size"), "digest": a.get("digest")} for a in data["assets"]},
         }
+
+    def releases(self) -> list[dict]:
+        """Every release of the repository, drafts included (a draft is only
+        listed for a login that may write): tag_name, draft, prerelease, latest."""
+        listed = self._json(
+            "release", "list", "--repo", self.repository, "--limit", "10000",
+            "--json", "tagName,isDraft,isPrerelease,isLatest",
+        )
+        return [
+            {"tag_name": r["tagName"], "draft": r["isDraft"], "prerelease": r["isPrerelease"], "latest": r["isLatest"]}
+            for r in listed
+        ]
+
+    def download(self, tag: str, name: str, folder: Path) -> Path:
+        """Fetches one asset of a release into folder; returns its path."""
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        self._gh("release", "download", tag, "--repo", self.repository, "--pattern", name, "--dir", str(folder), "--clobber")
+        path = folder / name
+        if not path.exists():
+            raise GitHubError(f"release {tag} has no asset {name}")
+        return path
+
+    # The three calls below change GitHub. Only release.py makes them, and
+    # only inside the Release workflow.
+
+    def create_draft(self, tag: str, title: str, notes_file: Path, target: str | None, files: Iterable[Path]) -> None:
+        """Creates a draft release that holds the files. A draft is not
+        public and has no tag yet; the tag is created when it is published."""
+        args = ["release", "create", tag, "--repo", self.repository, "--draft", "--title", title, "--notes-file", str(notes_file)]
+        if target:
+            args += ["--target", target]
+        self._gh(*args, *(str(f) for f in files))
+
+    def publish(self, tag: str) -> None:
+        """Publishes a draft as a full release and marks it Latest."""
+        self._gh("release", "edit", tag, "--repo", self.repository, "--draft=false", "--prerelease=false", "--latest")
+
+    def upload_replacing(self, tag: str, path: Path) -> None:
+        """Uploads a file to a published release, replacing the asset of the
+        same name (gh deletes the old one, then uploads)."""
+        self._gh("release", "upload", tag, str(path), "--repo", self.repository, "--clobber")

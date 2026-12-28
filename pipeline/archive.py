@@ -6,8 +6,11 @@ The gzip byte. The pmtiles writer wraps the root directory, every leaf
 directory and the metadata in gzip. A gzip header names the operating system
 it was written on (byte 9 of the stream), and that byte follows the machine
 and the Python version: 10 in every published archive, 3 or 255 elsewhere.
-normalise_gzip_headers() sets it to 10 in a finished archive, so the same
-build gives the same file on any machine.
+normalise_gzip_headers() sets it to 10 in a finished archive. With that, a
+build gives the published file byte for byte on the machines compared so
+far (Windows and Linux, Python 3.12, the pinned packages). The compressed
+bytes after the header still come from the machine's deflate library; where
+that is another one, the file differs and the content checksum does not.
 
 The content checksum. content_sha256() is a SHA-256 over what an archive
 holds and not over how it is wrapped, so two archives with the same content
@@ -36,6 +39,7 @@ import gzip
 import hashlib
 import json
 import mmap
+import sys
 import zlib
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -47,7 +51,10 @@ from pmtiles.tile import Compression, MagicNumberNotFound, SpecVersionUnsupporte
 # The operating-system byte of every gzip header in a published archive.
 GZIP_OS_BYTE = 10
 GZIP_OS_BYTE_INDEX = 9
+GZIP_HEADER_LENGTH = 10
 GZIP_MAGIC = b"\x1f\x8b\x08"  # two magic bytes, then "deflate"
+GZIP_FLAGS_INDEX = 3
+GZIP_FHCRC = 0x02  # the header is followed by a CRC of its own bytes
 
 HEADER_LENGTH = 127
 CONTENT_TAG = b"submersion-bathymetry-pack content 1\n"
@@ -92,6 +99,19 @@ def _header(mapping: mmap.mmap, path: Path) -> dict:
         raise ValueError(f"{path} is not a PMTiles version 3 archive") from ex
 
 
+@contextmanager
+def _archive(path: Path) -> Iterator[tuple[mmap.mmap, dict]]:
+    """The mapped file and its header. Whatever reading its directories and
+    gzip streams raises inside the block becomes one ValueError; a file that
+    cannot be opened stays the OSError it is."""
+    with _mapped(path) as mapping:
+        header = _header(mapping, path)
+        try:
+            yield mapping, header
+        except DAMAGED as ex:
+            raise ValueError(f"{path}: the archive is damaged: {ex!r}") from ex
+
+
 def _directories(mapping: mmap.mmap, header: dict, offset: int, length: int, depth: int = 0) -> Iterator[tuple[int, list]]:
     """Every directory from the given one down: (file offset, entries)."""
     if depth >= MAX_DIRECTORY_DEPTH:
@@ -122,7 +142,24 @@ def gzip_stream_offsets(path: Path) -> list[int]:
         for offset in offsets:
             if mapping[offset : offset + len(GZIP_MAGIC)] != GZIP_MAGIC:
                 raise ValueError(f"{path}: no gzip stream at byte {offset}")
+            if offset + GZIP_HEADER_LENGTH > len(mapping):
+                raise ValueError(f"{path}: the file ends inside the gzip header at byte {offset}")
     return sorted(offsets)
+
+
+def sections(path: Path) -> list[tuple[int, int, str]]:
+    """(start, end, name) of the parts of an archive, in file order."""
+    with _archive(path) as (_, header):
+        parts = [(0, HEADER_LENGTH, "header")]
+        for key, name in (
+            ("root", "root directory"),
+            ("metadata", "metadata"),
+            ("leaf_directory", "leaf directories"),
+            ("tile_data", "tile data"),
+        ):
+            start = header[f"{key}_offset"]
+            parts.append((start, start + header[f"{key}_length"], name))
+    return parts
 
 
 def gzip_os_bytes(path: Path) -> list[int]:
@@ -137,6 +174,14 @@ def normalise_gzip_headers(path: Path) -> int:
     GZIP_OS_BYTE, in place. Returns the number of gzip streams."""
     offsets = gzip_stream_offsets(path)
     with Path(path).open("r+b") as f:
+        # All or nothing: look at every header before changing any.
+        for offset in offsets:
+            f.seek(offset + GZIP_FLAGS_INDEX)
+            if f.read(1)[0] & GZIP_FHCRC:
+                raise ValueError(
+                    f"{path}: the gzip header at byte {offset} carries a header checksum, "
+                    "which changing the operating-system byte would break"
+                )
         for offset in offsets:
             f.seek(offset + GZIP_OS_BYTE_INDEX)
             f.write(bytes([GZIP_OS_BYTE]))
@@ -147,50 +192,72 @@ def _canonical(value) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
-def content_sha256(path: Path) -> str:
-    """SHA-256 over the archive's content (see the module docstring).
-    A file that cannot be read as an archive raises ValueError."""
+def _fields(header: dict) -> dict:
+    return {key: header[key].value if isinstance(header[key], Enum) else header[key] for key in CONTENT_FIELDS}
+
+
+def _metadata(mapping: mmap.mmap, header: dict, path: Path):
+    raw = mapping[header["metadata_offset"] : header["metadata_offset"] + header["metadata_length"]]
+    if header["internal_compression"] == Compression.GZIP:
+        raw = gzip.decompress(raw)
+    elif header["internal_compression"] != Compression.NONE:
+        raise ValueError(f"{path}: cannot read {header['internal_compression'].name} metadata")
     try:
-        return _content_sha256(path)
-    except DAMAGED as ex:
-        raise ValueError(f"{path}: the archive is damaged: {ex!r}") from ex
-    except json.JSONDecodeError as ex:
+        return json.loads(raw)
+    except ValueError as ex:
         raise ValueError(f"{path}: the metadata is not JSON: {ex}") from ex
 
 
-def _content_sha256(path: Path) -> str:
+def _tiles(mapping: mmap.mmap, header: dict, path: Path) -> Iterator[tuple[int, bytes]]:
+    """Every tile as (tile id, bytes), in ascending tile id. A tile stored
+    once for several ids comes once per id."""
+    data = header["tile_data_offset"]
+    last = -1
+    for _, entries in _directories(mapping, header, header["root_offset"], header["root_length"]):
+        for entry in entries:
+            if entry.run_length == 0:
+                continue
+            tile = mapping[data + entry.offset : data + entry.offset + entry.length]
+            if len(tile) != entry.length:
+                raise ValueError(f"{path}: tile {entry.tile_id} reaches past the end of the file")
+            for tile_id in range(entry.tile_id, entry.tile_id + entry.run_length):
+                if tile_id <= last:
+                    raise ValueError(f"{path}: tile ids are not ascending at {tile_id}")
+                last = tile_id
+                yield tile_id, tile
+
+
+def header_fields(path: Path) -> dict:
+    """The header fields the content checksum covers; enum fields by number."""
+    with _archive(path) as (_, header):
+        return _fields(header)
+
+
+def metadata(path: Path):
+    """The archive's metadata, as parsed JSON."""
+    with _archive(path) as (mapping, header):
+        return _metadata(mapping, header, path)
+
+
+def tiles(path: Path) -> Iterator[tuple[int, bytes]]:
+    """Every tile of the archive as (tile id, bytes), in ascending tile id."""
+    with _archive(path) as (mapping, header):
+        yield from _tiles(mapping, header, path)
+
+
+def content_sha256(path: Path) -> str:
+    """SHA-256 over the archive's content (see the module docstring).
+    A file that is not a readable archive raises ValueError; a file that
+    cannot be opened raises the OSError that says why."""
     digest = hashlib.sha256()
     digest.update(CONTENT_TAG)
-    with _mapped(path) as mapping:
-        header = _header(mapping, path)
-        fields = {
-            key: header[key].value if isinstance(header[key], Enum) else header[key] for key in CONTENT_FIELDS
-        }
-        digest.update(_canonical(fields) + b"\n")
-
-        metadata = mapping[header["metadata_offset"] : header["metadata_offset"] + header["metadata_length"]]
-        if header["internal_compression"] == Compression.GZIP:
-            metadata = gzip.decompress(metadata)
-        elif header["internal_compression"] != Compression.NONE:
-            raise ValueError(f"{path}: cannot read {header['internal_compression'].name} metadata")
-        digest.update(_canonical(json.loads(metadata)) + b"\n")
-
-        data = header["tile_data_offset"]
-        last = -1
-        for _, entries in _directories(mapping, header, header["root_offset"], header["root_length"]):
-            for entry in entries:
-                if entry.run_length == 0:
-                    continue
-                tile = mapping[data + entry.offset : data + entry.offset + entry.length]
-                if len(tile) != entry.length:
-                    raise ValueError(f"{path}: tile {entry.tile_id} reaches past the end of the file")
-                for tile_id in range(entry.tile_id, entry.tile_id + entry.run_length):
-                    if tile_id <= last:
-                        raise ValueError(f"{path}: tile ids are not ascending at {tile_id}")
-                    last = tile_id
-                    digest.update(tile_id.to_bytes(8, "big"))
-                    digest.update(entry.length.to_bytes(8, "big"))
-                    digest.update(tile)
+    with _archive(path) as (mapping, header):
+        digest.update(_canonical(_fields(header)) + b"\n")
+        digest.update(_canonical(_metadata(mapping, header, path)) + b"\n")
+        for tile_id, tile in _tiles(mapping, header, path):
+            digest.update(tile_id.to_bytes(8, "big"))
+            digest.update(len(tile).to_bytes(8, "big"))
+            digest.update(tile)
     return digest.hexdigest()
 
 
@@ -203,23 +270,27 @@ def sha256_of(path: Path) -> str:
     return digest.hexdigest()
 
 
-def main() -> None:
+def run(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("archives", nargs="+", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    failed = False
     for path in args.archives:
-        print(
-            json.dumps(
-                {
-                    "file": path.name,
-                    "size": path.stat().st_size,
-                    "sha256": sha256_of(path),
-                    "contentSha256": content_sha256(path),
-                    "gzipOsBytes": sorted(set(gzip_os_bytes(path))),
-                }
-            )
-        )
+        try:
+            line = {
+                "file": path.name,
+                "size": path.stat().st_size,
+                "sha256": sha256_of(path),
+                "contentSha256": content_sha256(path),
+                "gzipOsBytes": sorted(set(gzip_os_bytes(path))),
+            }
+        except (OSError, ValueError) as ex:
+            print(f"{path}: {ex}", file=sys.stderr)
+            failed = True
+            continue
+        print(json.dumps(line))
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run())

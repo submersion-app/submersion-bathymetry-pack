@@ -1,0 +1,82 @@
+name: CI
+
+# Two checks on every pull request and on main.
+#
+# tests: the unit tests. They need no network.
+#
+# rotsee: builds the Rotsee from the original swisstopo data, exactly as
+# docs/pipeline.md describes, and fails unless the result equals the
+# published ch-rotsee-r3.pmtiles byte for byte. It proves that a build on a
+# runner still gives the archive that is published. The log says what
+# differs and whether the content or only the wrapper changed. It can fail
+# for four reasons:
+#   - a download from swisstopo failed: the build step fails, not the
+#     comparison. Rerun the job;
+#   - a change to the pipeline changed the output;
+#   - swisstopo published a newer edition of the Rotsee data: the content
+#     differs (docs/pipeline.md, "Reproducible archives", says what to do);
+#   - the runner's deflate library changed: only the wrapper differs. The
+#     job names its runner image so that this happens in a pull request
+#     that changes the name, and not from one day to the next.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request replaces the run before it. Every commit on
+# main keeps a run of its own, so it shows which merge broke something.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          # The version the published archives were built with.
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install the pinned packages
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run the tests
+        run: python -m pytest
+
+  rotsee:
+    name: Rotsee rebuild equals the published archive
+    runs-on: ubuntu-26.04
+    # The build takes under two minutes. Without a limit, a download that
+    # only trickles would hold the runner for six hours.
+    timeout-minutes: 20
+    env:
+      PUBLISHED_URL: https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-rotsee-r3.pmtiles
+      PUBLISHED_SHA256: c84e5daf95b843494628d6c516f334c9676836a660f1875f703fa5bf45be0760
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install the pinned packages
+        run: python -m pip install -r requirements.txt
+      # The swisstopo downloads (24 MB) are not cached between runs, on
+      # purpose: the build merges every terrain tile it finds in the folder,
+      # so one left over from an earlier run could make this check pass where
+      # a clean machine builds something else.
+      - name: Build the Rotsee
+        run: python pipeline/build_all.py --release ci rotsee
+      - name: Compare it with the published archive
+        run: >-
+          python pipeline/check_reproducible.py build/ci/ch-rotsee.pmtiles
+          --sha256 "$PUBLISHED_SHA256" --published "$PUBLISHED_URL"

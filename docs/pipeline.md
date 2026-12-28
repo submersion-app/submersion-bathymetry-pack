@@ -813,6 +813,88 @@ exist is skipped, so a stopped run continues where it left off. It stops
 before the next lake when `cache/` holds more than `--cache-limit-gb`
 (default 9 GB).
 
+### Reproducible archives
+
+A build gives the same file, byte for byte, on the machines it has been
+compared on: Windows and Linux with Python 3.12 and the pinned packages. CI
+repeats the comparison on Linux for every pull request. Two parts of
+`pipeline/archive.py` see to that:
+
+- **The gzip byte.** The PMTiles writer wraps the root directory, every leaf
+  directory and the metadata in gzip, and a gzip header names the operating
+  system it was written on. That byte follows the machine and the Python
+  version: it is 10 in every published archive (all 1,954 were read on
+  2026-12-28), and elsewhere for example 3 (Linux), 19 (macOS) or 255
+  (Python 3.14). `build_water.py` sets it to 10 in the finished archive.
+- **The content checksum** (`contentSha256`). A SHA-256 over what an archive
+  holds (its tiles, the header fields that describe them and the metadata)
+  and not over how it is wrapped. Two archives with the same content have
+  the same content checksum even if their gzip bytes differ. The exact
+  definition is at the top of `pipeline/archive.py`.
+
+One thing stays open. The bytes after each gzip header are written by the
+machine's deflate library, and a Python built against another one (zlib-ng,
+for example) can compress the same directory to different bytes. On such a
+machine the file checksum differs although the content checksum is the same.
+That is what the content checksum is for: it says whether the lake itself
+changed. `make_manifest.py` does not use it yet. It compares file checksums
+(see [Revisions](#revisions)), so on such a machine it would give an
+unchanged lake a new revision.
+
+```sh
+.venv/Scripts/python pipeline/archive.py build/v0/ch-rotsee.pmtiles
+# {"file": "ch-rotsee.pmtiles", "size": 5166942, "sha256": "...", "contentSha256": "...", "gzipOsBytes": [10]}
+```
+
+CI proves it on every pull request: it builds the Rotsee from the swisstopo
+data and compares the result with the published `ch-rotsee-r3.pmtiles`
+(`pipeline/check_reproducible.py`). To run the same check by hand:
+
+```sh
+rm -f build/ci/ch-rotsee.pmtiles build/ci/ch-rotsee-level.json   # or nothing is rebuilt
+rm -rf cache/swissalti3d/rotsee                                  # fetched again, 22 MB
+.venv/Scripts/python pipeline/build_all.py --release ci rotsee
+.venv/Scripts/python pipeline/check_reproducible.py build/ci/ch-rotsee.pmtiles \
+    --sha256 c84e5daf95b843494628d6c516f334c9676836a660f1875f703fa5bf45be0760 \
+    --published https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-rotsee-r3.pmtiles
+```
+
+The first two lines matter. `build_all.py` skips a lake whose archive and
+level file exist, so without the first a second run compares the old archive
+and reports success whatever was changed. The build merges every terrain
+tile in the lake's folder, so without the second a tile left over from an
+earlier version of the fetch script would go into the result. CI starts from
+an empty folder each time.
+
+When the two differ, it says where. For files of one size it lists the
+differing bytes and the part of the archive each lies in; for files of
+different sizes, the parts whose sizes differ. Either way it says whether
+the content or only the wrapper changed, and if the content did, which
+header fields, metadata entries and tiles (counted by zoom level).
+
+The check also fails when swisstopo publishes a newer edition of the Rotsee
+data. Then the content differs although the pipeline did not change, and
+every pull request fails until the check knows the new archive:
+
+1. Make sure it is the data: rerun the Rotsee job of the last CI run on
+   `main`. If it passed before and now reports that the content differs, the
+   data changed and the pull request is not the cause. GitHub reruns a job
+   for 30 days; after that, run the check by hand on `main`, on Windows or
+   Linux with Python 3.12 and the pinned packages. A failure on any other
+   machine proves nothing: nobody has compared a build there, so the machine
+   itself can be the cause.
+2. Rebuild the Rotsee on such a machine, with the commands above. Do not
+   publish it yet.
+3. In one pull request, set `PUBLISHED_SHA256` in `.github/workflows/ci.yml`
+   to the checksum of the new file and `PUBLISHED_URL` to the address it
+   will have (`ch-rotsee-r4.pmtiles` after `r3`), and change the command
+   above. The Rotsee job passes only if the runner builds the same bytes. It
+   compares checksums and downloads the published file only to explain a
+   difference, so it can pass before the file is published.
+4. When it passes, publish that file as the next revision, as for any
+   [updated water](#revisions), and merge. In this order no revision is
+   published that CI cannot rebuild; its name could not be used again.
+
 The in-memory prototype below is kept for format experiments.
 
 ### Prototype (format experiments)
@@ -1100,9 +1182,14 @@ What a new maintainer needs beyond the steps above.
   needs write access (role Write or Maintain) and the GitHub CLI logged in
   (`gh auth login`); `publish.py` and `gh release` use that login.
 - Changes go through pull requests: branch in a fork, push to the fork, open
-  a PR against `main`. There is no CI in this repository, so run the changed
-  scripts on at least one water before asking for review, and describe what
-  was run in the PR.
+  a PR against `main`. CI (`.github/workflows/ci.yml`) runs the tests and
+  the Rotsee check described under
+  [Reproducible archives](#reproducible-archives). It builds no other
+  water, so run a changed build script on at least one of its waters before
+  asking for review, and describe what was run in the PR.
+- Tests live in `tests/` and need no network. Install them once with
+  `python -m pip install -r requirements-dev.txt`, then run
+  `python -m pytest` from the repository root.
 - Data never goes into git, only code and documentation (`.gitignore`
   excludes `cache/`, `build/`, `*.zip`, `*.pmtiles`, `*.tif`). The one
   exception is a small reference table that a build depends on, kept byte for

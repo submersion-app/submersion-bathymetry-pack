@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import http.client
+import io
 
 import pytest
 
@@ -60,6 +61,14 @@ class TestDifferences:
             f.write(b"more")
         lines = check_reproducible.differences(built, published)
         assert "size" in lines[0]
+        assert "  after the last part: built 4 bytes, published 0 bytes" in lines
+
+    def test_a_file_that_was_cut_off_has_no_bytes_after_its_last_part(self, tmp_path, small_tiles):
+        built, published = built_and_published(tmp_path, small_tiles)
+        built.write_bytes(built.read_bytes()[:-3])
+        text = "\n".join(check_reproducible.differences(built, published))
+        assert "after the last part" not in text
+        assert "past the end of the file" in text
 
     def test_a_long_list_is_cut_short(self, tmp_path):
         built, published = built_and_published(tmp_path, many_tiles(2000))
@@ -113,6 +122,19 @@ class TestWhatDiffers:
         text = "\n".join(check_reproducible.differences(built, published))
         assert "the content checksums differ" in text
         assert expected in text
+
+    @pytest.mark.parametrize("endings", [(" modified", " changed"), ("", " modified")], ids=["other end", "longer"])
+    def test_long_values_are_cut_where_they_differ(self, tmp_path, small_tiles, endings):
+        # Cut at a fixed length, both sides would read the same.
+        credit = "Contains data of a publisher with a very long name. " * 4
+        built, published = (
+            write_archive(tmp_path / f"{i}.pmtiles", small_tiles, {**METADATA, "attribution": credit + end})
+            for i, end in enumerate(endings)
+        )
+        line = next(x for x in check_reproducible.differences(built, published) if "attribution: built" in x)
+        ours, theirs = line.split("built ")[1].split(", published ")
+        assert ours != theirs
+        assert "modified" in line and len(line) < 300
 
     def test_a_changed_header_field_is_named(self, tmp_path, small_tiles):
         header = {**HEADER, "max_lat_e7": HEADER["max_lat_e7"] + 5}
@@ -193,6 +215,18 @@ class TestCommand:
         assert code == 1
         assert f"ended after 100 of {len(data)} bytes" in out
         assert "does not have the expected checksum" not in out
+
+    def test_a_character_the_output_cannot_hold_does_not_lose_the_explanation(self, tmp_path, small_tiles, monkeypatch):
+        # Output sent to a file on Windows is cp1252, which has no "\u0141".
+        built = write_archive(tmp_path / "built.pmtiles", small_tiles, {**METADATA, "attribution": "\u0141\u00f3d\u017a"})
+        published = write_archive(tmp_path / "published.pmtiles", small_tiles)
+        raw = io.BytesIO()
+        monkeypatch.setattr(check_reproducible.sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252", write_through=True))
+        code = check_reproducible.run([str(built), "--sha256", archive.sha256_of(published), "--published", str(published)])
+        out = raw.getvalue().decode("cp1252")
+        assert code == 1
+        assert "\\u0141\u00f3d" in out and "the content checksums differ" in out
+        assert "could not be read" not in out
 
     def test_a_built_file_that_is_missing_is_said_in_a_sentence(self, tmp_path, capsys):
         code = check_reproducible.run([str(tmp_path / "build" / "ch-rotsee.pmtiles"), "--sha256", "0" * 64])

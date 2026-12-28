@@ -5,7 +5,8 @@ elevation from open, official sources, converted once into a single tile pyramid
 that [Submersion](https://github.com/submersion-app/submersion) can stream for
 its 3D lake view.
 
-> Status: work in progress (prototype). The format is not stable yet.
+> Status: 1,954 lakes in eight countries. Releases are dated; the newest is
+> always at `releases/latest`.
 
 ## Why
 
@@ -17,7 +18,7 @@ repository does that preparation once, so the app only has to read one common
 format and new regions need no app code. Background:
 [submersion-app/submersion#1511](https://github.com/submersion-app/submersion/issues/1511).
 
-## Output format (draft)
+## Output format
 
 - One [PMTiles](https://github.com/protomaps/PMTiles) archive per water body,
   published as a GitHub release asset.
@@ -33,7 +34,18 @@ format and new regions need no app code. Background:
   body with its bounding box, water level, source, licence, attribution, asset
   URL, size and SHA-256.
 
-Details: [docs/format.md](docs/format.md).
+Details: [docs/format.md](docs/format.md), and
+[docs/manifest.schema.json](docs/manifest.schema.json) for the manifest.
+
+## Releases
+
+The list of lakes is committed in [catalogue/](catalogue/README.md), one
+small file per lake. A release is cut by a workflow that checks the
+catalogue, assembles the manifest from it and publishes it under the date as
+its tag (`2026.12.28`). The archives themselves sit in separate pre-releases
+(archive stores) and are never changed once published. How to cut a release,
+what is checked and how to roll back:
+[docs/releases.md](docs/releases.md).
 
 ## How it is built
 

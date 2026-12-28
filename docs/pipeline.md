@@ -5,8 +5,10 @@ comes from, how it is downloaded and converted, and how the result is
 published. It is written so that someone new to the repository (or the
 Submersion maintainers, should they take it over) can reproduce every step.
 
-> Status: prototype. Steps marked **(planned)** are not automated yet; they
-> describe the intended process and are done by hand until then.
+> Status: the pack is released from a committed catalogue by a workflow
+> ([releases.md](releases.md)). Building a lake is still done on a
+> maintainer's machine with the steps below. Steps marked **(planned)** are
+> not automated yet.
 
 ## Overview
 
@@ -33,7 +35,10 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 | Lake outlines | `pipeline/outlines.py` | `build/<release>/outlines.geojson` | no (ignored) |
 | Water level, manifest | `pipeline/water_level.py`, `pipeline/make_manifest.py` | `build/<release>/upload/` | no (ignored) |
 | Test in the app | `pipeline/serve_local.py` | serves `build/<release>/upload/` with range requests | no |
-| Publish | `pipeline/publish.py` (uses `gh`) | release assets | no, release only |
+| Publish (the previous way) | `pipeline/publish.py` (uses `gh`) | release assets | no, release only |
+| Check the catalogue | `pipeline/check_catalogue.py` | a list of problems, or none | the catalogue is |
+| Assemble a release | `pipeline/assemble.py` | `manifest.json`, `outlines.geojson` | no (built from the catalogue) |
+| Release | `pipeline/release.py`, run by `.github/workflows/release.yml` | a dated release, and `v0/manifest.json` | no, release only |
 
 Short version, everything for Switzerland:
 
@@ -48,8 +53,9 @@ Short version, everything for Switzerland:
 The scripts import each other, so run them as `python pipeline/<script>.py`
 from the repository root (not with `python -I`).
 
-Only code and documentation are committed. Raw and generated data never go
-into git; `.gitignore` excludes `cache/`, `build/`, `*.zip` and `*.pmtiles`.
+Code, documentation and the catalogue (`catalogue/`) are committed. Source
+data and archives never go into git; `.gitignore` excludes `cache/`,
+`build/`, `*.zip` and `*.pmtiles`.
 
 ## 1. Set up
 
@@ -955,7 +961,22 @@ must not be published.
 
 ## 4. Publish
 
-Release assets carry the data; the repository carries only code.
+Release assets carry the data. The repository carries the code and the
+catalogue: the list of lakes, their outlines and the sources
+(`catalogue/`), from which every release's manifest is assembled.
+
+**How the pack is released is described in [releases.md](releases.md):** a
+workflow checks the catalogue, assembles `manifest.json` and
+`outlines.geojson`, and publishes them as a dated release marked Latest.
+
+The rest of this section describes the previous way, which built the
+manifest from a local build folder and overwrote it in the `v0`
+pre-release. Its scripts (`make_manifest.py`, `publish.py`) are kept until
+the command that adds a lake to the catalogue replaces them. **Do not
+publish with them after the first dated release:** they would overwrite
+`v0/manifest.json` from a local folder, and the catalogue would not know the
+lake. Their rules for revisions and credits still hold and move to the new
+command.
 
 `outlines.py` writes the outline of every water body into one GeoJSON file:
 the extent of the lake-bed grid read at 10 m, specks and pinholes under
@@ -993,17 +1014,16 @@ prefixes are staged under that URL, and the manifest lists their absolute asset
 URLs, which the app reads as they are. `publish.py` sends each asset to the
 release its URL names.
 
-- `v0` is the release the app reads (state 20.12.2026: 37 waters, 22 Swiss
-  lakes, Wörthersee, 14 Danube sections, each at revision r3, 1.42 GB). It is
-  a prerelease and the manifest says `"prototype": true`: format and URLs may
-  still change. The app's manifest URL is
-  `https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/manifest.json`
-  (`lake_pack_client.dart` in the Submersion repository; a test there guards it).
+- `v0`, `v0-b` and `v0-c` are pre-releases that hold the 1,954 archives
+  published before the dated releases (5.2 GB). They are archive stores now:
+  they take no more files, and no file in them is changed or deleted. App
+  builds installed before the dated releases read
+  `https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/manifest.json`;
+  each release keeps that file in step, in schema version 0 form.
 - Early single-lake tests are tagged `proto-<lake>-<n>`; they may be deleted.
-- Production releases **(planned)** are tagged by date (`2026.12.0`), carry
-  one archive per water body named `<country>-<lake>-r<revision>.pmtiles`, and
-  a `manifest.json` (see [format.md](format.md)). The app reads
-  `releases/latest/download/manifest.json`.
+- Dated releases are tagged by date (`2026.12.28`, then `2026.12.28.2`) and
+  carry `manifest.json` and `outlines.geojson` (see [format.md](format.md)).
+  The app reads `releases/latest/download/manifest.json`.
 - An asset must be below 2 GiB, and a release holds at most 1000 assets.
 - Release assets serve HTTP range requests, which the app uses to read single
   tiles. They do not send CORS headers, so a browser build cannot read them
@@ -1178,9 +1198,10 @@ What a new maintainer needs beyond the steps above.
 
 ### Access and workflow
 
-- The repository is `submersion-app/submersion-bathymetry-pack`. Publishing
-  needs write access (role Write or Maintain) and the GitHub CLI logged in
-  (`gh auth login`); `publish.py` and `gh release` use that login.
+- The repository is `submersion-app/submersion-bathymetry-pack`. A release
+  is cut by the Release workflow ([releases.md](releases.md)), not from a
+  machine. The checker's `--network` flag and a dry run of the release only
+  read, and need the GitHub CLI logged in (`gh auth login`).
 - Changes go through pull requests: branch in a fork, push to the fork, open
   a PR against `main`. CI (`.github/workflows/ci.yml`) runs the tests and
   the Rotsee check described under
@@ -1190,10 +1211,11 @@ What a new maintainer needs beyond the steps above.
 - Tests live in `tests/` and need no network. Install them once with
   `python -m pip install -r requirements-dev.txt`, then run
   `python -m pytest` from the repository root.
-- Data never goes into git, only code and documentation (`.gitignore`
-  excludes `cache/`, `build/`, `*.zip`, `*.pmtiles`, `*.tif`). The one
-  exception is a small reference table that a build depends on, kept byte for
-  byte with its checksum (`pipeline/data/`, see the Danube).
+- Source data and archives never go into git (`.gitignore` excludes
+  `cache/`, `build/`, `*.zip`, `*.pmtiles`, `*.tif`). What is committed
+  besides code and documentation: the catalogue (`catalogue/`, about 15 MB of
+  small JSON files), and a small reference table that a build depends on,
+  kept byte for byte with its checksum (`pipeline/data/`, see the Danube).
 - Commits use the author's GitHub noreply address if the personal address
   should stay private.
 

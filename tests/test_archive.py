@@ -187,6 +187,31 @@ class TestContentChecksum:
         assert archive.content_sha256(one) == archive.content_sha256(two)
 
 
+class TestDamagedArchives:
+    def test_a_cut_off_directory_is_a_plain_error(self, tmp_path, small_tiles):
+        import gzip
+
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        offset = archive.gzip_stream_offsets(path)[0]
+        header, _, _ = read_back(path)
+        damaged = gzip.compress(b"\x05\x01")[: header["root_length"]].ljust(header["root_length"], b"\x00")
+        with path.open("r+b") as f:
+            f.seek(offset)
+            f.write(damaged)
+        for call in (archive.content_sha256, archive.gzip_stream_offsets, archive.normalise_gzip_headers):
+            with pytest.raises(ValueError):
+                call(path)
+
+    def test_damaged_metadata_is_a_plain_error(self, tmp_path, small_tiles):
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        offset = archive.gzip_stream_offsets(path)[1]
+        with path.open("r+b") as f:
+            f.seek(offset + 12)
+            f.write(b"\xff\xff\xff\xff")
+        with pytest.raises(ValueError):
+            archive.content_sha256(path)
+
+
 class TestBuildWriter:
     def test_build_water_writes_the_fixed_byte(self, tmp_path):
         import numpy as np

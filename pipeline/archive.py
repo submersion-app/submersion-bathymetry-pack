@@ -36,6 +36,7 @@ import gzip
 import hashlib
 import json
 import mmap
+import zlib
 from collections.abc import Iterator
 from contextlib import contextmanager
 from enum import Enum
@@ -65,6 +66,8 @@ CONTENT_FIELDS = (
     "center_lat_e7",
 )
 MAX_DIRECTORY_DEPTH = 4  # as the PMTiles reader allows
+# What reading a damaged gzip stream or directory raises (BadGzipFile is an OSError).
+DAMAGED = (OSError, EOFError, zlib.error, IndexError)
 
 
 @contextmanager
@@ -114,8 +117,8 @@ def gzip_stream_offsets(path: Path) -> list[int]:
         offsets = [header["metadata_offset"]]
         try:
             offsets += [o for o, _ in _directories(mapping, header, header["root_offset"], header["root_length"])]
-        except (OSError, EOFError) as ex:  # gzip.BadGzipFile is an OSError
-            raise ValueError(f"{path}: a directory is not a gzip stream: {ex}") from ex
+        except DAMAGED as ex:
+            raise ValueError(f"{path}: a directory cannot be read: {ex!r}") from ex
         for offset in offsets:
             if mapping[offset : offset + len(GZIP_MAGIC)] != GZIP_MAGIC:
                 raise ValueError(f"{path}: no gzip stream at byte {offset}")
@@ -145,7 +148,17 @@ def _canonical(value) -> bytes:
 
 
 def content_sha256(path: Path) -> str:
-    """SHA-256 over the archive's content (see the module docstring)."""
+    """SHA-256 over the archive's content (see the module docstring).
+    A file that cannot be read as an archive raises ValueError."""
+    try:
+        return _content_sha256(path)
+    except DAMAGED as ex:
+        raise ValueError(f"{path}: the archive is damaged: {ex!r}") from ex
+    except json.JSONDecodeError as ex:
+        raise ValueError(f"{path}: the metadata is not JSON: {ex}") from ex
+
+
+def _content_sha256(path: Path) -> str:
     digest = hashlib.sha256()
     digest.update(CONTENT_TAG)
     with _mapped(path) as mapping:

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/submersion-app/submersion-bathymetry-pack/blob/main/docs/manifest.schema.json",
+  "title": "Lake pack manifest",
+  "description": "manifest.json of a release of the lake pack, schema version 1. Version 0 is the same manifest with prototype set; it is published only at releases/download/v0/manifest.json for app builds that read that address. docs/format.md explains every field. pipeline/check_catalogue.py validates against this file before anything is released.",
+  "type": "object",
+  "required": ["schemaVersion", "release", "generated", "outlines", "sources", "waters"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "description": "1 for a dated release, 0 for the copy at v0/manifest.json.",
+      "enum": [0, 1]
+    },
+    "release": {
+      "description": "The tag of the release this manifest belongs to, such as 2026.12.28.",
+      "type": "string",
+      "minLength": 1
+    },
+    "generated": {
+      "description": "The date of the release.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "prototype": {
+      "description": "Present, and true, in schema version 0 only.",
+      "const": true
+    },
+    "outlines": {
+      "description": "One GeoJSON FeatureCollection with the outline of every water.",
+      "$ref": "#/$defs/asset"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "waters": {
+      "description": "Every water of the pack, sorted by id.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/water" }
+    }
+  },
+  "if": { "properties": { "schemaVersion": { "const": 0 } } },
+  "then": { "required": ["prototype"] },
+  "else": { "not": { "required": ["prototype"] } },
+  "$defs": {
+    "httpsUrl": {
+      "type": "string",
+      "pattern": "^https://[^/\\s]+(/\\S*)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "country": {
+      "description": "ISO 3166-1 alpha-2, upper case.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "asset": {
+      "description": "A file attached to a release of this repository.",
+      "type": "object",
+      "required": ["url", "size", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[^/?#\\s]+/[^/?#\\s]+/releases/download/[^/?#\\s]+/[^/?#\\s]+$"
+        },
+        "size": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "source": {
+      "description": "Everything a complete credit needs.",
+      "type": "object",
+      "required": ["id", "name", "attribution", "license", "licenseUrl", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/sourceId" },
+        "name": { "type": "string", "pattern": "\\S" },
+        "attribution": { "type": "string", "pattern": "\\S" },
+        "license": { "type": "string", "pattern": "\\S" },
+        "licenseUrl": { "$ref": "#/$defs/httpsUrl" },
+        "url": { "$ref": "#/$defs/httpsUrl" }
+      }
+    },
+    "water": {
+      "type": "object",
+      "required": [
+        "id", "name", "country", "sourceId", "bbox", "waterLevelM",
+        "sourceDatetime", "minZoom", "maxZoom", "asset"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "<country>-<name>, lower-case ASCII. Never changes once published.",
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[a-z0-9]+)+$"
+        },
+        "name": { "type": "string", "pattern": "\\S" },
+        "country": { "$ref": "#/$defs/country" },
+        "countries": {
+          "description": "Every country a border water lies in. Optional; country always counts.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/country" }
+        },
+        "sourceId": { "$ref": "#/$defs/sourceId" },
+        "shoreSourceId": { "$ref": "#/$defs/sourceId" },
+        "bbox": {
+          "description": "WGS84: west, south, east, north of the lake-bed data.",
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number" }
+        },
+        "waterLevelM": {
+          "description": "Reference water level in metres above sea level.",
+          "type": "number"
+        },
+        "elevationReference": { "enum": ["mean-water-flattened"] },
+        "bedSurvey": {
+          "description": "Present when the bed was interpolated from sparse soundings.",
+          "type": "object",
+          "required": ["method", "interpolated"],
+          "additionalProperties": false,
+          "properties": {
+            "method": { "type": "string", "pattern": "\\S" },
+            "interpolated": { "type": "boolean" },
+            "lineSpacingM": { "type": "number", "exclusiveMinimum": 0 },
+            "contourIntervalM": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "sourceDatetime": {
+          "description": "Survey date as the source states it, or empty.",
+          "type": "string",
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?$"
+        },
+        "minZoom": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "maxZoom": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "asset": {
+          "description": "The water's PMTiles archive, <id>-r<revision>.pmtiles in an archive store.",
+          "$ref": "#/$defs/asset"
+        }
+      }
+    }
+  }
+}

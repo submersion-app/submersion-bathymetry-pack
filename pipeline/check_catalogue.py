@@ -1,0 +1,294 @@
+"""Check the catalogue: nothing is released unless this passes.
+
+Without the network it checks the catalogue against itself and against
+docs/manifest.schema.json:
+
+- the manifest it assembles to is valid, in both published forms;
+- every lake: file named after its id, id starts with its country, a sane
+  bounding box, zoom range and water level, sources that exist, a content
+  checksum;
+- every source: a complete credit with https links, used by a lake;
+- every archive: a release asset of this repository, in an archive store,
+  named <id>-r<revision>.pmtiles, under 2 GiB, named by one lake only;
+- every outline: one per lake, a MultiPolygon of closed rings inside the
+  lake's bounding box, with the lake's name.
+
+With --network it also asks GitHub's release API whether every archive is
+where the catalogue says, with the stated size and SHA-256. That downloads
+no archive: the API reports a checksum for every asset. It needs the GitHub
+CLI (gh) and only reads.
+
+    python pipeline/check_catalogue.py
+    python pipeline/check_catalogue.py --network
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+import catalogue
+from catalogue import Catalogue
+from github_releases import GitHub, GitHubError
+
+SCHEMA_PATH = Path(__file__).resolve().parent.parent / "docs" / "manifest.schema.json"
+
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+MAX_ASSET_BYTES = 2 * (1 << 30)  # GitHub refuses a release asset of 2 GiB or more
+MAX_BBOX_DEGREES = 5.0  # no lake of the pack comes near; catches swapped or mistyped corners
+WATER_LEVEL_RANGE_M = (-500.0, 9000.0)
+# An outline is rounded to 1e-5 degrees on its own, so it can leave the
+# bounding box by a rounding step; anything beyond this is a real mismatch.
+OUTLINE_TOLERANCE_DEGREES = 0.001
+PLACEHOLDER_TAG = "2000.01.01"  # the checks do not depend on the release
+
+
+def load_schema() -> dict:
+    return json.loads(SCHEMA_PATH.read_text("utf-8"))
+
+
+def _number(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _schema_problems(manifest: dict, validator: Draft202012Validator, form: str) -> tuple[list[str], set[str]]:
+    """Schema errors as readable lines, and the ids of the lakes they are in."""
+    problems, bad = [], set()
+    for error in sorted(validator.iter_errors(manifest), key=lambda e: list(map(str, e.absolute_path))):
+        path = list(error.absolute_path)
+        where = "manifest"
+        if len(path) >= 2 and path[0] == "waters" and isinstance(path[1], int):
+            water = manifest["waters"][path[1]]
+            where = str(water.get("id", f"water {path[1]}")) if isinstance(water, dict) else f"water {path[1]}"
+            bad.add(where)
+            path = path[2:]
+        elif len(path) >= 2 and path[0] == "sources" and isinstance(path[1], int):
+            source = manifest["sources"][path[1]]
+            where = f"source {source.get('id', path[1])}" if isinstance(source, dict) else f"source {path[1]}"
+            path = path[2:]
+        field = "/".join(map(str, path))
+        problems.append(f"{where}: {field + ': ' if field else ''}{error.message}{form}")
+    return problems, bad
+
+
+def _check_sources(cat: Catalogue) -> list[str]:
+    problems = []
+    seen: set[str] = set()
+    for source in cat.sources:
+        source_id = source.get("id") if isinstance(source, dict) else None
+        if isinstance(source_id, str):
+            if source_id in seen:
+                problems.append(f"source {source_id}: listed twice")
+            seen.add(source_id)
+    used = set()
+    for entry in cat.waters.values():
+        if isinstance(entry, dict):
+            used |= {entry.get(key) for key in ("sourceId", "shoreSourceId")}
+    for source_id in sorted(seen - used):
+        problems.append(f"source {source_id}: no lake uses it")
+    return problems
+
+
+def _check_water(key: str, entry: dict, source_ids: set[str], repository: str, require_content_checksum: bool) -> list[str]:
+    """Rules the schema cannot express, for a lake that passed the schema."""
+    problems = []
+
+    def problem(text: str) -> None:
+        problems.append(f"{key}: {text}")
+
+    if not entry["id"].startswith(entry["country"].lower() + "-"):
+        problem(f"id does not start with its country ({entry['country'].lower()}-)")
+
+    west, south, east, north = entry["bbox"]
+    if not all(_number(v) for v in entry["bbox"]):
+        problem("bbox holds a value that is not a finite number")
+    elif west < -180 or east > 180 or south < -90 or north > 90:
+        problem(f"bbox {entry['bbox']} is outside the globe")
+    elif west >= east:
+        problem(f"bbox {entry['bbox']}: west is not left of east")
+    elif south >= north:
+        problem(f"bbox {entry['bbox']}: south is not below north")
+    elif east - west > MAX_BBOX_DEGREES or north - south > MAX_BBOX_DEGREES:
+        problem(f"bbox {entry['bbox']} is wider or taller than {MAX_BBOX_DEGREES:g} degrees")
+
+    low, high = WATER_LEVEL_RANGE_M
+    if not _number(entry["waterLevelM"]) or not low <= entry["waterLevelM"] <= high:
+        problem(f"waterLevelM {entry['waterLevelM']} is not between {low:g} and {high:g} m")
+    if entry["minZoom"] > entry["maxZoom"]:
+        problem("minZoom is above maxZoom")
+    for field in ("sourceId", "shoreSourceId"):
+        if field in entry and entry[field] not in source_ids:
+            problem(f"{field} {entry[field]!r} is not in the sources")
+
+    asset = entry["asset"]
+    parsed = catalogue.parse_asset_url(asset["url"])
+    if parsed is None or parsed[0] != repository:
+        problem(f"{asset['url']} is not a release asset of {repository}")
+    else:
+        _, tag, name = parsed
+        if not catalogue.is_store(tag):
+            problem(f"{asset['url']}: {tag} is not an archive store")
+        if not re.fullmatch(re.escape(entry["id"]) + r"-r[1-9][0-9]*\.pmtiles", name):
+            problem(f"{name} is not named {entry['id']}-r<revision>.pmtiles")
+    if asset["size"] >= MAX_ASSET_BYTES:
+        problem(f"archive size {asset['size']} is 2 GiB or more, which a release cannot hold")
+
+    checksum = entry.get("contentSha256")
+    if checksum is None:
+        if require_content_checksum:
+            problem("contentSha256 is missing (pipeline/fill_content_checksums.py writes it)")
+    elif not isinstance(checksum, str) or not SHA256.match(checksum):
+        problem("contentSha256 is not 64 lower-case hex digits")
+    if "build" in entry and not isinstance(entry["build"], dict):
+        problem("build is not an object")
+    return problems
+
+
+def _check_outline(key: str, feature, water: dict | None) -> list[str]:
+    def one(text: str) -> list[str]:
+        return [f"{key}: {text}"]
+
+    if not isinstance(feature, dict) or feature.get("type") != "Feature":
+        return one("outline is not a GeoJSON Feature")
+    problems = []
+    if feature.get("id") != key:
+        problems += one(f"outline id is {feature.get('id')!r}, the file is named {key}")
+    if water is not None and feature.get("properties") != {"name": water.get("name")}:
+        problems += one("outline name differs from the lake's (properties must be the name only)")
+    geometry = feature.get("geometry")
+    if not isinstance(geometry, dict) or geometry.get("type") != "MultiPolygon":
+        return problems + one("outline geometry is not a MultiPolygon")
+    polygons = geometry.get("coordinates")
+    if not isinstance(polygons, list) or not polygons:
+        return problems + one("outline has no polygon")
+
+    bbox = water.get("bbox") if water is not None else None
+    if not (isinstance(bbox, list) and len(bbox) == 4 and all(_number(v) for v in bbox)):
+        bbox = None
+    tolerance = OUTLINE_TOLERANCE_DEGREES
+    for polygon in polygons:
+        if not isinstance(polygon, list) or not polygon:
+            return problems + one("outline has a polygon without a ring")
+        for ring in polygon:
+            if not isinstance(ring, list) or len(ring) < 4 or ring[0] != ring[-1]:
+                return problems + one("outline has a ring that is not closed or has fewer than four points")
+            for position in ring:
+                if not (isinstance(position, list) and len(position) == 2 and all(_number(v) for v in position)):
+                    return problems + one(f"outline has a position that is not two numbers: {position!r}")
+                lon, lat = position
+                if bbox and not (bbox[0] - tolerance <= lon <= bbox[2] + tolerance and bbox[1] - tolerance <= lat <= bbox[3] + tolerance):
+                    return problems + one(f"outline point {position} is outside the lake's bbox {bbox}")
+    return problems
+
+
+def check(cat: Catalogue, repository: str = catalogue.REPOSITORY, require_content_checksum: bool = True) -> list[str]:
+    """Every problem of the catalogue that can be found without the network."""
+    problems: list[str] = []
+    if not isinstance(cat.sources, list) or not all(isinstance(s, dict) for s in cat.sources):
+        return ["sources.json is not a list of sources"]
+    not_objects = [key for key, entry in cat.waters.items() if not isinstance(entry, dict)]
+    if not_objects:
+        return [f"{key}: the file does not hold a JSON object" for key in not_objects]
+
+    for key, entry in cat.waters.items():
+        if entry.get("id") != key:
+            problems.append(f"{key}: the file is named {key} but its id is {entry.get('id')!r}")
+
+    # The schema, on what would be published. Both forms hold the same
+    # waters, so the version 0 form only adds what is wrong at the top.
+    validator = Draft202012Validator(load_schema())
+    release = catalogue.build_release(cat, PLACEHOLDER_TAG, repository)
+    schema_problems, bad = _schema_problems(release.manifest, validator, "")
+    problems += schema_problems
+    mirror_problems, _ = _schema_problems(catalogue.schema0(release.manifest), validator, " (schema version 0 form)")
+    problems += [p for p in mirror_problems if p.startswith("manifest:")]
+
+    problems += _check_sources(cat)
+    source_ids = {s.get("id") for s in cat.sources}
+    by_url: dict[str, list[str]] = {}
+    for key, entry in cat.waters.items():
+        if entry.get("id") in bad or key in bad:
+            continue  # its schema errors are listed; the rules below assume the shape
+        problems += _check_water(key, entry, source_ids, repository, require_content_checksum)
+        by_url.setdefault(entry["asset"]["url"], []).append(key)
+    for url, keys in by_url.items():
+        if len(keys) > 1:
+            problems.append(f"{' and '.join(sorted(keys))}: name the same archive, {url}")
+
+    for key in sorted(set(cat.waters) | set(cat.outlines)):
+        if key not in cat.outlines:
+            problems.append(f"{key}: no outline (catalogue/outlines/{key}.geojson)")
+        elif key not in cat.waters:
+            problems.append(f"{key}: an outline without a lake")
+        else:
+            problems += _check_outline(key, cat.outlines[key], cat.waters[key])
+    return problems
+
+
+def check_published(cat: Catalogue, github, repository: str = catalogue.REPOSITORY) -> list[str]:
+    """Compares every archive with what GitHub's release API reports for the
+    store it is in: present, same size, same SHA-256. Reads only."""
+    problems: list[str] = []
+    by_store: dict[str, list[tuple[str, str, dict]]] = {}
+    for key, entry in sorted(cat.waters.items()):
+        asset = entry.get("asset") if isinstance(entry, dict) else None
+        parsed = catalogue.parse_asset_url(asset.get("url")) if isinstance(asset, dict) else None
+        if parsed is None or parsed[0] != repository:
+            continue  # check() reports it
+        by_store.setdefault(parsed[1], []).append((key, parsed[2], asset))
+    for tag in sorted(by_store):
+        release = github.release(tag)
+        if release is None:
+            problems.append(f"store {tag}: no such release in {repository} ({len(by_store[tag])} lakes name it)")
+            continue
+        if release.get("draft"):
+            problems.append(f"store {tag}: is a draft, so its archives cannot be downloaded")
+        if not release.get("prerelease"):
+            problems.append(f"store {tag}: is not a pre-release (a store must never become Latest)")
+        assets = release["assets"]
+        for key, name, asset in by_store[tag]:
+            remote = assets.get(name)
+            if remote is None:
+                problems.append(f"{key}: {name} is not in store {tag}")
+                continue
+            if remote.get("size") != asset.get("size"):
+                problems.append(f"{key}: size is {remote.get('size')} in store {tag}, the catalogue states {asset.get('size')}")
+            digest = remote.get("digest")
+            if not digest:
+                problems.append(f"{key}: GitHub reports no checksum for {name} in store {tag}")
+            elif digest != f"sha256:{asset.get('sha256')}":
+                problems.append(f"{key}: sha256 is {digest.removeprefix('sha256:')} in store {tag}, the catalogue states {asset.get('sha256')}")
+    return problems
+
+
+def run(argv: list[str] | None = None, github=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--catalogue", type=Path, default=catalogue.ROOT)
+    parser.add_argument("--repo", default=catalogue.REPOSITORY, help="owner/name of the repository that holds the releases")
+    parser.add_argument("--network", action="store_true", help="also compare every archive with GitHub's release API")
+    args = parser.parse_args(argv)
+    try:
+        cat = catalogue.load(args.catalogue)
+        problems = check(cat, args.repo)
+        compared = ""
+        if args.network:
+            problems += check_published(cat, github or GitHub(args.repo), args.repo)
+            compared = f", {len(cat.waters)} archives compared with the release API"
+    except (catalogue.CatalogueError, GitHubError) as ex:
+        print(ex)
+        return 1
+    for line in problems:
+        print(line)
+    count = f"{len(problems)} problem{'' if len(problems) == 1 else 's'}" if problems else "no problems"
+    print(f"{len(cat.waters)} lakes, {len(cat.sources)} sources{compared}: {count}")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(run())

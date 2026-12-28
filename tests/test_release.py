@@ -397,6 +397,28 @@ class TestWhatOnlyV0Knows:
         assert run(root, github, tmp_path, "--mirror-only") == 0
         assert "takes out" not in capsys.readouterr().out
 
+    @pytest.mark.parametrize("failures", [1, 99])
+    def test_a_comparison_that_fails_does_not_stop_the_repair(self, root, github, tmp_path, capsys, failures):
+        self.at_v0(github, lambda waters: waters.append(dict(waters[0], id="no-new-lake")))
+        assert run(root, github, tmp_path, "--no-mirror") == 0
+        capsys.readouterr()
+        original, left = github.download, [failures]
+
+        def download(tag, name, folder):
+            if tag == "v0" and left[0]:
+                left[0] -= 1
+                raise GitHubError("HTTP 502: Bad Gateway")
+            return original(tag, name, folder)
+
+        github.download = download
+        assert run(root, github, tmp_path, "--mirror-only") == 0
+        assert json.loads(github.files[("v0", "manifest.json")])["release"] == "2026.12.28"
+        out = capsys.readouterr().out
+        if failures == 1:
+            assert "no-new-lake" in out, "one failed download is tried again"
+        else:
+            assert "could not be compared" in out and "502" in out
+
     def test_mirror_only_replaces_a_file_that_is_no_manifest(self, root, github, tmp_path):
         assert run(root, github, tmp_path, "--no-mirror") == 0
         github._put("v0", "manifest.json", b"<html>")
@@ -426,6 +448,13 @@ class TestRefusals:
         out = capsys.readouterr().out
         assert "--no-mirror" in out and "mirror_only" in out
         assert run(root, github, tmp_path, "--no-mirror") == 0
+
+    @pytest.mark.parametrize("extra, environ", [([], IN_ACTIONS), (["--dry-run"], {})])
+    def test_notes_that_github_would_refuse_stop_before_the_draft(self, root, github, tmp_path, capsys, monkeypatch, extra, environ):
+        monkeypatch.setattr(release.release_notes, "MAX_CHARACTERS", 100)
+        assert run(root, github, tmp_path, *extra, environ=environ) == 1
+        assert github.writes == []
+        assert "notes" in capsys.readouterr().out
 
     def test_outside_a_workflow_nothing_is_published(self, root, github, tmp_path, capsys):
         assert run(root, github, tmp_path, environ={}) == 1

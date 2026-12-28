@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import copy
 
+import pytest
+
 import catalogue
 import release_notes
 import sample
@@ -129,6 +131,23 @@ class TestChanges:
         assert len(notes) < 125000
         assert "### Added (10,000)" in notes and "- **JJ**: " in notes
         assert all(source["attribution"] in notes for source in sample.SOURCES)
+
+    @pytest.mark.parametrize("first", [True, False])
+    def test_credits_that_do_not_fit_are_linked(self, tmp_path, first):
+        current = manifest(tmp_path)
+        water, source = current["waters"][0], current["sources"][0]
+        current["sources"] = [dict(source, id=f"s-{n}", name=f"Source {n:03d}", attribution="A credit " * 20) for n in range(450)]
+        current["waters"] = [dict(water, id=f"ch-lake-{n}", name=f"Lake {n:03d}", sourceId=f"s-{n}") for n in range(450)]
+        previous = None if first else dict(copy.deepcopy(current), waters=[], sources=[])
+        notes = release_notes.write(previous, current)
+        assert len(notes) < 125000
+        tag = current["release"]
+        assert f"/blob/{tag}/catalogue/sources.json" in notes
+        assert f"/releases/download/{tag}/manifest.json" in notes
+        assert "450 sources" in notes
+
+    def test_credits_that_fit_are_written_out(self, tmp_path):
+        assert "sources.json" not in release_notes.write(None, manifest(tmp_path))
 
 
 class TestChanged:

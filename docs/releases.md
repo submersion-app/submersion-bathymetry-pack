@@ -76,7 +76,8 @@ wrong:
 3. Assembles `manifest.json` (schema version 1) and `outlines.geojson`, and
    writes the notes by comparing with the previous dated release: lakes
    added, updated and removed by country, new sources, totals, and every
-   source's credit with its two links. If no lake, outline or source
+   source's credit with its two links. Credits that do not fit on a
+   releases page are linked instead. If no lake, outline or source
    changed, it stops: there is nothing to release. It also stops if the
    mirror would drop a lake that was published the old way: when
    `v0/manifest.json` is not a mirror and lists a lake, or a newer archive
@@ -127,6 +128,8 @@ since.
 | "published but is not shown as ... Latest" | The release is public, but GitHub does not show it as Latest. | Open the release, choose **Edit**, tick **Set as the latest release**. Then run with `mirror_only`. |
 | "publishing ... did not finish cleanly" | GitHub did not answer while the draft was being published, so the script cannot tell whether it is public. | Look at the releases page. If the release is there as Latest, run with `mirror_only`. If it is still a draft, delete the draft and run again. |
 | "was uploaded but could not be checked" | The new `v0/manifest.json` was uploaded, but GitHub could not be read afterwards. | Open `releases/download/v0/manifest.json` in a browser. If it does not name the new release, run with `mirror_only`. |
+| "could not be compared" | `mirror_only` could not read the old `v0/manifest.json`, so it does not name the lakes that only that file listed. The repair goes on. | Nothing, if no lake was published the old way since the last release. Otherwise see that the catalogue has it. |
+| "the notes have ... characters" | The notes are too long for a releases page even at their shortest. Nothing was published. | Look at `notes.md` in the run's `release-files`, and shorten what fills it in `pipeline/release_notes.py`. |
 | "could not be looked at" | GitHub did not say what `v0/manifest.json` is, so nothing was uploaded over it. | Run with `mirror_only` ticked once GitHub answers again. |
 | nothing: the run was cancelled, or reached its 30 minutes | It can have stopped at any step. | Look at the releases page. Delete a draft of that day and run again. If the release is there as Latest, run with `mirror_only`. |
 | "is published and Latest, but the mirror failed" | The release is fine. `v0/manifest.json` may be missing or old. | Run again with `mirror_only` ticked. Do this soon: while the file is missing, older app builds cannot refresh their lake list. |

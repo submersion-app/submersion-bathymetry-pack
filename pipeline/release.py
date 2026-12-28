@@ -310,7 +310,13 @@ def release(cat_root: Path, github, repository: str, out: Path, today: datetime.
     manifest = _write(out / catalogue.MANIFEST_NAME, built.manifest_bytes)
     outlines = _write(out / catalogue.OUTLINES_NAME, built.outlines_bytes)
     mirror_file = _write(out / MIRROR_DIR / catalogue.MANIFEST_NAME, catalogue.manifest_bytes(catalogue.schema0(built.manifest)))
-    notes = _write(out / NOTES_NAME, release_notes.write(previous, built.manifest).encode("utf-8"))
+    text = release_notes.write(previous, built.manifest)
+    notes = _write(out / NOTES_NAME, text.encode("utf-8"))
+    if len(text) > release_notes.MAX_CHARACTERS:
+        raise ReleaseError(
+            f"the notes have {len(text):,} characters even at their shortest, more than the {release_notes.MAX_CHARACTERS:,} "
+            f"that fit on a releases page. Nothing was published. See {notes} for what fills them, and shorten it in release_notes.py"
+        )
     say(f"assembled release {tag} in {out}" + (f" (previous: {before})" if before else " (the first dated release)"))
 
     if dry_run:
@@ -379,10 +385,21 @@ def mirror_only(github, out: Path, dry_run: bool, sleep: Callable[[float], None]
     except catalogue.CatalogueError as ex:
         raise ReleaseError(f"the manifest of release {tag}: {ex}") from ex
     mirror_file = _write(out / MIRROR_DIR / catalogue.MANIFEST_NAME, mirror_bytes)
-    try:
-        lost = _only_at_v0(github, manifest, out) if catalogue.MANIFEST_NAME in target["assets"] else ""
-    except ReleaseError:
-        lost = ""  # v0 holds no manifest, and replacing it is the repair
+    lost = ""
+
+    def compare() -> bool:
+        nonlocal lost
+        lost = _only_at_v0(github, manifest, out)
+        return True
+
+    if catalogue.MANIFEST_NAME in target["assets"]:
+        try:
+            _seen(compare, sleep)
+        except ReleaseError:
+            pass  # v0 holds no manifest, and replacing it is the repair
+        except GitHubError as ex:
+            # Only the names are lost with this: mirror() looks at v0 itself.
+            say(f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME} could not be compared ({ex}), so lakes that only it lists are not named here")
     if lost:
         say(f"the mirror takes out lakes, or newer archives of them, that only {MIRROR_TAG}/{catalogue.MANIFEST_NAME} lists: {lost}")
     if dry_run:

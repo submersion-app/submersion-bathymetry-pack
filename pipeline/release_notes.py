@@ -3,7 +3,8 @@
 The notes say what a reader of the releases page wants to know: how large
 the pack is, which lakes were added, updated or removed (by country), which
 sources are new, and every source's credit with its two links, which the
-licences ask to be shown wherever the data is offered.
+licences ask to be shown wherever the data is offered. Credits that do not
+fit are linked instead: the release's manifest.json holds every one.
 
 Pure functions: two manifests in, Markdown out.
 """
@@ -12,10 +13,12 @@ from __future__ import annotations
 
 # GitHub takes 125,000 characters at most. A list is cut after 40 names for
 # each country; the heading still gives the full count. Notes that are too
-# long even so are written again with fewer names. The credits are never cut.
+# long even so are written again with fewer names, and last with a link to
+# the credits. A credit is never shortened.
 MAX_CHARACTERS = 120_000
 NAMES_PER_COUNTRY = (40, 10, 3, 0)
-MANIFEST_URL = "https://github.com/submersion-app/submersion-bathymetry-pack/releases/latest/download/manifest.json"
+REPOSITORY_URL = "https://github.com/submersion-app/submersion-bathymetry-pack"
+MANIFEST_URL = f"{REPOSITORY_URL}/releases/latest/download/manifest.json"
 
 
 def _outlines_changed(previous: dict, current: dict) -> bool:
@@ -72,6 +75,18 @@ def _credit(source: dict) -> str:
     )
 
 
+def _credits(current: dict, in_full: bool) -> list[str]:
+    if in_full:
+        return [_credit(source) for source in current["sources"]]
+    tag = current["release"]
+    return [
+        f"The credits of the {_plural(len(current['sources']), 'source')} are too long for this page. Each one, with the links "
+        f"to its licence text and its data set, is under `sources` in this release's "
+        f"[`manifest.json`]({REPOSITORY_URL}/releases/download/{tag}/manifest.json), and can be read in "
+        f"[`catalogue/sources.json`]({REPOSITORY_URL}/blob/{tag}/catalogue/sources.json)."
+    ]
+
+
 def _section(title: str, waters: list[dict], limit: int) -> list[str]:
     return [f"### {title} ({len(waters):,})", "", *_by_country(waters, limit), ""] if waters else []
 
@@ -111,15 +126,17 @@ def _changes(previous: dict, current: dict, limit: int) -> list[str]:
 
 
 def write(previous: dict | None, current: dict) -> str:
-    """The notes of the release whose manifest is `current`."""
-    for limit in NAMES_PER_COUNTRY:
-        notes = _write(previous, current, limit)
-        if len(notes) <= MAX_CHARACTERS:
-            break
+    """The notes of the release whose manifest is `current`. Whether they
+    fit into MAX_CHARACTERS even at their shortest is for the caller to see."""
+    for credits_in_full in (True, False):
+        for limit in NAMES_PER_COUNTRY:
+            notes = _write(previous, current, limit, credits_in_full)
+            if len(notes) <= MAX_CHARACTERS:
+                return notes
     return notes
 
 
-def _write(previous: dict | None, current: dict, limit: int) -> str:
+def _write(previous: dict | None, current: dict, limit: int, credits_in_full: bool) -> str:
     waters = current["waters"]
     countries: dict[str, int] = {}
     for water in waters:
@@ -152,7 +169,7 @@ def _write(previous: dict | None, current: dict, limit: int) -> str:
         "",
         "Every source keeps its own licence, and its credit has to be shown wherever its data is.",
         "",
-        *(_credit(source) for source in current["sources"]),
+        *_credits(current, credits_in_full),
         "",
     ]
     return "\n".join(lines)

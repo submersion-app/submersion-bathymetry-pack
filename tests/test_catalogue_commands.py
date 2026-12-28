@@ -166,6 +166,22 @@ class TestFillContentChecksums:
         assert sorted(done) == ["ch-aegerisee", "no-zzz-vatnet"]
         assert "connection reset" in failed["ch-rotsee"]
 
+    def test_a_damaged_archive_is_reported_and_the_rest_goes_on(self, published):
+        import gzip
+
+        root, files, fetch = published
+        entry = catalogue.load(root).waters["ch-rotsee"]
+        path = files[entry["asset"]["url"]]
+        offset = archive.gzip_stream_offsets(path)[0]
+        with path.open("r+b") as f:  # a directory that ends early
+            f.seek(offset)
+            f.write(gzip.compress(b"\x05\x01")[:20])
+        entry["asset"].update(size=path.stat().st_size, sha256=archive.sha256_of(path))
+        catalogue.write_water(root, entry)
+        done, failed = fill_content_checksums.fill(root, fetch=fetch)
+        assert sorted(done) == ["ch-aegerisee", "no-zzz-vatnet"]
+        assert "ch-rotsee" in failed
+
     def test_an_unknown_lake_is_an_error(self, published):
         root, _, fetch = published
         with pytest.raises(catalogue.CatalogueError, match="no-such"):

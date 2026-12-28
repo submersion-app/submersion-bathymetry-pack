@@ -138,6 +138,15 @@ def _write_text(path: Path, text: str) -> None:
         f.write(text)
 
 
+def _dumps(value, **options) -> str:
+    """JSON text, or an error: Python would write NaN and Infinity, which
+    are not JSON and which the app cannot read."""
+    try:
+        return json.dumps(value, ensure_ascii=False, allow_nan=False, **options)
+    except ValueError as ex:
+        raise CatalogueError(f"a value is not a finite number (NaN or Infinity), which JSON cannot hold: {ex}") from ex
+
+
 def _require_id(water_id) -> str:
     if not isinstance(water_id, str) or not WATER_ID.match(water_id):
         raise CatalogueError(f"{water_id!r} is not a lake id (two letters, then lower-case words joined by hyphens)")
@@ -145,19 +154,19 @@ def _require_id(water_id) -> str:
 
 
 def write_sources(root: Path, sources: list[dict]) -> None:
-    _write_text(Path(root) / SOURCES_FILE, json.dumps(sources, indent=2, ensure_ascii=False) + "\n")
+    _write_text(Path(root) / SOURCES_FILE, _dumps(sources, indent=2) + "\n")
 
 
 def write_water(root: Path, entry: dict) -> None:
     """One lake's file: indented, so a change to it is a small diff."""
     path = water_path(root, _require_id(entry.get("id")))
-    _write_text(path, json.dumps(entry, indent=2, ensure_ascii=False) + "\n")
+    _write_text(path, _dumps(entry, indent=2) + "\n")
 
 
 def write_outline(root: Path, feature: dict) -> None:
     """One lake's outline: a single line, its coordinates are not read by eye."""
     path = outline_path(root, _require_id(feature.get("id")))
-    _write_text(path, json.dumps(feature, ensure_ascii=False, separators=(",", ":")) + "\n")
+    _write_text(path, _dumps(feature, separators=(",", ":")) + "\n")
 
 
 def load(root: Path = ROOT) -> Catalogue:
@@ -178,13 +187,13 @@ def manifest_entry(entry: dict) -> dict:
 
 def manifest_bytes(manifest: dict) -> bytes:
     """A manifest as it is published: the same form as v0/manifest.json."""
-    return json.dumps(manifest, ensure_ascii=False).encode("utf-8")
+    return _dumps(manifest).encode("utf-8")
 
 
 def outlines_bytes(catalogue: Catalogue) -> bytes:
     features = [catalogue.outlines[key] for key in sorted(catalogue.outlines)]
     collection = {"type": "FeatureCollection", "features": features}
-    return json.dumps(collection, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return _dumps(collection, separators=(",", ":")).encode("utf-8")
 
 
 def build_release(catalogue: Catalogue, tag: str, repository: str = REPOSITORY, generated: str | None = None) -> Release:

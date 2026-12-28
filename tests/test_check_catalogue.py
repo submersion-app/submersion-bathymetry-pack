@@ -88,6 +88,53 @@ class TestWaters:
         problems = problems_after(cat, lambda c: change(c.waters["ch-rotsee"]["asset"]))
         assert any(p.startswith("ch-rotsee") and expected in p for p in problems), problems
 
+    @pytest.mark.parametrize(
+        "change",
+        [
+            lambda w: w.pop("id"),
+            lambda w: w.__setitem__("id", 5),
+            lambda w: w.__setitem__("id", ["ch-rotsee"]),
+            lambda w: w.__setitem__("sourceId", ["swissbathy3d"]),
+            lambda w: w.__setitem__("country", None),
+            lambda w: w.__setitem__("bbox", [8.30, 47.06, 10**400, 47.08]),
+            lambda w: w.__setitem__("bbox", "8.3,47.06,8.33,47.08"),
+            lambda w: w.__setitem__("asset", "ch-rotsee-r3.pmtiles"),
+            lambda w: w.__setitem__("asset", {"url": 5, "size": "big", "sha256": None}),
+            lambda w: w.__setitem__("waterLevelM", 10**400),
+        ],
+        ids=["no id", "id a number", "id a list", "sourceId a list", "country null", "huge bbox value",
+             "bbox a string", "asset a string", "asset of wrong types", "huge water level"],
+    )
+    def test_a_malformed_lake_is_reported_and_never_crashes_the_checker(self, cat, change):
+        problems = problems_after(cat, lambda c: change(c.waters["ch-rotsee"]))
+        assert any(p.startswith("ch-rotsee") for p in problems), problems
+
+    @pytest.mark.parametrize(
+        "change, expected",
+        [
+            (lambda w: w.__setitem__("waterLevelM", float("nan")), "waterLevelM"),
+            (lambda w: w["bedSurvey"].__setitem__("contourIntervalM", float("nan")), "bedSurvey/contourIntervalM is not a finite number"),
+            (lambda w: w["bedSurvey"].__setitem__("contourIntervalM", float("inf")), "bedSurvey/contourIntervalM is not a finite number"),
+        ],
+    )
+    def test_a_value_that_is_not_json_is_reported(self, cat, change, expected):
+        # Python reads and writes NaN and Infinity; JSON, and the app, do not know them.
+        problems = problems_after(cat, lambda c: change(c.waters["no-zzz-vatnet"]))
+        assert any(p.startswith("no-zzz-vatnet") and expected in p for p in problems), problems
+
+    @pytest.mark.parametrize(
+        "change, expected",
+        [
+            (lambda w: w.__setitem__("minZoom", 10.0), "minZoom is written as 10.0"),
+            (lambda w: w.__setitem__("maxZoom", 17.0), "maxZoom is written as 17.0"),
+            (lambda w: w["asset"].__setitem__("size", 5166942.0), "asset size is written as 5166942.0"),
+        ],
+    )
+    def test_a_whole_number_written_with_a_decimal_point_is_reported(self, cat, change, expected):
+        # The app reads these as integers and rejects the whole manifest otherwise.
+        problems = problems_after(cat, lambda c: change(c.waters["ch-rotsee"]))
+        assert any(p.startswith("ch-rotsee") and expected in p for p in problems), problems
+
     def test_a_new_store_is_accepted(self, cat):
         url = f"{sample.BASE}/store-2026.12.28-ch-rotsee/ch-rotsee-r4.pmtiles"
         assert problems_after(cat, lambda c: c.waters["ch-rotsee"]["asset"].__setitem__("url", url)) == []
@@ -150,6 +197,11 @@ class TestSources:
         problems = problems_after(cat, add)
         assert any("nobody-uses-this" in p and "no lake" in p for p in problems), problems
 
+    @pytest.mark.parametrize("value", [["swissbathy3d"], 5, None, {"a": 1}])
+    def test_a_source_id_of_another_type_is_reported_without_a_crash(self, cat, value):
+        problems = problems_after(cat, lambda c: c.sources[0].__setitem__("id", value))
+        assert any(p.startswith("source") for p in problems), problems
+
     def test_sources_that_are_not_a_list(self, cat):
         cat.sources = {"id": "x"}
         assert any("sources" in p for p in check_catalogue.check(cat, sample.REPO))
@@ -182,6 +234,20 @@ class TestOutlines:
     def test_a_bad_outline_is_reported(self, cat, change, expected):
         problems = problems_after(cat, lambda c: change(c.outlines["ch-rotsee"]))
         assert any(p.startswith("ch-rotsee") and expected in p for p in problems), problems
+
+    def test_a_huge_coordinate_is_reported_without_a_crash(self, cat):
+        def damage(c):
+            c.outlines["ch-rotsee"]["geometry"]["coordinates"][0][0][1][0] = 10**400
+
+        problems = problems_after(cat, damage)
+        assert any(p.startswith("ch-rotsee") and "outside the lake's bbox" in p for p in problems), problems
+
+    def test_an_outline_with_a_value_that_is_not_json_is_reported(self, cat):
+        def damage(c):
+            c.outlines["ch-rotsee"]["geometry"]["coordinates"][0][0][1][0] = float("nan")
+
+        problems = problems_after(cat, damage)
+        assert any(p.startswith("ch-rotsee") and "position" in p for p in problems), problems
 
     def test_an_outline_may_leave_the_bbox_by_a_rounding_step(self, cat):
         def nudge(c):

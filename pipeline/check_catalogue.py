@@ -54,18 +54,39 @@ def load_schema() -> dict:
 
 
 def _number(value) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    """A finite number. A whole number of any size is one."""
+    if isinstance(value, bool):
+        return False
+    return isinstance(value, int) or (isinstance(value, float) and math.isfinite(value))
 
 
-def _schema_problems(manifest: dict, validator: Draft202012Validator, form: str) -> tuple[list[str], set[str]]:
-    """Schema errors as readable lines, and the ids of the lakes they are in."""
+def _not_finite(value, path: str = "") -> list[str]:
+    """Where a value holds NaN or Infinity. Python reads and writes both,
+    but they are not JSON and the app cannot read a manifest that has one."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return [path or "value"]
+    if isinstance(value, dict):
+        return [p for key, item in value.items() for p in _not_finite(item, f"{path}/{key}" if path else str(key))]
+    if isinstance(value, list):
+        return [p for index, item in enumerate(value) for p in _not_finite(item, f"{path}/{index}" if path else str(index))]
+    return []
+
+
+def _whole(value) -> bool:
+    """Written as a whole number. 10.0 is not: the app reads these fields
+    as integers and rejects the whole manifest for a decimal point."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _schema_problems(manifest: dict, validator: Draft202012Validator, form: str, keys: list[str]) -> tuple[list[str], set[str]]:
+    """Schema errors as readable lines, and the lakes (by file name) they
+    are in. keys names the file of each water, in the manifest's order."""
     problems, bad = [], set()
     for error in sorted(validator.iter_errors(manifest), key=lambda e: list(map(str, e.absolute_path))):
         path = list(error.absolute_path)
         where = "manifest"
         if len(path) >= 2 and path[0] == "waters" and isinstance(path[1], int):
-            water = manifest["waters"][path[1]]
-            where = str(water.get("id", f"water {path[1]}")) if isinstance(water, dict) else f"water {path[1]}"
+            where = keys[path[1]]
             bad.add(where)
             path = path[2:]
         elif len(path) >= 2 and path[0] == "sources" and isinstance(path[1], int):
@@ -89,7 +110,7 @@ def _check_sources(cat: Catalogue) -> list[str]:
     used = set()
     for entry in cat.waters.values():
         if isinstance(entry, dict):
-            used |= {entry.get(key) for key in ("sourceId", "shoreSourceId")}
+            used |= {entry.get(key) for key in ("sourceId", "shoreSourceId") if isinstance(entry.get(key), str)}
     for source_id in sorted(seen - used):
         problems.append(f"source {source_id}: no lake uses it")
     return problems
@@ -120,6 +141,9 @@ def _check_water(key: str, entry: dict, source_ids: set[str], repository: str, r
     low, high = WATER_LEVEL_RANGE_M
     if not _number(entry["waterLevelM"]) or not low <= entry["waterLevelM"] <= high:
         problem(f"waterLevelM {entry['waterLevelM']} is not between {low:g} and {high:g} m")
+    for field in ("minZoom", "maxZoom"):
+        if not _whole(entry[field]):
+            problem(f"{field} is written as {entry[field]!r}; it must be a whole number without a decimal point")
     if entry["minZoom"] > entry["maxZoom"]:
         problem("minZoom is above maxZoom")
     for field in ("sourceId", "shoreSourceId"):
@@ -136,6 +160,8 @@ def _check_water(key: str, entry: dict, source_ids: set[str], repository: str, r
             problem(f"{asset['url']}: {tag} is not an archive store")
         if not re.fullmatch(re.escape(entry["id"]) + r"-r[1-9][0-9]*\.pmtiles", name):
             problem(f"{name} is not named {entry['id']}-r<revision>.pmtiles")
+    if not _whole(asset["size"]):
+        problem(f"asset size is written as {asset['size']!r}; it must be a whole number without a decimal point")
     if asset["size"] >= MAX_ASSET_BYTES:
         problem(f"archive size {asset['size']} is 2 GiB or more, which a release cannot hold")
 
@@ -169,7 +195,8 @@ def _check_outline(key: str, feature, water: dict | None) -> list[str]:
         return problems + one("outline has no polygon")
 
     bbox = water.get("bbox") if water is not None else None
-    if not (isinstance(bbox, list) and len(bbox) == 4 and all(_number(v) for v in bbox)):
+    # A bbox that is itself wrong is reported with the lake; it is not used here.
+    if not (isinstance(bbox, list) and len(bbox) == 4 and all(_number(v) and abs(v) <= 180 for v in bbox)):
         bbox = None
     tolerance = OUTLINE_TOLERANCE_DEGREES
     for polygon in polygons:
@@ -200,21 +227,43 @@ def check(cat: Catalogue, repository: str = catalogue.REPOSITORY, require_conten
         if entry.get("id") != key:
             problems.append(f"{key}: the file is named {key} but its id is {entry.get('id')!r}")
 
-    # The schema, on what would be published. Both forms hold the same
-    # waters, so the version 0 form only adds what is wrong at the top.
+    # The schema, on what would be published. The manifest is put together
+    # here without writing it out, so a value that cannot be written (NaN)
+    # is reported below and does not stop the check. Both forms hold the
+    # same waters, so the version 0 form only adds what is wrong at the top.
     validator = Draft202012Validator(load_schema())
-    release = catalogue.build_release(cat, PLACEHOLDER_TAG, repository)
-    schema_problems, bad = _schema_problems(release.manifest, validator, "")
+    keys = sorted(cat.waters)
+    manifest = {
+        "schemaVersion": 1,
+        "release": PLACEHOLDER_TAG,
+        "generated": catalogue.generated_for(PLACEHOLDER_TAG),
+        "outlines": {
+            "url": catalogue.release_asset_url(repository, PLACEHOLDER_TAG, catalogue.OUTLINES_NAME),
+            "size": 1,
+            "sha256": "0" * 64,
+        },
+        "sources": cat.sources,
+        "waters": [catalogue.manifest_entry(cat.waters[key]) for key in keys],
+    }
+    schema_problems, bad = _schema_problems(manifest, validator, "", keys)
     problems += schema_problems
-    mirror_problems, _ = _schema_problems(catalogue.schema0(release.manifest), validator, " (schema version 0 form)")
+    mirror_problems, _ = _schema_problems(catalogue.schema0(manifest), validator, " (schema version 0 form)", keys)
     problems += [p for p in mirror_problems if p.startswith("manifest:")]
 
+    for index, source in enumerate(cat.sources):
+        for path in _not_finite(source):
+            problems.append(f"source {source.get('id', index)}: {path} is not a finite number")
+    for key in keys:
+        for path in _not_finite(cat.waters[key]):
+            problems.append(f"{key}: {path} is not a finite number (NaN and Infinity are not JSON)")
+            bad.add(key)
+
     problems += _check_sources(cat)
-    source_ids = {s.get("id") for s in cat.sources}
+    source_ids = {s.get("id") for s in cat.sources if isinstance(s.get("id"), str)}
     by_url: dict[str, list[str]] = {}
     for key, entry in cat.waters.items():
-        if entry.get("id") in bad or key in bad:
-            continue  # its schema errors are listed; the rules below assume the shape
+        if key in bad:
+            continue  # its errors are listed; the rules below assume the shape
         problems += _check_water(key, entry, source_ids, repository, require_content_checksum)
         by_url.setdefault(entry["asset"]["url"], []).append(key)
     for url, keys in by_url.items():

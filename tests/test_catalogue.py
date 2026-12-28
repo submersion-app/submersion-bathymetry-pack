@@ -148,6 +148,18 @@ class TestAssemble:
         assert "Ägerisee".encode("utf-8") in built.manifest_bytes
         assert b", " not in built.outlines_bytes and b": " not in built.outlines_bytes  # compact
 
+    def test_a_value_that_is_not_json_is_never_written(self, tmp_path):
+        cat = sample.split_into(tmp_path)
+        cat.waters["no-zzz-vatnet"]["bedSurvey"]["contourIntervalM"] = float("nan")
+        with pytest.raises(catalogue.CatalogueError, match="not a finite number"):
+            catalogue.build_release(cat, "2026.12.28", sample.REPO)
+        with pytest.raises(catalogue.CatalogueError, match="not a finite number"):
+            catalogue.write_water(tmp_path, cat.waters["no-zzz-vatnet"])
+        cat = sample.split_into(tmp_path / "again")
+        cat.outlines["ch-rotsee"]["geometry"]["coordinates"][0][0][1][0] = float("inf")
+        with pytest.raises(catalogue.CatalogueError, match="not a finite number"):
+            catalogue.build_release(cat, "2026.12.28", sample.REPO)
+
     def test_assembling_twice_gives_the_same_bytes(self, tmp_path):
         cat = sample.split_into(tmp_path)
         one = catalogue.build_release(cat, "2026.12.28", sample.REPO)

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import pytest
+
 import archive
 import check_reproducible
-from conftest import many_tiles, write_archive
+from conftest import HEADER, many_tiles, write_archive
 
 
 def built_and_published(tmp_path, tiles):
@@ -67,7 +69,108 @@ class TestDifferences:
         assert sum("byte " in line and "tile data" in line for line in lines) == 10
 
 
+class TestWhatDiffers:
+    def test_only_the_first_offsets_are_kept_however_many_differ(self, tmp_path):
+        built, published = built_and_published(tmp_path, many_tiles(2000))
+        size = built.stat().st_size
+        for offset in range(size - 5000, size):
+            flip(built, offset)
+        count, first = check_reproducible._differing_offsets(built, published, limit=7)
+        assert count == 5000
+        assert first == list(range(size - 5000, size - 4993))
+
+    def test_another_size_still_says_which_part_and_which_tiles(self, tmp_path, small_tiles):
+        built = write_archive(tmp_path / "built.pmtiles", {**small_tiles, 6: b"six, but longer than before", 12: b"new"})
+        published = write_archive(tmp_path / "published.pmtiles", small_tiles)
+        lines = check_reproducible.differences(built, published)
+        text = "\n".join(lines)
+        assert "size: built" in lines[0]
+        assert "tile data: built" in text
+        assert "1 changed" in text and "1 only in the built archive" in text and "0 only in the published" in text
+        assert "zoom 2: 1 changed, 1 only in the built archive, 0 only in the published one" in text
+
+    def test_changed_metadata_is_named(self, tmp_path, small_tiles):
+        built = write_archive(tmp_path / "built.pmtiles", small_tiles, {"name": "ch-test", "attribution": "(c) someone else"})
+        published = write_archive(tmp_path / "published.pmtiles", small_tiles)
+        text = "\n".join(check_reproducible.differences(built, published))
+        assert "the metadata differs" in text and "someone else" in text
+        assert "the tiles are equal" in text
+
+    def test_a_changed_header_field_is_named(self, tmp_path, small_tiles):
+        header = {**HEADER, "max_lat_e7": HEADER["max_lat_e7"] + 5}
+        built = write_archive(tmp_path / "built.pmtiles", small_tiles, header=header)
+        published = write_archive(tmp_path / "published.pmtiles", small_tiles)
+        text = "\n".join(check_reproducible.differences(built, published))
+        assert "header field max_lat_e7" in text
+
+    def test_a_removed_tile_is_counted(self, tmp_path, small_tiles):
+        built = write_archive(tmp_path / "built.pmtiles", {k: v for k, v in small_tiles.items() if k != 9})
+        published = write_archive(tmp_path / "published.pmtiles", small_tiles)
+        assert "1 only in the published" in "\n".join(check_reproducible.differences(built, published))
+
+
+class FakeResponse:
+    def __init__(self, data: bytes):
+        self.data, self.position = data, 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self, size: int) -> bytes:
+        block = self.data[self.position : self.position + size]
+        self.position += len(block)
+        return block
+
+
 class TestCommand:
+    def test_the_published_file_is_downloaded_to_explain_a_difference(self, tmp_path, small_tiles, capsys, monkeypatch):
+        built, published = built_and_published(tmp_path, small_tiles)
+        expected = archive.sha256_of(published)
+        flip(built, archive.gzip_stream_offsets(built)[0] + 9)
+        asked = []
+
+        def urlopen(request, timeout):
+            asked.append(request.full_url)
+            return FakeResponse(published.read_bytes())
+
+        monkeypatch.setattr(check_reproducible.urllib.request, "urlopen", urlopen)
+        url = "https://example.org/releases/download/v0/ch-test-r3.pmtiles"
+        assert check_reproducible.run([str(built), "--sha256", expected, "--published", url]) == 1
+        assert asked == [url]
+        assert "operating-system" in capsys.readouterr().out
+
+    def test_a_download_that_fails_is_said_in_a_sentence(self, tmp_path, small_tiles, capsys, monkeypatch):
+        built, _ = built_and_published(tmp_path, small_tiles)
+
+        def urlopen(request, timeout):
+            raise OSError("connection reset")
+
+        monkeypatch.setattr(check_reproducible.urllib.request, "urlopen", urlopen)
+        code = check_reproducible.run([str(built), "--sha256", "0" * 64, "--published", "https://example.org/x.pmtiles"])
+        out = capsys.readouterr().out
+        assert code == 1
+        assert "could not be read" in out and "connection reset" in out
+
+    def test_a_built_file_that_is_missing_is_said_in_a_sentence(self, tmp_path, capsys):
+        code = check_reproducible.run([str(tmp_path / "build" / "ch-rotsee.pmtiles"), "--sha256", "0" * 64])
+        assert code == 1
+        assert "does not exist" in capsys.readouterr().out
+
+    def test_the_checksum_may_be_typed_in_upper_case_or_with_spaces(self, tmp_path, small_tiles):
+        built, _ = built_and_published(tmp_path, small_tiles)
+        typed = "  " + archive.sha256_of(built).upper() + "\n"
+        assert check_reproducible.run([str(built), "--sha256", typed]) == 0
+
+    def test_a_checksum_that_is_none_is_refused(self, tmp_path, small_tiles, capsys):
+        built, _ = built_and_published(tmp_path, small_tiles)
+        with pytest.raises(SystemExit) as stopped:
+            check_reproducible.run([str(built), "--sha256", "c84e5daf"])
+        assert stopped.value.code == 2
+        assert "64 hex digits" in capsys.readouterr().err
+
     def test_the_right_checksum_passes_without_the_published_file(self, tmp_path, small_tiles, capsys):
         built, _ = built_and_published(tmp_path, small_tiles)
         code = check_reproducible.run([str(built), "--sha256", archive.sha256_of(built)])

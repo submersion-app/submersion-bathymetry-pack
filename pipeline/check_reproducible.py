@@ -2,9 +2,10 @@
 
 Compares the SHA-256 of a freshly built archive with the checksum of the
 published file. When they differ and the published file is given (a path or
-a URL), it says where: how many bytes, which part of the archive each lies
-in, and whether the content differs or only the wrapper. CI runs this for
-the Rotsee on every pull request.
+a URL), it says where: the differing bytes and the part of the archive each
+lies in, or the parts whose sizes differ; whether the content differs or
+only the wrapper; and which header fields, metadata entries and tiles
+changed. CI runs this for the Rotsee on every pull request.
 
     python pipeline/check_reproducible.py build/ci/ch-rotsee.pmtiles \\
         --sha256 c84e5daf95b843494628d6c516f334c9676836a660f1875f703fa5bf45be0760 \\
@@ -15,67 +16,149 @@ from __future__ import annotations
 
 import argparse
 import mmap
+import re
 import sys
 import tempfile
 import urllib.request
+from bisect import bisect_right
 from pathlib import Path
 
-from pmtiles.tile import deserialize_header
-
-from archive import GZIP_OS_BYTE_INDEX, HEADER_LENGTH, content_sha256, gzip_stream_offsets, sha256_of
+import archive
+from archive import GZIP_OS_BYTE_INDEX, content_sha256, gzip_stream_offsets, sha256_of
 
 USER_AGENT = "submersion-bathymetry-pack"
 CHUNK = 1 << 20
+SHA256 = re.compile(r"[0-9a-f]{64}")
+# The first tile id of each zoom level: 0, 1, 5, 21, ...
+ZOOM_STARTS = [(4**zoom - 1) // 3 for zoom in range(33)]
 
 
-def _differing_offsets(one: Path, two: Path) -> list[int]:
-    """Offsets at which two files of the same size differ."""
-    offsets: list[int] = []
+def _differing_offsets(one: Path, two: Path, limit: int) -> tuple[int, list[int]]:
+    """How many bytes of two files of the same size differ, and the first
+    `limit` offsets at which they do. Only those are kept: two large
+    archives can differ in nearly every byte."""
+    count, first = 0, []
     with one.open("rb") as f, two.open("rb") as g:
         with mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as a, mmap.mmap(g.fileno(), 0, access=mmap.ACCESS_READ) as b:
             for start in range(0, len(a), CHUNK):
                 x, y = a[start : start + CHUNK], b[start : start + CHUNK]
-                if x != y:
-                    offsets += [start + i for i in range(len(x)) if x[i] != y[i]]
-    return offsets
+                if x == y:
+                    continue
+                # A zero byte wherever the two blocks agree.
+                mixed = (int.from_bytes(x, "big") ^ int.from_bytes(y, "big")).to_bytes(len(x), "big")
+                count += len(x) - mixed.count(0)
+                if len(first) < limit:
+                    for index, byte in enumerate(mixed):
+                        if byte:
+                            first.append(start + index)
+                            if len(first) == limit:
+                                break
+    return count, first
 
 
-def _sections(path: Path) -> list[tuple[int, int, str]]:
-    """(start, end, name) of the parts of an archive, in file order."""
-    with path.open("rb") as f:
-        header = deserialize_header(f.read(HEADER_LENGTH))
-    parts = [(0, HEADER_LENGTH, "header")]
-    for key, name in (
-        ("root", "root directory"),
-        ("metadata", "metadata"),
-        ("leaf_directory", "leaf directories"),
-        ("tile_data", "tile data"),
-    ):
-        start = header[f"{key}_offset"]
-        parts.append((start, start + header[f"{key}_length"], name))
-    return parts
+def _part_sizes(built: Path, published: Path) -> list[str]:
+    """The parts of the two archives that differ in length."""
+    try:
+        ours, theirs = archive.sections(built), archive.sections(published)
+    except ValueError:
+        return []  # the content comparison below says what is wrong with the file
+    return [
+        f"  {name}: built {end - start} bytes, published {their_end - their_start} bytes"
+        for (start, end, name), (their_start, their_end, _) in zip(ours, theirs)
+        if end - start != their_end - their_start
+    ]
+
+
+def _short(value) -> str:
+    text = repr(value)
+    return text if len(text) <= 120 else text[:117] + "..."
+
+
+def _content_details(built: Path, published: Path) -> list[str]:
+    """Which header fields, metadata entries and tiles differ."""
+    lines = []
+    ours, theirs = archive.header_fields(built), archive.header_fields(published)
+    lines += [
+        f"  header field {key}: built {ours[key]}, published {theirs[key]}"
+        for key in archive.CONTENT_FIELDS
+        if ours[key] != theirs[key]
+    ]
+
+    ours, theirs = archive.metadata(built), archive.metadata(published)
+    if ours != theirs:
+        lines.append("  the metadata differs:")
+        if isinstance(ours, dict) and isinstance(theirs, dict):
+            for key in sorted(set(ours) | set(theirs)):
+                if ours.get(key) != theirs.get(key):
+                    lines.append(f"    {key}: built {_short(ours.get(key))}, published {_short(theirs.get(key))}")
+        else:
+            lines.append(f"    built {_short(ours)}, published {_short(theirs)}")
+
+    # Both archives give their tiles in ascending tile id, so they are read side by side.
+    equal = 0
+    by_zoom: dict[int, list[int]] = {}  # zoom -> [changed, only built, only published]
+
+    def note(tile_id: int, column: int) -> None:
+        by_zoom.setdefault(bisect_right(ZOOM_STARTS, tile_id) - 1, [0, 0, 0])[column] += 1
+
+    mine, others = archive.tiles(built), archive.tiles(published)
+    one, two = next(mine, None), next(others, None)
+    while one is not None or two is not None:
+        if two is None or (one is not None and one[0] < two[0]):
+            note(one[0], 1)
+            one = next(mine, None)
+        elif one is None or two[0] < one[0]:
+            note(two[0], 2)
+            two = next(others, None)
+        else:
+            if one[1] == two[1]:
+                equal += 1
+            else:
+                note(one[0], 0)
+            one, two = next(mine, None), next(others, None)
+    if not by_zoom:
+        lines.append(f"  the tiles are equal ({equal})")
+    else:
+        changed, only_built, only_published = (sum(counts[i] for counts in by_zoom.values()) for i in range(3))
+        lines.append(
+            f"  tiles: {equal} equal, {changed} changed, {only_built} only in the built archive, "
+            f"{only_published} only in the published one"
+        )
+        for zoom, (changed, only_built, only_published) in sorted(by_zoom.items()):
+            lines.append(
+                f"    zoom {zoom}: {changed} changed, {only_built} only in the built archive, "
+                f"{only_published} only in the published one"
+            )
+    return lines
 
 
 def differences(built: Path, published: Path, limit: int = 20) -> list[str]:
-    """What differs between the two files, as lines to print. Empty if nothing."""
+    """What differs between the two files, as lines to print. Empty if nothing.
+
+    For files of one size: the differing bytes and the part of the archive
+    each lies in. For files of different sizes: the parts whose sizes
+    differ. Either way: whether the content differs or only the wrapper,
+    and if the content does, which header fields, metadata entries and
+    tiles."""
     built_size, published_size = built.stat().st_size, published.stat().st_size
     if built_size != published_size:
-        lines = [f"size: built {built_size} bytes, published {published_size} bytes"]
+        lines = [f"size: built {built_size} bytes, published {published_size} bytes", *_part_sizes(built, published)]
     else:
-        offsets = _differing_offsets(built, published)
-        if not offsets:
+        count, first = _differing_offsets(built, published, limit)
+        if not count:
             return []
-        sections = _sections(published)
+        parts = archive.sections(published)
         os_bytes = {offset + GZIP_OS_BYTE_INDEX for offset in gzip_stream_offsets(published)}
-        lines = [f"{len(offsets)} bytes differ of {built_size}"]
-        for offset in offsets[:limit]:
-            name = next((n for start, end, n in sections if start <= offset < end), "outside every part")
+        lines = [f"{count} bytes differ of {built_size}"]
+        for offset in first:
+            name = next((n for start, end, n in parts if start <= offset < end), "outside every part")
             note = ", the operating-system byte of a gzip header" if offset in os_bytes else ""
             lines.append(f"  byte {offset}: in the {name}{note}")
-        if len(offsets) > limit:
-            lines.append(f"  and {len(offsets) - limit} more")
+        if count > len(first):
+            lines.append(f"  and {count - len(first)} more")
     try:
         same = content_sha256(built) == content_sha256(published)
+        details = [] if same else _content_details(built, published)
     except ValueError as ex:
         lines.append(f"the content checksums could not be compared: {ex}")
     else:
@@ -84,6 +167,7 @@ def differences(built: Path, published: Path, limit: int = 20) -> list[str]:
             if same
             else "the content checksums differ: tiles, header fields or metadata changed"
         )
+        lines += details
     return lines
 
 
@@ -99,13 +183,23 @@ def _fetch(source: str, folder: Path) -> Path:
     return target
 
 
+def _sha256_argument(text: str) -> str:
+    value = text.strip().lower()
+    if not SHA256.fullmatch(value):
+        raise argparse.ArgumentTypeError("a SHA-256 is 64 hex digits")
+    return value
+
+
 def run(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("built", type=Path, help="the archive just built")
-    parser.add_argument("--sha256", required=True, help="SHA-256 of the published archive")
+    parser.add_argument("--sha256", required=True, type=_sha256_argument, help="SHA-256 of the published archive")
     parser.add_argument("--published", help="path or URL of the published archive, read only to explain a difference")
     args = parser.parse_args(argv)
 
+    if not args.built.is_file():
+        print(f"{args.built} does not exist: the build did not produce this archive")
+        return 1
     actual = sha256_of(args.built)
     if actual == args.sha256:
         print(f"{args.built.name}: equals the published archive byte for byte (sha256 {actual})")
@@ -113,11 +207,14 @@ def run(argv: list[str] | None = None) -> int:
     print(f"{args.built.name}: sha256 {actual}, the published archive has {args.sha256}")
     if args.published:
         with tempfile.TemporaryDirectory() as folder:
-            published = _fetch(args.published, Path(folder))
-            if sha256_of(published) != args.sha256:
-                print(f"{args.published} does not have the expected checksum either; nothing to compare with")
-            else:
-                print("\n".join(differences(args.built, published)))
+            try:
+                published = _fetch(args.published, Path(folder))
+                if sha256_of(published) != args.sha256:
+                    print(f"{args.published} does not have the expected checksum either; nothing to compare with")
+                else:
+                    print("\n".join(differences(args.built, published)))
+            except (OSError, ValueError) as ex:  # a failed download is an OSError
+                print(f"the published archive {args.published} could not be read, so the difference is not explained: {ex}")
     return 1
 
 

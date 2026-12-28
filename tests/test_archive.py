@@ -7,7 +7,7 @@ import json
 
 import pytest
 from pmtiles.reader import MmapSource, Reader, all_tiles
-from pmtiles.tile import Compression, tileid_to_zxy
+from pmtiles.tile import Compression, deserialize_directory, deserialize_header, tileid_to_zxy
 
 import archive
 from conftest import HEADER, METADATA, many_tiles, write_archive
@@ -19,8 +19,24 @@ def read_back(path):
         return Reader(source).header(), Reader(source).metadata(), dict(all_tiles(source))
 
 
+def stream_offsets(path) -> list[int]:
+    """Where the gzip streams start, worked out here from the header and the
+    root directory with the pmtiles library alone, so the tests do not ask
+    archive.py where to look for what archive.py has to find."""
+    data = path.read_bytes()
+    header = deserialize_header(data[:127])
+    root = data[header["root_offset"] : header["root_offset"] + header["root_length"]]
+    leaves = [header["leaf_directory_offset"] + e.offset for e in deserialize_directory(root) if e.run_length == 0]
+    return sorted([header["root_offset"], header["metadata_offset"], *leaves])
+
+
+def os_bytes(path) -> list[int]:
+    data = path.read_bytes()
+    return [data[offset + 9] for offset in stream_offsets(path)]
+
+
 def set_os_bytes(path, value: int) -> None:
-    offsets = archive.gzip_stream_offsets(path)
+    offsets = stream_offsets(path)
     with path.open("r+b") as f:
         for offset in offsets:
             f.seek(offset + 9)
@@ -72,10 +88,18 @@ class TestGzipByte:
         path = write_archive(tmp_path / "big.pmtiles", tiles)
         header, _, _ = read_back(path)
         assert header["leaf_directory_length"] > 0, "the fixture must force leaf directories"
+        leaves = len(stream_offsets(path)) - 2
+        assert leaves > 1, "more than one leaf, so a walk that stops after the first is caught"
         set_os_bytes(path, 255)
-        streams = archive.normalise_gzip_headers(path)
-        assert streams > 2
-        assert archive.gzip_os_bytes(path) == [10] * streams
+        assert os_bytes(path) == [255] * (leaves + 2)
+        assert archive.normalise_gzip_headers(path) == leaves + 2
+        assert os_bytes(path) == [10] * (leaves + 2)
+        assert archive.gzip_os_bytes(path) == [10] * (leaves + 2)
+
+    def test_every_gzip_stream_is_found(self, tmp_path, small_tiles):
+        for name, tiles in (("small.pmtiles", small_tiles), ("big.pmtiles", many_tiles())):
+            path = write_archive(tmp_path / name, tiles)
+            assert archive.gzip_stream_offsets(path) == stream_offsets(path)
 
     def test_only_the_os_bytes_change(self, tmp_path):
         tiles = many_tiles(4000)
@@ -86,7 +110,7 @@ class TestGzipByte:
         after = path.read_bytes()
         assert len(before) == len(after)
         changed = [i for i, (x, y) in enumerate(zip(before, after)) if x != y]
-        assert changed == [offset + 9 for offset in archive.gzip_stream_offsets(path)]
+        assert changed == [offset + 9 for offset in stream_offsets(path)]
 
     def test_the_archive_still_reads_the_same(self, tmp_path):
         tiles = many_tiles()
@@ -112,6 +136,28 @@ class TestGzipByte:
             f.write(b"\x00\x00")
         with pytest.raises(ValueError, match="gzip"):
             archive.normalise_gzip_headers(path)
+
+    def test_a_header_cut_off_by_the_end_of_the_file_stops_the_run(self, tmp_path, small_tiles):
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        metadata = stream_offsets(path)[1]
+        cut = path.read_bytes()[: metadata + 5]  # the gzip magic is there, byte 9 is not
+        path.write_bytes(cut)
+        for call in (archive.gzip_stream_offsets, archive.gzip_os_bytes, archive.normalise_gzip_headers):
+            with pytest.raises(ValueError, match="ends inside"):
+                call(path)
+        assert path.read_bytes() == cut, "nothing was written past the end"
+
+    def test_a_header_with_a_checksum_of_its_own_is_left_alone(self, tmp_path, small_tiles):
+        # Byte 3 holds the flags; FHCRC (2) says a CRC of the header follows it.
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        set_os_bytes(path, 255)
+        with path.open("r+b") as f:
+            f.seek(stream_offsets(path)[1] + 3)
+            f.write(b"\x02")
+        before = path.read_bytes()
+        with pytest.raises(ValueError, match="header checksum"):
+            archive.normalise_gzip_headers(path)
+        assert path.read_bytes() == before, "no stream is changed when one cannot be"
 
     def test_a_file_that_is_no_archive_stops_the_run(self, tmp_path):
         path = tmp_path / "a.pmtiles"
@@ -187,6 +233,48 @@ class TestContentChecksum:
         assert archive.content_sha256(one) == archive.content_sha256(two)
 
 
+class TestContentParts:
+    def test_the_parts_the_checksum_covers_can_be_read_one_by_one(self, tmp_path):
+        tiles = {7: b"same", 8: b"same", 9: b"same", 20: b"other"}
+        path = write_archive(tmp_path / "a.pmtiles", tiles)
+        fields = archive.header_fields(path)
+        assert fields["max_lat_e7"] == HEADER["max_lat_e7"] and fields["tile_type"] == HEADER["tile_type"].value
+        assert set(fields) == set(archive.CONTENT_FIELDS)
+        assert archive.metadata(path) == METADATA
+        assert list(archive.tiles(path)) == sorted(tiles.items())
+
+    def test_tiles_come_from_leaf_directories_too(self, tmp_path):
+        tiles = many_tiles()
+        path = write_archive(tmp_path / "big.pmtiles", tiles)
+        assert dict(archive.tiles(path)) == tiles
+
+
+class TestMissingFile:
+    def test_a_file_that_is_not_there_is_not_called_damaged(self, tmp_path):
+        for call in (archive.content_sha256, archive.gzip_stream_offsets, archive.header_fields, archive.metadata):
+            with pytest.raises(FileNotFoundError):
+                call(tmp_path / "nothing.pmtiles")
+        with pytest.raises(FileNotFoundError):
+            list(archive.tiles(tmp_path / "nothing.pmtiles"))
+
+
+class TestCommand:
+    def test_it_prints_one_line_per_archive(self, tmp_path, small_tiles, capsys):
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        assert archive.run([str(path)]) == 0
+        line = json.loads(capsys.readouterr().out)
+        assert line["file"] == "a.pmtiles" and line["contentSha256"] == archive.content_sha256(path)
+
+    def test_a_bad_file_is_named_and_the_others_still_print(self, tmp_path, small_tiles, capsys):
+        good = write_archive(tmp_path / "good.pmtiles", small_tiles)
+        bad = tmp_path / "bad.pmtiles"
+        bad.write_bytes(b"not an archive at all" * 20)
+        assert archive.run([str(bad), str(tmp_path / "missing.pmtiles"), str(good)]) == 1
+        captured = capsys.readouterr()
+        assert json.loads(captured.out)["file"] == "good.pmtiles"
+        assert "bad.pmtiles" in captured.err and "missing.pmtiles" in captured.err
+
+
 class TestDamagedArchives:
     def test_a_cut_off_directory_is_a_plain_error(self, tmp_path, small_tiles):
         import gzip
@@ -227,3 +315,19 @@ class TestBuildWriter:
         _, metadata, tiles = read_back(path)
         assert metadata["name"] == "ch-test"
         assert list(tiles.values()) == [b"tile"]
+
+    def test_nothing_is_left_behind_when_the_byte_cannot_be_set(self, tmp_path, monkeypatch):
+        import numpy as np
+
+        import build_water
+        from prototype import Level
+
+        def refuse(path):
+            raise ValueError("not gzip")
+
+        monkeypatch.setattr(build_water, "normalise_gzip_headers", refuse)
+        top = Level(10, 535, 358, np.zeros((256, 256), dtype="float32"))
+        path = tmp_path / "ch-test.pmtiles"
+        with pytest.raises(ValueError, match="not gzip"):
+            build_water.write(path, [(349525, b"tile")], {10: [1, 4]}, top, "ch-test", "(c) test")
+        assert list(tmp_path.iterdir()) == []

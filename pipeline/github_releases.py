@@ -15,6 +15,11 @@ from pathlib import Path
 
 Runner = Callable[[list[str]], tuple[int, str, str]]
 
+# For one call. The largest file sent or fetched has about 14 MB. Without a
+# limit the workflow's own would end a call that hangs, and with it the
+# script, before it can say what to do.
+SECONDS = 120
+
 
 class GitHubError(Exception):
     """gh failed, or answered something that cannot be used."""
@@ -23,9 +28,11 @@ class GitHubError(Exception):
 def run_gh(args: list[str]) -> tuple[int, str, str]:
     """Runs gh with these arguments: (exit code, standard output, standard error)."""
     try:
-        done = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8")
+        done = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", timeout=SECONDS)
     except FileNotFoundError as ex:
         raise GitHubError("the GitHub CLI (gh) is not installed; see https://cli.github.com") from ex
+    except subprocess.TimeoutExpired as ex:
+        raise GitHubError(f"gh {' '.join(args[:3])} did not finish within {SECONDS} seconds") from ex
     return done.returncode, done.stdout, done.stderr
 
 

@@ -42,8 +42,10 @@ original server ──fetch──> cache/ ──convert──> build/*.pmtiles �
 
 Short version, everything for Switzerland. The last two commands publish the
 previous way: **do not run them after the first dated release**, they replace
-`v0/manifest.json` from the local folder. A lake then goes in through the
-catalogue ([releases.md](releases.md)).
+`v0/manifest.json` from the local folder. A lake goes in through the
+catalogue ([releases.md](releases.md)). One that is published this way before
+the first dated release has to be added to the catalogue too, or that release
+stops.
 
 ```sh
 .venv/Scripts/python pipeline/build_all.py --release v0          # hours; resumes if interrupted
@@ -1266,9 +1268,11 @@ ships a grid.
 9. Run the [checklist](#before-publishing-test-in-the-app). After the first
    dated release, add the waters through the catalogue
    ([releases.md](releases.md)) and do not run `publish.py`. Before it, run
-   `outlines.py`, `make_manifest.py`, `publish.py`. Check the file counts
-   `make_manifest.py` prints: only the new waters and the outlines may be
-   "new" or "changed" (see [Revisions](#revisions)).
+   `outlines.py`, `make_manifest.py`, `publish.py`, and add the waters to the
+   catalogue as well: the first dated release stops when `v0` lists a water
+   that the catalogue lacks. Check the file counts `make_manifest.py` prints:
+   only the new waters and the outlines may be "new" or "changed" (see
+   [Revisions](#revisions)).
 10. To update a water later, rebuild just that water; the same steps upload
     only it (see [Revisions](#revisions)).
 

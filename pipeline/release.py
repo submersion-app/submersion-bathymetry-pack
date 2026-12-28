@@ -8,8 +8,8 @@ In this order, and stopping at the first thing that is wrong:
    Stop if the commit is older than the previous dated release's.
 3. Assemble manifest.json (schema version 1) and outlines.geojson, and write
    the notes by comparing with the previous dated release. Stop if no
-   lake, outline or source changed, or if the first dated release would
-   drop a lake that only v0/manifest.json lists.
+   lake, outline or source changed, or if the mirror would drop a lake
+   that was published the old way, at v0 alone.
 4. Create the release as a draft that holds the two files, and compare what
    GitHub received with what was assembled.
 5. Publish it as a full release marked Latest. From then on
@@ -144,6 +144,7 @@ def _is_manifest(data) -> bool:
     return (
         isinstance(data, dict)
         and isinstance(data.get("release"), str)
+        and isinstance(data.get("outlines") or {}, dict)
         and entries("sources", "id", "name")
         and entries("waters", "id", "name", "country")
         and all(isinstance(w.get("asset"), dict) and isinstance(w["asset"].get("sha256"), str) for w in data["waters"])
@@ -162,24 +163,32 @@ def published_manifest(github, tag: str, out: Path) -> dict:
     return manifest
 
 
-def _check_mirror_target(github, file_needed: bool = True) -> None:
-    """A mirror needs the release v0. Its manifest.json is there too, unless
-    a mirror failed: putting it back is what --mirror-only is for."""
+def _check_mirror_target(github, only_mirror: bool = False) -> dict:
+    """The release v0, which a mirror needs. Its manifest.json is there too,
+    unless a mirror failed: putting it back is what --mirror-only is for."""
     target = github.release(MIRROR_TAG)
     if target is None:
-        raise ReleaseError(f"release {MIRROR_TAG} is missing, so there is nothing to mirror to; switch the mirror off (--no-mirror)")
-    if file_needed and catalogue.MANIFEST_NAME not in target["assets"]:
+        advice = "find out why on the releases page" if only_mirror else "switch the mirror off (--no-mirror)"
+        raise ReleaseError(f"release {MIRROR_TAG} is missing, so there is nothing to mirror to; {advice}")
+    if not only_mirror and catalogue.MANIFEST_NAME not in target["assets"]:
         raise ReleaseError(
             f"release {MIRROR_TAG} has no {catalogue.MANIFEST_NAME}. If an earlier mirror failed, run the Release workflow with "
             "mirror_only ticked: that puts the file back. Then run the release again. Otherwise find out why the file is gone, "
             "or run with the mirror switched off (--no-mirror)"
         )
+    return target
 
 
 def _check_commit(github, before: str, target: str, dry_run: bool, say: Callable[[str], None]) -> None:
     """Stops a release of a commit that does not hold the previous one:
     running an old workflow run again checks out the commit it had."""
-    if github.is_ancestor(before, target):
+    try:
+        if github.is_ancestor(before, target):
+            return
+    except GitHubError as ex:
+        if not dry_run:
+            raise
+        say(f"commit {target[:12]} could not be compared with release {before} ({ex}); a real run needs that")
         return
     text = f"commit {target[:12]} does not hold what release {before} was cut from, so releasing it would take changes back"
     if dry_run:
@@ -196,24 +205,18 @@ def _revision(water: dict) -> int:
     return int(found[1]) if found else 0
 
 
-def _check_only_at_v0(github, manifest: dict, out: Path) -> None:
-    """Stops the first dated release when v0/manifest.json lists a lake, or
-    a newer archive of one, that the catalogue lacks. It was published the
-    old way after the catalogue was split, and the mirror would drop it.
-    Later on v0 holds a mirror, and a lake missing here was removed."""
+def _only_at_v0(github, manifest: dict, out: Path) -> str:
+    """The ids of the lakes that v0/manifest.json lists, or lists a newer
+    archive of, and this manifest does not. They were published the old way,
+    and a mirror drops them. Empty when there are none, and when v0 holds a
+    mirror (its release is a dated tag): then a lake missing here was
+    removed."""
+    held = published_manifest(github, MIRROR_TAG, out)
+    if catalogue.is_dated(held["release"]):
+        return ""
     mine = {w["id"]: w for w in manifest["waters"]}
-    lost = [
-        w["id"]
-        for w in published_manifest(github, MIRROR_TAG, out)["waters"]
-        if w["id"] not in mine or _revision(w) > _revision(mine[w["id"]])
-    ]
-    if lost:
-        names = ", ".join(sorted(lost)[:20]) + (f" and {len(lost) - 20} more" if len(lost) > 20 else "")
-        raise ReleaseError(
-            f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME} lists lakes, or newer archives of them, that the catalogue does not have, "
-            f"and the mirror would drop them: {names}. Add them to the catalogue "
-            "(python pipeline/split_manifest.py --compare lists every difference), or run with the mirror switched off (--no-mirror)"
-        )
+    lost = sorted(w["id"] for w in held["waters"] if w["id"] not in mine or _revision(w) > _revision(mine[w["id"]]))
+    return ", ".join(lost[:20]) + (f" and {len(lost) - 20} more" if len(lost) > 20 else "")
 
 
 def _asset_is(github, release: dict, tag: str, path: Path, folder: Path) -> bool:
@@ -240,41 +243,31 @@ def mirror(github, path: Path, out: Path, sleep: Callable[[float], None]) -> boo
     Replacing an asset deletes it and uploads the new one, so every upload
     empties the address for a moment, and a failed one leaves it empty. So
     v0 is looked at before every upload, and nothing is uploaded over a file
-    that is right: not at the start, and not when an upload arrived and only
-    GitHub's answer was lost."""
+    that is right (an upload can arrive and only GitHub's answer be lost) or
+    that cannot be looked at."""
 
     def holds() -> bool:
         held = github.release(MIRROR_TAG)
         return held is not None and _asset_is(github, held, MIRROR_TAG, path, out / "check")
 
-    def is_right() -> bool:
+    name = f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME}"
+    again = "run the Release workflow with mirror_only ticked"
+    state, error = "could not be looked at, so nothing was uploaded", ""
+    for uploads in range(UPLOAD_ATTEMPTS + 1):
         try:
-            return _seen(holds, sleep, wait_for_it=False)
-        except GitHubError:
-            return False
-
-    error = ""
-    for attempt in range(1, UPLOAD_ATTEMPTS + 1):
-        if is_right():
-            return attempt > 1
+            # After an upload its result may show late, so wait for it.
+            if _seen(holds, sleep, wait_for_it=uploads > 0):
+                return uploads > 0
+        except GitHubError as ex:
+            raise ReleaseError(f"{name} {state}: {ex}. Open the address in a browser; if it is not the new manifest, {again}") from ex
+        if uploads == UPLOAD_ATTEMPTS:
+            break
         try:
             github.upload_replacing(MIRROR_TAG, path)
+            state, error = "was uploaded but could not be checked", "GitHub holds another file than the one uploaded"
         except GitHubError as ex:
-            error = str(ex)
-            sleep(5 * attempt)
-            continue
-        try:
-            if _seen(holds, sleep):
-                return True
-        except GitHubError as ex:
-            raise ReleaseError(
-                f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME} was uploaded but could not be checked: {ex}. "
-                "Open the address in a browser; if it is not the new manifest, run the Release workflow with mirror_only ticked"
-            ) from ex
-        error = "GitHub holds another file than the one uploaded"
-    if is_right():
-        return True
-    raise ReleaseError(f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME} could not be replaced: {error}")
+            state, error = f"may be missing: an upload failed ({ex}), and the result could not be checked", str(ex)
+    raise ReleaseError(f"{name} could not be replaced: {error}. It may be missing or old now: {again}")
 
 
 def _mirror_done(uploaded: bool, tag: str) -> str:
@@ -306,8 +299,13 @@ def release(cat_root: Path, github, repository: str, out: Path, today: datetime.
     built = catalogue.build_release(cat, tag, repository)
     if not release_notes.changed(previous, built.manifest):
         raise ReleaseError(f"no lake, outline or source changed since release {before}; nothing to release")
-    if do_mirror and not before:
-        _check_only_at_v0(github, built.manifest, out)
+    if do_mirror and (lost := _only_at_v0(github, built.manifest, out)):
+        raise ReleaseError(
+            f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME} lists lakes, or newer archives of them, that the catalogue does not have, "
+            f"and the mirror would drop them: {lost}. Nothing was published. Add them to the catalogue "
+            "(python pipeline/split_manifest.py --compare lists every difference). To drop them on purpose, run with the "
+            "mirror switched off (--no-mirror), then with mirror_only ticked"
+        )
 
     manifest = _write(out / catalogue.MANIFEST_NAME, built.manifest_bytes)
     outlines = _write(out / catalogue.OUTLINES_NAME, built.outlines_bytes)
@@ -359,10 +357,7 @@ def release(cat_root: Path, github, repository: str, out: Path, today: datetime.
         try:
             uploaded = mirror(github, mirror_file, out, sleep)
         except ReleaseError as ex:
-            raise ReleaseError(
-                f"release {tag} is published and Latest, but the mirror failed: {ex}. "
-                "Run the Release workflow again with mirror_only ticked."
-            ) from ex
+            raise ReleaseError(f"release {tag} is published and Latest, but the mirror failed: {ex}") from ex
         say(_mirror_done(uploaded, tag))
     else:
         say(f"the mirror is switched off: {MIRROR_TAG}/{catalogue.MANIFEST_NAME} was left as it is")
@@ -371,18 +366,25 @@ def release(cat_root: Path, github, repository: str, out: Path, today: datetime.
 
 def mirror_only(github, out: Path, dry_run: bool, sleep: Callable[[float], None], say: Callable[[str], None]) -> str:
     """Step 6 alone, for the dated release that is marked Latest (after a
-    failed mirror, or after a rollback). Returns that release's tag."""
+    failed mirror, or after a rollback). It names the lakes that go from v0
+    with it and does not stop for them. Returns that release's tag."""
     latest = [r["tag_name"] for r in github.releases() if r["latest"] and catalogue.is_dated(r["tag_name"])]
     if not latest:
         raise ReleaseError("no dated release is marked Latest, so there is nothing to mirror")
     tag = latest[0]
-    _check_mirror_target(github, file_needed=False)
+    target = _check_mirror_target(github, only_mirror=True)
     manifest = published_manifest(github, tag, out)
     try:
         mirror_bytes = catalogue.manifest_bytes(catalogue.schema0(manifest))
     except catalogue.CatalogueError as ex:
         raise ReleaseError(f"the manifest of release {tag}: {ex}") from ex
     mirror_file = _write(out / MIRROR_DIR / catalogue.MANIFEST_NAME, mirror_bytes)
+    try:
+        lost = _only_at_v0(github, manifest, out) if catalogue.MANIFEST_NAME in target["assets"] else ""
+    except ReleaseError:
+        lost = ""  # v0 holds no manifest, and replacing it is the repair
+    if lost:
+        say(f"the mirror takes out lakes, or newer archives of them, that only {MIRROR_TAG}/{catalogue.MANIFEST_NAME} lists: {lost}")
     if dry_run:
         say(f"dry run: would replace {MIRROR_TAG}/{catalogue.MANIFEST_NAME} with the schema version 0 form of release {tag}")
         return tag

@@ -296,13 +296,25 @@ class TestLaterReleases:
         assert run(root, github, tmp_path, "--dry-run", environ={}) == 0
         assert "a real run would stop" in capsys.readouterr().out
 
+    def test_a_dry_run_of_a_commit_that_github_does_not_know_goes_on(self, root, github, tmp_path, capsys):
+        self.previous(root, github)
+
+        def unknown(older, newer):
+            raise GitHubError("gh api failed: Not Found (HTTP 404)")
+
+        github.is_ancestor = unknown
+        assert run(root, github, tmp_path, "--dry-run", environ={}) == 0
+        assert "could not be compared" in capsys.readouterr().out
+        assert run(root, github, tmp_path) == 1
+        assert github.writes == []
+
     def test_a_dry_run_without_a_commit_compares_none(self, root, github, tmp_path):
         self.previous(root, github)
         args = ["--catalogue", str(root), "--repo", sample.REPO, "--out", str(tmp_path / "out"), "--dry-run"]
         assert release.run(args, github=github, today=TODAY, environ={}, sleep=lambda seconds: None) == 0
         assert github.compared == []
 
-    @pytest.mark.parametrize("held", ["[]", "{}", "<html>", '{"release": "2026.12.20", "waters": [{}], "sources": []}', '{"release": 1, "waters": [], "sources": []}'])
+    @pytest.mark.parametrize("held", ["[]", "{}", "<html>", '{"release": "2026.12.20", "waters": [{}], "sources": []}', '{"release": 1, "waters": [], "sources": []}', '{"release": "2026.12.20", "waters": [], "sources": [], "outlines": "x"}'])
     @pytest.mark.parametrize("extra", [[], ["--mirror-only"]])
     def test_a_published_file_that_is_no_manifest_is_named(self, root, github, tmp_path, capsys, held, extra):
         self.previous(root, github)
@@ -315,11 +327,11 @@ class TestLaterReleases:
 
 
 class TestWhatOnlyV0Knows:
-    """Before the first dated release a lake could still be published the
-    old way, at v0 alone. The mirror would drop it."""
+    """A lake can still be published the old way, at v0 alone. The mirror
+    would drop it."""
 
-    def at_v0(self, github, change):
-        live = sample.manifest()
+    def at_v0(self, github, change, tag="v0"):
+        live = dict(sample.manifest(), release=tag)
         change(live["waters"])
         github._put("v0", "manifest.json", json.dumps(live).encode("utf-8"))
 
@@ -356,10 +368,40 @@ class TestWhatOnlyV0Knows:
         self.at_v0(github, older)
         assert run(root, github, tmp_path) == 0
 
-    def test_later_releases_may_remove_a_lake(self, root, github, tmp_path):
-        self.at_v0(github, lambda waters: waters.append(dict(waters[0], id="no-new-lake")))
+    def test_a_lake_the_last_mirror_had_may_be_removed(self, root, github, tmp_path):
+        self.at_v0(github, lambda waters: waters.append(dict(waters[0], id="no-new-lake")), tag="2026.12.20")
         TestLaterReleases().previous(root, github)
         assert run(root, github, tmp_path) == 0
+        assert b"no-new-lake" not in github.files[("v0", "manifest.json")]
+
+    def test_a_later_release_is_stopped_as_well(self, root, github, tmp_path, capsys):
+        # The release before had the mirror off, or the lake came after it.
+        self.at_v0(github, lambda waters: waters.append(dict(waters[0], id="no-new-lake")))
+        TestLaterReleases().previous(root, github)
+        assert run(root, github, tmp_path) == 1
+        assert github.writes == []
+        out = capsys.readouterr().out
+        assert "no-new-lake" in out and "mirror_only" in out
+
+    @pytest.mark.parametrize("extra, environ", [([], IN_ACTIONS), (["--dry-run"], {})])
+    def test_mirror_only_names_the_lakes_it_takes_out(self, root, github, tmp_path, capsys, extra, environ):
+        self.at_v0(github, lambda waters: waters.append(dict(waters[0], id="no-new-lake")))
+        assert run(root, github, tmp_path, "--no-mirror") == 0
+        capsys.readouterr()
+        assert run(root, github, tmp_path, "--mirror-only", *extra, environ=environ) == 0
+        assert "no-new-lake" in capsys.readouterr().out
+
+    def test_mirror_only_says_nothing_of_the_kind_when_no_lake_is_lost(self, root, github, tmp_path, capsys):
+        assert run(root, github, tmp_path, "--no-mirror") == 0
+        capsys.readouterr()
+        assert run(root, github, tmp_path, "--mirror-only") == 0
+        assert "takes out" not in capsys.readouterr().out
+
+    def test_mirror_only_replaces_a_file_that_is_no_manifest(self, root, github, tmp_path):
+        assert run(root, github, tmp_path, "--no-mirror") == 0
+        github._put("v0", "manifest.json", b"<html>")
+        assert run(root, github, tmp_path, "--mirror-only") == 0
+        assert json.loads(github.files[("v0", "manifest.json")])["release"] == "2026.12.28"
 
 
 class TestRefusals:
@@ -542,9 +584,50 @@ class TestMirror:
         run(root, github, tmp_path, "--no-mirror")
         del github.state["v0"]
         github.writes.clear()
+        capsys.readouterr()
         assert run(root, github, tmp_path, "--mirror-only") == 1
         assert github.writes == []
-        assert "v0" in capsys.readouterr().out
+        out = capsys.readouterr().out
+        assert "release v0 is missing" in out and "--no-mirror" not in out, "mirror_only refuses that input"
+
+    def test_nothing_is_uploaded_when_v0_cannot_be_looked_at(self, root, github, tmp_path, capsys):
+        run(root, github, tmp_path, "--no-mirror")
+        github.writes.clear()
+        original = github.download
+
+        def then_reads_fail(*args):
+            github.failing_reads = 99
+            return original(*args)
+
+        github.download = then_reads_fail
+        assert run(root, github, tmp_path, "--mirror-only") == 1
+        assert github.writes == []
+        out = capsys.readouterr().out
+        assert "could not be looked at" in out and "mirror_only" in out
+
+    def test_an_upload_is_not_repeated_while_its_result_is_unknown(self, root, github, tmp_path, capsys):
+        # The upload arrives, its answer is lost, and then GitHub is away: a
+        # second upload would delete the right file first.
+        original = github.upload_replacing
+
+        def then_an_outage(tag, path):
+            try:
+                original(tag, path)
+            finally:
+                github.failing_reads = 99
+
+        github.upload_loses_answer = 1
+        github.upload_replacing = then_an_outage
+        assert run(root, github, tmp_path) == 1
+        assert [w[0] for w in github.writes].count("upload_replacing") == 1
+        assert json.loads(github.files[("v0", "manifest.json")])["release"] == "2026.12.28"
+        assert "mirror_only" in capsys.readouterr().out
+
+    def test_a_late_view_after_a_lost_answer_does_not_upload_again(self, root, github, tmp_path):
+        github.upload_loses_answer = 1
+        github.stale_looks = 2
+        assert run(root, github, tmp_path) == 0
+        assert [w[0] for w in github.writes].count("upload_replacing") == 1
 
     def test_an_upload_whose_answer_was_lost_is_not_repeated(self, root, github, tmp_path):
         github.upload_loses_answer = 1

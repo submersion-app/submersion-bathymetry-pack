@@ -10,17 +10,18 @@ checker validates every release against it before it is published.
 - Tile scheme: Web Mercator XYZ (EPSG:3857), as used by web maps.
 - Tile size: 256 px.
 - Zoom range per water body: `minZoom` (whole water body on a few tiles) to
-  `maxZoom` (native source resolution, not coarsened). At 47 degrees north
-  z16 is about 1.6 m per pixel, z17 about 0.8 m.
+  `maxZoom` (the level that fits the detail of the source; 15, 16 or 17 so
+  far). At 47 degrees north z15 is about 3.3 m per pixel, z16 about 1.6 m
+  and z17 about 0.8 m.
 - Overview levels are averaged from the next finer level. Only tiles that
   contain data are stored.
 
 ## Tile content
 
 - Value: elevation above sea level in metres, for lake bed and the shore ring.
-- Cells without data are marked as nodata (encoding below).
 - Encoding: Terrarium (`elevation = R * 256 + G + B / 256 - 32768`) in
   lossless WebP.
+- Cells without data are black, RGB (0, 0, 0), which reads as -32768 m.
 
 ## Archive
 

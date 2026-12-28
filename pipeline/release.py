@@ -44,6 +44,7 @@ MIRROR_TAG = "v0"
 MIRROR_DIR = "v0"
 NOTES_NAME = "notes.md"
 MIRROR_ATTEMPTS = 3
+LATEST_CHECKS = 3
 WRITES = ("create_draft", "publish", "upload_replacing")
 
 
@@ -123,6 +124,25 @@ def previous_manifest(github, releases: list[dict], folder: Path) -> dict | None
         raise ReleaseError(f"the manifest of release {tag} cannot be read: {ex}") from ex
 
 
+def _draft_holds(github, tag: str, files: list[Path], out: Path) -> bool:
+    """Whether the draft holds exactly these files, compared by size and
+    SHA-256. Where GitHub reports no checksum for a file, the file is
+    downloaded from the draft and hashed here."""
+    draft = github.release(tag)
+    if draft is None or not draft["draft"] or set(draft["assets"]) != {p.name for p in files}:
+        return False
+    for path in files:
+        held = draft["assets"][path.name]
+        if held.get("size") != path.stat().st_size:
+            return False
+        digest = held.get("digest")
+        if not digest:
+            digest = f"sha256:{_sha256(github.download(tag, path.name, out / 'draft'))}"
+        if digest != f"sha256:{_sha256(path)}":
+            return False
+    return True
+
+
 def mirror(github, path: Path, sleep: Callable[[float], None]) -> None:
     """Replaces v0/manifest.json with the file at path and checks the result.
 
@@ -176,15 +196,19 @@ def release(cat_root: Path, github, repository: str, out: Path, today: datetime.
         return tag
 
     github.create_draft(tag, f"Lake pack {tag}", notes, target, [manifest, outlines])
-    draft = github.release(tag)
-    wanted = {p.name: {"size": p.stat().st_size, "digest": f"sha256:{_sha256(p)}"} for p in (manifest, outlines)}
-    if draft is None or not draft["draft"] or draft["assets"] != wanted:
+    if not _draft_holds(github, tag, [manifest, outlines], out):
         raise ReleaseError(
             f"the draft {tag} does not hold exactly the two assembled files, so it was not published. "
             "Nothing public changed. Delete the draft on the releases page and run the workflow again."
         )
     github.publish(tag)
-    state = {r["tag_name"]: r for r in github.releases()}.get(tag)
+    state = None
+    for attempt in range(LATEST_CHECKS):  # GitHub may take a moment to show it
+        state = {r["tag_name"]: r for r in github.releases()}.get(tag)
+        if state is not None and state["latest"]:
+            break
+        if attempt < LATEST_CHECKS - 1:
+            sleep(3)
     if state is None or state["draft"] or state["prerelease"] or not state["latest"]:
         raise ReleaseError(
             f"release {tag} was published but is not shown as a full release marked Latest: {state}. "

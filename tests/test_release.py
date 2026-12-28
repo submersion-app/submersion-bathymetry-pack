@@ -34,6 +34,8 @@ class FakeGitHub:
         self.fail_uploads = 0
         self.spoil_draft = False
         self.keep_latest = False
+        self.draft_digests = True
+        self.latest_lag = 0
         for entry in cat.waters.values():
             _, tag, name = catalogue.parse_asset_url(entry["asset"]["url"])
             store = self.state.setdefault(tag, self._new(tag, draft=False, prerelease=True))
@@ -50,7 +52,12 @@ class FakeGitHub:
 
     # reads
     def releases(self):
-        return [{k: r[k] for k in ("tag_name", "draft", "prerelease", "latest")} for r in self.state.values()]
+        listed = [{k: r[k] for k in ("tag_name", "draft", "prerelease", "latest")} for r in self.state.values()]
+        if self.latest_lag:
+            self.latest_lag -= 1
+            for found in listed:
+                found["latest"] = False
+        return listed
 
     def release(self, tag):
         found = self.state.get(tag)
@@ -70,6 +77,8 @@ class FakeGitHub:
         for path in files:
             data = Path(path).read_bytes()
             self._put(tag, Path(path).name, data + (b" " if self.spoil_draft else b""))
+            if not self.draft_digests:
+                self.state[tag]["assets"][Path(path).name]["digest"] = None
 
     def publish(self, tag):
         self.writes.append(("publish", tag))
@@ -242,6 +251,33 @@ class TestRefusals:
         assert [w[0] for w in github.writes] == ["create_draft"]
         assert github.state["2026.12.28"]["draft"] is True
         assert "draft" in capsys.readouterr().out
+
+    def test_a_draft_without_checksums_is_downloaded_and_compared(self, root, github, tmp_path):
+        github.draft_digests = False
+        assert run(root, github, tmp_path) == 0
+        assert github.state["2026.12.28"]["latest"] is True
+
+    def test_a_draft_without_checksums_and_with_other_bytes_is_not_published(self, root, github, tmp_path):
+        github.draft_digests = False
+        github.spoil_draft = True
+        assert run(root, github, tmp_path) == 1
+        assert [w[0] for w in github.writes] == ["create_draft"]
+
+    def test_a_draft_with_a_file_too_many_is_not_published(self, root, github, tmp_path):
+        original = github.create_draft
+
+        def with_extra(tag, *args):
+            original(tag, *args)
+            github._put(tag, "extra.txt", b"x")
+
+        github.create_draft = with_extra
+        assert run(root, github, tmp_path) == 1
+        assert github.state["2026.12.28"]["draft"] is True
+
+    def test_latest_showing_up_a_moment_later_is_waited_for(self, root, github, tmp_path):
+        github.latest_lag = 3  # the list before publishing, then two reads after it
+        assert run(root, github, tmp_path) == 0
+        assert ("upload_replacing", "v0", "manifest.json") in github.writes
 
     def test_a_release_that_did_not_become_latest_is_reported(self, root, github, tmp_path, capsys):
         github.keep_latest = True

@@ -876,13 +876,24 @@ The check also fails when swisstopo publishes a newer edition of the Rotsee
 data. Then the content differs although the pipeline did not change, and
 every pull request fails until the check knows the new archive:
 
-1. Make sure it is the data: run the check by hand on `main`. If it fails
-   there too, the pull request is not the cause.
-2. Publish the rebuilt Rotsee as its next revision
-   (`ch-rotsee-r4.pmtiles` after `r3`), as for any
-   [updated water](#revisions).
-3. In one pull request, set `PUBLISHED_URL` and `PUBLISHED_SHA256` in
-   `.github/workflows/ci.yml` to the new file, and change the command above.
+1. Make sure it is the data: rerun the Rotsee job of the last CI run on
+   `main`. If it passed before and now reports that the content differs, the
+   data changed and the pull request is not the cause. GitHub reruns a job
+   for 30 days; after that, run the check by hand on `main`, on Windows or
+   Linux with Python 3.12 and the pinned packages. A failure on any other
+   machine proves nothing: nobody has compared a build there, so the machine
+   itself can be the cause.
+2. Rebuild the Rotsee on such a machine, with the commands above. Do not
+   publish it yet.
+3. In one pull request, set `PUBLISHED_SHA256` in `.github/workflows/ci.yml`
+   to the checksum of the new file and `PUBLISHED_URL` to the address it
+   will have (`ch-rotsee-r4.pmtiles` after `r3`), and change the command
+   above. The Rotsee job passes only if the runner builds the same bytes. It
+   compares checksums and downloads the published file only to explain a
+   difference, so it can pass before the file is published.
+4. When it passes, publish that file as the next revision, as for any
+   [updated water](#revisions), and merge. In this order no revision is
+   published that CI cannot rebuild; its name could not be used again.
 
 The in-memory prototype below is kept for format experiments.
 

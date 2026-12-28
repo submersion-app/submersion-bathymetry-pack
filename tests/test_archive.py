@@ -303,7 +303,18 @@ class TestCommand:
         assert archive.run([str(bad), str(tmp_path / "missing.pmtiles"), str(good)]) == 1
         captured = capsys.readouterr()
         assert json.loads(captured.out)["file"] == "good.pmtiles"
+        assert [line.count(".pmtiles") for line in captured.err.splitlines()] == [1, 1], "each file is named once"
         assert "bad.pmtiles" in captured.err and "missing.pmtiles" in captured.err
+
+    def test_an_error_that_does_not_name_the_file_gets_its_name(self, tmp_path, small_tiles, capsys, monkeypatch):
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+
+        def refuse(_):
+            raise ValueError("directories are nested deeper than PMTiles allows")
+
+        monkeypatch.setattr(archive, "content_sha256", refuse)
+        assert archive.run([str(path)]) == 1
+        assert capsys.readouterr().err == f"{path}: directories are nested deeper than PMTiles allows\n"
 
 
 class TestDamagedArchives:

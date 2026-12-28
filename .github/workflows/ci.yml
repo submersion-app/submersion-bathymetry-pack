@@ -9,7 +9,9 @@ name: CI
 # published ch-rotsee-r3.pmtiles byte for byte. It proves that a build on a
 # runner still gives the archive that is published. The log says what
 # differs and whether the content or only the wrapper changed. It can fail
-# for three reasons:
+# for four reasons:
+#   - a download from swisstopo failed: the build step fails, not the
+#     comparison. Rerun the job;
 #   - a change to the pipeline changed the output;
 #   - swisstopo published a newer edition of the Rotsee data: the content
 #     differs (docs/pipeline.md, "Reproducible archives", says what to do);

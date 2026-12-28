@@ -292,7 +292,8 @@ def run(argv: list[str] | None = None) -> int:
                 "gzipOsBytes": sorted(set(gzip_os_bytes(path))),
             }
         except (OSError, ValueError) as ex:
-            print(f"{path}: {ex}", file=sys.stderr)
+            message = str(ex)  # most of them name the file already
+            print(message if str(path) in message else f"{path}: {message}", file=sys.stderr)
             failed = True
             continue
         print(json.dumps(line))

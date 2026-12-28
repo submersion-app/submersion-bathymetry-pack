@@ -59,6 +59,39 @@ def _differing_offsets(one: Path, two: Path, limit: int) -> tuple[int, list[int]
     return count, first
 
 
+def _places(path: Path, offsets: list[int]) -> list[str] | None:
+    """What each of these bytes is in the given archive, or None when its
+    header cannot be read."""
+    try:
+        parts = archive.sections(path)
+    except ValueError:
+        return None
+    try:
+        os_bytes = {offset + GZIP_OS_BYTE_INDEX for offset in gzip_stream_offsets(path)}
+    except ValueError:  # damaged directories: the parts are known all the same
+        os_bytes = set()
+    places = []
+    for offset in offsets:
+        name = next((f"in the {n}" for start, end, n in parts if start <= offset < end), "outside every part")
+        places.append(name + (", the operating-system byte of a gzip header" if offset in os_bytes else ""))
+    return places
+
+
+def _byte_lines(built: Path, published: Path, offsets: list[int]) -> list[str]:
+    """A line for each of these bytes. Archives of one size can still have
+    their parts in different places, so a byte that is not the same thing in
+    both is described for each."""
+    ours, theirs = _places(built, offsets), _places(published, offsets)
+    lines = []
+    for i, offset in enumerate(offsets):
+        if ours and theirs and ours[i] == theirs[i]:
+            lines.append(f"  byte {offset}: {ours[i]}")
+        else:
+            sides = [f"{side} {places[i]}" for side, places in (("built", ours), ("published", theirs)) if places]
+            lines.append(f"  byte {offset}: {', '.join(sides)}")
+    return lines
+
+
 def _part_sizes(built: Path, published: Path) -> list[str]:
     """The parts of the two archives that differ in length, and bytes that
     follow the last part."""
@@ -161,10 +194,10 @@ def differences(built: Path, published: Path, limit: int = 20) -> list[str]:
     """What differs between the two files, as lines to print. Empty if nothing.
 
     For files of one size: the differing bytes and the part of the archive
-    each lies in. For files of different sizes: the parts whose sizes
-    differ. Either way: whether the content differs or only the wrapper,
-    and if the content does, which header fields, metadata entries and
-    tiles."""
+    each lies in (in each archive, where that is not the same). For files
+    of different sizes: the parts whose sizes differ. Either way: whether
+    the content differs or only the wrapper, and if the content does, which
+    header fields, metadata entries and tiles."""
     built_size, published_size = built.stat().st_size, published.stat().st_size
     if built_size != published_size:
         lines = [f"size: built {built_size} bytes, published {published_size} bytes", *_part_sizes(built, published)]
@@ -172,13 +205,7 @@ def differences(built: Path, published: Path, limit: int = 20) -> list[str]:
         count, first = _differing_offsets(built, published, limit)
         if not count:
             return []
-        parts = archive.sections(published)
-        os_bytes = {offset + GZIP_OS_BYTE_INDEX for offset in gzip_stream_offsets(published)}
-        lines = [f"{count} bytes differ of {built_size}"]
-        for offset in first:
-            name = next((n for start, end, n in parts if start <= offset < end), "outside every part")
-            note = ", the operating-system byte of a gzip header" if offset in os_bytes else ""
-            lines.append(f"  byte {offset}: in the {name}{note}")
+        lines = [f"{count} bytes differ of {built_size}", *_byte_lines(built, published, first)]
         if count > len(first):
             lines.append(f"  and {count - len(first)} more")
     try:

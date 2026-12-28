@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
+import time
 
 import pytest
 
@@ -45,6 +47,28 @@ class TestSplitCommand:
         assert code == 1
         assert "checksum" in capsys.readouterr().out
         assert not root.exists()
+
+
+    @pytest.mark.parametrize("content", [None, b"<html>", b"[]", b"{}", b"\xff"])
+    def test_a_manifest_that_cannot_be_used_is_explained(self, tmp_path, capsys, content):
+        manifest = tmp_path / "manifest.json"
+        if content is not None:
+            manifest.write_bytes(content)
+        assert split_manifest.run(["--compare", "--manifest", str(manifest)]) == 1
+        assert "manifest.json" in capsys.readouterr().out
+
+    @pytest.mark.parametrize("content", [None, b"<html>", b"[]", b'{"features": [5]}'])
+    def test_an_outlines_file_that_cannot_be_used_is_explained(self, tmp_path, capsys, content):
+        manifest, outlines = write_published(tmp_path / "live")
+        if content is None:
+            outlines.unlink()
+        else:
+            outlines.write_bytes(content)
+            stated = json.loads(manifest.read_text("utf-8"))
+            stated["outlines"]["sha256"] = hashlib.sha256(content).hexdigest()
+            manifest.write_text(json.dumps(stated), "utf-8")
+        assert split_manifest.run(["--compare", "--manifest", str(manifest), "--outlines", str(outlines)]) == 1
+        assert "outlines-r7.geojson" in capsys.readouterr().out
 
 
 class TestCompareWithPublished:
@@ -181,6 +205,113 @@ class TestFillContentChecksums:
         done, failed = fill_content_checksums.fill(root, fetch=fetch)
         assert sorted(done) == ["ch-aegerisee", "no-zzz-vatnet"]
         assert "ch-rotsee" in failed
+
+    def test_a_broken_http_answer_is_tried_again(self, published):
+        root, _, fetch = published
+        asked = []
+
+        def flaky(url, target):
+            asked.append(url)
+            if len(asked) == 1:
+                raise http.client.BadStatusLine("garbage")
+            fetch(url, target)
+
+        assert fill_content_checksums.fill(root, ids=["ch-rotsee"], fetch=flaky) == (["ch-rotsee"], {})
+        assert len(asked) == 2
+
+    def test_a_server_that_never_answers_properly_does_not_end_the_run(self, published):
+        root, _, fetch = published
+
+        def broken(url, target):
+            if "ch-rotsee" in url:
+                raise http.client.BadStatusLine("garbage")
+            fetch(url, target)
+
+        done, failed = fill_content_checksums.fill(root, fetch=broken)
+        assert sorted(done) == ["ch-aegerisee", "no-zzz-vatnet"]
+        assert "download failed" in failed["ch-rotsee"]
+
+    def test_a_download_that_ends_early_is_tried_again(self, published):
+        root, _, fetch = published
+        asked = []
+
+        def cut(url, target):
+            asked.append(url)
+            fetch(url, target)
+            if len(asked) == 1:
+                target.write_bytes(target.read_bytes()[:3])
+
+        assert fill_content_checksums.fill(root, ids=["ch-rotsee"], fetch=cut) == (["ch-rotsee"], {})
+        assert len(asked) == 2
+
+    def test_a_download_that_is_too_long_is_not_tried_again(self, published):
+        root, _, fetch = published
+        asked = []
+
+        def longer(url, target):
+            asked.append(url)
+            fetch(url, target)
+            target.write_bytes(target.read_bytes() + b"x")
+
+        _, failed = fill_content_checksums.fill(root, ids=["ch-rotsee"], fetch=longer)
+        assert "size is" in failed["ch-rotsee"] and len(asked) == 1
+
+    def test_a_lake_named_twice_is_fetched_once(self, published):
+        root, _, fetch = published
+        asked = []
+
+        def counted(url, target):
+            asked.append(url)
+            fetch(url, target)
+
+        assert fill_content_checksums.fill(root, ids=["ch-rotsee", "ch-rotsee"], fetch=counted) == (["ch-rotsee"], {})
+        assert len(asked) == 1
+
+    def test_a_copied_file_with_the_old_id_never_overwrites_the_other_lake(self, published):
+        root, _, fetch = published
+        before = (root / "waters" / "ch-rotsee.json").read_bytes()
+        (root / "waters" / "ch-new.json").write_bytes((root / "waters" / "ch-aegerisee.json").read_bytes().replace(b"ch-aegerisee", b"ch-rotsee"))
+        with pytest.raises(catalogue.CatalogueError, match="ch-new"):
+            fill_content_checksums.fill(root, fetch=fetch)
+        assert (root / "waters" / "ch-rotsee.json").read_bytes() == before
+
+    @pytest.mark.parametrize("asset", [None, "ch-rotsee-r3.pmtiles", {"url": "x"}])
+    def test_a_lake_without_an_archive_is_reported_and_the_rest_goes_on(self, published, asset):
+        root, _, fetch = published
+        entry = catalogue.load(root).waters["ch-rotsee"]
+        entry["asset"] = asset
+        catalogue.write_water(root, entry)
+        done, failed = fill_content_checksums.fill(root, fetch=fetch)
+        assert sorted(done) == ["ch-aegerisee", "no-zzz-vatnet"]
+        assert "asset" in failed["ch-rotsee"]
+
+    @pytest.mark.parametrize("empty", [None, ""])
+    def test_an_empty_checksum_counts_as_missing(self, published, empty):
+        root, _, fetch = published
+        entry = catalogue.load(root).waters["ch-rotsee"]
+        entry["contentSha256"] = empty
+        catalogue.write_water(root, entry)
+        done, _ = fill_content_checksums.fill(root, fetch=fetch)
+        assert "ch-rotsee" in done
+
+    def test_stopping_the_run_drops_the_downloads_that_wait(self, published):
+        root, _, fetch = published
+        entry = catalogue.load(root).waters["ch-rotsee"]
+        for number in range(30):
+            catalogue.write_water(root, {**entry, "id": f"ch-n{number}"})
+        asked = []
+
+        def slow(url, target):
+            asked.append(url)
+            time.sleep(0.02)
+            fetch(url, target)
+
+        def stop(line):
+            raise KeyboardInterrupt
+
+        with pytest.raises(KeyboardInterrupt):
+            fill_content_checksums.fill(root, fetch=slow, jobs=2, report=stop)
+        assert len(asked) < 15
 
     def test_an_unknown_lake_is_an_error(self, published):
         root, _, fetch = published

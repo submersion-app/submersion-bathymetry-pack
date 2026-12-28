@@ -11,7 +11,8 @@ docs/manifest.schema.json:
 - every archive: a release asset of this repository, in an archive store,
   named <id>-r<revision>.pmtiles, under 2 GiB, named by one lake only;
 - every outline: one per lake, a MultiPolygon of closed rings inside the
-  lake's bounding box, with the lake's name.
+  lake's bounding box, with the lake's name;
+- the two assembled files: no larger than the app reads.
 
 With --network it also asks GitHub's release API whether every archive is
 where the catalogue says, with the stated size and SHA-256. That downloads
@@ -25,6 +26,7 @@ CLI (gh) and only reads.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import math
 import re
@@ -39,8 +41,11 @@ from github_releases import GitHub, GitHubError
 
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / "docs" / "manifest.schema.json"
 
-SHA256 = re.compile(r"^[0-9a-f]{64}$")
+SHA256 = re.compile(r"[0-9a-f]{64}")
+# Control characters (a line break is one) and halves of a character.
+UNUSABLE = re.compile("[\x00-\x1f\x7f-\x9f\ud800-\udfff]")
 MAX_ASSET_BYTES = 2 * (1 << 30)  # GitHub refuses a release asset of 2 GiB or more
+APP_MAX_BYTES = 32 * 1024 * 1024  # the app refuses a manifest or an outlines file over this
 MAX_BBOX_DEGREES = 5.0  # no lake of the pack comes near; catches swapped or mistyped corners
 WATER_LEVEL_RANGE_M = (-500.0, 9000.0)
 # An outline is rounded to 1e-5 degrees on its own, so it can leave the
@@ -60,16 +65,48 @@ def _number(value) -> bool:
     return isinstance(value, int) or (isinstance(value, float) and math.isfinite(value))
 
 
-def _not_finite(value, path: str = "") -> list[str]:
-    """Where a value holds NaN or Infinity. Python reads and writes both,
-    but they are not JSON and the app cannot read a manifest that has one."""
+def _unusable(value, path: str = "") -> list[str]:
+    """What the schema lets through and the app cannot use, with its place.
+
+    NaN and Infinity: Python reads and writes both, but they are not JSON.
+    Control characters: in Python a pattern's $ also matches before a line
+    break at the end, so a checksum that ends in one fits the schema here
+    and makes the app reject the whole manifest. Half a character (a lone
+    surrogate) cannot be written as UTF-8."""
     if isinstance(value, float) and not math.isfinite(value):
-        return [path or "value"]
+        return [f"{path} is not a finite number (NaN and Infinity are not JSON)"]
+    if isinstance(value, str) and UNUSABLE.search(value):
+        return [f"{path} holds a line break, another control character or half a character: {value!a}"]
     if isinstance(value, dict):
-        return [p for key, item in value.items() for p in _not_finite(item, f"{path}/{key}" if path else str(key))]
+        return [p for key, item in value.items() for p in _unusable(item, f"{path}/{key}" if path else str(key))]
     if isinstance(value, list):
-        return [p for index, item in enumerate(value) for p in _not_finite(item, f"{path}/{index}" if path else str(index))]
+        return [p for index, item in enumerate(value) for p in _unusable(item, f"{path}/{index}" if path else str(index))]
     return []
+
+
+def _real_time(text: str) -> bool:
+    """Whether a date and time in the schema's form exists."""
+    try:
+        datetime.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return False
+    return True
+
+
+def _encloses_area(ring: list) -> bool:
+    """Whether a ring has three points that are not on one line. The app
+    applies the same rule and leaves out a ring that has not."""
+    first = ring[0]
+    second = next((p for p in ring if p != first), None)
+    if second is None:
+        return False
+    abx, aby = second[0] - first[0], second[1] - first[1]
+    for point in ring:
+        apx, apy = point[0] - first[0], point[1] - first[1]
+        # Compared with the lengths, so a rounding step is not a turn.
+        if abs(abx * apy - aby * apx) > 1e-9 * math.hypot(abx, aby) * math.hypot(apx, apy):
+            return True
+    return False
 
 
 def _whole(value) -> bool:
@@ -141,6 +178,8 @@ def _check_water(key: str, entry: dict, source_ids: set[str], repository: str, r
     low, high = WATER_LEVEL_RANGE_M
     if not _number(entry["waterLevelM"]) or not low <= entry["waterLevelM"] <= high:
         problem(f"waterLevelM {entry['waterLevelM']} is not between {low:g} and {high:g} m")
+    if entry["sourceDatetime"] and not _real_time(entry["sourceDatetime"]):
+        problem(f"sourceDatetime {entry['sourceDatetime']} does not exist")
     for field in ("minZoom", "maxZoom"):
         if not _whole(entry[field]):
             problem(f"{field} is written as {entry[field]!r}; it must be a whole number without a decimal point")
@@ -169,7 +208,7 @@ def _check_water(key: str, entry: dict, source_ids: set[str], repository: str, r
     if checksum is None:
         if require_content_checksum:
             problem("contentSha256 is missing (pipeline/fill_content_checksums.py writes it)")
-    elif not isinstance(checksum, str) or not SHA256.match(checksum):
+    elif not isinstance(checksum, str) or not SHA256.fullmatch(checksum):
         problem("contentSha256 is not 64 lower-case hex digits")
     if "build" in entry and not isinstance(entry["build"], dict):
         problem("build is not an object")
@@ -183,6 +222,8 @@ def _check_outline(key: str, feature, water: dict | None) -> list[str]:
     if not isinstance(feature, dict) or feature.get("type") != "Feature":
         return one("outline is not a GeoJSON Feature")
     problems = []
+    for name in sorted(set(feature) - {"type", "id", "properties", "geometry"}):
+        problems += one(f"outline has the unknown field {name}")
     if feature.get("id") != key:
         problems += one(f"outline id is {feature.get('id')!r}, the file is named {key}")
     if water is not None and feature.get("properties") != {"name": water.get("name")}:
@@ -190,6 +231,8 @@ def _check_outline(key: str, feature, water: dict | None) -> list[str]:
     geometry = feature.get("geometry")
     if not isinstance(geometry, dict) or geometry.get("type") != "MultiPolygon":
         return problems + one("outline geometry is not a MultiPolygon")
+    for name in sorted(set(geometry) - {"type", "coordinates"}):
+        problems += one(f"outline has the unknown field geometry/{name}")
     polygons = geometry.get("coordinates")
     if not isinstance(polygons, list) or not polygons:
         return problems + one("outline has no polygon")
@@ -211,7 +254,26 @@ def _check_outline(key: str, feature, water: dict | None) -> list[str]:
                 lon, lat = position
                 if bbox and not (bbox[0] - tolerance <= lon <= bbox[2] + tolerance and bbox[1] - tolerance <= lat <= bbox[3] + tolerance):
                     return problems + one(f"outline point {position} is outside the lake's bbox {bbox}")
+                if abs(lon) > 180 or abs(lat) > 90:
+                    return problems + one("outline has a point off the globe")
+            if not _encloses_area(ring):
+                return problems + one("outline has a ring that encloses no area (its points are on one line); the app leaves it out")
     return problems
+
+
+def _check_sizes(cat: Catalogue, repository: str) -> list[str]:
+    """The files a release would hold, against what the app reads."""
+    try:
+        release = catalogue.build_release(cat, PLACEHOLDER_TAG, repository)
+        # The version 0 form is the longer one of the two manifests.
+        manifest = catalogue.manifest_bytes(catalogue.schema0(release.manifest))
+    except (catalogue.CatalogueError, ValueError) as ex:
+        return [f"the catalogue cannot be assembled: {ex}"]
+    return [
+        f"{name} would have {len(data)} bytes; the app reads {APP_MAX_BYTES} at most and refuses the pack beyond that"
+        for name, data in ((catalogue.MANIFEST_NAME, manifest), (catalogue.OUTLINES_NAME, release.outlines_bytes))
+        if len(data) > APP_MAX_BYTES
+    ]
 
 
 def check(cat: Catalogue, repository: str = catalogue.REPOSITORY, require_content_checksum: bool = True) -> list[str]:
@@ -251,11 +313,11 @@ def check(cat: Catalogue, repository: str = catalogue.REPOSITORY, require_conten
     problems += [p for p in mirror_problems if p.startswith("manifest:")]
 
     for index, source in enumerate(cat.sources):
-        for path in _not_finite(source):
-            problems.append(f"source {source.get('id', index)}: {path} is not a finite number")
+        for text in _unusable(source):
+            problems.append(f"source {ascii(source.get('id', index)).strip(chr(39))}: {text}")
     for key in keys:
-        for path in _not_finite(cat.waters[key]):
-            problems.append(f"{key}: {path} is not a finite number (NaN and Infinity are not JSON)")
+        for text in _unusable(cat.waters[key]):
+            problems.append(f"{key}: {text}")
             bad.add(key)
 
     problems += _check_sources(cat)
@@ -277,6 +339,8 @@ def check(cat: Catalogue, repository: str = catalogue.REPOSITORY, require_conten
             problems.append(f"{key}: an outline without a lake")
         else:
             problems += _check_outline(key, cat.outlines[key], cat.waters[key])
+    if not problems:
+        problems += _check_sizes(cat, repository)
     return problems
 
 
@@ -330,10 +394,10 @@ def run(argv: list[str] | None = None, github=None) -> int:
             problems += check_published(cat, github or GitHub(args.repo), args.repo)
             compared = f", {len(cat.waters)} archives compared with the release API"
     except (catalogue.CatalogueError, GitHubError) as ex:
-        print(ex)
+        catalogue.say(str(ex))
         return 1
     for line in problems:
-        print(line)
+        catalogue.say(line)
     count = f"{len(problems)} problem{'' if len(problems) == 1 else 's'}" if problems else "no problems"
     print(f"{len(cat.waters)} lakes, {len(cat.sources)} sources{compared}: {count}")
     return 1 if problems else 0

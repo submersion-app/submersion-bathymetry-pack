@@ -24,6 +24,8 @@ import datetime
 import hashlib
 import json
 import re
+import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -36,18 +38,24 @@ OUTLINES_DIR = "outlines"
 # Fields a lake's catalogue file holds that the manifest leaves out.
 CATALOGUE_ONLY = ("contentSha256", "build")
 
-WATER_ID = re.compile(r"^[a-z]{2}(-[a-z0-9]+)+$")
+# These patterns are used with fullmatch: in Python, $ also matches before a
+# line break at the end of the text.
+WATER_ID = re.compile(r"[a-z]{2}(-[a-z0-9]+)+")
 
 # Archive stores: pre-releases that hold archives and are never edited once
 # published. The first three predate this scheme and take no more files;
 # every later upload is a store of its own, tagged store-<something>.
 LEGACY_STORES = ("v0", "v0-b", "v0-c")
-STORE_TAG = re.compile(r"^store-[a-z0-9]+([.-][a-z0-9]+)*$")
+STORE_TAG = re.compile(r"store-[a-z0-9]+([.-][a-z0-9]+)*")
 
 # Dated releases: 2026.12.28, then 2026.12.28.2, 2026.12.28.3 on the same day.
-DATED_TAG = re.compile(r"^(\d{4})\.(\d{2})\.(\d{2})(?:\.([2-9]|[1-9]\d+))?$")
+DATED_TAG = re.compile(r"([0-9]{4})\.([0-9]{2})\.([0-9]{2})(?:\.([2-9]|[1-9][0-9]+))?")
 
-ASSET_URL = re.compile(r"^https://github\.com/([^/?#]+/[^/?#]+)/releases/download/([^/?#]+)/([^/?#]+)$")
+# Any tag a manifest can be assembled for, a trial's too: it is part of a URL.
+TAG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+ASSET_URL = re.compile(r"https://github\.com/([^/?#\s]+/[^/?#\s]+)/releases/download/([^/?#\s]+)/([^/?#\s]+)")
 
 MANIFEST_NAME = "manifest.json"
 OUTLINES_NAME = "outlines.geojson"
@@ -80,11 +88,11 @@ class Release:
 
 
 def is_store(tag: str) -> bool:
-    return tag in LEGACY_STORES or bool(STORE_TAG.match(tag))
+    return tag in LEGACY_STORES or bool(STORE_TAG.fullmatch(tag))
 
 
 def is_dated(tag: str) -> bool:
-    match = DATED_TAG.match(tag)
+    match = DATED_TAG.fullmatch(tag)
     if not match:
         return False
     try:
@@ -92,6 +100,13 @@ def is_dated(tag: str) -> bool:
     except ValueError:
         return False
     return True
+
+
+def _is_date(text: str) -> bool:
+    try:
+        return bool(DATE.fullmatch(text)) and bool(datetime.date.fromisoformat(text))
+    except ValueError:
+        return False
 
 
 def generated_for(tag: str) -> str:
@@ -107,7 +122,7 @@ def release_asset_url(repository: str, tag: str, name: str) -> str:
 
 def parse_asset_url(url: str) -> tuple[str, str, str] | None:
     """(repository, tag, file name) of a release asset URL, or None."""
-    match = ASSET_URL.match(url) if isinstance(url, str) else None
+    match = ASSET_URL.fullmatch(url) if isinstance(url, str) else None
     return (match[1], match[2], match[3]) if match else None
 
 
@@ -122,9 +137,20 @@ def outline_path(root: Path, water_id: str) -> Path:
     return Path(root) / OUTLINES_DIR / f"{water_id}.geojson"
 
 
+def _fields(pairs: list[tuple[str, object]]) -> dict:
+    """One JSON object. Python would keep the last of two equal fields, and
+    a badly merged file would lose a value without a word."""
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"the field {key!r} is written twice")
+        fields[key] = value
+    return fields
+
+
 def _read_json(path: Path):
     try:
-        return json.loads(path.read_text("utf-8"))
+        return json.loads(path.read_text("utf-8"), object_pairs_hook=_fields)
     except FileNotFoundError as ex:
         raise CatalogueError(f"{path} is missing") from ex
     except (OSError, ValueError) as ex:
@@ -148,7 +174,7 @@ def _dumps(value, **options) -> str:
 
 
 def _require_id(water_id) -> str:
-    if not isinstance(water_id, str) or not WATER_ID.match(water_id):
+    if not isinstance(water_id, str) or not WATER_ID.fullmatch(water_id):
         raise CatalogueError(f"{water_id!r} is not a lake id (two letters, then lower-case words joined by hyphens)")
     return water_id
 
@@ -169,12 +195,38 @@ def write_outline(root: Path, feature: dict) -> None:
     _write_text(path, _dumps(feature, separators=(",", ":")) + "\n")
 
 
+def _files(folder: Path, ending: str) -> list[Path]:
+    """The files of a folder, sorted. One with another ending, or a folder,
+    is an error: skipped, it would be a lake missing from the release.
+    Hidden files (.DS_Store) are left alone."""
+    if not folder.is_dir():
+        return []
+    files = sorted(p for p in folder.iterdir() if not p.name.startswith("."))
+    for path in files:
+        if path.suffix != ending or not path.is_file():
+            raise CatalogueError(f"{path} does not belong there: {folder.name} holds <id>{ending} files only")
+    return files
+
+
 def load(root: Path = ROOT) -> Catalogue:
     root = Path(root)
     sources = _read_json(root / SOURCES_FILE)
-    waters = {p.stem: _read_json(p) for p in sorted((root / WATERS_DIR).glob("*.json"))}
-    outlines = {p.stem: _read_json(p) for p in sorted((root / OUTLINES_DIR).glob("*.geojson"))}
+    for path in sorted([*root.glob("*.json"), *root.glob("*.geojson")]):
+        if path.name != SOURCES_FILE and not path.name.startswith("."):
+            raise CatalogueError(f"{path} does not belong there: lakes are in {WATERS_DIR}, outlines in {OUTLINES_DIR}")
+    waters = {p.stem: _read_json(p) for p in _files(root / WATERS_DIR, ".json")}
+    outlines = {p.stem: _read_json(p) for p in _files(root / OUTLINES_DIR, ".geojson")}
     return Catalogue(sources=sources, waters=waters, outlines=outlines)
+
+
+# Output
+
+
+def say(text: str) -> None:
+    """Prints with every character escaped that the output cannot hold.
+    Output sent to a file or a pipe on Windows is not UTF-8 by default."""
+    encoding = sys.stdout.encoding or "utf-8"
+    print(text.encode(encoding, "backslashreplace").decode(encoding), flush=True)
 
 
 # Assembling
@@ -202,10 +254,14 @@ def build_release(catalogue: Catalogue, tag: str, repository: str = REPOSITORY, 
     Nothing here depends on the clock or the machine: the same catalogue and
     tag give the same bytes. `generated` is the date in the tag; a tag
     without a date (a trial) has to name one."""
+    if not TAG.fullmatch(tag):
+        raise CatalogueError(f"{tag!r} cannot be a release tag (letters, digits, dots, hyphens and underscores)")
     if generated is None:
         if not is_dated(tag):
             raise CatalogueError(f"{tag} is not a dated tag, so generated (YYYY-MM-DD) has to be given")
         generated = generated_for(tag)
+    elif not _is_date(generated):
+        raise CatalogueError(f"generated is {generated!r}, not a date (YYYY-MM-DD)")
     outlines = outlines_bytes(catalogue)
     manifest = {
         "schemaVersion": 1,
@@ -240,17 +296,22 @@ def schema0(manifest: dict) -> dict:
 # The first content: the live manifest, split
 
 
+def _repeated(ids: list) -> list:
+    """The ids that occur more than once, each named once."""
+    return [i for i, count in Counter(ids).items() if count > 1]
+
+
 def split(manifest: dict, outlines: dict, root: Path) -> None:
     """Writes the catalogue from a published manifest and its outlines file."""
     root = Path(root)
     if any((root / WATERS_DIR).glob("*.json")) or any((root / OUTLINES_DIR).glob("*.geojson")):
         raise CatalogueError(f"{root} already holds lakes; the split only writes the first content")
-    features = {}
-    for feature in outlines["features"]:
-        features[_require_id(feature.get("id"))] = feature
+    features = {_require_id(feature.get("id")): feature for feature in outlines["features"]}
+    for water_id in _repeated([feature["id"] for feature in outlines["features"]]):
+        raise CatalogueError(f"{water_id}: the outlines file lists it twice")
     ids = [_require_id(water.get("id")) for water in manifest["waters"]]
-    if len(set(ids)) != len(ids):
-        raise CatalogueError("the manifest lists a lake id twice")
+    for water_id in _repeated(ids):
+        raise CatalogueError(f"{water_id}: the manifest lists it twice")
     if set(ids) != set(features):
         odd = sorted(set(ids) ^ set(features))
         raise CatalogueError(f"lakes and outlines do not match: {', '.join(odd[:10])}")
@@ -290,6 +351,10 @@ def round_trip_differences(manifest: dict, outlines: dict, catalogue: Catalogue)
     problems = []
     if not _same(catalogue.sources, manifest["sources"]):
         problems.append("sources differ from the manifest's")
+    for water_id in _repeated([w["id"] for w in manifest["waters"]]):
+        problems.append(f"{water_id}: the published manifest lists it twice")
+    for water_id in _repeated([f["id"] for f in outlines["features"]]):
+        problems.append(f"{water_id}: the published outlines file has its outline twice")
     published = {w["id"]: w for w in manifest["waters"]}
     mine = {key: manifest_entry(entry) for key, entry in catalogue.waters.items()}
     for water_id in sorted(set(published) | set(mine)):

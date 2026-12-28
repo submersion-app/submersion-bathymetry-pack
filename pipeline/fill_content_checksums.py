@@ -18,6 +18,7 @@ from the archive it has just built.
 from __future__ import annotations
 
 import argparse
+import http.client
 import sys
 import tempfile
 import urllib.request
@@ -41,24 +42,31 @@ def download(url: str, target: Path) -> None:
 
 def checksum_of(entry: dict, fetch: Callable[[str, Path], None], folder: Path, attempts: int) -> str:
     """Downloads one lake's archive and returns its content checksum."""
-    asset = entry["asset"]
-    target = folder / f"{entry['id']}.pmtiles"
-    error: Exception | None = None
-    for _ in range(attempts):
-        try:
-            fetch(asset["url"], target)
-            error = None
-            break
-        except OSError as ex:  # URLError and timeouts are OSErrors
-            error = ex
     try:
+        url, size, sha256 = (entry["asset"][key] for key in ("url", "size", "sha256"))
+    except (KeyError, TypeError) as ex:
+        raise ValueError("the lake's file names no archive (asset with url, size and sha256)") from ex
+    target = folder / f"{entry['id']}.pmtiles"
+    error = None
+    try:
+        for _ in range(attempts):
+            try:
+                fetch(url, target)
+            # URLError and timeouts are OSErrors, a garbled answer is not.
+            except (OSError, http.client.HTTPException) as ex:
+                error = f"download failed: {ex!r}"
+                continue
+            got = target.stat().st_size
+            error = None if got == size else f"size is {got}, the catalogue states {size}"
+            # A connection that closes early raises nothing and leaves a short
+            # file, so that is tried again. A longer file is another file.
+            if got >= size:
+                break
         if error is not None:
-            raise ValueError(f"download failed: {error}")
-        if target.stat().st_size != asset["size"]:
-            raise ValueError(f"size is {target.stat().st_size}, the catalogue states {asset['size']}")
+            raise ValueError(error)
         actual = sha256_of(target)
-        if actual != asset["sha256"]:
-            raise ValueError(f"sha256 is {actual}, the catalogue states {asset['sha256']}")
+        if actual != sha256:
+            raise ValueError(f"sha256 is {actual}, the catalogue states {sha256}")
         return content_sha256(target)
     finally:
         target.unlink(missing_ok=True)
@@ -79,26 +87,36 @@ def fill(
         unknown = [i for i in ids if i not in waters]
         if unknown:
             raise catalogue.CatalogueError(f"not in the catalogue: {', '.join(unknown)}")
-        todo = list(ids)
+        todo = list(dict.fromkeys(ids))
     else:
-        todo = [key for key, entry in waters.items() if "contentSha256" not in entry]
+        todo = [key for key, entry in waters.items() if not (isinstance(entry, dict) and entry.get("contentSha256"))]
+    for key in todo:
+        # The result is saved under the id, so a copied file that still has
+        # the old one would replace the other lake.
+        found = waters[key].get("id") if isinstance(waters[key], dict) else None
+        if found != key:
+            raise catalogue.CatalogueError(f"{key}: the file is named {key} but its id is {found!r}; nothing downloaded")
     done: list[str] = []
     failed: dict[str, str] = {}
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=jobs) as pool:
         futures = {pool.submit(checksum_of, waters[key], fetch, Path(folder), attempts): key for key in todo}
-        for future in as_completed(futures):
-            key = futures[future]
-            try:
-                checksum = future.result()
-            except (ValueError, OSError) as ex:  # a damaged archive raises either
-                failed[key] = str(ex)
-                report(f"{key}: FAILED, {ex}")
-                continue
-            entry = {k: v for k, v in waters[key].items() if k != "contentSha256"}
-            entry["contentSha256"] = checksum
-            catalogue.write_water(root, entry)
-            done.append(key)
-            report(f"{key}: {checksum} ({len(done) + len(failed)}/{len(todo)})")
+        try:
+            for future in as_completed(futures):
+                key = futures[future]
+                try:
+                    checksum = future.result()
+                except (ValueError, OSError) as ex:  # a damaged archive raises either
+                    failed[key] = str(ex)
+                    report(f"{key}: FAILED, {ex}")
+                    continue
+                entry = {k: v for k, v in waters[key].items() if k != "contentSha256"}
+                entry["contentSha256"] = checksum
+                catalogue.write_water(root, entry)
+                done.append(key)
+                report(f"{key}: {checksum} ({len(done) + len(failed)}/{len(todo)})")
+        except BaseException:  # Ctrl-C too: do not download what is still waiting
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
     return done, failed
 
 
@@ -109,9 +127,9 @@ def run(argv: list[str] | None = None) -> int:
     parser.add_argument("--jobs", type=int, default=4, help="downloads at the same time")
     args = parser.parse_args(argv)
     try:
-        done, failed = fill(args.catalogue, args.ids, jobs=args.jobs, report=lambda line: print(line, flush=True))
+        done, failed = fill(args.catalogue, args.ids, jobs=args.jobs, report=catalogue.say)
     except catalogue.CatalogueError as ex:
-        print(ex)
+        catalogue.say(str(ex))
         return 1
     print(f"{len(done)} content checksums written, {len(failed)} failed")
     return 1 if failed else 0

@@ -54,12 +54,12 @@ def run(argv: list[str] | None = None) -> int:
         cat = catalogue.load(args.catalogue)
         problems = check_catalogue.check(cat, args.repo)
         if problems:
-            print("\n".join(problems))
+            catalogue.say("\n".join(problems))
             print(f"{len(problems)} problem{'' if len(problems) == 1 else 's'} in the catalogue; nothing written")
             return 1
         release = catalogue.build_release(cat, args.release, args.repo, args.generated)
     except catalogue.CatalogueError as ex:
-        print(ex)
+        catalogue.say(str(ex))
         return 1
     for path in write_release(release, args.out, args.schema0_out):
         print(f"{path} ({path.stat().st_size} bytes)")

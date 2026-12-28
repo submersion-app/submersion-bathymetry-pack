@@ -52,25 +52,26 @@ def set_os_bytes(path, value: int) -> None:
             f.write(bytes([value]))
 
 
-def with_directory(path, directory: bytes, metadata: bytes, compression=Compression.GZIP, **fields):
-    """Rewrites an archive with another root directory and metadata, both
-    given as they are to stand in the file; fields change the header."""
+def with_directory(path, directory: bytes, metadata: bytes, compression=Compression.GZIP, leaves=b"", **fields):
+    """Rewrites an archive with another root directory, metadata and leaf
+    directories, given as they are to stand in the file; fields change the
+    header."""
     raw = path.read_bytes()
     header = deserialize_header(raw[:127])
     tile_data = raw[header["tile_data_offset"] :]
     metadata_offset = 127 + len(directory)
-    data_offset = metadata_offset + len(metadata)
+    leaf_offset = metadata_offset + len(metadata)
     header.update(
         internal_compression=compression,
         root_length=len(directory),
         metadata_offset=metadata_offset,
         metadata_length=len(metadata),
-        leaf_directory_offset=data_offset,
-        leaf_directory_length=0,
-        tile_data_offset=data_offset,
+        leaf_directory_offset=leaf_offset,
+        leaf_directory_length=len(leaves),
+        tile_data_offset=leaf_offset + len(leaves),
         **fields,
     )
-    path.write_bytes(serialize_header(header) + directory + metadata + tile_data)
+    path.write_bytes(serialize_header(header) + directory + metadata + leaves + tile_data)
     return path
 
 
@@ -278,6 +279,39 @@ class TestContentParts:
         tiles = many_tiles()
         path = write_archive(tmp_path / "big.pmtiles", tiles)
         assert dict(archive.tiles(path)) == tiles
+
+
+class TestMixedDirectories:
+    """A directory may list tiles next to pointers to leaf directories. The
+    pmtiles writer never does that, but another tool may."""
+
+    METADATA_BYTES = gzip.compress(json.dumps(METADATA).encode("utf-8"), mtime=0)
+    FIVE, SIX, NINE = Entry(5, 0, 4, 1), Entry(6, 4, 7, 1), Entry(9, 11, 4, 1)  # as the writer stores small_tiles
+
+    def mixed(self, path, before, in_leaf, after):
+        leaf = serialize_directory(in_leaf)
+        root = serialize_directory([*before, Entry(in_leaf[0].tile_id, 0, len(leaf), 0), *after])
+        return with_directory(path, root, self.METADATA_BYTES, leaves=leaf)
+
+    @pytest.mark.parametrize(
+        "before, in_leaf, after",
+        [([], [FIVE, SIX], [NINE]), ([FIVE], [SIX], [NINE]), ([FIVE], [SIX, NINE], [])],
+        ids=["leaf first", "leaf between", "leaf last"],
+    )
+    def test_the_layout_changes_neither_the_tiles_nor_the_checksum(self, tmp_path, small_tiles, before, in_leaf, after):
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        checksum = archive.content_sha256(path)
+        self.mixed(path, before, in_leaf, after)
+        assert list(archive.tiles(path)) == sorted(small_tiles.items())
+        assert archive.content_sha256(path) == checksum
+        assert archive.gzip_stream_offsets(path) == stream_offsets(path)
+        assert len(stream_offsets(path)) == 3
+
+    def test_a_leaf_that_reaches_past_the_next_entry_is_refused(self, tmp_path, small_tiles):
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        self.mixed(path, [], [self.FIVE, self.NINE], [self.SIX])
+        with pytest.raises(ValueError, match="not ascending at 6"):
+            archive.content_sha256(path)
 
 
 class TestMissingFile:

@@ -123,17 +123,35 @@ def _archive(path: Path) -> Iterator[tuple[mmap.mmap, dict]]:
             raise ValueError(f"{path}: the archive is damaged: {ex!r}") from ex
 
 
-def _directories(mapping: mmap.mmap, header: dict, offset: int, length: int, depth: int = 0) -> Iterator[tuple[int, list]]:
-    """Every directory from the given one down: (file offset, entries)."""
+def _directory(mapping: mmap.mmap, offset: int, length: int, depth: int) -> list:
+    """The entries of one directory."""
     if depth >= MAX_DIRECTORY_DEPTH:
         raise ValueError("directories are nested deeper than PMTiles allows")
-    entries = deserialize_directory(mapping[offset : offset + length])
+    return deserialize_directory(mapping[offset : offset + length])
+
+
+def _directories(mapping: mmap.mmap, header: dict, offset: int, length: int, depth: int = 0) -> Iterator[tuple[int, list]]:
+    """Every directory from the given one down: (file offset, entries)."""
+    entries = _directory(mapping, offset, length, depth)
     yield offset, entries
     for entry in entries:
         if entry.run_length == 0:  # points at a leaf directory, not at a tile
             yield from _directories(
                 mapping, header, header["leaf_directory_offset"] + entry.offset, entry.length, depth + 1
             )
+
+
+def _tile_entries(mapping: mmap.mmap, header: dict, offset: int, length: int, depth: int = 0) -> Iterator:
+    """The entries that name tiles, from the given directory down. A leaf
+    directory is read where its pointer stands: a directory may list tiles
+    next to pointers, and only then do the tile ids ascend."""
+    for entry in _directory(mapping, offset, length, depth):
+        if entry.run_length == 0:
+            yield from _tile_entries(
+                mapping, header, header["leaf_directory_offset"] + entry.offset, entry.length, depth + 1
+            )
+        else:
+            yield entry
 
 
 def gzip_stream_offsets(path: Path) -> list[int]:
@@ -213,25 +231,22 @@ def _tiles(mapping: mmap.mmap, header: dict, path: Path) -> Iterator[tuple[int, 
     stated = header["addressed_tiles_count"]  # 0 means the writer did not know
     seen = 0
     last = -1
-    for _, entries in _directories(mapping, header, header["root_offset"], header["root_length"]):
-        for entry in entries:
-            if entry.run_length == 0:
-                continue
-            # Both limits are checked before counting through the run length,
-            # which in a damaged directory can be any number.
-            if entry.tile_id + entry.run_length > TILE_ID_END:
-                raise ValueError(f"{path}: tile {entry.tile_id} (run length {entry.run_length}) is beyond zoom {MAX_ZOOM}")
-            seen += entry.run_length
-            if stated and seen > stated:
-                raise ValueError(f"{path}: the directory lists more tiles than the {stated} its header states")
-            tile = mapping[data + entry.offset : data + entry.offset + entry.length]
-            if len(tile) != entry.length:
-                raise ValueError(f"{path}: tile {entry.tile_id} reaches past the end of the file")
-            for tile_id in range(entry.tile_id, entry.tile_id + entry.run_length):
-                if tile_id <= last:
-                    raise ValueError(f"{path}: tile ids are not ascending at {tile_id}")
-                last = tile_id
-                yield tile_id, tile
+    for entry in _tile_entries(mapping, header, header["root_offset"], header["root_length"]):
+        # Both limits are checked before counting through the run length,
+        # which in a damaged directory can be any number.
+        if entry.tile_id + entry.run_length > TILE_ID_END:
+            raise ValueError(f"{path}: tile {entry.tile_id} (run length {entry.run_length}) is beyond zoom {MAX_ZOOM}")
+        seen += entry.run_length
+        if stated and seen > stated:
+            raise ValueError(f"{path}: the directory lists more tiles than the {stated} its header states")
+        tile = mapping[data + entry.offset : data + entry.offset + entry.length]
+        if len(tile) != entry.length:
+            raise ValueError(f"{path}: tile {entry.tile_id} reaches past the end of the file")
+        for tile_id in range(entry.tile_id, entry.tile_id + entry.run_length):
+            if tile_id <= last:
+                raise ValueError(f"{path}: tile ids are not ascending at {tile_id}")
+            last = tile_id
+            yield tile_id, tile
 
 
 def header_fields(path: Path) -> dict:

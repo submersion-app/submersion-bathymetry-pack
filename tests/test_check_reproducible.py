@@ -55,6 +55,31 @@ class TestDifferences:
         lines = check_reproducible.differences(built, published)
         assert any("leaf directories" in line and "operating-system" in line for line in lines)
 
+    def test_a_byte_is_placed_in_each_archive_when_their_parts_lie_elsewhere(self, tmp_path, small_tiles):
+        # Fewer tiles, one of them longer: same file size, but a shorter root directory.
+        built = write_archive(tmp_path / "built.pmtiles", many_tiles(120))
+        size = built.stat().st_size
+        published = next(
+            path
+            for extra in range(size)
+            if (path := write_archive(tmp_path / "published.pmtiles", {**small_tiles, 9: b"9" * extra})).stat().st_size == size
+        )
+        for path in (built, published):
+            archive.normalise_gzip_headers(path)
+        ours, theirs = (archive.gzip_stream_offsets(path)[1] + 9 for path in (built, published))
+        assert ours != theirs, "the metadata must start elsewhere"
+        lines = check_reproducible.differences(built, published, limit=size)
+        os_byte = "the operating-system byte of a gzip header"
+        assert f"  byte {theirs}: built in the root directory, published in the metadata, {os_byte}" in lines
+        assert f"  byte {ours}: built in the metadata, {os_byte}, published in the tile data" in lines
+
+    def test_a_built_file_with_a_broken_header_is_placed_by_the_published_one(self, tmp_path, small_tiles):
+        built, published = built_and_published(tmp_path, small_tiles)
+        flip(built, 0)
+        lines = check_reproducible.differences(built, published)
+        assert "  byte 0: published in the header" in lines
+        assert any("not a PMTiles version 3 archive" in line for line in lines)
+
     def test_sizes_that_differ_are_reported_first(self, tmp_path, small_tiles):
         built, published = built_and_published(tmp_path, small_tiles)
         with built.open("ab") as f:

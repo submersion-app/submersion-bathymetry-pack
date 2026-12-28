@@ -12,10 +12,15 @@ name: CI
 # rotsee: builds the Rotsee from the original swisstopo data, exactly as
 # docs/pipeline.md describes, and fails unless the result equals the
 # published ch-rotsee-r3.pmtiles byte for byte. It proves that a build on a
-# runner still gives the archive that is published. It can fail for two
-# reasons: a change to the pipeline changed the output, or swisstopo
-# published a newer edition of the Rotsee data. The log says which bytes
-# differ and whether the content or only the wrapper changed.
+# runner still gives the archive that is published. The log says what
+# differs and whether the content or only the wrapper changed. It can fail
+# for three reasons:
+#   - a change to the pipeline changed the output;
+#   - swisstopo published a newer edition of the Rotsee data: the content
+#     differs (docs/pipeline.md, "Reproducible archives", says what to do);
+#   - the runner's deflate library changed: only the wrapper differs. The
+#     job names its runner image so that this happens in a pull request
+#     that changes the name, and not from one day to the next.
 
 on:
   push:
@@ -26,8 +31,10 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request replaces the run before it. Every commit on
+# main keeps a run of its own, so it shows which merge broke something.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -72,7 +79,7 @@ jobs:
 
   rotsee:
     name: Rotsee rebuild equals the published archive
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # The build takes under two minutes. Without a limit, a download that
     # only trickles would hold the runner for six hours.
     timeout-minutes: 20
@@ -88,15 +95,10 @@ jobs:
           cache-dependency-path: requirements*.txt
       - name: Install the pinned packages
         run: python -m pip install -r requirements.txt
-      # The fetch scripts compare every cached file with the checksum
-      # swisstopo's server sends and download it again when it differs, so a
-      # stale cache cannot hide a new edition of the data.
-      - name: Restore the swisstopo downloads
-        uses: actions/cache@v6
-        with:
-          path: cache
-          key: rotsee-sources-${{ hashFiles('pipeline/fetch_swisstopo.py', 'pipeline/fetch_swissalti3d.py') }}
-          restore-keys: rotsee-sources-
+      # The swisstopo downloads (24 MB) are not cached between runs, on
+      # purpose: the build merges every terrain tile it finds in the folder,
+      # so one left over from an earlier run could make this check pass where
+      # a clean machine builds something else.
       - name: Build the Rotsee
         run: python pipeline/build_all.py --release ci rotsee
       - name: Compare it with the published archive

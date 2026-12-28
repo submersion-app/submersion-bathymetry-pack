@@ -1,0 +1,28 @@
+{
+  "id": "no-lynvatnet-37117",
+  "name": "Lynvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.16445,
+    63.64644,
+    11.18422,
+    63.65901
+  ],
+  "waterLevelM": 115.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lynvatnet-37117-r1.pmtiles",
+    "size": 990735,
+    "sha256": "3bb7a1a0b3dfb84f462848194438c7aa5be461ecccb65077b00a4410229da12c"
+  },
+  "contentSha256": "457535c2bc7a5fc323be62b6dcee512ede1d896129df404ee2a5e876c83c5740"
+}

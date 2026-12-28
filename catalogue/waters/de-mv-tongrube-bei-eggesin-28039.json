@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tongrube-bei-eggesin-28039",
+  "name": "Tongrube bei Eggesin",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.10956,
+    53.67874,
+    14.11566,
+    53.68103
+  ],
+  "waterLevelM": 0.95,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tongrube-bei-eggesin-28039-r1.pmtiles",
+    "size": 681259,
+    "sha256": "882c820d0829ebe886687a3e6c0b50ca362613e6c6fd7699bde2c57655f65f93"
+  },
+  "contentSha256": "3eedd4a53e6bfd0e2982ad062f001e8d6e91d9a41ff11d24ed9688c73eaccde6"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-oderberger-see",
+  "name": "Oderberger See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.00692,
+    52.85269,
+    14.03389,
+    52.86369
+  ],
+  "waterLevelM": 1.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-09-16T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-oderberger-see-r1.pmtiles",
+    "size": 1685330,
+    "sha256": "b334d0b35fcbdbb8707a93a4874b809a1c4833fad9812082dc8addbbe34922ae"
+  },
+  "contentSha256": "93eef9557d36a88435f09cdefeafff8a0f5c61bcacd75bda9362520f8786453a"
+}

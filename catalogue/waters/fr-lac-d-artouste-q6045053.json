@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-d-artouste-q6045053",
+  "name": "Lac d'Artouste",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.33666,
+    42.85266,
+    -0.3263,
+    42.8633
+  ],
+  "waterLevelM": 1968.48,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-06-28T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-d-artouste-q6045053-r1.pmtiles",
+    "size": 147703,
+    "sha256": "8e3fa79c3f8cbe99592468306e58419903dd24554cc3b89abf9778b53a2b8603"
+  },
+  "contentSha256": "aaf674a63a347bef393e0053af7e881502c1e3e7eda303992dceec5aa13ad672"
+}

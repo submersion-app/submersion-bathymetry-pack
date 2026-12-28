@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-warthesee",
+  "name": "Großer Warthesee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.51553,
+    53.21339,
+    13.54496,
+    53.22049
+  ],
+  "waterLevelM": 70.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-08-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-warthesee-r1.pmtiles",
+    "size": 1599688,
+    "sha256": "23b52efe675e98d8d63904ae43748d70681540d0d3a011ecb37ba30d4de5ce92"
+  },
+  "contentSha256": "943d71e17c81a4ba2fc52af15033d6885cd2a43ba6a7237f0f2fcaeb37b8619e"
+}

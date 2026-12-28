@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-du-boulet-j7105403",
+  "name": "Étang de Boulet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.65195,
+    48.33525,
+    -1.63031,
+    48.35221
+  ],
+  "waterLevelM": 68.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 170,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-12-04T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-du-boulet-j7105403-r1.pmtiles",
+    "size": 92036,
+    "sha256": "3fe4d53dd657a839dba4739399e4e2abb6b64aabbfdb85da2488f0aac4c8e258"
+  },
+  "contentSha256": "6f6c4856cf66aeb92e0cbd90aed634dcaa1b91b40525f7e714cbc41f0acb876b"
+}

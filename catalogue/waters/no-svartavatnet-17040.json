@@ -1,0 +1,28 @@
+{
+  "id": "no-svartavatnet-17040",
+  "name": "Svartavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.6898,
+    60.49023,
+    7.72812,
+    60.50597
+  ],
+  "waterLevelM": 1230.22,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-svartavatnet-17040-r1.pmtiles",
+    "size": 1206083,
+    "sha256": "13deff663ad54e5c130f10d3e4400d6732bc862c3ee3a9babcb1473fdeec3bbc"
+  },
+  "contentSha256": "f70920de68d456b0158829fb0a1c235da02b17f361c0ef4fc7368f0cb2841ea7"
+}

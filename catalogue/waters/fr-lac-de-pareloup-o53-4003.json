@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-pareloup-o53-4003",
+  "name": "Lac de Pareloup",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.70742,
+    44.17491,
+    2.81216,
+    44.23544
+  ],
+  "waterLevelM": 803.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-08-26T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-pareloup-o53-4003-r1.pmtiles",
+    "size": 1706385,
+    "sha256": "860f7cf7cead041aea8bdf067a66f4bc1a6cffcf18d175502269d155709fb894"
+  },
+  "contentSha256": "3904c4cddd93964cc593e8e6d698db16dcf55d954c912b0b83231cd4c307c353"
+}

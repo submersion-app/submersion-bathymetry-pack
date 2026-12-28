@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-alt-kariner-see",
+  "name": "Alt Kariner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.76615,
+    54.01259,
+    11.77021,
+    54.01584
+  ],
+  "waterLevelM": 49.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-alt-kariner-see-r1.pmtiles",
+    "size": 728286,
+    "sha256": "18ba26a97e8901a8ccbd3bc52a21095baa2b6f9f526404dd04d93cb989157b72"
+  },
+  "contentSha256": "33796e9c8fcc37915e56b2447e22fdfcb9323ac06e53db0ad435d16be43dc6d7"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-grandval-o7-3003",
+  "name": "Lac du Barrage de Grandval",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    3.0722,
+    44.8735,
+    3.22658,
+    45.00561
+  ],
+  "waterLevelM": 735.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 130,
+    "interpolated": true
+  },
+  "sourceDatetime": "2009-03-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-grandval-o7-3003-r1.pmtiles",
+    "size": 1992830,
+    "sha256": "af9c1fe3f56799ef209a502eade1b24a0679d6bad1ba75b1b93f8575c503e8c9"
+  },
+  "contentSha256": "da8eec015eb626d090f0f6e9d75cf49acdd353e924445057ab4956f47f635238"
+}

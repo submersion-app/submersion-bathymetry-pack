@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-baarssee",
+  "name": "Baarssee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.37894,
+    53.61753,
+    13.3843,
+    53.61939
+  ],
+  "waterLevelM": 56.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-baarssee-r1.pmtiles",
+    "size": 653830,
+    "sha256": "e818cd5fc4354c334838051bf495b7dba59a4caa377a6dc835068bb8a869ad0f"
+  },
+  "contentSha256": "b8523f15665fd3d56f8379e12b17032a264b2096d9120dff9eb97f1756ffaa0b"
+}

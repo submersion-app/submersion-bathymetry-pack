@@ -1,0 +1,28 @@
+{
+  "id": "no-vannsjo-291",
+  "name": "Vansjø",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.69324,
+    59.34737,
+    10.92658,
+    59.49314
+  ],
+  "waterLevelM": 25.11,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "opploddet, 2020; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2020-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vannsjo-291-r1.pmtiles",
+    "size": 13608208,
+    "sha256": "3a18dab6bbb52827fec357af8c9357181075c5a78f78927848789f25a8d537bd"
+  },
+  "contentSha256": "2ee315490531ecebfaefcaa3f30adbb2398095212900083223085cd93727a80f"
+}

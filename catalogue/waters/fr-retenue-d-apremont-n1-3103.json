@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-d-apremont-n1-3103",
+  "name": "Barrage d'Apremont",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.74651,
+    46.74182,
+    -1.65928,
+    46.77092
+  ],
+  "waterLevelM": 11.4,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 160,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-06-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-d-apremont-n1-3103-r1.pmtiles",
+    "size": 181764,
+    "sha256": "e5d7135036f631770b04d722a8cccf20ab2c736d561e118212c49fa997bdcbcf"
+  },
+  "contentSha256": "5275ae6242cf1f775f762d506879193aba7c839e396e30886f59f3db47267576"
+}

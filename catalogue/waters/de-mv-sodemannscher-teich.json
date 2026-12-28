@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sodemannscher-teich",
+  "name": "Sodemannscher Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.38263,
+    53.64805,
+    11.38679,
+    53.65265
+  ],
+  "waterLevelM": 42.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sodemannscher-teich-r1.pmtiles",
+    "size": 686002,
+    "sha256": "4abe2b1781895c784f60805106c0f83454d390b37051453d044ed6b101fc1391"
+  },
+  "contentSha256": "c734d1ee6629d42dd7543f47f80149fcb30cc4001c68154d49470edaeb4c35b8"
+}

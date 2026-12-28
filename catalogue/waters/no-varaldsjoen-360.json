@@ -1,0 +1,28 @@
+{
+  "id": "no-varaldsjoen-360",
+  "name": "Varaldsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    12.41292,
+    60.08708,
+    12.51147,
+    60.15481
+  ],
+  "waterLevelM": 203.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1980; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-varaldsjoen-360-r1.pmtiles",
+    "size": 3302474,
+    "sha256": "2f05576f05ebd0de277f8a3b2d0b620aef39d182f0b1ea915d31d6d2362da9d0"
+  },
+  "contentSha256": "c2e1a215c5604df21c5a5a95511a3d2e9398d5c97793cf6dd43c05b0dfb9cd0e"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zotzensee-27033",
+  "name": "Zotzensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.87207,
+    53.37391,
+    12.8907,
+    53.38636
+  ],
+  "waterLevelM": 60.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zotzensee-27033-r1.pmtiles",
+    "size": 1165917,
+    "sha256": "245230afa9e417909949a3d394a196ec7d5e7f32b4d408ff408c8bf117a8d559"
+  },
+  "contentSha256": "82e05c81a68eeb53c2b37e327b01d0111cca5b02446fe9f9e2b9ebf7e8a2e2fe"
+}

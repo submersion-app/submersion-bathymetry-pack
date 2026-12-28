@@ -1,0 +1,28 @@
+{
+  "id": "de-obersee",
+  "name": "Obersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.42365,
+    52.96743,
+    12.44167,
+    52.99563
+  ],
+  "waterLevelM": 38.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-08T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-obersee-r1.pmtiles",
+    "size": 1639022,
+    "sha256": "7c6408a87a4e99cc48d2c9f89dc7babd315d8afdaf9d50c4dae1c067bc6d3065"
+  },
+  "contentSha256": "0dd91cd0886a4d02e1cc031dc56a3aafd26621bcf6d94152a8863070e756d48f"
+}

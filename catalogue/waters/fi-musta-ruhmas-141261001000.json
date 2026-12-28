@@ -1,0 +1,27 @@
+{
+  "id": "fi-musta-ruhmas-141261001000",
+  "name": "Musta-Ruhmas",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.32793,
+    61.05788,
+    26.40063,
+    61.08021
+  ],
+  "waterLevelM": 89.4,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-musta-ruhmas-141261001000-r1.pmtiles",
+    "size": 599686,
+    "sha256": "7ebf7793fe542c772ce617a59d70dcafa596ef2d413ae790ab70c82d97cb04e6"
+  },
+  "contentSha256": "faea09a2ce5d1bcb4917f706d549eaab23d1141092e158db10744fc571feb648"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rederangsee",
+  "name": "Rederangsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.74093,
+    53.44642,
+    12.76372,
+    53.46525
+  ],
+  "waterLevelM": 61.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rederangsee-r1.pmtiles",
+    "size": 1490607,
+    "sha256": "8e3a40457afc20f57f304657201f665e1499b1619884e7e1f5fca3a271abc35d"
+  },
+  "contentSha256": "2f8e136dc37176ead2fcb39619664cf22bcf9015f761ff2de9de905ccdcc8abc"
+}

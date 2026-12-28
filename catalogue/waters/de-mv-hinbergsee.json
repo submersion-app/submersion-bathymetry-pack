@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hinbergsee",
+  "name": "Hinbergsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.80446,
+    53.49297,
+    12.81157,
+    53.49939
+  ],
+  "waterLevelM": 66.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hinbergsee-r1.pmtiles",
+    "size": 935319,
+    "sha256": "d5a495e24cf06510324596abe4b4c98c393f95202e692ee44bbc18e2f0b46923"
+  },
+  "contentSha256": "710252c15ccbfa061346843fd655076151ba7846024ac22d3faf2fe1947549fd"
+}

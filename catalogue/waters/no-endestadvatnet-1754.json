@@ -1,0 +1,28 @@
+{
+  "id": "no-endestadvatnet-1754",
+  "name": "Endestadvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.53546,
+    61.58052,
+    5.62088,
+    61.61289
+  ],
+  "waterLevelM": 57.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-endestadvatnet-1754-r1.pmtiles",
+    "size": 2850688,
+    "sha256": "b9fde745d7c78f1a6691677c24de1e3a38571bce00e2f7c429f7f0be9f3c580b"
+  },
+  "contentSha256": "42c4e99700d0d30148b1d976f6383bcff218e9a58ff815a75126374e8a753f99"
+}

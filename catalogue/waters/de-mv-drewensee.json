@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-drewensee",
+  "name": "Drewensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.02313,
+    53.24801,
+    13.10101,
+    53.26544
+  ],
+  "waterLevelM": 54.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-drewensee-r1.pmtiles",
+    "size": 3164202,
+    "sha256": "b2a949cde27a3dfe0fbde580ba18a871d29d05bef45c782923d269ff327a9233"
+  },
+  "contentSha256": "ae60fb3aad608c3e06588d16e0c0353556e018e4f8f784f30defc1dc3bada0af"
+}

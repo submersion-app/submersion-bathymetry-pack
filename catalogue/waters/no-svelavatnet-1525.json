@@ -1,0 +1,27 @@
+{
+  "id": "no-svelavatnet-1525",
+  "name": "Svelavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.0785,
+    58.62375,
+    6.11918,
+    58.64227
+  ],
+  "waterLevelM": 76.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1970; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1970-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-svelavatnet-1525-r1.pmtiles",
+    "size": 1297761,
+    "sha256": "2d0d0a5f2afe1cf6d00251946e2729df070c1f1cce9bb7537f023a4ded8445c5"
+  },
+  "contentSha256": "2c6520b77ab5dd3201740a38e01e8a6237438abfab84d19acbc57264d75cc09d"
+}

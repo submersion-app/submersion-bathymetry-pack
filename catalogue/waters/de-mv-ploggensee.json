@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ploggensee",
+  "name": "Ploggensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.19116,
+    53.86624,
+    11.20889,
+    53.86993
+  ],
+  "waterLevelM": 32.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ploggensee-r1.pmtiles",
+    "size": 1066119,
+    "sha256": "3bd9ee01cf72666dbaaa83a47c93abf0fb13d6c793123a8fc42c2cbd97748603"
+  },
+  "contentSha256": "7ef530b39d24e02a6c9ea44f1dd6687c0785200d63c4c96e7ff278694b7f1d2c"
+}

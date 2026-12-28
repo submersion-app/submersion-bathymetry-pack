@@ -1,0 +1,28 @@
+{
+  "id": "no-ulvatnet-kismul-26912",
+  "name": "Ulvvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.3871,
+    60.24063,
+    5.40297,
+    60.25305
+  ],
+  "waterLevelM": 146.79,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ulvatnet-kismul-26912-r1.pmtiles",
+    "size": 1025452,
+    "sha256": "6dc3cfea19eea98eab1e3d71a7ae41a1f44240969f82d61555c2f3d3b915ee27"
+  },
+  "contentSha256": "b7d0d6bc988682f6e432036a2b2392748b7580232919817df4f60fa8f92cb531"
+}

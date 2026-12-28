@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-saint-pardoux-l5115303",
+  "name": "Étang de Saint-Pardoux",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.26528,
+    46.02196,
+    1.31734,
+    46.05469
+  ],
+  "waterLevelM": 360.15,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 200,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-saint-pardoux-l5115303-r1.pmtiles",
+    "size": 491419,
+    "sha256": "280a2914a6650a0314b2fb4c327d8b08b4f09c4876f6fcc458f41abaf0d07920"
+  },
+  "contentSha256": "ad07beb77066d58c76803f507f4c99ed985701e1337f46cd09e0e70a2b443f8a"
+}

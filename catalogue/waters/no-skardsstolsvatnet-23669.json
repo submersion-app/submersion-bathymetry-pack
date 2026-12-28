@@ -1,0 +1,28 @@
+{
+  "id": "no-skardsstolsvatnet-23669",
+  "name": "Skardsstølsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.45284,
+    59.60728,
+    6.46174,
+    59.61179
+  ],
+  "waterLevelM": 826.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1991; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1991-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skardsstolsvatnet-23669-r1.pmtiles",
+    "size": 684570,
+    "sha256": "8ec764f45c5af1da67bc571dd2fb4d734c5d988da5a1f0e7bee97bdf8aa13d1e"
+  },
+  "contentSha256": "36e2725af95b51d6a87a441fb3a4b75da22913ffff4930c5195d495e9ecf8629"
+}

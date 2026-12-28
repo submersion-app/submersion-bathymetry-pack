@@ -1,0 +1,28 @@
+{
+  "id": "de-heiliger-see",
+  "name": "Heiliger See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.41991,
+    52.3764,
+    12.43661,
+    52.38618
+  ],
+  "waterLevelM": 28.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-heiliger-see-r1.pmtiles",
+    "size": 862927,
+    "sha256": "749a27810a391e56b97b87c34ad903a2c251a69aba2cab41c554eef3b9905f7c"
+  },
+  "contentSha256": "a3e62a56571a8ec1a6d8351390a2a3eddc23b8e2dad86f9eeb5ceb65702150a6"
+}

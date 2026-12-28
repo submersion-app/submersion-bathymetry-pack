@@ -1,0 +1,28 @@
+{
+  "id": "no-bonnerudtjern-5177",
+  "name": "Bønnerudtjern",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.3384,
+    60.04715,
+    10.34242,
+    60.05041
+  ],
+  "waterLevelM": 449.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1983; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1983-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bonnerudtjern-5177-r1.pmtiles",
+    "size": 524505,
+    "sha256": "c0a1b5ec4668de40235470bb0eeef4f78e8689ede419382809b1f44b5da0778b"
+  },
+  "contentSha256": "d729ac64784885736cd4017c73e177ade28eb5933caa0636e189dec48f907951"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ivenacker-see",
+  "name": "Ivenacker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.94613,
+    53.70277,
+    12.96712,
+    53.71434
+  ],
+  "waterLevelM": 39.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ivenacker-see-r1.pmtiles",
+    "size": 1256092,
+    "sha256": "f1be8ccd5b5de4817be1fb2eee7e03fa873c94664b197d53d987f59c4203f0a8"
+  },
+  "contentSha256": "b0685a550593706d6fe6c539de6e853b8ddf2d2393ed1fc72256dfd78c2f0611"
+}

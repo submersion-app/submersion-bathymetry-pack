@@ -1,0 +1,28 @@
+{
+  "id": "no-gjersjoen-297",
+  "name": "Gjersjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.76879,
+    59.75761,
+    10.80449,
+    59.80915
+  ],
+  "waterLevelM": 40.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1968; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1968-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gjersjoen-297-r1.pmtiles",
+    "size": 2577566,
+    "sha256": "f1cfc84239e529009c457f379c4bb747456847ada8e675d9883559711ecab441"
+  },
+  "contentSha256": "1a459caed6d194d04265641b5126159c5cb40341df286b3f536164431151928e"
+}

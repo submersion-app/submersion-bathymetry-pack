@@ -1,0 +1,28 @@
+{
+  "id": "no-aremarksjoen-320",
+  "name": "Aremarksjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.64046,
+    59.14247,
+    11.74246,
+    59.30381
+  ],
+  "waterLevelM": 105.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1985; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-aremarksjoen-320-r1.pmtiles",
+    "size": 6575813,
+    "sha256": "97c0544666652f161e8080dda9fbf90009a9abb1e881d20cd636870335692f32"
+  },
+  "contentSha256": "f2e83e89b030946c03e6b2d931d675dcc320ee184e35bb291be3bb98f72262ad"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-wurlsee",
+  "name": "Wurlsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.28259,
+    53.21328,
+    13.30257,
+    53.22659
+  ],
+  "waterLevelM": 52.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-03T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-wurlsee-r1.pmtiles",
+    "size": 1482787,
+    "sha256": "78b831e8a506568d4c4f01fd19ce8e194ec955c30d2d667e0d28d83bc08c32b6"
+  },
+  "contentSha256": "ff18f54b023de8d01aa8701b9ce0d29dbf918528b3dfd392e2f75174e266e3b1"
+}

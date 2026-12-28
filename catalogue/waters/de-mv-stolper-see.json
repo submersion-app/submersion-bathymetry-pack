@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-stolper-see",
+  "name": "Stolper See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.3638,
+    53.40341,
+    13.37313,
+    53.41162
+  ],
+  "waterLevelM": 74.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-stolper-see-r1.pmtiles",
+    "size": 969845,
+    "sha256": "3b76c558d2c6a6c0a8ce9993ef39b8bbb41b9f457de2b9b443130f12936f35c5"
+  },
+  "contentSha256": "e63892bd93a9e89bba9e4f747f2c57f0c3a376339ec7ae1f152c0de8012c077e"
+}

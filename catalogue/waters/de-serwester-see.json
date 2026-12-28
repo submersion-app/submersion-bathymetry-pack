@@ -1,0 +1,28 @@
+{
+  "id": "de-serwester-see",
+  "name": "Serwester See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.92369,
+    52.93615,
+    13.94112,
+    52.94934
+  ],
+  "waterLevelM": 46.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-09-17T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-serwester-see-r1.pmtiles",
+    "size": 1416686,
+    "sha256": "c89ef1485c67473bcc5c55f38f2f087c69ecaec1c85fdef944b757d042a043a1"
+  },
+  "contentSha256": "a0d523162710606ef8568b2018ae74e594d3bb2d6f886b30b595977b8a9bc791"
+}

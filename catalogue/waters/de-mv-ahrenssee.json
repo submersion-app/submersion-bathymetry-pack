@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ahrenssee",
+  "name": "Ahrenssee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.84753,
+    53.70724,
+    11.85073,
+    53.70957
+  ],
+  "waterLevelM": 8.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ahrenssee-r1.pmtiles",
+    "size": 548938,
+    "sha256": "e733bf3a7926c0afb3c82456fdae0313242dd0c5f6faf9010c136e6cb13a1800"
+  },
+  "contentSha256": "5c7b20208adbaee24ea7d0461e8126182005d4d00aa86e3938d521f3cc65a2ee"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-guerledan-j5415003",
+  "name": "Lac de Guerlédan",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -3.11078,
+    48.18847,
+    -3.00734,
+    48.21787
+  ],
+  "waterLevelM": 122.3,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 150,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-03-27T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-guerledan-j5415003-r1.pmtiles",
+    "size": 683896,
+    "sha256": "16077c30605664d1ff7e7c3514dc7884dc2a6737053b4d63b50b160ee3638001"
+  },
+  "contentSha256": "7eda84a53c0fe23621c358431c58f1599ce9a0b49d792e07a0291d2a68064d4f"
+}

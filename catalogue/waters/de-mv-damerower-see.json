@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-damerower-see",
+  "name": "Damerower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.18969,
+    53.55628,
+    12.23008,
+    53.57515
+  ],
+  "waterLevelM": 47.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-damerower-see-r1.pmtiles",
+    "size": 2075907,
+    "sha256": "4e767e143f69de161e1b4f60a64990b33a64ccf69b6d3a61671dfc9f7b28d157"
+  },
+  "contentSha256": "f8076e1e5affc6a585bac3366dc1c41433bdd36a3bd78ecdb9694e20a9610ce2"
+}

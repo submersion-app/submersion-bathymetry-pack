@@ -1,0 +1,27 @@
+{
+  "id": "fi-mahnalanselka-kirkkojarvi-355111001000",
+  "name": "Mahnalanselkä Kirkkojärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.16724,
+    61.47205,
+    23.34541,
+    61.63809
+  ],
+  "waterLevelM": 61.13,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-mahnalanselka-kirkkojarvi-355111001000-r1.pmtiles",
+    "size": 3279155,
+    "sha256": "54d34fe94fe50ce71484698a9b0ba1b9b51451922ab2dc6ab9084d1e3fa459a3"
+  },
+  "contentSha256": "ff34e02f56187981ae29c7397689af3ca702848713f6f452c4d768257b1c8768"
+}

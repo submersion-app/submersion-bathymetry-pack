@@ -1,0 +1,28 @@
+{
+  "id": "no-dokkafjorden-565",
+  "name": "Dokkafjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.31675,
+    60.84165,
+    9.50863,
+    60.94943
+  ],
+  "waterLevelM": 307.37,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1961; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1961-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-dokkafjorden-565-r1.pmtiles",
+    "size": 5411698,
+    "sha256": "3733f53570453e0c3060d9ff6826338be83faa95a0d5d692036b3444000ae3cf"
+  },
+  "contentSha256": "5a170ea253fceb802fc0223b14ff63f2b713420ae4cb1f3fabb44fefcb5f90ad"
+}

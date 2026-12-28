@@ -1,0 +1,27 @@
+{
+  "id": "fi-haajaistenjarvi-046431009000",
+  "name": "Haajaistenjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.91684,
+    63.69859,
+    28.0148,
+    63.75218
+  ],
+  "waterLevelM": 145.51,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-haajaistenjarvi-046431009000-r1.pmtiles",
+    "size": 1161234,
+    "sha256": "db01923031bd99a5f295bed04943e335014eedbd65aaa2fb53c0adab5ba4c76b"
+  },
+  "contentSha256": "37e88f97fa19d0eb44a1444e0193210f1334391f86043eedd281b3e808a6dcfe"
+}

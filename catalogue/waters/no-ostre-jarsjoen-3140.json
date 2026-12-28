@@ -1,0 +1,28 @@
+{
+  "id": "no-ostre-jarsjoen-3140",
+  "name": "Østre Jarsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.32645,
+    59.89761,
+    11.33403,
+    59.90988
+  ],
+  "waterLevelM": 211.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ostre-jarsjoen-3140-r1.pmtiles",
+    "size": 814861,
+    "sha256": "00575e2d70cf4d953018b1b967f5aea44112a4cb825a9abad8e29651d4ee5080"
+  },
+  "contentSha256": "5fd3a0c429b9628cf242477347d6053356de0cac4e0930895fb6501c6e6fdf91"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zethner-see",
+  "name": "Zethner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.78839,
+    53.20441,
+    12.7986,
+    53.21402
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zethner-see-r1.pmtiles",
+    "size": 946982,
+    "sha256": "47670efa9669421b17a0cab7affa8fe18d824ffd09b43357e1ea1e0e0ddf1a50"
+  },
+  "contentSha256": "2df44c6afb20494c6f9086b0c77a1db73fd5613a00c217f8824fdc6f6ba8a71f"
+}

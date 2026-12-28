@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-boocksee",
+  "name": "Boocksee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.56898,
+    54.04826,
+    12.5738,
+    54.0524
+  ],
+  "waterLevelM": 23.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-boocksee-r1.pmtiles",
+    "size": 810384,
+    "sha256": "e97b5f94bff7257753267e6b4b97ddf5dab627c8dd4172a75bfd627a0fcd8a48"
+  },
+  "contentSha256": "4f3b61d7e7d411120dd466f3240e97209ff68857b25d32538eb756c39e25724e"
+}

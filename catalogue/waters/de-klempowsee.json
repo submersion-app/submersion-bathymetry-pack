@@ -1,0 +1,28 @@
+{
+  "id": "de-klempowsee",
+  "name": "Klempowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.44896,
+    52.89779,
+    12.46129,
+    52.91823
+  ],
+  "waterLevelM": 35.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-24T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-klempowsee-r1.pmtiles",
+    "size": 1307426,
+    "sha256": "8c6d7b5105f7f3c2af6b97b18f007a3874140fdb95d0c44de32295cb54ad9b0b"
+  },
+  "contentSha256": "fcf280ec9dcb129bd5a450ca72f2d6aea333788bd13a42eacfa52f6078799c2d"
+}

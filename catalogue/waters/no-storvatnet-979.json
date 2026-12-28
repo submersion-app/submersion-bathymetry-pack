@@ -1,0 +1,28 @@
+{
+  "id": "no-storvatnet-979",
+  "name": "Storvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.59603,
+    63.5934,
+    9.65662,
+    63.61341
+  ],
+  "waterLevelM": 4.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-storvatnet-979-r1.pmtiles",
+    "size": 2037802,
+    "sha256": "e0ee229cfc5f35839f03ed4cc4681a56d0b15e1c9a898028926816ddf69305e2"
+  },
+  "contentSha256": "b9e52433fac2f8ab70633923491d695f37f8bd3bd724abad88233bc5869ef607"
+}

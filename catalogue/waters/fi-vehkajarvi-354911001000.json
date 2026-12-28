@@ -1,0 +1,27 @@
+{
+  "id": "fi-vehkajarvi-354911001000",
+  "name": "Vehkajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.13621,
+    62.13363,
+    24.21283,
+    62.16562
+  ],
+  "waterLevelM": 112.63,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-vehkajarvi-354911001000-r1.pmtiles",
+    "size": 726533,
+    "sha256": "bdb9fac9c02ab7c4179c4b473a6b141436743db17f8ab85cbf24f52c56586ef2"
+  },
+  "contentSha256": "206167129b46c5ea5c0f33dc49a13cf58064a5c6603c80314f7fdcc754e58b3c"
+}

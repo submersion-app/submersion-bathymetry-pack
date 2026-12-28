@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-de-la-musse-j7515103",
+  "name": "Grand Étang de la Musse",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.96918,
+    47.99799,
+    -1.94634,
+    48.00701
+  ],
+  "waterLevelM": 81.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-de-la-musse-j7515103-r1.pmtiles",
+    "size": 46315,
+    "sha256": "1598026cd4ba718eb6cc9742a77bf19127497e5a2d5582652d7ea27d04aef5fd"
+  },
+  "contentSha256": "8b3a87f85a8d10f2b90c9bd0ce893e54aaafdb6357c2002ab24d669204ef60ca"
+}

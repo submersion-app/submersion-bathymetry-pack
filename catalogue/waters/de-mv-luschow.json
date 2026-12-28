@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-luschow",
+  "name": "Lüschow",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.10128,
+    53.62314,
+    12.11249,
+    53.63282
+  ],
+  "waterLevelM": 45.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-luschow-r1.pmtiles",
+    "size": 1043910,
+    "sha256": "7f31dfeb826eea09cc9a2c6d6408e068647b9634c3f3f017a63277fa7028ef77"
+  },
+  "contentSha256": "3d81f029413573672717ad9aad1a0ae83d1d6e74667725317244eda293f5ef0f"
+}

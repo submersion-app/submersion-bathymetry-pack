@@ -1,0 +1,27 @@
+{
+  "id": "fi-renkajarvi-358851010000",
+  "name": "Renkajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.05319,
+    60.92392,
+    24.14738,
+    60.98814
+  ],
+  "waterLevelM": 122.6,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-renkajarvi-358851010000-r1.pmtiles",
+    "size": 1163776,
+    "sha256": "140d078ea58e7dcb6c321c66680d9067dfbaccafc3ef46ebbb52a134f00e540b"
+  },
+  "contentSha256": "9966ee3ed20ed0f1d0b5a1f86ecbb920ca4952484a26cfb490ee9a3843791e59"
+}

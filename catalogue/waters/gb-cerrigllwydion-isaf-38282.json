@@ -1,0 +1,28 @@
+{
+  "id": "gb-cerrigllwydion-isaf-38282",
+  "name": "Cerrigllwydion Isaf",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.69993,
+    52.3137,
+    -3.69464,
+    52.31782
+  ],
+  "waterLevelM": 493.35,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-cerrigllwydion-isaf-38282-r1.pmtiles",
+    "size": 1050008,
+    "sha256": "7cced724f24824b3e32c8d7d62b0ca476cdb7c1373485c0e7b83046758551ee6"
+  },
+  "contentSha256": "677f18a06a312c560238cbe7f3f0a49aa6d04507b0792a7cf0c41b2c0c907bfb"
+}

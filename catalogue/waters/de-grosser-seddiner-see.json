@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-seddiner-see",
+  "name": "Großer Seddiner See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.00383,
+    52.26816,
+    13.06221,
+    52.2808
+  ],
+  "waterLevelM": 38.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-07-04T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-seddiner-see-r1.pmtiles",
+    "size": 2424464,
+    "sha256": "454dd697d2b7b5e3df2de96c3b982898bff5a8afe9d7b3e54b033d8c53850cd9"
+  },
+  "contentSha256": "428958e1db36071dba4d723d195262903f240a8fe75de0653abd6051c6049b1a"
+}

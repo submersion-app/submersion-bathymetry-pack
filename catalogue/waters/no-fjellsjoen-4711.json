@@ -1,0 +1,28 @@
+{
+  "id": "no-fjellsjoen-4711",
+  "name": "Fjellsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.91074,
+    60.44258,
+    10.94188,
+    60.45335
+  ],
+  "waterLevelM": 516.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fjellsjoen-4711-r1.pmtiles",
+    "size": 1027236,
+    "sha256": "cebcb2b774298d7dfa2ba5639ae6aae0fd914e06c67668fb3d862179cf876d0e"
+  },
+  "contentSha256": "e5e6640087982143e2cb47239ba089095a708e7891facffe553aca486e14146e"
+}

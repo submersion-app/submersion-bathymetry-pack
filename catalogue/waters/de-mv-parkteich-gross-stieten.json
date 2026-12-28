@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-parkteich-gross-stieten",
+  "name": "Parkteich Groß Stieten",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.43819,
+    53.81508,
+    11.44221,
+    53.81789
+  ],
+  "waterLevelM": 36.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-parkteich-gross-stieten-r1.pmtiles",
+    "size": 689439,
+    "sha256": "d6f30bfde38920159d492bd2bc5efa73e7aa5bff16cccaef2ffb13e93125518d"
+  },
+  "contentSha256": "990ba444bc5c66a3d5bc5f6981812eafaea40f7cf2baae208dc2c56266be111a"
+}

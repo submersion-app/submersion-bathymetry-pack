@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lebehnscher-see",
+  "name": "Lebehnscher See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.3279,
+    53.36594,
+    14.34161,
+    53.3777
+  ],
+  "waterLevelM": 24.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lebehnscher-see-r1.pmtiles",
+    "size": 1279377,
+    "sha256": "fc7768a2b693090cd70d2af3ce9e23bd0da3b23889ceec1f29b5e64eca0b067e"
+  },
+  "contentSha256": "e594475ae52ec36fcf13c9d44c15aeeb17cba726d69718c7a4dd16eb0513868d"
+}

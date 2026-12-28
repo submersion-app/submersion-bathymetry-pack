@@ -1,0 +1,28 @@
+{
+  "id": "de-straussee",
+  "name": "Straussee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.86242,
+    52.56487,
+    13.89413,
+    52.59348
+  ],
+  "waterLevelM": 63.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-28T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-straussee-r1.pmtiles",
+    "size": 2358860,
+    "sha256": "c22940bfcb0aad059fb46425cb781871828895d7d32198f1971be492e09fd1f6"
+  },
+  "contentSha256": "a8215594377a37fdd8fb18c272fe12f89857d7516734e68e3f3d7379d3a941c2"
+}

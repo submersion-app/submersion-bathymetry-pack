@@ -1,0 +1,28 @@
+{
+  "id": "no-grasmyrskogvatnet-2384",
+  "name": "Grasmyrskogvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.80333,
+    69.27951,
+    17.85287,
+    69.2915
+  ],
+  "waterLevelM": 16.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-grasmyrskogvatnet-2384-r1.pmtiles",
+    "size": 1552910,
+    "sha256": "9c44f28b52833c6a8ccd625d71fdd1f5d10932f087c39a6557a8884872d1ae5d"
+  },
+  "contentSha256": "bb447b0799776523ed3ea82e6592a84574f65356ffeaf3a2c00c936686a91bad"
+}

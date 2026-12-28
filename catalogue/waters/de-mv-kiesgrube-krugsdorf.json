@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kiesgrube-krugsdorf",
+  "name": "Kiesgrube Krugsdorf",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.08128,
+    53.52783,
+    14.09429,
+    53.53692
+  ],
+  "waterLevelM": 7.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kiesgrube-krugsdorf-r1.pmtiles",
+    "size": 972556,
+    "sha256": "411ff44a6f6af83e6c582a273c3440123aed2c0f63b1dd07c765c43343f32cf7"
+  },
+  "contentSha256": "53076cf9b7a3a1c4816e60588c7cc1da2733bb3832725a61e3f9c73cb66e76f0"
+}

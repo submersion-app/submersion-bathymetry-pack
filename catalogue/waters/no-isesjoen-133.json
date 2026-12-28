@@ -1,0 +1,27 @@
+{
+  "id": "no-isesjoen-133",
+  "name": "Isesjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.1892,
+    59.24874,
+    11.28136,
+    59.30098
+  ],
+  "waterLevelM": 38.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1971; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1971-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-isesjoen-133-r1.pmtiles",
+    "size": 2850870,
+    "sha256": "e58093f4bd20a8a65806247751bf6f7cb6cf037f1797db33c0d74d9307dbebe5"
+  },
+  "contentSha256": "8acc5d0c4dfdead5f25c4cc96f1c0e6284ba2ce844df81bb27483a3b3fec5805"
+}

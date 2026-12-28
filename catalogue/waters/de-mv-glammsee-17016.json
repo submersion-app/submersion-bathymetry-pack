@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-glammsee-17016",
+  "name": "Glammsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.69784,
+    53.78868,
+    11.71229,
+    53.79937
+  ],
+  "waterLevelM": 17.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-glammsee-17016-r1.pmtiles",
+    "size": 1416014,
+    "sha256": "6469ea08d3f9c3bcbe17d7258cf6d90c30c3caf54896f42e2f60d0c0987052e8"
+  },
+  "contentSha256": "e093142cb7590231e19f94407ae746c7c06ff00bd42f97d7d67567715e9ed90b"
+}

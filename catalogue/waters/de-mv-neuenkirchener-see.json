@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-neuenkirchener-see",
+  "name": "Neuenkirchener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.97273,
+    53.57206,
+    10.98767,
+    53.59491
+  ],
+  "waterLevelM": 36.88,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-neuenkirchener-see-r1.pmtiles",
+    "size": 1445073,
+    "sha256": "112ad0ae3c08bd9c234278dc4b99e2d0743da1dd2fb7417e9acd5517234389ac"
+  },
+  "contentSha256": "7d751ba2aeef151eb9e36ff4e11a6e312d57427119eb0059d04b97357653c3b2"
+}

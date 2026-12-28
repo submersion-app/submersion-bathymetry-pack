@@ -1,0 +1,27 @@
+{
+  "id": "no-breiddalsvatnet-151",
+  "name": "Breiddalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.49486,
+    61.99879,
+    7.63164,
+    62.03826
+  ],
+  "waterLevelM": 900.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1969; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1969-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-breiddalsvatnet-151-r1.pmtiles",
+    "size": 3966313,
+    "sha256": "ceb5dcd00bc61c41503dec89b631525b36369bad9fea504965f62146c69d2e35"
+  },
+  "contentSha256": "949ce9a317cc5d141b95201440d74f38d8b299e42d108f2773b7bbb134c9ee1a"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-gjerdesdalsvatnet-2035",
+  "name": "Gjerdesdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.7522,
+    59.49055,
+    5.80362,
+    59.51898
+  ],
+  "waterLevelM": 28.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gjerdesdalsvatnet-2035-r1.pmtiles",
+    "size": 1844899,
+    "sha256": "940be21952e138ae8cc4f66f0c048abe0ab3271d8f6b06f33e5cb5e61082c6c8"
+  },
+  "contentSha256": "0eb5df59e6d4643da65819ecaeb2554c5d7a0bef381dbc7251602501175f67a3"
+}

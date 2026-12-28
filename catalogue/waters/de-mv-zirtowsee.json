@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zirtowsee",
+  "name": "Zirtowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.91161,
+    53.25968,
+    12.92388,
+    53.26573
+  ],
+  "waterLevelM": 57.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zirtowsee-r1.pmtiles",
+    "size": 871130,
+    "sha256": "fcd27c1cf09061f19c5fdb496ff7e8de18473a3407ae38c2e393f0fa3d55c55c"
+  },
+  "contentSha256": "a05e565465fd68d57a78304dc0988d0696558156683b54fadc992204f656dce7"
+}

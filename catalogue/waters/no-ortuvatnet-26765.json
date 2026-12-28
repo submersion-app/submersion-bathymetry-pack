@@ -1,0 +1,28 @@
+{
+  "id": "no-ortuvatnet-26765",
+  "name": "Orrtuvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.28348,
+    60.34113,
+    5.29182,
+    60.34564
+  ],
+  "waterLevelM": 31.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1992; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1992-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ortuvatnet-26765-r1.pmtiles",
+    "size": 567910,
+    "sha256": "9370fc70ded66fc01f8cf592e27ad7544886d46837943833d1c983f26a96d6d1"
+  },
+  "contentSha256": "eb04c1c048660ea05cb9f82a95f0231bec66013ea57360353157a6402c5e4a26"
+}

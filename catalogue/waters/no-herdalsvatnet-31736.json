@@ -1,0 +1,28 @@
+{
+  "id": "no-herdalsvatnet-31736",
+  "name": "Herdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.31782,
+    62.19871,
+    7.34522,
+    62.21777
+  ],
+  "waterLevelM": 495.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1962; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1962-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-herdalsvatnet-31736-r1.pmtiles",
+    "size": 1474694,
+    "sha256": "9f2e27b9f953dd0e62e7aea3d1561c59ba47c0213a2558c67b5a36eedbf69d06"
+  },
+  "contentSha256": "d484e53ff0e7f8b7ed1ead77b43b41f0f3fd023865f247c94e6263ced8137bd0"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-potzlower-see",
+  "name": "Potzlower See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.83218,
+    53.20065,
+    13.85729,
+    53.21617
+  ],
+  "waterLevelM": 17.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-09-26T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-potzlower-see-r1.pmtiles",
+    "size": 1318893,
+    "sha256": "4fadbf014652ef338a97a3fff157badd2627a2d21dd7413ef4dc1171c70f4e73"
+  },
+  "contentSha256": "566bc6942c71062fb846d1995914a2c76b6af5991a2499327569b59e9ff4f794"
+}

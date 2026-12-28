@@ -1,0 +1,28 @@
+{
+  "id": "no-busetevatnet-17300",
+  "name": "Busetevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.94692,
+    60.4211,
+    6.97329,
+    60.43103
+  ],
+  "waterLevelM": 883.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "opploddet, 1964; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1964-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-busetevatnet-17300-r1.pmtiles",
+    "size": 975453,
+    "sha256": "5c66f03dd20bcf269634ec029c9b445bbe943caa08d1a0448e90328498728a16"
+  },
+  "contentSha256": "fec30d5e73a3143840ea18d61c4824672e447a1c7e715a2006d8a73d7477a81c"
+}

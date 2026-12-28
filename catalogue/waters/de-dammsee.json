@@ -1,0 +1,28 @@
+{
+  "id": "de-dammsee",
+  "name": "Dammsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.58073,
+    53.39459,
+    13.6227,
+    53.41395
+  ],
+  "waterLevelM": 92.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-08-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-dammsee-r1.pmtiles",
+    "size": 1617349,
+    "sha256": "995f43d9d3418240fbd88162ee23e6c058cd83e7f6115e98a646a8275bedb1e7"
+  },
+  "contentSha256": "fdaca865a4f6277a19cc0121d9433837dbea32474cb635d3742c63d3a8272c0e"
+}

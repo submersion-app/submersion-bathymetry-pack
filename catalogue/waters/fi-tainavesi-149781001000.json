@@ -1,0 +1,27 @@
+{
+  "id": "fi-tainavesi-149781001000",
+  "name": "Tainavesi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.93346,
+    61.34037,
+    27.01389,
+    61.36642
+  ],
+  "waterLevelM": 84.19,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-tainavesi-149781001000-r1.pmtiles",
+    "size": 445253,
+    "sha256": "77059ebf64fefe126542366bd028c3ddfed86bc4c0019ff480330656ff185353"
+  },
+  "contentSha256": "6258151e53f68a1d25bd28a3e010396e9f3e92ccab3f190e856bdcc5a51aecbc"
+}

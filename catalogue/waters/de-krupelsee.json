@@ -1,0 +1,28 @@
+{
+  "id": "de-krupelsee",
+  "name": "Krüpelsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.67345,
+    52.28767,
+    13.71854,
+    52.30119
+  ],
+  "waterLevelM": 33.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-08T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-krupelsee-r1.pmtiles",
+    "size": 1996688,
+    "sha256": "ced15c5eac38245b6eeec38520b7ea0adeb1035b215abdeb865b4225a39fb719"
+  },
+  "contentSha256": "519847ec9b672c655d08abd105da117099607a797d8ddea26873cc121d38608c"
+}

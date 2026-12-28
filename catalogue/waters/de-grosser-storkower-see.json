@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-storkower-see",
+  "name": "Großer Storkower See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.937,
+    52.22412,
+    13.99569,
+    52.26103
+  ],
+  "waterLevelM": 36.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-storkower-see-r1.pmtiles",
+    "size": 3400819,
+    "sha256": "7d596906276c681b17ad2d183a74227f4c257828bef61f83eba5f77d8aaf9ecc"
+  },
+  "contentSha256": "02d71b44778ee78012b8bfd903f44392e5b6ef46504e5c5db01fb7fe1c5c39e3"
+}

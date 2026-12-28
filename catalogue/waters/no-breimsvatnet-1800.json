@@ -1,0 +1,28 @@
+{
+  "id": "no-breimsvatnet-1800",
+  "name": "Breimsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.27672,
+    61.61248,
+    6.45389,
+    61.76276
+  ],
+  "waterLevelM": 60.28,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1932; NVE depth contours every 50 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 50.0
+  },
+  "sourceDatetime": "1932-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-breimsvatnet-1800-r1.pmtiles",
+    "size": 10407292,
+    "sha256": "e84abc7a76c1497ede996e405a2ad40da29d672bb86dd13ce41136e014b4d518"
+  },
+  "contentSha256": "764d7c088b8220304f2722c7d9ee447fce4fae9c45fe57fc7c84df56f810a747"
+}

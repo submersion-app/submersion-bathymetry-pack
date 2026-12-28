@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-linstower-see",
+  "name": "Linstower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.3849,
+    53.5998,
+    12.40578,
+    53.60833
+  ],
+  "waterLevelM": 58.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-linstower-see-r1.pmtiles",
+    "size": 1258480,
+    "sha256": "01ea12a4c43dfb2e9af800599da59740cf376ae3355880ce86f1f6c7651a0ab7"
+  },
+  "contentSha256": "69bfe0216009bdb31deecdad4db3c3dec7c66a129bc736886e41448249b3133c"
+}

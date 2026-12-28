@@ -1,0 +1,28 @@
+{
+  "id": "gb-ieuan-37834",
+  "name": "Ieuan",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.77405,
+    52.41473,
+    -3.77089,
+    52.42017
+  ],
+  "waterLevelM": 529.57,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-ieuan-37834-r1.pmtiles",
+    "size": 1293224,
+    "sha256": "4c747e9d2547fe6a3cb3048240b5cb694bb7f667d2b49331eadcace95c99b110"
+  },
+  "contentSha256": "f6e28d92ed01eca3673cb0e1cd7e8f3a5e97fded3f6d91f08395bb4c4d1c3873"
+}

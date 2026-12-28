@@ -1,0 +1,27 @@
+{
+  "id": "fi-ala-nurmes-046391003000",
+  "name": "Ala-Nurmes",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.17874,
+    63.28898,
+    28.20646,
+    63.33227
+  ],
+  "waterLevelM": 106.1,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ala-nurmes-046391003000-r1.pmtiles",
+    "size": 479218,
+    "sha256": "a689472b37791d2056c2fdc0c2834334daa7b2960919cd2d511f6eeed9e60d24"
+  },
+  "contentSha256": "1ac40d090b8ad9ce8580f364bb8322b3949a818c0ba579932555578dd8806ea4"
+}

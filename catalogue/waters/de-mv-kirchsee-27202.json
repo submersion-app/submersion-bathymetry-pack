@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kirchsee-27202",
+  "name": "Kirchsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.39818,
+    53.53924,
+    13.40283,
+    53.54244
+  ],
+  "waterLevelM": 60.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kirchsee-27202-r1.pmtiles",
+    "size": 660584,
+    "sha256": "485207ad4973dcf0c9668374f687a3f08fd977b07042f6fa19138bc375437333"
+  },
+  "contentSha256": "3b3b1ce735f3b3048a94e6b341df47fa503380cf8ea47336f3eb1c6390d85550"
+}

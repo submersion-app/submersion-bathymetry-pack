@@ -1,0 +1,27 @@
+{
+  "id": "fi-matalajarvi-149841029000",
+  "name": "Matalajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.9065,
+    61.20767,
+    26.93258,
+    61.21621
+  ],
+  "waterLevelM": 108.69,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-matalajarvi-149841029000-r1.pmtiles",
+    "size": 198759,
+    "sha256": "20ed6e28ad9ff8ffd3bad22f9d001a97fdac872de9d34a497c6657c3c7785b33"
+  },
+  "contentSha256": "a2ec3b89a07502c80b5ad5623c54e5f58292c8d9b19a32fd04332e3b7293eab8"
+}

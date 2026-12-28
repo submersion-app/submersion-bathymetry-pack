@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wedendorfer-see",
+  "name": "Wedendorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.10646,
+    53.76638,
+    11.11898,
+    53.77126
+  ],
+  "waterLevelM": 33.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wedendorfer-see-r1.pmtiles",
+    "size": 994217,
+    "sha256": "669c689bf65d3efa5ac59b393f51094c93326348404e169133737276c2378296"
+  },
+  "contentSha256": "861f31150f72735fee3b9bdaac00aa74405406963754c49a6b87081ab36bf178"
+}

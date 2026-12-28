@@ -1,0 +1,28 @@
+{
+  "id": "de-krimnicksee",
+  "name": "Krimnicksee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.65421,
+    52.28639,
+    13.67651,
+    52.29698
+  ],
+  "waterLevelM": 33.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-08T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-krimnicksee-r1.pmtiles",
+    "size": 1236465,
+    "sha256": "32985c9d5684cfcd4451cb3dbbaa619ec2476fb55b8ea97cdc21bc43d6221d8e"
+  },
+  "contentSha256": "96eafd9058d1db44ca7e93eeb3eb09e12b07847fd102594eb01da12e1dd0a298"
+}

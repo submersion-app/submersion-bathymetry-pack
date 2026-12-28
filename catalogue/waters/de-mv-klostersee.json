@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-klostersee",
+  "name": "Klostersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.84073,
+    53.89245,
+    12.85797,
+    53.90263
+  ],
+  "waterLevelM": 10.65,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-klostersee-r1.pmtiles",
+    "size": 1280488,
+    "sha256": "515e2ca830c5e7e1c991fb1bd1cf4fe8ef104ce0c4bac47b4c90619bf3100a78"
+  },
+  "contentSha256": "96c8f1cb5530459857ba08c15fd27a00940ed4aa18a89e784d8fcb9300d9346f"
+}

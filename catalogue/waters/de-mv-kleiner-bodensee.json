@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-bodensee",
+  "name": "Kleiner Bodensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.96153,
+    53.40949,
+    12.96467,
+    53.41224
+  ],
+  "waterLevelM": 64.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-bodensee-r1.pmtiles",
+    "size": 647889,
+    "sha256": "652e615323ace6c1c42e8b601edfd1d89a4d5c43d0b3ee83e743a92cbd75c58f"
+  },
+  "contentSha256": "0d68fc012fc97fc3badd270831988f3db920f6ccadcf85636178bd631c1301e3"
+}

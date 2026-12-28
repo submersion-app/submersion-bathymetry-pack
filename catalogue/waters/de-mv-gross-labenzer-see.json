@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gross-labenzer-see",
+  "name": "Groß Labenzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.74897,
+    53.76493,
+    11.77295,
+    53.79155
+  ],
+  "waterLevelM": 25.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gross-labenzer-see-r1.pmtiles",
+    "size": 2506362,
+    "sha256": "4e556798e73181dee33484c0bdec134db5bfeb7e959546741dbe80c4f347b3ee"
+  },
+  "contentSha256": "ca3c8ac4b10ba4b53e517690139f96cb8f82bad042236a45b331768eb5ffa690"
+}

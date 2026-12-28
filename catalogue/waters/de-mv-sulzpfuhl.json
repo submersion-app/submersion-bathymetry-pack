@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sulzpfuhl",
+  "name": "Sülzpfuhl",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.93351,
+    53.82282,
+    11.9375,
+    53.82561
+  ],
+  "waterLevelM": 3.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sulzpfuhl-r1.pmtiles",
+    "size": 605074,
+    "sha256": "fb9bc1b3ea39561ac3ef143da4eaa0c71b221cf8081f9c5c4f91c0f39906f0b5"
+  },
+  "contentSha256": "ed04de1ec871626fc23ca711986ed809726d40982b1582b22ea340255ddbb1c9"
+}

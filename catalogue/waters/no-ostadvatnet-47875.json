@@ -1,0 +1,28 @@
+{
+  "id": "no-ostadvatnet-47875",
+  "name": "Ostadvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.69641,
+    68.21639,
+    13.72897,
+    68.23726
+  ],
+  "waterLevelM": 19.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ostadvatnet-47875-r1.pmtiles",
+    "size": 1733154,
+    "sha256": "f68ac985497269810f67db4a6f1368d3db51ae8b092a47ffabe75b878aff403a"
+  },
+  "contentSha256": "52c710286c15fc6e190c994c7da993a5e3f331dced8f9122ebc8fa65771c8f51"
+}

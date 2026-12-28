@@ -1,0 +1,27 @@
+{
+  "id": "fi-repojarvi-599161003000",
+  "name": "Repojärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    29.77676,
+    64.03186,
+    29.80214,
+    64.04085
+  ],
+  "waterLevelM": 182.69,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-repojarvi-599161003000-r1.pmtiles",
+    "size": 159359,
+    "sha256": "8ebeb93603d3c6cd31c28f89251eaf8d78cca620a4e019e211b7f15acd3a70fe"
+  },
+  "contentSha256": "783ba5600d30e2060ce02dc94bca27281b23ef31a320af2c7dabee771132c890"
+}

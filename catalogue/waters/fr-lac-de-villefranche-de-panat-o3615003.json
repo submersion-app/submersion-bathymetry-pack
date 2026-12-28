@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-villefranche-de-panat-o3615003",
+  "name": "Lac de Villefranche-de-Panat",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.6842,
+    44.0908,
+    2.70622,
+    44.12236
+  ],
+  "waterLevelM": 725.7,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-villefranche-de-panat-o3615003-r1.pmtiles",
+    "size": 197379,
+    "sha256": "719c715f27bc97ec6c9f5bf6d24ce37c8f19f6ecf15e1eeef164aa40053a3dd1"
+  },
+  "contentSha256": "02e79cfddd7b4ac7148179640ac995eb0e2b72fd6adda9d08345ad3f6ed34c25"
+}

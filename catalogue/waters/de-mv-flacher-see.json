@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-flacher-see",
+  "name": "Flacher See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.5302,
+    53.60327,
+    12.54903,
+    53.62877
+  ],
+  "waterLevelM": 64.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-flacher-see-r1.pmtiles",
+    "size": 2053805,
+    "sha256": "bd4ad826bcf33d82dd3408f000169dfaf3041d1ace5b9d816406342895017372"
+  },
+  "contentSha256": "082e31f29cffa03686c51799a50a1d5fc02766d8b477c4e71cc4e3ff7f77478a"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-rudower-see",
+  "name": "Rudower See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    11.48445,
+    53.09629,
+    11.54014,
+    53.11359
+  ],
+  "waterLevelM": 15.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1998-11-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-rudower-see-r1.pmtiles",
+    "size": 2173953,
+    "sha256": "8ad483ffa9cb6a1b952bc79220faa5e2bc4f5070e87ad07d6b8feb848c311989"
+  },
+  "contentSha256": "86ce42e97f0996776a47ce86a2349d398eb7605bd8d570c8b9d46ceb25a09563"
+}

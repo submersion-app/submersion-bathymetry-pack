@@ -1,0 +1,28 @@
+{
+  "id": "no-aksdalsvatnet-2038",
+  "name": "Aksdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.39794,
+    59.39491,
+    5.45588,
+    59.4252
+  ],
+  "waterLevelM": 18.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-aksdalsvatnet-2038-r1.pmtiles",
+    "size": 1948387,
+    "sha256": "6fac0a54affa34c095ddbcf380c5c677f3ee6e7b19d6e605e358987116b856e6"
+  },
+  "contentSha256": "088903283915e5b210c58c71e6f317bc5fb5672b44d746d8c2b7838d04e8300e"
+}

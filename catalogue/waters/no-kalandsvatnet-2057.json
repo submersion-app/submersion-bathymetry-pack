@@ -1,0 +1,28 @@
+{
+  "id": "no-kalandsvatnet-2057",
+  "name": "Kalandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.36681,
+    60.25933,
+    5.42904,
+    60.28986
+  ],
+  "waterLevelM": 53.01,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1949; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1949-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kalandsvatnet-2057-r1.pmtiles",
+    "size": 2235958,
+    "sha256": "ac353b62b3d6280ebeab0d4427dc8fb5a7d5875802f470895890ea9793762070"
+  },
+  "contentSha256": "d2e7d2e90e76f90b85edeb219bf02fdbb099a8cfb0e7be21f53558082ec3baba"
+}

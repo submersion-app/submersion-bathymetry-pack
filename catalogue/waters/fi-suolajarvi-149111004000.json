@@ -1,0 +1,27 @@
+{
+  "id": "fi-suolajarvi-149111004000",
+  "name": "Suolajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.62735,
+    61.06238,
+    26.69359,
+    61.10294
+  ],
+  "waterLevelM": 73.62,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-suolajarvi-149111004000-r1.pmtiles",
+    "size": 956847,
+    "sha256": "29ab4a140cd759f75eded52d923cde91185b39e93ddc2fb934886302dc75f0c4"
+  },
+  "contentSha256": "4109a4889625c5d52e4195566850242e9bbcb051a7546fae0dd813be23194470"
+}

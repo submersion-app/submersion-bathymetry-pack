@@ -1,0 +1,27 @@
+{
+  "id": "fi-toplanen-041651001000",
+  "name": "Toplanen",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.48389,
+    61.69824,
+    27.55064,
+    61.73125
+  ],
+  "waterLevelM": 92.91,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-toplanen-041651001000-r1.pmtiles",
+    "size": 596264,
+    "sha256": "3f8c1242403022f757932343b52e23d6892b47cd8bbc5a4676bad49bfa2c7013"
+  },
+  "contentSha256": "d58670a0376a5b50cbbe81306fb1ca8e5cb4990fbe1669d491fa905897c2cc44"
+}

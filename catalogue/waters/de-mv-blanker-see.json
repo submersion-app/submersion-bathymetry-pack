@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-blanker-see",
+  "name": "Blanker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.0071,
+    53.38425,
+    12.01717,
+    53.38898
+  ],
+  "waterLevelM": 47.83,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-blanker-see-r1.pmtiles",
+    "size": 724626,
+    "sha256": "07e21c55a04734bb867266d9cd2a9b7bcea8bb754b30d3f25516bd45ea573941"
+  },
+  "contentSha256": "219e91168ae4ab96e37386077237747d6b5b73363de211b1292556095482db1f"
+}

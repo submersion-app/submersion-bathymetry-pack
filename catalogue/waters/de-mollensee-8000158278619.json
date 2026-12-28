@@ -1,0 +1,28 @@
+{
+  "id": "de-mollensee-8000158278619",
+  "name": "Möllensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.83961,
+    52.43235,
+    13.868,
+    52.4497
+  ],
+  "waterLevelM": 32.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-16T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-mollensee-8000158278619-r1.pmtiles",
+    "size": 1720831,
+    "sha256": "57ce8afdb1309df472bc7362775f01045f8f77f485c7dc649d8cb73da6809ec1"
+  },
+  "contentSha256": "75ef52371c83c8b37957e201eb5d1ecc9caf4d116d341ec4ae024ee38764045c"
+}

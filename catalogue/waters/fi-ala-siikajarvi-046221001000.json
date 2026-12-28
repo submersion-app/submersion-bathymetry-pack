@@ -1,0 +1,27 @@
+{
+  "id": "fi-ala-siikajarvi-046221001000",
+  "name": "Ala-Siikajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.33822,
+    63.18659,
+    28.4526,
+    63.25049
+  ],
+  "waterLevelM": 97.15,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ala-siikajarvi-046221001000-r1.pmtiles",
+    "size": 2801223,
+    "sha256": "f2a662dd57c71b8db0132d44cf171bb73c1a48e889df081ca376dfa3a4f1a0b5"
+  },
+  "contentSha256": "d3c5f121bdeecfad692239ac0010a4141193e5661b9db8499069c4b5830ecaf4"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-caputher-gemund",
+  "name": "Caputher Gemünd",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.97868,
+    52.34274,
+    12.98697,
+    52.34782
+  ],
+  "waterLevelM": 29.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2014-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-caputher-gemund-r1.pmtiles",
+    "size": 637738,
+    "sha256": "e7e559dc72ebfa59b87daf400150c7bac285bf76d197a7bcfa1780da5e9202a8"
+  },
+  "contentSha256": "ba5298623f283f1cbbb6346bcfa208dc0b43324b53be3bd03e2c9a4d4bde21eb"
+}

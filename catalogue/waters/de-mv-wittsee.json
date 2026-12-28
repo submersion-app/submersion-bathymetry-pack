@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wittsee",
+  "name": "Wittsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.92766,
+    53.46016,
+    12.93317,
+    53.46519
+  ],
+  "waterLevelM": 64.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wittsee-r1.pmtiles",
+    "size": 781818,
+    "sha256": "fb6b573d92796406a72cf04c3917af4ae3cf4bc8a76d8faaa125fa96b1c03d45"
+  },
+  "contentSha256": "49bd01bcec2ac5566cf5dde2a1bea2155a13106f38e37cceaa9b1bff27d135c8"
+}

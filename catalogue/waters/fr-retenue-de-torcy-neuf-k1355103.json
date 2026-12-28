@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-torcy-neuf-k1355103",
+  "name": "Étang de Torcy Neuf",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.41813,
+    46.76806,
+    4.44937,
+    46.7851
+  ],
+  "waterLevelM": 321.19,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 220,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-04-26T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-torcy-neuf-k1355103-r1.pmtiles",
+    "size": 120157,
+    "sha256": "7b3dc67d8add49c930896a8ce0aaf6d988053c96de05a0778e350fd39f7606db"
+  },
+  "contentSha256": "3349ef60dc2c88b3efdaba634c30ad9e4e67dc35e61b6869eae3f68b0d5c19a7"
+}

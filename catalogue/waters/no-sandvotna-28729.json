@@ -1,0 +1,28 @@
+{
+  "id": "no-sandvotna-28729",
+  "name": "Sandvotna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.37944,
+    61.20665,
+    5.39212,
+    61.21579
+  ],
+  "waterLevelM": 269.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sandvotna-28729-r1.pmtiles",
+    "size": 894167,
+    "sha256": "f6c746f8426cd7f49b6a319c852b9f89d3a2b74d987a99dfbece3581f50ff522"
+  },
+  "contentSha256": "d2008d831b3192191da3ebb00c529985dc225f38a0909b928cba4b95550ad23e"
+}

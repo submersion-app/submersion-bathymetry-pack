@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-du-drennec-j3405103",
+  "name": "Lac du Drennec",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -4.02112,
+    48.38322,
+    -3.9953,
+    48.40164
+  ],
+  "waterLevelM": 152.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 160,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-du-drennec-j3405103-r1.pmtiles",
+    "size": 169533,
+    "sha256": "9d0f13da2c6e4347e6385d2ccae3df6b7bb7d03c328f55e129a224842a2630f0"
+  },
+  "contentSha256": "cd09085f0b7432f6720cbbe55678044b4f8e01020a4bf0ed5a1b25cbefd76a43"
+}

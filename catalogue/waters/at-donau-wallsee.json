@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-wallsee",
+  "name": "Donau, Stauraum Wallsee-Mitterkirchen",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    14.42926,
+    48.16392,
+    14.6923,
+    48.25031
+  ],
+  "waterLevelM": 240.15,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2024-03-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-wallsee-r5.pmtiles",
+    "size": 26019659,
+    "sha256": "9e557f41aad2dd6ec001fab79744a03b5b79395d3be5f0c6dc757f8213473a8d"
+  },
+  "contentSha256": "71a67532cc107cfee0aab8c86b5f57dc1fa91056d5c499baf8bd50f1d5522d81"
+}

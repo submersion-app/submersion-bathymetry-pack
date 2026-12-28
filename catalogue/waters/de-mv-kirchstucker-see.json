@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kirchstucker-see",
+  "name": "Kirchstücker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.39692,
+    53.68764,
+    11.41355,
+    53.69709
+  ],
+  "waterLevelM": 40.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kirchstucker-see-r1.pmtiles",
+    "size": 1066115,
+    "sha256": "171ea20914da02905883991a289975e1a23a18ed4394083f78d985e064dacd2b"
+  },
+  "contentSha256": "f2aa464b25f1539e73c0a0d8992dec0e395f8e8000e102eee76673f043f938e4"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-luckower-see",
+  "name": "Luckower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.8023,
+    53.71257,
+    11.81798,
+    53.72016
+  ],
+  "waterLevelM": 9.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-luckower-see-r1.pmtiles",
+    "size": 1228698,
+    "sha256": "8a19828c894fa75099a2789cba7d1064bdd2f6d6684ac14a70159db826af2e02"
+  },
+  "contentSha256": "eb4bab63c3ebf17fb13bf6c6f47a5d4694055bd0d5898d597a7a77dc8d02f85b"
+}

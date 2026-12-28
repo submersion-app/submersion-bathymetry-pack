@@ -1,0 +1,28 @@
+{
+  "id": "no-grimsvatnet-23710",
+  "name": "Grimsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.53446,
+    59.58089,
+    6.55377,
+    59.58913
+  ],
+  "waterLevelM": 563.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1991; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1991-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-grimsvatnet-23710-r1.pmtiles",
+    "size": 943899,
+    "sha256": "c64bd59c62a23eeb4cba0c50079819d0427e449c877eed0ce9c13457cc1d13fe"
+  },
+  "contentSha256": "878a748589e5da7863707ada4b040f7b2afaf8a5127c871c20c3e9bf30ad261b"
+}

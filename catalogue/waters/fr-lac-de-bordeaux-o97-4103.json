@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-bordeaux-o97-4103",
+  "name": "le Lac",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.58831,
+    44.87723,
+    -0.56508,
+    44.89504
+  ],
+  "waterLevelM": 0.69,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-07-27T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-bordeaux-o97-4103-r1.pmtiles",
+    "size": 225702,
+    "sha256": "f200b74bceff24de3468586c9bd6c0792c275d90f32a4d2c5efebb8df5e1cba3"
+  },
+  "contentSha256": "697fcfaffd29ceede4d4fb190efb9ea810c300989ea3ab4d249eeca4cd566594"
+}

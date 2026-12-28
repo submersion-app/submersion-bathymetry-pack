@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-grangent-k0-4103",
+  "name": "Lac de Grangent",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.21344,
+    45.37723,
+    4.26723,
+    45.46784
+  ],
+  "waterLevelM": 420.44,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 160,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-05-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-grangent-k0-4103-r1.pmtiles",
+    "size": 757318,
+    "sha256": "7c1c5fa1b33622ed97dc99d9a02bf4f0a09d9a31df6cac381efca1e22e98cb25"
+  },
+  "contentSha256": "27e4c2d1ef19f186ff59f97fae5cd7d9dfb7b3c3f0434f2b2da3806d9ae9e8ab"
+}

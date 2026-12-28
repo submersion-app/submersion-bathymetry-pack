@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-babeliner-see",
+  "name": "Bäbeliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.39199,
+    53.63747,
+    12.39906,
+    53.6421
+  ],
+  "waterLevelM": 58.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-babeliner-see-r1.pmtiles",
+    "size": 757154,
+    "sha256": "e0e56b848a50ac8b42c8b491ea9d262a4c23082a293e8a9d43e4a92c4ae322b1"
+  },
+  "contentSha256": "ec99a5a070eaa36ce013a49f127efcfa0ad3346a010ee6c29039e489923aa370"
+}

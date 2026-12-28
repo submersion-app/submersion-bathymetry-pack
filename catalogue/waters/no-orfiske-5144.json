@@ -1,0 +1,28 @@
+{
+  "id": "no-orfiske-5144",
+  "name": "Ørfiske",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.80576,
+    60.06235,
+    10.82691,
+    60.08131
+  ],
+  "waterLevelM": 338.08,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1997; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1997-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-orfiske-5144-r1.pmtiles",
+    "size": 1077618,
+    "sha256": "de8803927ca28b99ebc472bc7b7a2e9e8ab992141350224bb58148ec614d280c"
+  },
+  "contentSha256": "6a98c847b8b88b7d419f834391b4ccfad80863c59131be6101408fd211e7590e"
+}

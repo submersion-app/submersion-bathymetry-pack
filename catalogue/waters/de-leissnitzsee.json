@@ -1,0 +1,28 @@
+{
+  "id": "de-leissnitzsee",
+  "name": "Leißnitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.19969,
+    52.10162,
+    14.21665,
+    52.11162
+  ],
+  "waterLevelM": 41.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-leissnitzsee-r1.pmtiles",
+    "size": 961338,
+    "sha256": "e42d658b0dd1914c24a3b61fb99b309fdee9c1ac49bf6969c2e4a08fc9c861da"
+  },
+  "contentSha256": "af284fb655edeb4c3ad769e85ee3a45734fa34454548e4cfa35dd2a79fd2a34c"
+}

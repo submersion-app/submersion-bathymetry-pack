@@ -1,0 +1,27 @@
+{
+  "id": "fi-parkanonjarvi-355321001000",
+  "name": "Parkanonjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    22.98486,
+    61.92826,
+    23.05164,
+    61.9971
+  ],
+  "waterLevelM": 91.4,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-parkanonjarvi-355321001000-r1.pmtiles",
+    "size": 1045268,
+    "sha256": "bee1bff75816341fbb540f4a7a7775a56a3ec56b11fe9300c1d40f97b0f6ed6a"
+  },
+  "contentSha256": "b3417d615b19fef9a5cdb2338a70f272c9c8eb0e7c2941bbfc05f7ac801b4b57"
+}

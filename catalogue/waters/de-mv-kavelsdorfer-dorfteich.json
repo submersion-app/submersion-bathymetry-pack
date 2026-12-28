@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kavelsdorfer-dorfteich",
+  "name": "Kavelsdorfer Dorfteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.69704,
+    54.13817,
+    12.70255,
+    54.14096
+  ],
+  "waterLevelM": 21.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kavelsdorfer-dorfteich-r1.pmtiles",
+    "size": 711753,
+    "sha256": "d12d81145e2a6f441a05a28cea1f65b56c978df92974ce4b1097f06c74893d4e"
+  },
+  "contentSha256": "dc8e7f7a78123e2a1c6d2d7ebe083ac7e95a64880c4f71ae9769a156d2f38e59"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-pulower-see",
+  "name": "Pulower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.79291,
+    53.94961,
+    13.79772,
+    53.95775
+  ],
+  "waterLevelM": 11.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-pulower-see-r1.pmtiles",
+    "size": 938861,
+    "sha256": "b3459abd3f4f842ea11cb1314dbad357071131a8aea1b9fa52346f946300f134"
+  },
+  "contentSha256": "58c5ff081ba953a600200dfcb852ec3934fbfe8a5909f87442ee3edbcfed16ef"
+}

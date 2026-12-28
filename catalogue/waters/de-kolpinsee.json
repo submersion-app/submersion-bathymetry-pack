@@ -1,0 +1,28 @@
+{
+  "id": "de-kolpinsee",
+  "name": "Kölpinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.64949,
+    53.09284,
+    13.67717,
+    53.11876
+  ],
+  "waterLevelM": 58.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-08-30T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kolpinsee-r1.pmtiles",
+    "size": 2426996,
+    "sha256": "d4b63f3a1949d399441587e868f6de5586560699ca2f5d034b742619d9842e81"
+  },
+  "contentSha256": "3dc676520b8d2120bf4f28869a349c5d19240f1c68e74812072b836f0b2ca757"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-lusevasan-5226",
+  "name": "Lusevasan",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.8868,
+    59.9908,
+    10.8944,
+    59.99461
+  ],
+  "waterLevelM": 283.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "opploddet, 1990; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1990-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lusevasan-5226-r1.pmtiles",
+    "size": 535130,
+    "sha256": "bb3a4f1221c383508f988682b477d63c776c67b0f84c055f96ea0678a920c779"
+  },
+  "contentSha256": "3daa01b3de595992afe053989a5e7181d92563495c811cd7e40f1eb85dd15521"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-femunden-1348",
+  "name": "Femunden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.67535,
+    61.91328,
+    12.03189,
+    62.43552
+  ],
+  "waterLevelM": 663.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1950; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1950-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-femunden-1348-r1.pmtiles",
+    "size": 28173906,
+    "sha256": "b957fedbe030939afa57a7a00de1f85642ae6e5f9d34cb6fbcf33bd7596509b7"
+  },
+  "contentSha256": "535c1282eef88201b0d7eea651e580b29e998b3d1f41386837cd20d8d3ee1ab0"
+}

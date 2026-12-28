@@ -1,0 +1,28 @@
+{
+  "id": "de-krossinsee",
+  "name": "Krossinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.66539,
+    52.35384,
+    13.70635,
+    52.37407
+  ],
+  "waterLevelM": 32.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-krossinsee-r1.pmtiles",
+    "size": 1947928,
+    "sha256": "25a1ab81a4816684393b27a420f661782562f1b4b8d9b9386746f2cd551ba319"
+  },
+  "contentSha256": "debd302fde8bfb5c2e6b9e58da02b5403c9e5b835ca97a544673d023260a1a6f"
+}

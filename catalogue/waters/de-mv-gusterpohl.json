@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gusterpohl",
+  "name": "Güsterpohl",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.18358,
+    53.32857,
+    13.18823,
+    53.33223
+  ],
+  "waterLevelM": 63.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gusterpohl-r1.pmtiles",
+    "size": 788309,
+    "sha256": "f02fd1708308d7888f5fd9756be21784eea5dfe09388c734496ab9edd5d7c2e9"
+  },
+  "contentSha256": "9088fa0238d7972f3ef5b432d15036306ee504bbe733bc690a6d859714703241"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tonniessee",
+  "name": "Tönniessee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.82478,
+    53.69443,
+    11.82801,
+    53.69721
+  ],
+  "waterLevelM": 27.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tonniessee-r1.pmtiles",
+    "size": 754409,
+    "sha256": "13fb3c5ae2595f6e1ac2197402cccb2d6deebf5d2c6c5cf82cfe02be9ff5612a"
+  },
+  "contentSha256": "eea861b22f50c57bd409631dc89bfa6980cd0a395fef858743a8b4fda735c4e8"
+}

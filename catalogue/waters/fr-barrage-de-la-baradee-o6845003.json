@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-la-baradee-o6845003",
+  "name": "Lac de la Baradée",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.27013,
+    43.59195,
+    0.27952,
+    43.60745
+  ],
+  "waterLevelM": 161.1,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-la-baradee-o6845003-r1.pmtiles",
+    "size": 62490,
+    "sha256": "563f351c292883a82a44706c0ea903e6adb5d54473c3d140f252cf96cdaaf54e"
+  },
+  "contentSha256": "de614b2d2780af60e0321f0068aed5ac70cd955cca979252208587d71dddfbc9"
+}

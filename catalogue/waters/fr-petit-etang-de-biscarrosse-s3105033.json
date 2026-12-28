@@ -1,0 +1,27 @@
+{
+  "id": "fr-petit-etang-de-biscarrosse-s3105033",
+  "name": "Petit Étang de Biscarrosse",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.18622,
+    44.39606,
+    -1.17084,
+    44.40964
+  ],
+  "waterLevelM": 20.07,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-06-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-petit-etang-de-biscarrosse-s3105033-r1.pmtiles",
+    "size": 54772,
+    "sha256": "a00e955572eeb8aaa36b38fc36e182ec3caefd588b578e1c74c151ca534825df"
+  },
+  "contentSha256": "e402102b1459ea35e113652b132d5d1e7f71a24b4d2b7d5c6d8ff2f696a62e49"
+}

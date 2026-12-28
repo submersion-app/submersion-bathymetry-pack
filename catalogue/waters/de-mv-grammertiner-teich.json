@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grammertiner-teich",
+  "name": "Grammertiner Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.23806,
+    53.29248,
+    13.2458,
+    53.29843
+  ],
+  "waterLevelM": 65.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grammertiner-teich-r1.pmtiles",
+    "size": 994203,
+    "sha256": "3040f2f09889a3d09659774505e05d8440b51d4f66dec45c10a16303358aa7f1"
+  },
+  "contentSha256": "91047a32d0e755b2e3d4766904bf3d48c2e384d11d020b2ec3a5f3727b1e8651"
+}

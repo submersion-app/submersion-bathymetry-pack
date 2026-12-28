@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-pomellen",
+  "name": "See bei Pomellen",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.38345,
+    53.34183,
+    14.38723,
+    53.34365
+  ],
+  "waterLevelM": 22.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-pomellen-r1.pmtiles",
+    "size": 705471,
+    "sha256": "a1948f8325e2354cc7322e5a5226c0d2fd1ef0b69d380014dac325e2a3cf9df2"
+  },
+  "contentSha256": "f3ff66e0bd58efc69d7082d6ba9686e1e34bdf67f76011db71284aa51e237e6d"
+}

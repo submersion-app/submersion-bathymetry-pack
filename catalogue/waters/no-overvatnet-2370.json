@@ -1,0 +1,28 @@
+{
+  "id": "no-overvatnet-2370",
+  "name": "Øvervatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.9258,
+    68.85462,
+    17.97943,
+    68.8761
+  ],
+  "waterLevelM": 4.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-overvatnet-2370-r1.pmtiles",
+    "size": 2358275,
+    "sha256": "bc76f3816755d9924a9cc61a531039f88264d85e99159adc2842a3c546b4d8e8"
+  },
+  "contentSha256": "c6bc05db7f6c6bd0d0b9acdeecc10bb3e36d230069658ca184240d4e1ef427ad"
+}

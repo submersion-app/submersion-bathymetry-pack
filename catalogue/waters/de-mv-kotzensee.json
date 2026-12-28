@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kotzensee",
+  "name": "Kotzensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.31104,
+    53.31096,
+    14.31484,
+    53.31368
+  ],
+  "waterLevelM": 25.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kotzensee-r1.pmtiles",
+    "size": 756324,
+    "sha256": "63f319e6a08de631606e1c9aed2d9017e0bda7f1892a5faf76e1faefe43804ee"
+  },
+  "contentSha256": "649896665b0b7f5471a5b546d07d887ed5d85ead2c974e0766bba91aa8daa16e"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-linowsee",
+  "name": "Linowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.26621,
+    53.25883,
+    13.29012,
+    53.27624
+  ],
+  "waterLevelM": 67.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-12-04T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-linowsee-r1.pmtiles",
+    "size": 1400361,
+    "sha256": "6ed57219a1d361258d885238f1afddc433d46704632824eb632f7ce31982c957"
+  },
+  "contentSha256": "908f091ea7e49a410d5261178439f9972b310adace164cb4d48a60089594ce4c"
+}

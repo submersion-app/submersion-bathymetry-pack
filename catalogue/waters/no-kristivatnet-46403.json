@@ -1,0 +1,28 @@
+{
+  "id": "no-kristivatnet-46403",
+  "name": "Kristivatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    14.79979,
+    67.36514,
+    14.82316,
+    67.37549
+  ],
+  "waterLevelM": 29.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1950; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1950-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kristivatnet-46403-r1.pmtiles",
+    "size": 1270082,
+    "sha256": "8c5ee8f9c20c39e3c9ea692ebacfd2e876047417584984754c23b30b18524a37"
+  },
+  "contentSha256": "5fa7c3a8a1b82a83142ec55bc71cf224c45dd9a994059b47c26c8bb81b27c02f"
+}

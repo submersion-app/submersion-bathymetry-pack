@@ -1,0 +1,28 @@
+{
+  "id": "no-snasavatnet-930",
+  "name": "Snåsavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.55364,
+    64.08036,
+    12.38579,
+    64.26752
+  ],
+  "waterLevelM": 22.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "opploddet, 1970; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1970-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-snasavatnet-930-r1.pmtiles",
+    "size": 26511081,
+    "sha256": "ec2884e527cb77551521dd245f92d19e276bae737bfd2c6d4aa4ecd806f9d46a"
+  },
+  "contentSha256": "93e05385fb0ec96345fc39f38018bc6c0e4ff6b9447d40768b43897837b30e29"
+}

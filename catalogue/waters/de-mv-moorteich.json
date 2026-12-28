@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-moorteich",
+  "name": "Moorteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.06082,
+    54.314,
+    13.08096,
+    54.31791
+  ],
+  "waterLevelM": 2.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-moorteich-r1.pmtiles",
+    "size": 1171770,
+    "sha256": "2b1530612365a1080cde67a8daffba7de77c9444420b8d7f5b83338603c37d62"
+  },
+  "contentSha256": "7c91eff710ad923e5616c77be357f0b18093a40fa10e3dc5bebaa19b8d083e89"
+}

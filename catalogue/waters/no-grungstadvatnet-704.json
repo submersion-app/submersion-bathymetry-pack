@@ -1,0 +1,28 @@
+{
+  "id": "no-grungstadvatnet-704",
+  "name": "Grungstadvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    12.17033,
+    64.55691,
+    12.25492,
+    64.60055
+  ],
+  "waterLevelM": 12.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1963; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-grungstadvatnet-704-r1.pmtiles",
+    "size": 3197799,
+    "sha256": "21cfec2a1b2244bbcdafbfb250597626d580362d326bd5d90ba6bd33ae7c7f37"
+  },
+  "contentSha256": "712d0c894fbb2e28342883eaed46579ea85eedaead5477836761cba480ad9f73"
+}

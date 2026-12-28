@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-labussee",
+  "name": "Labussee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.86983,
+    53.19902,
+    12.91769,
+    53.21468
+  ],
+  "waterLevelM": 57.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-labussee-r1.pmtiles",
+    "size": 2471742,
+    "sha256": "43348a3f35214229419ca81a13c178018e622e613773fd2c1c5867aab0d440bf"
+  },
+  "contentSha256": "a84ae9077faa88c16297546c3cad97f487b48d63768e66e0515350fa07e079e0"
+}

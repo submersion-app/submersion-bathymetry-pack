@@ -1,0 +1,28 @@
+{
+  "id": "no-kviteseidvatnet-8",
+  "name": "Kviteseidvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.46313,
+    59.2769,
+    8.98995,
+    59.42752
+  ],
+  "waterLevelM": 72.13,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1966; NVE depth contours every 20 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 20.0
+  },
+  "sourceDatetime": "1966-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kviteseidvatnet-8-r1.pmtiles",
+    "size": 15133460,
+    "sha256": "1854637eabc19b6e1da0da79c6176ae3fe58b3925ccbf6d0c766d0adc54b0be7"
+  },
+  "contentSha256": "f01893325ab83f4736b3e6670f6f3824bc82eba4552f8891703d9cfa41060aa1"
+}

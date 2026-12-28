@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-woez",
+  "name": "See bei Woez",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.11941,
+    53.58951,
+    11.12723,
+    53.5929
+  ],
+  "waterLevelM": 43.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-woez-r1.pmtiles",
+    "size": 771179,
+    "sha256": "38c0d8e8c79661c2d67431121f3cfb61e55efd736c3f7582a424e17867be437a"
+  },
+  "contentSha256": "31976e0df69d2f6a2af31345a6cc60ee26f8adabd5b4a399a277f198c6474030"
+}

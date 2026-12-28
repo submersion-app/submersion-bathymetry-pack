@@ -1,0 +1,28 @@
+{
+  "id": "no-royravatnet-22548",
+  "name": "Røyravatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.01279,
+    59.53973,
+    6.03577,
+    59.54872
+  ],
+  "waterLevelM": 229.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1970; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1970-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-royravatnet-22548-r1.pmtiles",
+    "size": 943185,
+    "sha256": "bc09c2f00cf4386973afc0d5cd9222bb5a787247b282c39930fc744068d08b27"
+  },
+  "contentSha256": "3cf22b0157b9d330486c0e6ffd04cb6d5794aca78385fd7eda97dcea7062b9b9"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-lehnitzsee-80001581691",
+  "name": "Lehnitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.25828,
+    52.74439,
+    13.28429,
+    52.76587
+  ],
+  "waterLevelM": 31.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-24T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-lehnitzsee-80001581691-r1.pmtiles",
+    "size": 1904468,
+    "sha256": "9a8394c4b210613b43f829d59844be309f8cac47a353496cc874f6c02dbe8c25"
+  },
+  "contentSha256": "fd4160b4726941fa97da2f08a95241d7fa3456c6d754e5ff9fdba4f2800ac8c0"
+}

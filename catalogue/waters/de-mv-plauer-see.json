@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-plauer-see",
+  "name": "Plauer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.26346,
+    53.38873,
+    12.37881,
+    53.52671
+  ],
+  "waterLevelM": 61.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-plauer-see-r1.pmtiles",
+    "size": 12417314,
+    "sha256": "101937fef59e6d411a1711b7e249dae43918264c2d50a28035b0dd9230142072"
+  },
+  "contentSha256": "bc66e74d9bbf2d796a9d35d1dc4039f63ffe561a8988e511aa0ff41f086e374f"
+}

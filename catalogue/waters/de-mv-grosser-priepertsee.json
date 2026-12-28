@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-priepertsee",
+  "name": "Großer Priepertsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.03127,
+    53.2187,
+    13.05307,
+    53.23747
+  ],
+  "waterLevelM": 54.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-priepertsee-r1.pmtiles",
+    "size": 1367367,
+    "sha256": "9f3fd258932b8f1f28a8fe234c36437df82cb6d33e2ebd6e56bd42659aa9079d"
+  },
+  "contentSha256": "15f91b971be6f2b9461910b7d7ff578766a1ddc6136e8e97c66be131e3186c69"
+}

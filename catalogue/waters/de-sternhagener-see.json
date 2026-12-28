@@ -1,0 +1,28 @@
+{
+  "id": "de-sternhagener-see",
+  "name": "Sternhagener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.77101,
+    53.23242,
+    13.79479,
+    53.25243
+  ],
+  "waterLevelM": 36.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-08-26T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-sternhagener-see-r1.pmtiles",
+    "size": 1644346,
+    "sha256": "76e59617fd69dca96d6ffbbdc3b7be029efd62d2c726063234969aa684ac0b2a"
+  },
+  "contentSha256": "f1b040ec034d1cbf56d9b82ab7b3519153a798a86b0ebeeb8de5508871e555ab"
+}

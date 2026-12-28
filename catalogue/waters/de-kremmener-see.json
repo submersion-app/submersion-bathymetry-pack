@@ -1,0 +1,28 @@
+{
+  "id": "de-kremmener-see",
+  "name": "Kremmener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.98995,
+    52.79318,
+    13.00368,
+    52.80195
+  ],
+  "waterLevelM": 35.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-12-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kremmener-see-r1.pmtiles",
+    "size": 830174,
+    "sha256": "ccd6c1aca846be529262e43387050c888cf4e68cf0cd4a5fa39b934d47bcd1db"
+  },
+  "contentSha256": "88a58689a01e36fd3be02d03db8f4ccb212e1a3866749b22b2eb633e2ce6a8b6"
+}

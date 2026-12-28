@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-stolzenburger-dorfteich",
+  "name": "Stolzenburger Dorfteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.91414,
+    53.51292,
+    13.91651,
+    53.51699
+  ],
+  "waterLevelM": 40.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-stolzenburger-dorfteich-r1.pmtiles",
+    "size": 574972,
+    "sha256": "3574ac11c67676a821f239d77950b353148ed7d16cccaa9d454047e7577244e0"
+  },
+  "contentSha256": "f60b6dfaed6e82e5ee47bc5e0ce1d54575d34b614eabdb9fc87ea7849e334f78"
+}

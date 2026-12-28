@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-duhort-bachen-q1115193",
+  "name": "Lac du Lourden",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.3187,
+    43.69031,
+    -0.29918,
+    43.70706
+  ],
+  "waterLevelM": 131.4,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-duhort-bachen-q1115193-r1.pmtiles",
+    "size": 103798,
+    "sha256": "ed4b422670acd9fc73be2dfe9b736e13aad7fa126c56b979988442c4095faa94"
+  },
+  "contentSha256": "69c68c02dc0de2744bf6180db264b3bda3be0761eef39cdd91caf39eae8e4a1b"
+}

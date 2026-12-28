@@ -1,0 +1,28 @@
+{
+  "id": "no-rensavatnet-48331",
+  "name": "Rensåvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    16.94687,
+    68.68351,
+    16.96467,
+    68.68998
+  ],
+  "waterLevelM": 16.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 3 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 3.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-rensavatnet-48331-r1.pmtiles",
+    "size": 1165979,
+    "sha256": "c8c2470b1d48ecf02bd09a628a8c523332bf36c3f456861774df404435b9e506"
+  },
+  "contentSha256": "0b0a2de75f2abe5cce65856d46898f45994e9c7632a877a26868c32469461982"
+}

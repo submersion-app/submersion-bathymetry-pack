@@ -1,0 +1,28 @@
+{
+  "id": "no-rasen-152",
+  "name": "Råsen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.49038,
+    60.39631,
+    11.52345,
+    60.42667
+  ],
+  "waterLevelM": 135.82,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-rasen-152-r1.pmtiles",
+    "size": 1457296,
+    "sha256": "4c6480d19bb9be09239074eeba0e4dd6b41496fef4b423e3c3fce6a2c95e04c4"
+  },
+  "contentSha256": "e339c9eabeb31b74d58f5c7c81f097e960150ae5e29cbdc5a34644dc6dd4945d"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-klarer-see",
+  "name": "Klarer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.27596,
+    53.32226,
+    14.27975,
+    53.32453
+  ],
+  "waterLevelM": 26.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-klarer-see-r1.pmtiles",
+    "size": 628743,
+    "sha256": "4030d4735094cc13d337da0a68ac372e4446904a353a30ed637661581d591322"
+  },
+  "contentSha256": "875299e9d3297a78f949eeb959b9fa58308f7ddbb6fabef3ef58c0d7eedffdfc"
+}

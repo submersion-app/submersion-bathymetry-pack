@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hilkensee",
+  "name": "Hilkensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.69655,
+    53.71958,
+    11.70133,
+    53.72285
+  ],
+  "waterLevelM": 32.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hilkensee-r1.pmtiles",
+    "size": 807747,
+    "sha256": "c5520ba9518e20b0556736c315f9fb3681f3b0a95caac54836c4824dd5db571f"
+  },
+  "contentSha256": "7a086c4de8b9505eb5c951094718e5dab6626ddbf53256b86e4c238a8e66c6a7"
+}

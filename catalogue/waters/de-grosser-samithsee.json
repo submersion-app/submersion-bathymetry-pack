@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-samithsee",
+  "name": "Großer Samithsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.66887,
+    52.7984,
+    13.68104,
+    52.80887
+  ],
+  "waterLevelM": 33.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-samithsee-r1.pmtiles",
+    "size": 1232410,
+    "sha256": "98084f201536def8e40c6fc0d26ba7b7f5b1e2406799da41399f1a56aca48b21"
+  },
+  "contentSha256": "651b1958e88464e569c237717bdb97cc73afda84c8c42cbb6bc24897e318e752"
+}

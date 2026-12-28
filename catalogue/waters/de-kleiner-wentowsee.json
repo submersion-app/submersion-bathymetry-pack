@@ -1,0 +1,28 @@
+{
+  "id": "de-kleiner-wentowsee",
+  "name": "Kleiner Wentowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.15969,
+    53.07223,
+    13.18172,
+    53.08199
+  ],
+  "waterLevelM": 47.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-11-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kleiner-wentowsee-r1.pmtiles",
+    "size": 1134196,
+    "sha256": "487b5a0028e7f178e845577dea948cbb2a0dac16c19404304fe1a628a6aa3e8b"
+  },
+  "contentSha256": "4b552b389e872e3371dd479f9b93cd90d8d2a38d7feabe9738db0835161f03a8"
+}

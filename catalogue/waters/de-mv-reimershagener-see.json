@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-reimershagener-see",
+  "name": "Reimershagener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.17559,
+    53.66614,
+    12.1859,
+    53.67356
+  ],
+  "waterLevelM": 55.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-reimershagener-see-r1.pmtiles",
+    "size": 939363,
+    "sha256": "bac8378f40da0f88fea9e7f4a31f562b4f428d2d18d8202aa567b2413d2bcbed"
+  },
+  "contentSha256": "67747af40796abe79811748062e2c9b31476671ad472156213906bf6628c0f05"
+}

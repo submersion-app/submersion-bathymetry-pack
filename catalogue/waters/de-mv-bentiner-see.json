@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bentiner-see",
+  "name": "Bentiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.04216,
+    53.60639,
+    11.04841,
+    53.60883
+  ],
+  "waterLevelM": 47.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bentiner-see-r1.pmtiles",
+    "size": 639143,
+    "sha256": "d555c7db84d1e1d281a197f87208e11223cc3f9a8683ac1860e1aa8190d1d2c8"
+  },
+  "contentSha256": "fa1206b9ebf4a92ec611db825062583772349e00da2abc8c2e5c7583689a9760"
+}

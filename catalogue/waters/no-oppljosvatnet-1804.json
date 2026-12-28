@@ -1,0 +1,28 @@
+{
+  "id": "no-oppljosvatnet-1804",
+  "name": "Oppljosvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.33326,
+    61.98381,
+    7.39288,
+    62.00204
+  ],
+  "waterLevelM": 1143.4,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1966; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1966-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-oppljosvatnet-1804-r1.pmtiles",
+    "size": 1981515,
+    "sha256": "e8c56d07ed0036cc53822ce2e503e66ce12bb6cdf998bee8407604753c83f6b2"
+  },
+  "contentSha256": "18d319d44aae160ad648b9faa123f31599e40c55518636902f4ed3e9809a3842"
+}

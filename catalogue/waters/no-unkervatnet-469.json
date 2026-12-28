@@ -1,0 +1,28 @@
+{
+  "id": "no-unkervatnet-469",
+  "name": "Unkervatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    14.13621,
+    65.48548,
+    14.31496,
+    65.53662
+  ],
+  "waterLevelM": 321.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1976; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1976-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-unkervatnet-469-r1.pmtiles",
+    "size": 5878427,
+    "sha256": "f36821cfb0832a1d6d80cc9c3aa31b80a20c7d1ff8a62e6821770024bd817a52"
+  },
+  "contentSha256": "591763faa5d8f60cac24c44a4ef8cc384ce6d77c449c9cf0a5f8a22d7d49da95"
+}

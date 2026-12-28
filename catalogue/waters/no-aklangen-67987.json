@@ -1,0 +1,28 @@
+{
+  "id": "no-aklangen-67987",
+  "name": "Aklangen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.53104,
+    60.16144,
+    10.55549,
+    60.17028
+  ],
+  "waterLevelM": 463.53,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1965; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-aklangen-67987-r1.pmtiles",
+    "size": 771225,
+    "sha256": "577a7154956da12027815ff4beb9aea16199f2a097dfb7fe76bae2eb4659984d"
+  },
+  "contentSha256": "689ace034f0ddafdbb7caf7850c94cf329413bfcb949947c175bd4e6b9e23642"
+}

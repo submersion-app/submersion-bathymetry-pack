@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-rheinsberger-see",
+  "name": "Großer Rheinsberger See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.85551,
+    53.11334,
+    12.88714,
+    53.13454
+  ],
+  "waterLevelM": 55.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-rheinsberger-see-r1.pmtiles",
+    "size": 2022353,
+    "sha256": "61ad2d7283f41fd6582acabb8c1e1fa4e8309cb03bfa113c83b8c257957e441e"
+  },
+  "contentSha256": "34bb1ad327f87a1134b798cb876c2e46898a0d0c1ccdc27892d1f155700707ab"
+}

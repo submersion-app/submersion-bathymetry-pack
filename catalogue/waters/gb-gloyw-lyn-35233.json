@@ -1,0 +1,28 @@
+{
+  "id": "gb-gloyw-lyn-35233",
+  "name": "Gloyw Lyn",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.0129,
+    52.84835,
+    -4.00977,
+    52.85199
+  ],
+  "waterLevelM": 381.58,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-gloyw-lyn-35233-r1.pmtiles",
+    "size": 1489930,
+    "sha256": "2e839ff60845511a3c20f6b41f9ee7437ef031a709d6a1571c09bdf0e877068d"
+  },
+  "contentSha256": "e9e7aa14eed96259d35ce37dd939a25781179b9c2e71b0ce96628e92bfa45ced"
+}

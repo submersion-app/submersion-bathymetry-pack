@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-servieres-k3205003",
+  "name": "Lac de Servières",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.85598,
+    45.64251,
+    2.8637,
+    45.64793
+  ],
+  "waterLevelM": 1201.6,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-04-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-servieres-k3205003-r1.pmtiles",
+    "size": 30996,
+    "sha256": "316e9249f0a6308ec3725db564ae8c50e93cb3381b51bc0c01ae3e86089c368d"
+  },
+  "contentSha256": "0ed764dbb14fa03e7471ef3ecac4a4d55ccb4befe5032369cfb1a9d50f33bdd1"
+}

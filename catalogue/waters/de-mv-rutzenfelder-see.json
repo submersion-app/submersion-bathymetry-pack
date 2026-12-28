@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rutzenfelder-see",
+  "name": "Rützenfelder See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.85174,
+    53.62613,
+    12.86438,
+    53.63713
+  ],
+  "waterLevelM": 35.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rutzenfelder-see-r1.pmtiles",
+    "size": 1132866,
+    "sha256": "88cc7f00aa4fb23c21fcf8d0d4c2072549676f4a82a06aa0f745ff37dd8a937d"
+  },
+  "contentSha256": "74b37c68c4062a0ad7c1271cc82c5bd82af1aeda871bc43d7df9b8ed58f3becf"
+}

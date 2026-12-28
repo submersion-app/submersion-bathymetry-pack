@@ -1,0 +1,28 @@
+{
+  "id": "no-myrdalsvatnet-26808",
+  "name": "Myrdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.3815,
+    60.30966,
+    5.40987,
+    60.31996
+  ],
+  "waterLevelM": 72.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1989; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1989-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-myrdalsvatnet-26808-r1.pmtiles",
+    "size": 1049984,
+    "sha256": "d631c1e69b3fcf3e0e4eccf3291e98ce8537b5546102dc3b7c1299a3584dd1d2"
+  },
+  "contentSha256": "d2f688b9695b7c8085d02773adf1dc6ddd4b3fa40fef8485999006311c5805d6"
+}

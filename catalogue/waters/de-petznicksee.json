@@ -1,0 +1,28 @@
+{
+  "id": "de-petznicksee",
+  "name": "Petznicksee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.60505,
+    53.15006,
+    13.62487,
+    53.16197
+  ],
+  "waterLevelM": 61.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-02T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-petznicksee-r1.pmtiles",
+    "size": 1635520,
+    "sha256": "dd3b1b81693c74bf643fc68d28f770e13a545beb5e098daeb8a250e68f032e24"
+  },
+  "contentSha256": "9125b1cb682614ef931f03453b8f3a2c5eb2e6675a2bfbb28a37a408aff06b41"
+}

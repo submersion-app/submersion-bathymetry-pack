@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-des-galens-o7785013",
+  "name": "Lac du Barrage des Galens",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.75479,
+    44.65658,
+    2.77249,
+    44.66697
+  ],
+  "waterLevelM": 823.2,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "2012-06-21T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-des-galens-o7785013-r1.pmtiles",
+    "size": 55093,
+    "sha256": "d65b24a153bdcc6491381017fe47606ca19f4144a24893fe70451a30eae4ee3b"
+  },
+  "contentSha256": "e5a4f966825c9b732a4e65024d78fb3dbbebd7bb9aefd197c50ddb74d381877d"
+}

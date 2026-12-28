@@ -1,0 +1,28 @@
+{
+  "id": "gb-conglog-mawr-34845",
+  "name": "Conglog-Mawr",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.84944,
+    52.93037,
+    -3.84562,
+    52.93267
+  ],
+  "waterLevelM": 419.85,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-conglog-mawr-34845-r1.pmtiles",
+    "size": 987393,
+    "sha256": "4f9f9c5380e055dd6c732ba21317c92903d064ffd52ac630f7cd1f8693b0b156"
+  },
+  "contentSha256": "074bce35d2f24c2db4ed8890b12c8b5ccaccb9c96e3b0e30ef1fbf1c31149aa2"
+}

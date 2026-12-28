@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-do-capitao-lagoas25k-pic-22",
+  "name": "Lagoa do Capitão",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -28.32067,
+    38.48622,
+    -28.31661,
+    38.48851
+  ],
+  "waterLevelM": 779.51,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-do-capitao-lagoas25k-pic-22-r1.pmtiles",
+    "size": 2942,
+    "sha256": "e288271be0e58b6dd16bf8a330321eac36d4ecc074fb7c0a59ddf42fd7f14b96"
+  },
+  "contentSha256": "369fd4fd78d3d9e62e140f24e9450bb1ba2e19f098c197e474ccf03cc337332a"
+}

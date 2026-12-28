@@ -1,0 +1,28 @@
+{
+  "id": "no-songavatnet-10",
+  "name": "Songavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.42727,
+    59.81104,
+    7.64765,
+    59.93566
+  ],
+  "waterLevelM": 971.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1958; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1958-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-songavatnet-10-r1.pmtiles",
+    "size": 7549263,
+    "sha256": "ca40056a35f4f7b69d06319d62872f5f8d65eb5d69c6669f63d08d82f185438a"
+  },
+  "contentSha256": "eb90c063c39c9d42478a9ec9eeda305925decc32a9ea931e8efc24fddcd5ca6c"
+}

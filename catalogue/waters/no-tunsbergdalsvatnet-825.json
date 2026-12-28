@@ -1,0 +1,28 @@
+{
+  "id": "no-tunsbergdalsvatnet-825",
+  "name": "Tunsbergdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.13642,
+    61.45994,
+    7.20797,
+    61.52542
+  ],
+  "waterLevelM": 470.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "opploddet, 1966; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1966-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tunsbergdalsvatnet-825-r1.pmtiles",
+    "size": 3851621,
+    "sha256": "05d85cbdf18e8bc3e530b5b8cd952cd506a46a894b3c34a4717ed5b37c6022d0"
+  },
+  "contentSha256": "3fe752177d00f93df4c20e158b14a25ffb3c208e37c171c6fa65b551730427a8"
+}

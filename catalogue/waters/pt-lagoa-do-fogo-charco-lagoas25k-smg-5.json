@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-do-fogo-charco-lagoas25k-smg-5",
+  "name": "Lagoa do Fogo-Charco",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -25.48325,
+    37.76482,
+    -25.47976,
+    37.76892
+  ],
+  "waterLevelM": 574.0,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-do-fogo-charco-lagoas25k-smg-5-r1.pmtiles",
+    "size": 3301,
+    "sha256": "73e082c3ce9a7b7661ed35fc3608925d66f78887cfaef817d68b3f407075af59"
+  },
+  "contentSha256": "3b08c06a2e22eae93707892b97232cce8352fa0dd4f40e033b51ec157c22d104"
+}

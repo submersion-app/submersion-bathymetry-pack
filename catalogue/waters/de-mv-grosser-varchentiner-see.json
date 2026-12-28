@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-varchentiner-see",
+  "name": "Großer Varchentiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.82925,
+    53.58811,
+    12.85499,
+    53.60472
+  ],
+  "waterLevelM": 33.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-varchentiner-see-r1.pmtiles",
+    "size": 1401876,
+    "sha256": "2031b7401ecb27a10569f87a297a23085b642ab1c6cf03662f95c14708c710c5"
+  },
+  "contentSha256": "0c4eec7a757df807c42490226d5dad402b5875289bb48a0e408b4d10e2a72cba"
+}

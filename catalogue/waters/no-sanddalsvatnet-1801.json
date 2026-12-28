@@ -1,0 +1,28 @@
+{
+  "id": "no-sanddalsvatnet-1801",
+  "name": "Sanddalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.54811,
+    61.71591,
+    6.61359,
+    61.74658
+  ],
+  "waterLevelM": 307.77,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sanddalsvatnet-1801-r1.pmtiles",
+    "size": 2403309,
+    "sha256": "b09f84c6ba908d6a53634db5692f5f4e42f75e8d76c5b83cda14dae2c71994c9"
+  },
+  "contentSha256": "a2250e2323bda82e510ea9c3b3b0f45e4d0c1123b3aa00a3a02059dc4e6ad808"
+}

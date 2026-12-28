@@ -1,0 +1,27 @@
+{
+  "id": "no-tveitevatnet-54",
+  "name": "Tveitevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.6043,
+    59.71399,
+    7.7016,
+    59.74057
+  ],
+  "waterLevelM": 538.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1959; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1959-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tveitevatnet-54-r1.pmtiles",
+    "size": 2508634,
+    "sha256": "9de34064110f53ce44ab9a7d8591e413e482680f69b45157239313c8188684f0"
+  },
+  "contentSha256": "c0d49a3333d137bddf14ae872944501a9b431b041950c53f67804943739cbc21"
+}

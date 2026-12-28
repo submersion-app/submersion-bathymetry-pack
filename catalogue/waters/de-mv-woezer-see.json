@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-woezer-see",
+  "name": "Woezer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.07172,
+    53.57591,
+    11.08863,
+    53.58808
+  ],
+  "waterLevelM": 35.05,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-woezer-see-r1.pmtiles",
+    "size": 1230703,
+    "sha256": "e0ed7d671c9f57ae9302f5a43cef83892ff0d253e26a08786427cc021e97bf8f"
+  },
+  "contentSha256": "cdee29bf770f65f209e38e330dda9f6b7cb1094b51ec762ffe71162553279bbc"
+}

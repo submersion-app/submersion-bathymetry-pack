@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hinterer-see",
+  "name": "Hinterer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.59085,
+    53.52268,
+    13.59635,
+    53.52948
+  ],
+  "waterLevelM": 88.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hinterer-see-r1.pmtiles",
+    "size": 819852,
+    "sha256": "240d468b03f1662e1c6783bfd8287d97996810cbba9d0478e7ae724e2629c8e3"
+  },
+  "contentSha256": "e9bf8726233de84165c8e1ccd8e13db6db635fb0972ceeb951dfdecf39c4a115"
+}

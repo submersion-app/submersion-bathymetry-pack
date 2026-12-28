@@ -1,0 +1,28 @@
+{
+  "id": "de-klostersee",
+  "name": "Klostersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.19927,
+    52.62195,
+    14.21279,
+    52.63417
+  ],
+  "waterLevelM": 5.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-klostersee-r1.pmtiles",
+    "size": 1045186,
+    "sha256": "e65fcba7959605f84ddd4728db00f52d89581df55391b8c97eb2f76481c9e5df"
+  },
+  "contentSha256": "ffef981afe7862417e6575a57e0ea279c1dc2bf2b8937cc7029f356fee5c6b6b"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-samoter-see",
+  "name": "Samoter See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.29504,
+    53.53648,
+    12.30466,
+    53.54566
+  ],
+  "waterLevelM": 61.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-samoter-see-r1.pmtiles",
+    "size": 937734,
+    "sha256": "11d960f63e66fe3f64ae6d5a29c770b467460246a08a931d451b7976b9fa3f2a"
+  },
+  "contentSha256": "2b881c72714a20b5f76a5ffe0dd36afbf458b20de7565761b532cebb9cdd8086"
+}

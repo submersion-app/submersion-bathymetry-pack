@@ -1,0 +1,23 @@
+{
+  "id": "ch-lacneuchatel",
+  "name": "Lac de Neuchâtel",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    6.62281,
+    46.77829,
+    7.06581,
+    47.04326
+  ],
+  "waterLevelM": 429.3,
+  "sourceDatetime": "2020-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-lacneuchatel-r3.pmtiles",
+    "size": 153901717,
+    "sha256": "485512a96c37d4f2cba7858a83db600a9460e46ff8310eea70f6e155ea913f10"
+  },
+  "contentSha256": "f303ce8334885ae1b8f39078181fbc984d283d0279e5ac24c0b1ab641c48b04b"
+}

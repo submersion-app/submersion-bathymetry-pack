@@ -1,0 +1,27 @@
+{
+  "id": "fi-keskimmainen-polvijarvi-048101005000",
+  "name": "Keskimmäinen Polvijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    29.5998,
+    62.67324,
+    29.62658,
+    62.68985
+  ],
+  "waterLevelM": 100.66,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-keskimmainen-polvijarvi-048101005000-r1.pmtiles",
+    "size": 216396,
+    "sha256": "cd02cda1a29d0cf75177863759ed69a8e1c0ded0eba33019f834f0c9960869e9"
+  },
+  "contentSha256": "e4640c8ae7510ca0bdb189f30c8c1aaff4d3af203400d5e38501615b1e2ce617"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-blafjellvatnet-2365",
+  "name": "Blåfjellvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    16.78907,
+    68.62175,
+    16.83784,
+    68.6478
+  ],
+  "waterLevelM": 129.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-blafjellvatnet-2365-r1.pmtiles",
+    "size": 2820480,
+    "sha256": "7b0c21893748fc86bfc3cd28a6099e881594bd78e1aecc301fd5543a69973ed9"
+  },
+  "contentSha256": "c04c0f9ec778dc3e82d26d7ab70ca6a98d2a95f4183ea298d920a7a1c5373af6"
+}

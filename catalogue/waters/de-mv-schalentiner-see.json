@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schalentiner-see",
+  "name": "Schalentiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.91849,
+    53.43274,
+    11.92806,
+    53.4406
+  ],
+  "waterLevelM": 46.59,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schalentiner-see-r1.pmtiles",
+    "size": 856237,
+    "sha256": "5fb2980e76c382225e37e8f7a9f1c5b1590116cb38f6bf0fb42fe8e7f2d1e668"
+  },
+  "contentSha256": "2e46872b2e962ae75f119dfc816431e1bb5755fea8e703588c170ff7daa912af"
+}

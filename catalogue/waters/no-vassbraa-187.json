@@ -1,0 +1,28 @@
+{
+  "id": "no-vassbraa-187",
+  "name": "Vassbråa",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.71419,
+    60.37244,
+    10.77908,
+    60.38655
+  ],
+  "waterLevelM": 546.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1953; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1953-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vassbraa-187-r1.pmtiles",
+    "size": 1493772,
+    "sha256": "12b98b84847e5a14bfe7f7b8997d7717b185fac3cd430bcf0724559437eaef14"
+  },
+  "contentSha256": "8284bf0d96314249db0abdce9ceb8aab295717def1ca061da2fd3b0710f20a3f"
+}

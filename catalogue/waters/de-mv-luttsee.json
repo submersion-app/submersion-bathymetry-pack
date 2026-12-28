@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-luttsee",
+  "name": "Lüttsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.48703,
+    53.42346,
+    12.49092,
+    53.42579
+  ],
+  "waterLevelM": 74.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-luttsee-r1.pmtiles",
+    "size": 655603,
+    "sha256": "1b406f4254f176c6ea5cf153e8e710d87284d54988481292b4c746febdacd982"
+  },
+  "contentSha256": "1d5954195988963c0ca66a863cac1d668970cbe82fcae9ae4a7a76a259af8a23"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-montcineyre-k2659103",
+  "name": "Lac de Montcineyre",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.89184,
+    45.4546,
+    2.90337,
+    45.46272
+  ],
+  "waterLevelM": 1181.5,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 170,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-05-16T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-montcineyre-k2659103-r1.pmtiles",
+    "size": 60627,
+    "sha256": "9c1db5b05e1d1de4378dbffb487eb375cd0537de9de76c8e9efcdd161704569f"
+  },
+  "contentSha256": "ae1075de184530e82f727393b6f4ac5bc3df58ebcd7dbed42308948c5f866c37"
+}

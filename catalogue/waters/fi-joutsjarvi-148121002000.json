@@ -1,0 +1,27 @@
+{
+  "id": "fi-joutsjarvi-148121002000",
+  "name": "Joutsjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.79289,
+    61.4947,
+    25.91189,
+    61.53788
+  ],
+  "waterLevelM": 86.02,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-joutsjarvi-148121002000-r1.pmtiles",
+    "size": 1392011,
+    "sha256": "536bc67af788f56663e926b1ccb176751e127614d56cb0c66d840592ed58e925"
+  },
+  "contentSha256": "63c55fab2360cce40cc1cc8b66c2babfde65b77b820608e89055abc4d56798d7"
+}

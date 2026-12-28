@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schonlager-see",
+  "name": "Schönlager See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.69503,
+    53.68204,
+    11.70517,
+    53.68635
+  ],
+  "waterLevelM": 16.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schonlager-see-r1.pmtiles",
+    "size": 1025492,
+    "sha256": "0a2ea8fc163db45a8a0f8f7e3232bd5e68fc4f0947f2ef1b6e5be547dbcd61f5"
+  },
+  "contentSha256": "63e9f0f3c3dcf1540c7e65630b2ba73df26ed6e0e5348dfb4700b11eb9d9049f"
+}

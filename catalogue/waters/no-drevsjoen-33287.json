@@ -1,0 +1,28 @@
+{
+  "id": "no-drevsjoen-33287",
+  "name": "Drevsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.99833,
+    61.88354,
+    12.02908,
+    61.89763
+  ],
+  "waterLevelM": 669.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-drevsjoen-33287-r1.pmtiles",
+    "size": 771526,
+    "sha256": "643171f5616ec111087d116f51002b54b8b043876eec68cc54673e430a272a7f"
+  },
+  "contentSha256": "bf4fa6cd1f64cb457848b01f8d8a3c95659716aa94c0ab1ef0fbaa0aecdb1776"
+}

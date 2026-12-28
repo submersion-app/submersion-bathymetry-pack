@@ -1,0 +1,28 @@
+{
+  "id": "no-espelandsvatnet-1625",
+  "name": "Espelandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.3723,
+    61.15655,
+    5.41293,
+    61.17505
+  ],
+  "waterLevelM": 82.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 3 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 3.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-espelandsvatnet-1625-r1.pmtiles",
+    "size": 1630645,
+    "sha256": "6102f22fa4fda081addd78f77a1dbf80bcc8267a6950b20a421ee3fb4ce1d72a"
+  },
+  "contentSha256": "c45472fb6fc34931e6bd18d4588509954ee458c5ea8618f5958f980abd9d3f8b"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-woostener-see",
+  "name": "Woostener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.09722,
+    53.56527,
+    12.11575,
+    53.57199
+  ],
+  "waterLevelM": 47.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-woostener-see-r1.pmtiles",
+    "size": 915442,
+    "sha256": "6a88f6e813781bcd70f50633bfb3938ddd8a609e076b5ee1d52151c740117164"
+  },
+  "contentSha256": "c677924c4c10cfd272be28f439a1694d1c51a58e76b9bd35f169f47d16e2cf26"
+}

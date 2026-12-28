@@ -1,0 +1,28 @@
+{
+  "id": "no-stokkalandsvatnet-19777",
+  "name": "Stokkalandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.71664,
+    58.81705,
+    5.74174,
+    58.82626
+  ],
+  "waterLevelM": 18.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-stokkalandsvatnet-19777-r1.pmtiles",
+    "size": 745273,
+    "sha256": "4eba519601eb545d709a5c8acbd94c1346a046d2a55984a8513ca3e625dad99b"
+  },
+  "contentSha256": "0129d8e2220ad299df90af786c245b68c78a6ba81eff249387ca11c0c40cb59f"
+}

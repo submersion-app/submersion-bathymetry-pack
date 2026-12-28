@@ -1,0 +1,27 @@
+{
+  "id": "fi-yla-rieveli-141721001000",
+  "name": "Ylä-Rieveli",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.24861,
+    61.31687,
+    26.60574,
+    61.41487
+  ],
+  "waterLevelM": 82.16,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-yla-rieveli-141721001000-r1.pmtiles",
+    "size": 7143136,
+    "sha256": "c2e875b244620ef8a617a9c8dd536a35a2f6b9fcde0138ba64e798bad16b74b5"
+  },
+  "contentSha256": "5bc86c2b092b22f1e73107f98a81d218f559a979f86b9de8706847427c50bb41"
+}

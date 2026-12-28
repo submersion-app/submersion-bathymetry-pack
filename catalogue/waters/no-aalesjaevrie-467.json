@@ -1,0 +1,28 @@
+{
+  "id": "no-aalesjaevrie-467",
+  "name": "Elsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    14.12921,
+    65.56309,
+    14.20678,
+    65.5837
+  ],
+  "waterLevelM": 481.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1962; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1962-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-aalesjaevrie-467-r1.pmtiles",
+    "size": 2169687,
+    "sha256": "ad5b3dfa0ed33af7eb3e25ba13a4fb95300ac08392895b425621fe5c55bfe1ee"
+  },
+  "contentSha256": "a2e4ec45cee86b80b0c4af8c50bd0e0ed0352bb892a4307f1862a993dd33ea8d"
+}

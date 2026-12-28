@@ -1,0 +1,28 @@
+{
+  "id": "no-ovre-heimdalsvatnet-272",
+  "name": "Øvre Heimdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.84009,
+    61.4148,
+    8.89565,
+    61.4297
+  ],
+  "waterLevelM": 1086.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ovre-heimdalsvatnet-272-r1.pmtiles",
+    "size": 1442846,
+    "sha256": "6f3795081ff30ee3006d396ec9b5c0d1879a85b012f1063a92d9924552ee6887"
+  },
+  "contentSha256": "7e7420c9da9eecaa91904667a3a7eb94cd3456ed3c538fa34c43ffc2227e028d"
+}

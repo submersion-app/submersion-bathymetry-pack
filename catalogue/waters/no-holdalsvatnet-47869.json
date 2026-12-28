@@ -1,0 +1,28 @@
+{
+  "id": "no-holdalsvatnet-47869",
+  "name": "Holdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.691,
+    68.23608,
+    13.7083,
+    68.24294
+  ],
+  "waterLevelM": 19.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-holdalsvatnet-47869-r1.pmtiles",
+    "size": 1003026,
+    "sha256": "8b66d2a9a698ef05f4bb17f250ce9ae6d92d05f957d23716c8d18e865134e94e"
+  },
+  "contentSha256": "dc704867aa2442842326af86ea026dd4d129b4a8fbc3ffdf45ed14ab908c2602"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-graviere-de-munchhausen-a3745403",
+  "name": "Gravière de Munchhausen",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    8.12926,
+    48.89976,
+    8.14316,
+    48.91018
+  ],
+  "waterLevelM": 111.69,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2012-03-13T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-graviere-de-munchhausen-a3745403-r1.pmtiles",
+    "size": 97488,
+    "sha256": "5b42d95653d0a8b7dd2d106766de8ed022fc8367fa3843dd3a278a097f40adea"
+  },
+  "contentSha256": "5576469f0de4e80249f0157b5ea6c1cb713b6e32ac4805259c90546abe42b2db"
+}

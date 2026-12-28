@@ -1,0 +1,27 @@
+{
+  "id": "fi-kaitajarvi-049221081000",
+  "name": "Kaitajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    31.15388,
+    62.55801,
+    31.1869,
+    62.57995
+  ],
+  "waterLevelM": 145.92,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kaitajarvi-049221081000-r1.pmtiles",
+    "size": 252904,
+    "sha256": "081be4be12700f10c02e11403718baacb4b7cc9c42e1f23565f23bd3e5f194cc"
+  },
+  "contentSha256": "46445735656a1902e8e8e1f18e10cefb04fbea8538a8cda2fdc51cf0cecd1306"
+}

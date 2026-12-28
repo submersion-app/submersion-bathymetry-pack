@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-kulowsee",
+  "name": "Großer Kulowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.15134,
+    53.27841,
+    13.16612,
+    53.29121
+  ],
+  "waterLevelM": 62.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-kulowsee-r1.pmtiles",
+    "size": 1384519,
+    "sha256": "32b84fd98139075448c2564c1a58898e08cc843ff0d85eff34cf3414398a88b9"
+  },
+  "contentSha256": "2f3e4a52358cdd893c3c81b18a0f24dbe0a0ec112186dd6081eaf69420ad4edc"
+}

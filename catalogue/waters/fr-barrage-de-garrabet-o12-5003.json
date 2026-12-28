@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-garrabet-o12-5003",
+  "name": "Barrage de Garrabet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.60537,
+    42.8629,
+    1.63298,
+    42.89337
+  ],
+  "waterLevelM": 456.48,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-06-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-garrabet-o12-5003-r1.pmtiles",
+    "size": 106779,
+    "sha256": "c29ee4e053a82468aaa5d188141006d4ba73cb752c399ddb9e4adcaa23628abc"
+  },
+  "contentSha256": "9355befe861105b54aa9fdd004ae4d00886e0c3a6b5d603b348d2cd26c4f2e2c"
+}

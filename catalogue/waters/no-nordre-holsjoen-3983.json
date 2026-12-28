@@ -1,0 +1,28 @@
+{
+  "id": "no-nordre-holsjoen-3983",
+  "name": "Nordre Holsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.35165,
+    60.41773,
+    11.36273,
+    60.42786
+  ],
+  "waterLevelM": 414.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1997; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1997-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nordre-holsjoen-3983-r1.pmtiles",
+    "size": 744719,
+    "sha256": "376b22f5d63c6f81b3abf25a443b4f498fd539ea80b423adf768abf15950857a"
+  },
+  "contentSha256": "9ebfa61433b799bc7193931c0dcb78f73904d06af71d424ad2c675c2b6e9c93a"
+}

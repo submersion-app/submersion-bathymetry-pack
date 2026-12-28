@@ -1,0 +1,27 @@
+{
+  "id": "fi-simijarvi-eli-iso-simi-820021031000",
+  "name": "Simijärvi eli Iso-Simi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.52335,
+    60.16169,
+    23.581,
+    60.18107
+  ],
+  "waterLevelM": 46.91,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-simijarvi-eli-iso-simi-820021031000-r1.pmtiles",
+    "size": 634555,
+    "sha256": "330cf1badc867eab1a40bb275dfaaf9d556d7b57e0099417a1fb85afdf19d447"
+  },
+  "contentSha256": "03c9b85069df1cc337d2cb21e69ab78ce40b0c99e661984903c5d75b437d02a7"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-landasvatnet-607",
+  "name": "Landåsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.28797,
+    60.81668,
+    10.34597,
+    60.83295
+  ],
+  "waterLevelM": 500.58,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-landasvatnet-607-r1.pmtiles",
+    "size": 1293803,
+    "sha256": "ae392454dc5757b0f613d77b489f96ba84a9f9fd6b9f3d33c8485665c6e6c37b"
+  },
+  "contentSha256": "43cc8547fe65ec2cbb883713361b3eb2f350b4583da526cdc8809d4119a36934"
+}

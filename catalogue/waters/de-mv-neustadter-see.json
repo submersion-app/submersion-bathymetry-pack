@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-neustadter-see",
+  "name": "Neustädter See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.55357,
+    53.38891,
+    11.57845,
+    53.40037
+  ],
+  "waterLevelM": 32.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-neustadter-see-r1.pmtiles",
+    "size": 1238926,
+    "sha256": "68eaccd036dbba76b2122576eec73053f3596945ecd10f56a3d063bf1ed7c487"
+  },
+  "contentSha256": "acf31f0798e9b129789ec8dfc2ce9dd70ea9b48abe687ed471513d0d03bdb256"
+}

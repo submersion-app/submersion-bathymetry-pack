@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-eichhorstsee",
+  "name": "Kleiner Eichhorstsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.94041,
+    53.33956,
+    12.94352,
+    53.34186
+  ],
+  "waterLevelM": 59.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-eichhorstsee-r1.pmtiles",
+    "size": 652026,
+    "sha256": "3b1c5d4b5d3e6812e3cb7cd7e660518dd93a07a394ff77f11017d7bf239f2189"
+  },
+  "contentSha256": "aa1af102d216da706fa319949474ec387173e9e4d48f78bb0e1e45c88f3fe032"
+}

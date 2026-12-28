@@ -1,0 +1,28 @@
+{
+  "id": "no-bogvatnet-46173",
+  "name": "Bogvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    15.04595,
+    67.40512,
+    15.07749,
+    67.42128
+  ],
+  "waterLevelM": 173.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1950; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1950-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bogvatnet-46173-r1.pmtiles",
+    "size": 2053787,
+    "sha256": "8888c23d15d43d36d236b6ba8e67793defff2489ec5694768990388f85294929"
+  },
+  "contentSha256": "55f4bc6e7a4f85da44c78f6f725eac3e453c7dcec20e4ff94189566c1fa1d78f"
+}

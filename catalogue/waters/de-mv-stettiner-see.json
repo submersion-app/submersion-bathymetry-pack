@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-stettiner-see",
+  "name": "Stettiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.55249,
+    53.71422,
+    11.56117,
+    53.71895
+  ],
+  "waterLevelM": 35.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-stettiner-see-r1.pmtiles",
+    "size": 977703,
+    "sha256": "310d2f2940b0f2baf2e2ea9c702b4b495f4cfefb0c5cdc389cb268804104559a"
+  },
+  "contentSha256": "ac8307f02791f2fb1a41c5ac3d205abc53bc1b8e533403f264e2673d198a35eb"
+}

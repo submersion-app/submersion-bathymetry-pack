@@ -1,0 +1,27 @@
+{
+  "id": "fi-hertunjarvi-041121362000",
+  "name": "Hertunjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.57205,
+    61.46344,
+    27.66612,
+    61.47598
+  ],
+  "waterLevelM": 76.69,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-hertunjarvi-041121362000-r1.pmtiles",
+    "size": 574783,
+    "sha256": "ff85ec32cd43f2283c3d97ce8a0ba683b97958a8e4ead6b4bdfe774c9aaa299a"
+  },
+  "contentSha256": "a40b6a9c3c56a8e7586c708e5afaee741b7c11b621f869f5c1145e83341f0bd7"
+}

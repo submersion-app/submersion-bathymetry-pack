@@ -1,0 +1,28 @@
+{
+  "id": "no-ulvadalsvatnet-1987",
+  "name": "Ulvådalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.80783,
+    62.23941,
+    7.91342,
+    62.27478
+  ],
+  "waterLevelM": 856.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1974; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1974-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ulvadalsvatnet-1987-r1.pmtiles",
+    "size": 2621003,
+    "sha256": "91c85c6d8e95900cd6394b99711c8c3dd119aa4edde622ce558c230e0358993e"
+  },
+  "contentSha256": "e83f710b3cce572c895ad627aa2c24c5f11579a8b3b0252c4069f640e00c7c26"
+}

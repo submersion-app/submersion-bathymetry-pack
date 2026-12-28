@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-scholwersee",
+  "name": "Scholwersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.84023,
+    53.90884,
+    13.84642,
+    53.9125
+  ],
+  "waterLevelM": 8.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-scholwersee-r1.pmtiles",
+    "size": 707052,
+    "sha256": "86b65144bc9343e9bb6794fde4101399923eb30430ec3bc5416187f20bebdab3"
+  },
+  "contentSha256": "3772d4ac04d7f6f25336b565e39058be1406bdc6caf17107aa5928780a122382"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-borsae-1278",
+  "name": "Borsæ",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.72825,
+    59.37229,
+    7.82978,
+    59.41931
+  ],
+  "waterLevelM": 750.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1982; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1982-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-borsae-1278-r1.pmtiles",
+    "size": 3990422,
+    "sha256": "77dece71afb527fc95bcb81c8def10f67c01bfc5e17f875c626551f240387c67"
+  },
+  "contentSha256": "ac3b745d34877170b7c65c127da1fa2a051477f3aee1470c397774f2b216d347"
+}

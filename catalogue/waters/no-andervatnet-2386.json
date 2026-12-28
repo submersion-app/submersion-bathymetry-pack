@@ -1,0 +1,28 @@
+{
+  "id": "no-andervatnet-2386",
+  "name": "Åndervatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.28188,
+    69.21246,
+    17.33363,
+    69.22523
+  ],
+  "waterLevelM": 102.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-andervatnet-2386-r1.pmtiles",
+    "size": 2271335,
+    "sha256": "300de24ca5d6ac4170c97f4292792f59515110f2bcc9fd219a4e3afb22095e99"
+  },
+  "contentSha256": "650ab0f24a18f936b84508d4978241979559ef7e3075154403c4bf906d87aa3c"
+}

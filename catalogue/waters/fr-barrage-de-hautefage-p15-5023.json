@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-hautefage-p15-5023",
+  "name": "Barrage de Hautefage",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.99696,
+    45.0628,
+    2.05963,
+    45.08675
+  ],
+  "waterLevelM": 244.25,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-05-13T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-hautefage-p15-5023-r1.pmtiles",
+    "size": 342412,
+    "sha256": "1face7a9450aa4cbb4e805f497c48a1b0d2986bf30f103947e680aceb0b5f523"
+  },
+  "contentSha256": "10696e699603d3fa16f52ee50791efd617018e0fd4849647c14192c5a4b9e171"
+}

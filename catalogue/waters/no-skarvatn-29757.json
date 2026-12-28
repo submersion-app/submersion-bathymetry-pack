@@ -1,0 +1,28 @@
+{
+  "id": "no-skarvatn-29757",
+  "name": "Skarvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.44636,
+    61.31026,
+    6.4622,
+    61.32174
+  ],
+  "waterLevelM": 739.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1979; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1979-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skarvatn-29757-r1.pmtiles",
+    "size": 1130033,
+    "sha256": "a2db7c2f9817eb7f1d15d76493cfb562f296f273c24eb5bb80fc882127af2f30"
+  },
+  "contentSha256": "000e461e02068bf17b5658a3ca8a8b98b3b4c0571c1cd35e02dfa0d4c95c5d2c"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-tiefer-see-oder-grubensee",
+  "name": "Tiefer See oder Grubensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.98545,
+    52.14726,
+    14.00104,
+    52.15863
+  ],
+  "waterLevelM": 43.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1995-10-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-tiefer-see-oder-grubensee-r1.pmtiles",
+    "size": 1408052,
+    "sha256": "f9c89ce9d984e3786f88af4870cd6f344cd19c7f63a60a4744d06bec525fd5fb"
+  },
+  "contentSha256": "6604949e52e2abd9cff4bc0718baa42e311468107eb9c441246f141ddfb970a6"
+}

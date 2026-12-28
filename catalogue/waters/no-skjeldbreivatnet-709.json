@@ -1,0 +1,28 @@
+{
+  "id": "no-skjeldbreivatnet-709",
+  "name": "Skjeldbreivatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.33807,
+    64.48545,
+    13.41073,
+    64.50104
+  ],
+  "waterLevelM": 352.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1980; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skjeldbreivatnet-709-r1.pmtiles",
+    "size": 1744099,
+    "sha256": "b7393e5efc1c9a54b86e5bff557b9e883cd35245e806d0eeeec1431e723e49eb"
+  },
+  "contentSha256": "bcaca2f195975603dc66f90604860a94869952b1059d30804bbff37c68cb2b89"
+}

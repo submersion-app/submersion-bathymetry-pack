@@ -1,0 +1,28 @@
+{
+  "id": "no-grimevatnet-2058",
+  "name": "Grimevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.39227,
+    60.33143,
+    5.44243,
+    60.35327
+  ],
+  "waterLevelM": 71.36,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-grimevatnet-2058-r1.pmtiles",
+    "size": 1752352,
+    "sha256": "7e1e2d793cfb1eea290dd7e5f36db874dd4bf3152da26b92e489ce358c143df7"
+  },
+  "contentSha256": "182e515b60cd06b1c3340368d5031340f4832ebaedd5338c67481014ad50678d"
+}

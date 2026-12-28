@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-lomba-lagoas25k-flo-3",
+  "name": "Lagoa Lomba",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -31.19019,
+    39.42411,
+    -31.18723,
+    39.42641
+  ],
+  "waterLevelM": 641.75,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-lomba-lagoas25k-flo-3-r1.pmtiles",
+    "size": 2968,
+    "sha256": "a23250d21e7cd46afc582b716c40fd72f32562bbdfb355b44ff37711e892bb58"
+  },
+  "contentSha256": "e6a0d13b6ffbef3f15865a50be93d4a5e5a3e110be1fa71f00e837356d95afd3"
+}

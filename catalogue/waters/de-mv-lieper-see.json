@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lieper-see",
+  "name": "Lieper See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.97555,
+    53.43183,
+    12.98569,
+    53.43963
+  ],
+  "waterLevelM": 67.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lieper-see-r1.pmtiles",
+    "size": 978644,
+    "sha256": "4049db93074d4427a0a688c402b80ec2cb5e84a08ef224590e80d1089f571f97"
+  },
+  "contentSha256": "cf9deaec9bb1af6398d560cb1fc812299fafa078a5b6d04858dab9b89df08721"
+}

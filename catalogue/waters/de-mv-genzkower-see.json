@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-genzkower-see",
+  "name": "Genzkower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.50077,
+    53.62615,
+    13.50397,
+    53.63113
+  ],
+  "waterLevelM": 22.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-genzkower-see-r1.pmtiles",
+    "size": 738340,
+    "sha256": "4a44e23b9f1e6870480b8c71b1160ddfb996981d358868609f2af487b88a19ee"
+  },
+  "contentSha256": "e15a1054be233a938bec768ebdc84b15709832d7dd5df3fdf227527feeb3f06a"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-granavatnet-38171",
+  "name": "Granavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.25968,
+    63.90458,
+    11.26966,
+    63.91108
+  ],
+  "waterLevelM": 141.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1982; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1982-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-granavatnet-38171-r1.pmtiles",
+    "size": 759551,
+    "sha256": "e39de4bf21964ac9858d546656938569f24b940654fdfdb5cc8d794c3d2a6396"
+  },
+  "contentSha256": "650ca3c150c978b74174b100ceb25f2d8ee957a6a9a34123ca478a2cde263bca"
+}

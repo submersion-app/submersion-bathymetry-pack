@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-kastavensee",
+  "name": "Großer Kastavensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.22838,
+    53.21521,
+    13.24798,
+    53.23705
+  ],
+  "waterLevelM": 61.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2000-12-12T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-kastavensee-r1.pmtiles",
+    "size": 1448207,
+    "sha256": "37e8616fdc4f5852d663df6fd631b0e067320bacec3cd2823344a6db505d5eeb"
+  },
+  "contentSha256": "f9fc0279fc7a36761ada0497502387be44eb615a84784cbc2249445b1d88cae5"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "gb-idwal-33836",
+  "name": "Idwal",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.02831,
+    53.11349,
+    -4.02283,
+    53.11897
+  ],
+  "waterLevelM": 373.05,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-idwal-33836-r1.pmtiles",
+    "size": 1759644,
+    "sha256": "d425d326b33bc239f586617225d429298001f21a41e694e5eef413378e674c20"
+  },
+  "contentSha256": "3bb0c590809910883db0ed5ad6548ec94a6c9046543c635c316318cebc4160aa"
+}

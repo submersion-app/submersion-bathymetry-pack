@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-zillmannsee",
+  "name": "Kleiner Zillmannsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.85872,
+    53.42048,
+    12.86797,
+    53.42513
+  ],
+  "waterLevelM": 65.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-zillmannsee-r1.pmtiles",
+    "size": 891535,
+    "sha256": "8ce8cffa4757fa693d2e0701c38775499ba244066f24be65fc1f1f83d86b5128"
+  },
+  "contentSha256": "fec5e80038295db9dfb210020e6fe45a65095ec1d8ed23c450bead24cb2693da"
+}

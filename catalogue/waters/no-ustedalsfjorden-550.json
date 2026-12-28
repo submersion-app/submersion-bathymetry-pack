@@ -1,0 +1,28 @@
+{
+  "id": "no-ustedalsfjorden-550",
+  "name": "Ustedalsfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.14863,
+    60.51375,
+    8.18726,
+    60.5272
+  ],
+  "waterLevelM": 766.52,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ustedalsfjorden-550-r1.pmtiles",
+    "size": 1118695,
+    "sha256": "de60a21120e3b5e028d5bd21872d8263155e011bd4d62c15e1f2b99fc960e8d3"
+  },
+  "contentSha256": "1b49f9ad4423efd49d107a7ac2d7b05a366a826a43d0cdf1c6a6b13a4bb678ba"
+}

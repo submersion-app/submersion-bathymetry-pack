@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wrechener-see",
+  "name": "Wrechener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.52271,
+    53.36759,
+    13.53731,
+    53.3772
+  ],
+  "waterLevelM": 91.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wrechener-see-r1.pmtiles",
+    "size": 1282437,
+    "sha256": "e9d6b8aee1d5c1e4c611f9c37433a885e0437583de62f6dfe73969768bdc69c4"
+  },
+  "contentSha256": "134194e543b4d1037e145d7b27f53ee5b82a4fd93177652dae5245030a1e71ed"
+}

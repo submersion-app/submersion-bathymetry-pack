@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kastorfer-see",
+  "name": "Kastorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.07985,
+    53.64017,
+    13.09438,
+    53.6606
+  ],
+  "waterLevelM": 45.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kastorfer-see-r1.pmtiles",
+    "size": 1605718,
+    "sha256": "f6a715cae663915ff208211f11513d58e62da4129bbe31e4b54c6be8ed09daba"
+  },
+  "contentSha256": "2a167c9171231c5fc35490eeacc49ea13a335cb12d56cf046c59b260f8de6e8d"
+}

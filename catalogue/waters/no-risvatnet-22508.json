@@ -1,0 +1,28 @@
+{
+  "id": "no-risvatnet-22508",
+  "name": "Risvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.13554,
+    59.55611,
+    6.16243,
+    59.57014
+  ],
+  "waterLevelM": 499.21,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1970; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1970-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-risvatnet-22508-r1.pmtiles",
+    "size": 1157781,
+    "sha256": "017d8630f8989fcb9f9fe174ebbffa2131bb5c63251fea1a0d4035d695cb71d5"
+  },
+  "contentSha256": "043d19c26df8aa2a8a47d924a95e2b421e272933fa61227708c3a674552b1c44"
+}

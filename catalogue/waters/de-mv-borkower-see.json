@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-borkower-see",
+  "name": "Borkower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.95009,
+    53.65402,
+    11.96125,
+    53.66237
+  ],
+  "waterLevelM": 37.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-borkower-see-r1.pmtiles",
+    "size": 934973,
+    "sha256": "0efce0bd4065b97eb8bef65165aa2b49f24edd439e45cc08327126fb295f7a3e"
+  },
+  "contentSha256": "addc7ccbcf071a94312cfd233e6e221414e6dc13b235f546b21ac2d2f5fe79d2"
+}

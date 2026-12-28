@@ -1,0 +1,28 @@
+{
+  "id": "de-grossdollner-see",
+  "name": "Großdöllner See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.59578,
+    52.99695,
+    13.65148,
+    53.01556
+  ],
+  "waterLevelM": 57.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-06-17T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grossdollner-see-r1.pmtiles",
+    "size": 2617352,
+    "sha256": "8b773c2b0ffa7ab0455ff00c399a8dc12d39ba411b0fe9ba6a181657a31c7900"
+  },
+  "contentSha256": "cd086c34dfbf2a9b67e2aa0cb3492511fde14639c93619cdc8351597c1d0004f"
+}

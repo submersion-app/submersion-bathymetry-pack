@@ -1,3 +1,5 @@
 # Source data kept byte for byte as published (cp1252, CRLF); the checksum in
 # waters_donau.json depends on it.
 pipeline/data/** -text
+# The catalogue: the same bytes on every machine, whatever its line-end setting.
+catalogue/** text eol=lf

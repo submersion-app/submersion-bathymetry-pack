@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-fehrlingsee",
+  "name": "Fehrlingsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.78476,
+    53.23732,
+    12.79582,
+    53.24874
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-fehrlingsee-r1.pmtiles",
+    "size": 1046728,
+    "sha256": "e0cda2e35134cb78c40de1d540e79f4317236dc3730c47487574879412028836"
+  },
+  "contentSha256": "e5246537560e72e85963a4652f2b02ebbbdae4a54f67528457ef8d14385a0cf3"
+}

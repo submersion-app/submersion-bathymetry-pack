@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-gadowsee",
+  "name": "Kleiner Gadowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.19264,
+    53.26559,
+    13.19952,
+    53.26884
+  ],
+  "waterLevelM": 60.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-gadowsee-r1.pmtiles",
+    "size": 811968,
+    "sha256": "18f6355211534a6e902bc83204d0139b4f910e109cad0953016f19dacd26b120"
+  },
+  "contentSha256": "c9c3317228ba431202b564aaf7954490e16f45b392e2923fbaedea7ee8d23953"
+}

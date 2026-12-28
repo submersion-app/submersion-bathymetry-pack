@@ -1,0 +1,27 @@
+{
+  "id": "no-aursunden-114",
+  "name": "Aursunden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.45595,
+    62.59023,
+    11.86335,
+    62.71478
+  ],
+  "waterLevelM": 691.23,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1964; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1964-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-aursunden-114-r1.pmtiles",
+    "size": 13417647,
+    "sha256": "0bb2c4af4e21c5fae84e5648ec6218898a23983946d014eefe98648108063f2a"
+  },
+  "contentSha256": "c49ff03faea5cb5b0defa20817c1b3c4246ed60229727205f9daa07f15f5be3d"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rumkogeler-see",
+  "name": "Rumkogeler See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.18531,
+    53.65753,
+    12.18921,
+    53.65941
+  ],
+  "waterLevelM": 55.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rumkogeler-see-r1.pmtiles",
+    "size": 626111,
+    "sha256": "93e3284b7f1ae45cadbb3e48fc405299401e9ac3a168ad18ef5c3b4f148057a5"
+  },
+  "contentSha256": "2d99f9e00f2e43677c359300a8a9b84b2dde245abd7d63324478ef7cc8c2ddec"
+}

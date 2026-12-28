@@ -1,0 +1,28 @@
+{
+  "id": "no-sondre-oyersjoen-361",
+  "name": "Søndre Øyersjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    12.42649,
+    60.20684,
+    12.46494,
+    60.24968
+  ],
+  "waterLevelM": 270.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1980; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sondre-oyersjoen-361-r1.pmtiles",
+    "size": 1947228,
+    "sha256": "cee260debf481f781cbeba25ac0d595128b0d1c5d7dc26528b772a8952b86fa4"
+  },
+  "contentSha256": "2b5f3e62fcf7531b4238ed264b4eb301501e897d102e400eabe26f520fc9e4a0"
+}

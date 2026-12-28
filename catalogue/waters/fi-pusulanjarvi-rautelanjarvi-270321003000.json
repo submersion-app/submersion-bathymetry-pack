@@ -1,0 +1,27 @@
+{
+  "id": "fi-pusulanjarvi-rautelanjarvi-270321003000",
+  "name": "Pusulanjärvi-Rautelanjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.3832,
+    60.63294,
+    23.44314,
+    60.6484
+  ],
+  "waterLevelM": 81.62,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-pusulanjarvi-rautelanjarvi-270321003000-r1.pmtiles",
+    "size": 248817,
+    "sha256": "70a97746985921084c8660e466058520176279b5290a0637f423114933cb9c65"
+  },
+  "contentSha256": "50d4d2be39ece588390064fc33898027f7dbf0b77344314da817c8aadb150d86"
+}

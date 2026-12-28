@@ -1,0 +1,28 @@
+{
+  "id": "no-sagahaugfjorden-33025",
+  "name": "Sagahaugfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.97057,
+    61.17123,
+    8.9848,
+    61.1785
+  ],
+  "waterLevelM": 566.61,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1975; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1975-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sagahaugfjorden-33025-r1.pmtiles",
+    "size": 723061,
+    "sha256": "f73c1feb14076bb2f26e03785d0d5b9ea079a324eb50ceb59dbaf41051c527e8"
+  },
+  "contentSha256": "7a1fd9667995e4f346da27f201c9d1da47d1d5ab1cdfe6f9c272fbfe70950e52"
+}

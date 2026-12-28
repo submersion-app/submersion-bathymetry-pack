@@ -1,0 +1,28 @@
+{
+  "id": "no-henangervatnet-2042",
+  "name": "Henangervatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.75935,
+    60.19061,
+    5.853,
+    60.21627
+  ],
+  "waterLevelM": 12.61,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 20 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 20.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-henangervatnet-2042-r1.pmtiles",
+    "size": 2917359,
+    "sha256": "e5dbcccdcdf74ae3e81c471f4eaf0bd5624309d2c7860a3a079c70b90986c42a"
+  },
+  "contentSha256": "ae79ab937cde5b8b02aa45e99cee1fc74f8e6e524bd3e4077594247f29937c21"
+}

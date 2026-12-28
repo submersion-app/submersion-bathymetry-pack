@@ -1,0 +1,28 @@
+{
+  "id": "no-vermevatnet-1986",
+  "name": "Vermevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.7977,
+    62.3316,
+    7.86797,
+    62.36031
+  ],
+  "waterLevelM": 1186.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1974; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1974-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vermevatnet-1986-r1.pmtiles",
+    "size": 2841134,
+    "sha256": "690106ae78b2ac52e776eef0f38daeecded13b07b83d675265e638a999bfb062"
+  },
+  "contentSha256": "4853b1029c7ed0d5da87c5f8a6613c6eff42ff379401d9792304057b3fd43f44"
+}

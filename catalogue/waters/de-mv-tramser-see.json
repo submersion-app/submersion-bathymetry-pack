@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tramser-see",
+  "name": "Tramser See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.61191,
+    53.81181,
+    11.62671,
+    53.81715
+  ],
+  "waterLevelM": 32.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tramser-see-r1.pmtiles",
+    "size": 1015742,
+    "sha256": "e858dbf1a215006ba034811595020c41774ebdcaaae17fa794362851a7dc9863"
+  },
+  "contentSha256": "77fc0d18213f8cb2ebedfc1d5c14eace1cc41e3b65be59d4854ac63730748c89"
+}

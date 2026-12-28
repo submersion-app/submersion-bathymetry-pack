@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-au-duc-j8365053",
+  "name": "Étang au Duc",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -2.42328,
+    47.94095,
+    -2.38337,
+    47.97361
+  ],
+  "waterLevelM": 33.7,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 170,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-au-duc-j8365053-r1.pmtiles",
+    "size": 162149,
+    "sha256": "017f4276744538105506f30972ce4d5e9dbcbb338b0dc651bc90e4878656e3ae"
+  },
+  "contentSha256": "0ad96e065e80d597288fc5eaef7208b49602cb7444e5bc7b8746919dc7dfb7ce"
+}

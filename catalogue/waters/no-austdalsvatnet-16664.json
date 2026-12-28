@@ -1,0 +1,28 @@
+{
+  "id": "no-austdalsvatnet-16664",
+  "name": "Austdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.23347,
+    60.59233,
+    7.26063,
+    60.60137
+  ],
+  "waterLevelM": 1161.33,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1964; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1964-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-austdalsvatnet-16664-r1.pmtiles",
+    "size": 991764,
+    "sha256": "efed54ec8e362b8cc1373f353a14c881a68f2b61167d2497cf24778ec2501afe"
+  },
+  "contentSha256": "31cdf9484811504935fe9a85a32e138c327b85291332d2038d516d20bbf65c5b"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-hildalsvatnet-22028",
+  "name": "Hildalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.09231,
+    59.93671,
+    6.13585,
+    59.95011
+  ],
+  "waterLevelM": 397.6,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hildalsvatnet-22028-r1.pmtiles",
+    "size": 1572846,
+    "sha256": "38e64c72ae301dbe77fcf0066b66290d2b65c97645f9dd84c7a59cb33750b1cf"
+  },
+  "contentSha256": "57c19fd024187e89900c011d493d4dc7af7870e0ebc78e476a4fd84c5097517f"
+}

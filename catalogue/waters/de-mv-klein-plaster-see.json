@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-klein-plaster-see",
+  "name": "Klein Plaster See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.84691,
+    53.53906,
+    12.85918,
+    53.54332
+  ],
+  "waterLevelM": 46.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-klein-plaster-see-r1.pmtiles",
+    "size": 920218,
+    "sha256": "863dfeee90304dec5b875360b27b0df84ecddfeb4c02b40a435ad64d0f39c364"
+  },
+  "contentSha256": "f8b6376c0a34e3e0784bf17514cbb34d8da6ab99e671f15626807ca21c9917b2"
+}

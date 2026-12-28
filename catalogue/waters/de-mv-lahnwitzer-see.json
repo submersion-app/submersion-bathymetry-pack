@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lahnwitzer-see",
+  "name": "Lähnwitzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.03376,
+    53.69674,
+    12.04548,
+    53.70241
+  ],
+  "waterLevelM": 47.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lahnwitzer-see-r1.pmtiles",
+    "size": 1063231,
+    "sha256": "1227a987efbdd7336cb5b798d54bc30f5916662879981a42b48a92b5460136ea"
+  },
+  "contentSha256": "67f8ee9ad217e88d76d7a721c81d7a1a6ea2679a1bfdafbf68f93812f7396e9c"
+}

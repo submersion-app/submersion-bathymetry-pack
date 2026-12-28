@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-karnitz",
+  "name": "See bei Karnitz",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.3712,
+    54.33691,
+    13.37591,
+    54.33921
+  ],
+  "waterLevelM": 24.21,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-karnitz-r1.pmtiles",
+    "size": 727122,
+    "sha256": "b9793c5355951cd28245eb86cb42d50b9063e1f744e6f197396c837f9eb3b47e"
+  },
+  "contentSha256": "71621d773b07575e5a4b4699b6e5c41e5d474c7e0e49dd50a9d58b715834cd71"
+}

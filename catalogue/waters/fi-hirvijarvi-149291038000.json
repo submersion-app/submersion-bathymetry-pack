@@ -1,0 +1,27 @@
+{
+  "id": "fi-hirvijarvi-149291038000",
+  "name": "Hirvijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.99801,
+    61.74429,
+    27.02075,
+    61.77706
+  ],
+  "waterLevelM": 114.27,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-hirvijarvi-149291038000-r1.pmtiles",
+    "size": 280242,
+    "sha256": "b199e926ff8380966e3213460397765061084dc31c4cfd6be28b069c19b4399f"
+  },
+  "contentSha256": "5b527e6a9a306c01581e9c4d3123b1910694f6f379eb680d77c3ee14fc26a96c"
+}

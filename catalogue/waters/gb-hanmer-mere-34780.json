@@ -1,0 +1,28 @@
+{
+  "id": "gb-hanmer-mere-34780",
+  "name": "Hanmer Mere",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -2.81871,
+    52.94388,
+    -2.81188,
+    52.95111
+  ],
+  "waterLevelM": 77.56,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-hanmer-mere-34780-r1.pmtiles",
+    "size": 1065046,
+    "sha256": "0710551992c63772b81e10a4fe8a2262d28a3f8460a028dc95d80d27201bbf68"
+  },
+  "contentSha256": "e54ae9438d45f71aedd82042f0386df4d50036932ce6eadec772d956360b2b4d"
+}

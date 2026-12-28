@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-wentowsee",
+  "name": "Großer Wentowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.18038,
+    53.04777,
+    13.28091,
+    53.08204
+  ],
+  "waterLevelM": 47.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-11-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-wentowsee-r1.pmtiles",
+    "size": 3263459,
+    "sha256": "4df1e72759e3b8efeae4fa492d32c72ce2631e59a1553d25f41557ec7e6d9358"
+  },
+  "contentSha256": "9a4fcd7db96753e4f20ab34e7ec5925e4d5d08657acb09ae1dfe6e8de3d0c67c"
+}

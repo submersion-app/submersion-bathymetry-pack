@@ -1,0 +1,28 @@
+{
+  "id": "no-skulerudvann-324",
+  "name": "Skulerudvann",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.5308,
+    59.63773,
+    11.57042,
+    59.67944
+  ],
+  "waterLevelM": 118.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1985; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skulerudvann-324-r1.pmtiles",
+    "size": 1854580,
+    "sha256": "31fb7bafefdf32a02a6a880034e64e0c7f3779f3d5af7c3e9265c312caecfe64"
+  },
+  "contentSha256": "7b8d43e27c1deb72a79a74580a06c71548cd2ab3a4950d110bb06bc2245273de"
+}

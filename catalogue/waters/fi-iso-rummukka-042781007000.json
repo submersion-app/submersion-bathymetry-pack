@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-rummukka-042781007000",
+  "name": "Iso-Rummukka",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.33371,
+    62.42309,
+    28.42601,
+    62.45181
+  ],
+  "waterLevelM": 92.45,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-rummukka-042781007000-r1.pmtiles",
+    "size": 530601,
+    "sha256": "df12ed67a5a946191c3371667006adf8153ce3346ed1f51d75379129bbc1c0ed"
+  },
+  "contentSha256": "b0d42200caa89c4099713fade183858bf1226462237f56f10a854d03aaa0add4"
+}

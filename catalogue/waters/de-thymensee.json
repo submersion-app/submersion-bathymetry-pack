@@ -1,0 +1,28 @@
+{
+  "id": "de-thymensee",
+  "name": "Thymensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.13653,
+    53.20826,
+    13.17322,
+    53.22678
+  ],
+  "waterLevelM": 52.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-08T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-thymensee-r1.pmtiles",
+    "size": 1858864,
+    "sha256": "46471ad261fcd2aa8f195669c63a312f4a223ec82994447c5db0ad1578ceb469"
+  },
+  "contentSha256": "6c7d41208b7531e148ec1ee82181bbcc2face87cc3ba59925533cf412a9eaf10"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grambower-moorsee",
+  "name": "Grambower Moorsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.2729,
+    53.59674,
+    11.27993,
+    53.59964
+  ],
+  "waterLevelM": 47.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grambower-moorsee-r1.pmtiles",
+    "size": 739926,
+    "sha256": "129379ad9ff237b7d206c2b94d081a2ceb4b308014a932c1e3ce26f2c09a3999"
+  },
+  "contentSha256": "da7f0bd32f4ff31a02c1d03ea724f829ff7d287dbfef61fde880c7217cb922fb"
+}

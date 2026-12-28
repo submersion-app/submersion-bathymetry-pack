@@ -1,0 +1,28 @@
+{
+  "id": "no-sondre-holsjoen-4016",
+  "name": "Søndre Holsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.33156,
+    60.36215,
+    11.35528,
+    60.38067
+  ],
+  "waterLevelM": 276.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1997; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1997-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sondre-holsjoen-4016-r1.pmtiles",
+    "size": 1187773,
+    "sha256": "bde7d3f7bc94fa1938417b2ddfdf2e8c03b56f293b76fe99509ebbc485357c78"
+  },
+  "contentSha256": "a91d457688d461f1e6e6fe6bcedb467fa7f8a20a01ab3037fffd9d410a20e87f"
+}

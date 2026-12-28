@@ -1,0 +1,28 @@
+{
+  "id": "gb-cwmffynnon-33974",
+  "name": "Cwmffynnon",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.02176,
+    53.08369,
+    -4.01486,
+    53.08784
+  ],
+  "waterLevelM": 382.15,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-cwmffynnon-33974-r1.pmtiles",
+    "size": 1567973,
+    "sha256": "16e544dae3516d92d44f2ee347590d1f615fea81ae2f72f35d6d8f41dc441a5a"
+  },
+  "contentSha256": "0788a5f26be424e68fc71232576fc51b8ded9515ca9e47c00bc01e73bfbae9df"
+}

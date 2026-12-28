@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-rochebut-k5-3103",
+  "name": "Barrage de Rochebut",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.49794,
+    46.21065,
+    2.53649,
+    46.24143
+  ],
+  "waterLevelM": 293.19,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 210,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-04-27T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-rochebut-k5-3103-r1.pmtiles",
+    "size": 237593,
+    "sha256": "8bda316ef899fe87ae007ddf9e4e457937317755b412606da540702fc7b9fff4"
+  },
+  "contentSha256": "b2b6ea24b51f37a81e088320a5ca81c46baae7cebb083c09ed1665df405c0a22"
+}

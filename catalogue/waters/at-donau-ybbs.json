@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-ybbs",
+  "name": "Donau, Stauraum Ybbs-Persenbeug",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    14.69382,
+    48.16155,
+    15.07323,
+    48.23645
+  ],
+  "waterLevelM": 226.49,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2025-03-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-ybbs-r5.pmtiles",
+    "size": 50791363,
+    "sha256": "e1480c2487606a6709f88b6bbf8de1f54c76ffe9f6cda9aa6e48cf4d80912bea"
+  },
+  "contentSha256": "39a61959c009f666aa5c5e3ed0d44d4461995872d73b2a77cdf59c7ee62db0a2"
+}

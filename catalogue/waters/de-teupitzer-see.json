@@ -1,0 +1,28 @@
+{
+  "id": "de-teupitzer-see",
+  "name": "Teupitzer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.58734,
+    52.12762,
+    13.64085,
+    52.1579
+  ],
+  "waterLevelM": 33.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-teupitzer-see-r1.pmtiles",
+    "size": 3213921,
+    "sha256": "c4dcbbf57bea097ad0c620611db030f551b0efdbfc3ae51c9f6e56e09e0bbefd"
+  },
+  "contentSha256": "807e5c6f6be135d1754fb6e314990f0b7a19ec08b428bd21a288590d594f6c10"
+}

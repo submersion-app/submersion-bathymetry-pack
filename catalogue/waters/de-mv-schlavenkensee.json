@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schlavenkensee",
+  "name": "Schlavenkensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.39698,
+    53.42121,
+    13.40842,
+    53.42541
+  ],
+  "waterLevelM": 75.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schlavenkensee-r1.pmtiles",
+    "size": 993360,
+    "sha256": "c3dacd21c07b43fb4bfd7ea063c4d5d298ed5ca7753ee919588198925d15eeeb"
+  },
+  "contentSha256": "3e5e7eac8b1c768b76e081015b6f4c17a771cb9d36311a6e3632833f4eb7c83c"
+}

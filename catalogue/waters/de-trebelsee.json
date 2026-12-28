@@ -1,0 +1,28 @@
+{
+  "id": "de-trebelsee",
+  "name": "Trebelsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.7726,
+    52.46089,
+    12.81609,
+    52.4783
+  ],
+  "waterLevelM": 29.4,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-trebelsee-r1.pmtiles",
+    "size": 1783493,
+    "sha256": "4b1389a87a36733732381b3f4c34ec08be11207be12e4a4ea07d3f2c0891175c"
+  },
+  "contentSha256": "65ae3ca0b57696daaa6e6a334848c8f8852228ef91d0aa9a3a5c34e562ac5b30"
+}

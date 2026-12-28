@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-l-ayguelongue-q3325003",
+  "name": "Lac de l'Aigue Longue",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.46814,
+    43.41847,
+    -0.45674,
+    43.43408
+  ],
+  "waterLevelM": 147.99,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-l-ayguelongue-q3325003-r1.pmtiles",
+    "size": 79146,
+    "sha256": "b3fc99c47cba8001413cb8fb68a11a79daf7679a455ed23092e0d70758c80b66"
+  },
+  "contentSha256": "a25d87a89188926c52f1c3aee93fc8724144e42611e34d9719b81190f793fe43"
+}

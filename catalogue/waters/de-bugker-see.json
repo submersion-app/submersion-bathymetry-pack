@@ -1,0 +1,28 @@
+{
+  "id": "de-bugker-see",
+  "name": "Bugker See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.89807,
+    52.18968,
+    13.91514,
+    52.19973
+  ],
+  "waterLevelM": 36.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-bugker-see-r1.pmtiles",
+    "size": 1033255,
+    "sha256": "cfb9a15a29fff1daf893d5f7e101e246ac759164f694fef589614de2790d059b"
+  },
+  "contentSha256": "98372338920508765136a90c49683651730d03b4d281b95abda76fc7cdc8cfc2"
+}

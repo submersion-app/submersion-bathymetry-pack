@@ -1,0 +1,28 @@
+{
+  "id": "de-mollenzugsee-sellenzugsee",
+  "name": "Möllenzugsee (Sellenzugsee)",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.63479,
+    52.3171,
+    13.65234,
+    52.33932
+  ],
+  "waterLevelM": 32.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-mollenzugsee-sellenzugsee-r1.pmtiles",
+    "size": 1717167,
+    "sha256": "3d85e9e66303cc845286c77668c625295b42057671fbb56074ae3aa0ea8665c3"
+  },
+  "contentSha256": "7ec2dee1c8b2dc8efc6ae0ec5785fe214fb7b8a385b207453b70f911641948a4"
+}

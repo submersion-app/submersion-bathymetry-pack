@@ -1,0 +1,28 @@
+{
+  "id": "de-griebnitzsee",
+  "name": "Griebnitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.10323,
+    52.39496,
+    13.14273,
+    52.40906
+  ],
+  "waterLevelM": 29.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-12T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-griebnitzsee-r1.pmtiles",
+    "size": 2186047,
+    "sha256": "cdcb270cea8162e046ce9c3c42d0ca6d74b9e2c9c61089c678907d1a95e0c117"
+  },
+  "contentSha256": "c29b9eeb80aa702cc1e54fe8b1fc94630a94f13c77d39a9aede65a720c8baf5e"
+}

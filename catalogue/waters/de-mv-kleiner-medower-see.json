@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-medower-see",
+  "name": "Kleiner Medower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.08902,
+    53.56812,
+    12.09756,
+    53.57191
+  ],
+  "waterLevelM": 47.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-medower-see-r1.pmtiles",
+    "size": 639455,
+    "sha256": "adffa61c3ef7d8020c7c4b9ae4b661ebb972c52ac20e0eb513e3eda14e0cde87"
+  },
+  "contentSha256": "321955a7561df00b37585844ff8321035bff577b0395dce996dbdab81917f59c"
+}

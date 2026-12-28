@@ -1,0 +1,27 @@
+{
+  "id": "fi-karjalankoskeen-allas-046122001000",
+  "name": "Karjalankoskeen allas",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.30467,
+    63.04108,
+    28.35236,
+    63.06844
+  ],
+  "waterLevelM": 88.26,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-karjalankoskeen-allas-046122001000-r1.pmtiles",
+    "size": 492048,
+    "sha256": "870f3c84f353b077a2a934b98350314677ab7c9aa32ff6ba7fd561665310ab27"
+  },
+  "contentSha256": "01d5474233c5b3088b9616f2f5436d59e8ba9d9fadadd76f71f3946eeedc3e73"
+}

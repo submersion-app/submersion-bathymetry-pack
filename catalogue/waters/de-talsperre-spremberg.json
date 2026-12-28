@@ -1,0 +1,28 @@
+{
+  "id": "de-talsperre-spremberg",
+  "name": "Talsperre Spremberg",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.3769,
+    51.60684,
+    14.41588,
+    51.65964
+  ],
+  "waterLevelM": 91.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-12-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-talsperre-spremberg-r1.pmtiles",
+    "size": 3622283,
+    "sha256": "c521a96c81abbf0976e984da5c539247fe41bfe2991fd2ee9f60f4e96ca1e064"
+  },
+  "contentSha256": "feea2baf70c58bf3392afa0de2c419e2be9e913397c6872bec507f88ed396fe5"
+}

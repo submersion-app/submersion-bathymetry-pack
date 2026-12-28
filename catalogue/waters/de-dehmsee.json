@@ -1,0 +1,28 @@
+{
+  "id": "de-dehmsee",
+  "name": "Dehmsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.16603,
+    52.33106,
+    14.18754,
+    52.34379
+  ],
+  "waterLevelM": 37.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-17T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-dehmsee-r1.pmtiles",
+    "size": 1285889,
+    "sha256": "704a4fdf8049ac3b492f66d0a664ec5544519ffdb2d64952c70138fee9442f16"
+  },
+  "contentSha256": "ed00e1a7ec88b90098b30bafe1aa7387ae6d1bc97df2a5a03457b4888e759251"
+}

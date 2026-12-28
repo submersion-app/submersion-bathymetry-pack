@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-torfstich-bei-tessin",
+  "name": "Torfstich bei Tessin",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.45473,
+    54.01284,
+    12.45946,
+    54.01563
+  ],
+  "waterLevelM": 8.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-torfstich-bei-tessin-r1.pmtiles",
+    "size": 778493,
+    "sha256": "6bd9f8ea7a2a453dca3ec81c38536e703821f2852b46331130eccf3ea90d9dfb"
+  },
+  "contentSha256": "4603cf8b413afaa8a68974e3ef5e13c7d19ab418385fc2e9c4b04dff8b9916be"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-prassnicksee",
+  "name": "Großer Präßnicksee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.73352,
+    53.03052,
+    13.76817,
+    53.04346
+  ],
+  "waterLevelM": 61.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-03T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-prassnicksee-r1.pmtiles",
+    "size": 1635383,
+    "sha256": "12bfbd2ea6c0e8a81f120662d597e12773b0586bcee45e064a8a3a4fb800fe66"
+  },
+  "contentSha256": "b03b16c6c7f1186fd263ca96d47fe970ba27c7ef7a0dddd8c417aeff1f3c72cb"
+}

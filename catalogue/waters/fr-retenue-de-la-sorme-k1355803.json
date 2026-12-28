@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-la-sorme-k1355803",
+  "name": "Étang de la Sorme",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.33259,
+    46.71629,
+    4.36818,
+    46.75271
+  ],
+  "waterLevelM": 296.77,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 130,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-05-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-la-sorme-k1355803-r1.pmtiles",
+    "size": 289314,
+    "sha256": "285360db564edf91376b3236137fb750db42223dd29e196a2fb9f0f3426cc078"
+  },
+  "contentSha256": "7294399a2c64951598568d433a7e5f46dc51b84d9523843c444cec294124fa15"
+}

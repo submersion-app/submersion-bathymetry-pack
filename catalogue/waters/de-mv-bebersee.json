@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bebersee",
+  "name": "Bebersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.25875,
+    53.56565,
+    12.26264,
+    53.56754
+  ],
+  "waterLevelM": 52.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bebersee-r1.pmtiles",
+    "size": 719506,
+    "sha256": "457f2b66bc4886c4e00f1bbcca17bb6b1552ebd56a7477bb5947f69ecda77126"
+  },
+  "contentSha256": "08fbdc850864693be4a2ac8101aa5953c614f0f6a0b1c8a4b1615ac4dcc3a107"
+}

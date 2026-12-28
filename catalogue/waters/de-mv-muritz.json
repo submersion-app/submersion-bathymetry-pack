@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-muritz",
+  "name": "Müritz",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.57516,
+    53.31694,
+    12.78822,
+    53.52026
+  ],
+  "waterLevelM": 61.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-muritz-r1.pmtiles",
+    "size": 20331480,
+    "sha256": "57087e8156ae522e50c9be9c51819f4c216f324f0e662db8ad6db5c4f85e51cd"
+  },
+  "contentSha256": "0ffc0da06b872cd5cde7b637169126935d8992b6c332d0ea458273f87a16b605"
+}

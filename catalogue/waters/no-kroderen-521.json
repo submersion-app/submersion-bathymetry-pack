@@ -1,0 +1,28 @@
+{
+  "id": "no-kroderen-521",
+  "name": "Krøderen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.56301,
+    60.11349,
+    9.7849,
+    60.39507
+  ],
+  "waterLevelM": 133.26,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1959; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1959-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kroderen-521-r1.pmtiles",
+    "size": 16149085,
+    "sha256": "944142f35fe7636af3c5ed08562c92a37e6a87e306e3dd685ddfb6482ad00ac8"
+  },
+  "contentSha256": "fee2d2b0f48f3e852016729f59308599bb74f87e1fca7b2f862a2e7b568323a9"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "gb-arenig-fach-34633",
+  "name": "Arenig Fach",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.74971,
+    52.95762,
+    -3.74354,
+    52.9631
+  ],
+  "waterLevelM": 453.15,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-arenig-fach-34633-r1.pmtiles",
+    "size": 1358630,
+    "sha256": "ff0838e6e794e75e305b6bd4d80e49b54db1e1868c19554d8dfb81a97c1150ab"
+  },
+  "contentSha256": "e2c407efbdf63feda70dcf814c846628450f42a4f2d2a0207f1ee1b8f6e81547"
+}

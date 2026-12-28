@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-maury-o7785023",
+  "name": "Lac de la Selves",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.66292,
+    44.65409,
+    2.7072,
+    44.67582
+  ],
+  "waterLevelM": 586.6,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 110,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-04-13T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-maury-o7785023-r1.pmtiles",
+    "size": 284501,
+    "sha256": "83f5ec2e848f341fd1ed8bb23f857f0418464c5688137daa4be884e4243e1831"
+  },
+  "contentSha256": "38b013a3d9fff53a1f504b5fdab711e16271d49c8dc538326d6603fc59716249"
+}

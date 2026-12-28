@@ -1,0 +1,27 @@
+{
+  "id": "fi-pirttijarvi-riihijarvi-142611003000",
+  "name": "Pirttijärvi-Riihijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.17515,
+    61.72157,
+    25.24229,
+    61.73859
+  ],
+  "waterLevelM": 80.38,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-pirttijarvi-riihijarvi-142611003000-r1.pmtiles",
+    "size": 458182,
+    "sha256": "f70b5a3f89bf92381b5db56ac4e2a92b5b05797979e01748cb66c0c65ff6e61f"
+  },
+  "contentSha256": "ac32463a1d1b046a86702dccdae1ca3f38f1bebc375246f824c798263c4f03f2"
+}

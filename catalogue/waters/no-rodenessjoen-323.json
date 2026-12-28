@@ -1,0 +1,28 @@
+{
+  "id": "no-rodenessjoen-323",
+  "name": "Rødenessjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.56396,
+    59.47831,
+    11.66774,
+    59.64327
+  ],
+  "waterLevelM": 118.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1985; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-rodenessjoen-323-r1.pmtiles",
+    "size": 6501362,
+    "sha256": "8cdc456d3ce450bc032e2c2922cfa37203bf941656045a5fbd1064c23697ef98"
+  },
+  "contentSha256": "fdb45f5174918c601a0717b88cd5617651a8409be7aa34c3231b268456a1a24b"
+}

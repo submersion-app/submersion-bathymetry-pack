@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-balliner-see",
+  "name": "Balliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.43869,
+    53.44166,
+    13.44887,
+    53.45257
+  ],
+  "waterLevelM": 86.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-balliner-see-r1.pmtiles",
+    "size": 954055,
+    "sha256": "5895005f141d832203a33e894fccd239139f02c3278c0fa521e1dcdb0b517903"
+  },
+  "contentSha256": "865a112b8199937f0c043f4ac1c6c79f1b5bf45cb55d7652c78609077767457a"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-borkow-24123",
+  "name": "See bei Borkow",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.95622,
+    53.66465,
+    11.96095,
+    53.66745
+  ],
+  "waterLevelM": 34.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-borkow-24123-r1.pmtiles",
+    "size": 624016,
+    "sha256": "89aef1567141b9181424b5d1ae7ac732d98e8984ae2e4f65a103568f8fb30997"
+  },
+  "contentSha256": "b18fb22271e660dd40eb177fbb25de6ae16152180d2a453ced4cc0618772c799"
+}

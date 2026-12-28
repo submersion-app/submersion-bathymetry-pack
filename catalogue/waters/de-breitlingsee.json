@@ -1,0 +1,28 @@
+{
+  "id": "de-breitlingsee",
+  "name": "Breitlingsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.45349,
+    52.36261,
+    12.49587,
+    52.39895
+  ],
+  "waterLevelM": 28.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-12-02T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-breitlingsee-r1.pmtiles",
+    "size": 2157673,
+    "sha256": "b44dd09741ee1172318595f74e3029ec99a8bfd593b3ce7243a9eb4a3fbebc05"
+  },
+  "contentSha256": "1e8b5cd0a5592791f5abae079e1d9c9947dafa185b8e1c869c64c798ba8c31b2"
+}

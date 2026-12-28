@@ -1,0 +1,28 @@
+{
+  "id": "no-heimste-vikvatnet-1974",
+  "name": "Heimste og Fremste Vikvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.51879,
+    62.06648,
+    7.59225,
+    62.12885
+  ],
+  "waterLevelM": 1318.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1920; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1920-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heimste-vikvatnet-1974-r1.pmtiles",
+    "size": 3446374,
+    "sha256": "b8a9342fd494c3c64c5f0f262292e5580a955810b9279486e59b7d553cf4adfd"
+  },
+  "contentSha256": "089841f4451be25309f8acabafb36b739a9ba8e6ff53a5151f81ecb8e071e272"
+}

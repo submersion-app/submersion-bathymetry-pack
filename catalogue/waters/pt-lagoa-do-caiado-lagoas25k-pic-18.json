@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-do-caiado-lagoas25k-pic-18",
+  "name": "Lagoa do Caiado",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -28.25272,
+    38.45497,
+    -28.24866,
+    38.45817
+  ],
+  "waterLevelM": 799.14,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-do-caiado-lagoas25k-pic-18-r1.pmtiles",
+    "size": 4182,
+    "sha256": "d378d6e461a5aa40eec00056ba1f2417fc05b98feb9ba9b38b97e8d037dd1eda"
+  },
+  "contentSha256": "e4c0beca3dfc37331bd0b98ed01899bc6784dd16de1db30cc0fffaa57e0ee5ae"
+}

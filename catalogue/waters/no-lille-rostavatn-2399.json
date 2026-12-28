@@ -1,0 +1,28 @@
+{
+  "id": "no-lille-rostavatn-2399",
+  "name": "Lille Rostavatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    19.50686,
+    68.97545,
+    19.68118,
+    69.02681
+  ],
+  "waterLevelM": 101.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lille-rostavatn-2399-r1.pmtiles",
+    "size": 6363214,
+    "sha256": "4cbf11ef299789730a97f0581dabc879b03385e5e8c23730cfede8e33896c95b"
+  },
+  "contentSha256": "069744f70745de778ce5260faf116d7055759796b1fb43f882a238e606ac7abc"
+}

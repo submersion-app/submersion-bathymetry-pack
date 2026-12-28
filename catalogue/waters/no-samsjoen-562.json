@@ -1,0 +1,28 @@
+{
+  "id": "no-samsjoen-562",
+  "name": "Samsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.17313,
+    60.34195,
+    10.20614,
+    60.37696
+  ],
+  "waterLevelM": 213.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1958; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1958-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-samsjoen-562-r1.pmtiles",
+    "size": 2144577,
+    "sha256": "5a366eb28bc6f023f65fc6fbc6f1bacd6238aa0b9fea5487ad7703e0aecf6540"
+  },
+  "contentSha256": "0f70ca067ccc8f67d522fe274648dff2dcea9ed315623e753a5d2b7ed5fc9e39"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schillersee",
+  "name": "Schillersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.45082,
+    53.73771,
+    12.46191,
+    53.74601
+  ],
+  "waterLevelM": 31.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schillersee-r1.pmtiles",
+    "size": 1069232,
+    "sha256": "23335cac680cbd390c48612f4e0563cac36f67e9395f46ff17e9e4f726d8e8d0"
+  },
+  "contentSha256": "04552f3e39fc53f9a4aea6270e666af3981bfdbba987ba6a46806f57e9d0a3d0"
+}

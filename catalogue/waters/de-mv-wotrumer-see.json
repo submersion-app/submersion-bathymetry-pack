@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wotrumer-see",
+  "name": "Wotrumer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.46686,
+    53.78273,
+    12.47934,
+    53.78882
+  ],
+  "waterLevelM": 26.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wotrumer-see-r1.pmtiles",
+    "size": 890680,
+    "sha256": "98c6f4149b4794f75c7a31f8755e3318546b149b86541d1adff96f8fc9f99ebe"
+  },
+  "contentSha256": "e90047d37c85751f76cfe50aab2cd799e922c863259dae4eb1312448dbb13bdd"
+}

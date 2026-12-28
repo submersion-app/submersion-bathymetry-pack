@@ -1,0 +1,28 @@
+{
+  "id": "no-langfossjoen-3180",
+  "name": "Langfossjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.41103,
+    59.83656,
+    11.43144,
+    59.86124
+  ],
+  "waterLevelM": 231.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-langfossjoen-3180-r1.pmtiles",
+    "size": 1297680,
+    "sha256": "ba1cfc6fea745fccfad748fb8a4f076f4781832841d4c450ce137edf18fe3995"
+  },
+  "contentSha256": "2cdea770bb113c1f57da71556b2730660fe6bb379ed68718263668ecec855fd8"
+}

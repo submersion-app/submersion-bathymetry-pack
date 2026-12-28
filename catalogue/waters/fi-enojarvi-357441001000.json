@@ -1,0 +1,27 @@
+{
+  "id": "fi-enojarvi-357441001000",
+  "name": "Enojärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.10673,
+    61.70662,
+    24.19874,
+    61.74299
+  ],
+  "waterLevelM": 144.33,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-enojarvi-357441001000-r1.pmtiles",
+    "size": 681970,
+    "sha256": "ae557b383e5fb6e20b7621dbf14f01ca47c442d98461b36a0ad441a90d504fcf"
+  },
+  "contentSha256": "a4ab0fde0aa31978a653308460e005667b9867f806c079377638c855dafd8021"
+}

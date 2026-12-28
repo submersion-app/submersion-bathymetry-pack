@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-muchelwitzer-see",
+  "name": "Muchelwitzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.56858,
+    53.60782,
+    11.57336,
+    53.61109
+  ],
+  "waterLevelM": 29.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-muchelwitzer-see-r1.pmtiles",
+    "size": 660056,
+    "sha256": "dcaabc3b57b9cde7c7a6956663847d2019ef610dd2a51cf6e656866a46e873bc"
+  },
+  "contentSha256": "730f2b414f5951abb65aeb276b9b2eff9d8e28801416c7b3e541e4a79c3c1064"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kirch-rosiner-see",
+  "name": "Kirch Rosiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.2307,
+    53.75143,
+    12.23691,
+    53.75381
+  ],
+  "waterLevelM": 16.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kirch-rosiner-see-r1.pmtiles",
+    "size": 850146,
+    "sha256": "a370de95c16217a874df2bce73fe7e30efece0891c1947e309c1a44dffec6dd1"
+  },
+  "contentSha256": "eb36a81b11578f35a12f816f0fa237c937246b77daed0b4a8c80a421359bbe0c"
+}

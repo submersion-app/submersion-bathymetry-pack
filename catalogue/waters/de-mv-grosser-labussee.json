@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-labussee",
+  "name": "Großer Labussee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.93398,
+    53.29611,
+    12.97259,
+    53.32011
+  ],
+  "waterLevelM": 56.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-labussee-r1.pmtiles",
+    "size": 2440894,
+    "sha256": "ded8c283deab265c589b98e7473c220a71bdaad4a871201a91f76b5d4b7e4e63"
+  },
+  "contentSha256": "fb4e5ac845c6e29f4541ca996887ff1bb47423c805a47ce79a1f4162c82370d6"
+}

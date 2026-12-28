@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-fauler-see-24096",
+  "name": "Fauler See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.77934,
+    53.63432,
+    11.78569,
+    53.63852
+  ],
+  "waterLevelM": 40.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-fauler-see-24096-r1.pmtiles",
+    "size": 586373,
+    "sha256": "e5acf8fb3de34ff4783fdbb506f65501c30530b5c5d51a1acb71566c40a045cc"
+  },
+  "contentSha256": "41d4a7006a880727bf0dca7c93609c6a54359bcd456c5e3f512e5bb273f03167"
+}

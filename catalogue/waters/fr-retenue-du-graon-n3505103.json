@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-du-graon-n3505103",
+  "name": "Lac du Graon",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.39897,
+    46.51638,
+    -1.38005,
+    46.54176
+  ],
+  "waterLevelM": 32.11,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-du-graon-n3505103-r1.pmtiles",
+    "size": 144664,
+    "sha256": "245fa7a5c4f2824a562bf7f582cf052781e5e672ce4760c31b1d4d5dbde6d646"
+  },
+  "contentSha256": "3e3fb89ec6f04170318e9f9a37b4d5df7d34f96d78d5e0f09e3d521a383520a1"
+}

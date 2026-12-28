@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-penzliner-see",
+  "name": "Penzliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.16562,
+    53.519,
+    12.18415,
+    53.52616
+  ],
+  "waterLevelM": 57.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-penzliner-see-r1.pmtiles",
+    "size": 1074607,
+    "sha256": "81acb51edee7cf3329b82ed5cc7f2462a6ce0c3c9197b394080a58976f97e597"
+  },
+  "contentSha256": "559a5361db6c6cc347056021a8ee68e92999bf536749b468cf52e6f66232f7f9"
+}

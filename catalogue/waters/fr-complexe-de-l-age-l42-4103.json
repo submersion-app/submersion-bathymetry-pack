@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-l-age-l42-4103",
+  "name": "Barrage de l'Âge",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.8051,
+    46.28532,
+    1.82625,
+    46.30265
+  ],
+  "waterLevelM": 251.17,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-28T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-l-age-l42-4103-r1.pmtiles",
+    "size": 86359,
+    "sha256": "1eefe9b603b98cf2872450edaca62b755c9a6fb67d56c774a3b87b6c76e91389"
+  },
+  "contentSha256": "9de4d4edcaf17907f9c26aa8a567901fead3c10144a3cd6a5f8ac1a7d7c0a76c"
+}

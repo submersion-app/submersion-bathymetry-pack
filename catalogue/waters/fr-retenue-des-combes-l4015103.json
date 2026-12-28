@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-des-combes-l4015103",
+  "name": "Barrage des Combes",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.1591,
+    45.89835,
+    2.16853,
+    45.92498
+  ],
+  "waterLevelM": 485.05,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2009-04-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-des-combes-l4015103-r1.pmtiles",
+    "size": 90030,
+    "sha256": "04ceb775960eedd463efa11f3e579a646b4e6e2575b6750fa3f4b646aa15d302"
+  },
+  "contentSha256": "ee0df9084128867f21864a468d0ecc20f2beb3843c443e15ee08ef2f9f5abecd"
+}

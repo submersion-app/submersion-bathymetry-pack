@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-mollenbecker-haussee",
+  "name": "Möllenbecker Haussee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.33388,
+    53.38936,
+    13.35155,
+    53.39948
+  ],
+  "waterLevelM": 73.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-mollenbecker-haussee-r1.pmtiles",
+    "size": 1082651,
+    "sha256": "6bdcaaca419449db57acd09616563b65c553b4dfbc29a85aa76e10ba4452cf48"
+  },
+  "contentSha256": "8d48921641de1dee1a565ad2f10d5b041cf7d4964fb0407b00f969de2cbc0b46"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-auttijarvi-652621001000",
+  "name": "Auttijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.22127,
+    66.23564,
+    27.33178,
+    66.26858
+  ],
+  "waterLevelM": 123.61,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-auttijarvi-652621001000-r1.pmtiles",
+    "size": 643645,
+    "sha256": "5e2728455071a31954f05074d63b7723d200962c7f9853af74749d51e6d12fb4"
+  },
+  "contentSha256": "8e99423f95122c7fc117b11378088f6117b64f5f5012342603e5bfac16bd1663"
+}

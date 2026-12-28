@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-thoux-saint-cricq-o2815023",
+  "name": "Lac de Thoux-Saint-Cricq",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.99802,
+    43.68097,
+    1.01466,
+    43.69656
+  ],
+  "waterLevelM": 163.6,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-thoux-saint-cricq-o2815023-r1.pmtiles",
+    "size": 79239,
+    "sha256": "74deb3590185b570a1d78a62ccbd11296e0d4c95508f63df6bda654675f3b924"
+  },
+  "contentSha256": "46e7b6e0514521af0a05222701e94fbd57c94ca10dff1506b751670beb413198"
+}

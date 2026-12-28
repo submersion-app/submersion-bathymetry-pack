@@ -1,0 +1,27 @@
+{
+  "id": "fi-kivenkana-030531028000",
+  "name": "Kivenkänä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.92382,
+    61.42013,
+    29.01228,
+    61.45727
+  ],
+  "waterLevelM": 101.82,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kivenkana-030531028000-r1.pmtiles",
+    "size": 476149,
+    "sha256": "c18711c735a70c747200359cab78ed25d3a8b8335e3455d9fde7111b6985b061"
+  },
+  "contentSha256": "2f9986e1c057cfa094d9de0adc6b93d1d718844ffe5e8a91a8429228cb5ea979"
+}

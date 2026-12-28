@@ -1,0 +1,28 @@
+{
+  "id": "de-schlabornsee",
+  "name": "Schlabornsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.8629,
+    53.14475,
+    12.88288,
+    53.15632
+  ],
+  "waterLevelM": 55.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schlabornsee-r1.pmtiles",
+    "size": 1222179,
+    "sha256": "ac27e93bed64669f7e43b051ece35a059f6a36309a38bcf7b870b4c8677677e7"
+  },
+  "contentSha256": "5b59f199a771b59b46b8b19e8faadb00ca0981a92304602ecefbb4ea40ad615c"
+}

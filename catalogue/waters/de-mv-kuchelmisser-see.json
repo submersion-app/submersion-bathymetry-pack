@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kuchelmisser-see",
+  "name": "Kuchelmißer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.36001,
+    53.68334,
+    12.36803,
+    53.69069
+  ],
+  "waterLevelM": 39.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kuchelmisser-see-r1.pmtiles",
+    "size": 984223,
+    "sha256": "a38e428018b4356027bc36ae69e323e5c633e7eb84a89c11cbd9c820e699678d"
+  },
+  "contentSha256": "d5b4ab7fcfd9a121366c743224ee877f614cff4eb60aae073417758f51deae6d"
+}

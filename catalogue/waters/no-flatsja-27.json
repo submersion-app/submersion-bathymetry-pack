@@ -1,0 +1,28 @@
+{
+  "id": "no-flatsja-27",
+  "name": "Flatsjå",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.62326,
+    59.51862,
+    8.64747,
+    59.53616
+  ],
+  "waterLevelM": 159.59,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1975; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1975-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-flatsja-27-r1.pmtiles",
+    "size": 1250031,
+    "sha256": "d77bf81c2c933737f8d7dc682d70cd39b69add509634d4bbf5ae45983e48008d"
+  },
+  "contentSha256": "a6e6c305bf31721a7daa6577fd38fa21c4c472dff406fd649d5c0272e462c247"
+}

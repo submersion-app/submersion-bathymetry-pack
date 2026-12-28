@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-krakower-obersee",
+  "name": "Krakower Obersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.25702,
+    53.59115,
+    12.30921,
+    53.64075
+  ],
+  "waterLevelM": 47.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-krakower-obersee-r1.pmtiles",
+    "size": 4127021,
+    "sha256": "f3525e2ac56593ea611b5a017e6f89750fe3c2b7e57af713764635e47c9955cc"
+  },
+  "contentSha256": "427d5e7c9559efbe1ee8c3710777841d9d9ffbf0c57a228df85478a115b68997"
+}

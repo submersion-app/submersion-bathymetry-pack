@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-waguner-teich",
+  "name": "Waguner Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.81487,
+    53.86851,
+    12.81809,
+    53.87216
+  ],
+  "waterLevelM": 23.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-waguner-teich-r1.pmtiles",
+    "size": 659202,
+    "sha256": "f9da0a9bdb9e2cfcf78d08ad5062a01c796dce2fd614dc9519aa4d8edd78e918"
+  },
+  "contentSha256": "c14f96b405554fd59c31b995cb41f6809d8db7027f1c53383eed08d2f54f4446"
+}

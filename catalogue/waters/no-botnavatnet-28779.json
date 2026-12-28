@@ -1,0 +1,28 @@
+{
+  "id": "no-botnavatnet-28779",
+  "name": "Botnavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.60586,
+    61.18865,
+    5.62464,
+    61.19734
+  ],
+  "waterLevelM": 275.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-botnavatnet-28779-r1.pmtiles",
+    "size": 936493,
+    "sha256": "5bfce3e08caf1a95e905c46e520e6a6b966f1ef6075d701765b5cb9e33998857"
+  },
+  "contentSha256": "daf663ad2fac01fbab14841c443fba1affad391e462ae257290740435a61bc11"
+}

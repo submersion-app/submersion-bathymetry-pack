@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-papendorfer-see",
+  "name": "Papendorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.79766,
+    53.94631,
+    13.80234,
+    53.9504
+  ],
+  "waterLevelM": 11.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-papendorfer-see-r1.pmtiles",
+    "size": 708312,
+    "sha256": "1c4c878fe23db34069bba81ecc18a96771241efc7d009b1346f444f267c96d3b"
+  },
+  "contentSha256": "b50b995c1b2bf42ef21a172ce4bbb66dcdac6de8a18b58652250eff5a4f02f06"
+}

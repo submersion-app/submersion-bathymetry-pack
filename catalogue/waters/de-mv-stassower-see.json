@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-stassower-see",
+  "name": "Stassower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.58487,
+    54.03249,
+    12.59044,
+    54.03664
+  ],
+  "waterLevelM": 34.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-stassower-see-r1.pmtiles",
+    "size": 677615,
+    "sha256": "a6e01335cd5ed858681c8b450de55b819462793efc7e0328d89eed052876488c"
+  },
+  "contentSha256": "cfa0d0102f88e8689027b67fc030c0d6aa6d74302dad9a3750d3c654448b4a14"
+}

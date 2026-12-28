@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-ihlenfeld",
+  "name": "See bei Ihlenfeld",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.32792,
+    53.59923,
+    13.33339,
+    53.60379
+  ],
+  "waterLevelM": 47.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-ihlenfeld-r1.pmtiles",
+    "size": 688631,
+    "sha256": "3ab0d1eef0ab0be3ce2e790635f2e5a5e1218924748a66e11b5421fe941c8a8a"
+  },
+  "contentSha256": "a04ecf26bcc22e3439a04732483c9115d89458b7d36e3975b0dadf2170fff295"
+}

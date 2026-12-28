@@ -1,0 +1,23 @@
+{
+  "id": "ch-baldeggersee",
+  "name": "Baldeggersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.24273,
+    47.17741,
+    8.27747,
+    47.21744
+  ],
+  "waterLevelM": 463.2,
+  "sourceDatetime": "2024-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-baldeggersee-r3.pmtiles",
+    "size": 9550971,
+    "sha256": "8280f9dba8f5baf71a6a738f29a0af1a6968b997afddcea615a271c695f6bceb"
+  },
+  "contentSha256": "ef2f0bf552b6f493bdfa95951b51d9afdf4a8e9ebfe1a1f4565397a60f8662b0"
+}

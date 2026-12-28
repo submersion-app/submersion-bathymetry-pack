@@ -1,0 +1,28 @@
+{
+  "id": "de-hohennauener-see",
+  "name": "Hohennauener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.33496,
+    52.65213,
+    12.41221,
+    52.67357
+  ],
+  "waterLevelM": 25.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-hohennauener-see-r1.pmtiles",
+    "size": 2609471,
+    "sha256": "7639fbd0d56ea38780e12f9d9a469d16968184d2e69ddf3559cdf99ad2cdb2e4"
+  },
+  "contentSha256": "f68172a1791fc035d542c34ae0f2be3d901795f3642d8f696fcd185b01bf3421"
+}

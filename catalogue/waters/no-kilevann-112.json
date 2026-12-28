@@ -1,0 +1,28 @@
+{
+  "id": "no-kilevann-112",
+  "name": "Kilevann",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.35776,
+    59.08832,
+    9.45837,
+    59.17564
+  ],
+  "waterLevelM": 62.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kilevann-112-r1.pmtiles",
+    "size": 5813286,
+    "sha256": "59f6dd98d95fe92a99a2b9b33da8b33918a845c81bbbf99561f249a12fbf6741"
+  },
+  "contentSha256": "65264db5fb5f03c91c38b98a1a10f7c82352f24230469d31d48514fbdf3bbd0f"
+}

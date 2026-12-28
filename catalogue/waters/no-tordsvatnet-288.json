@@ -1,0 +1,28 @@
+{
+  "id": "no-tordsvatnet-288",
+  "name": "Tordsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.79638,
+    62.11037,
+    7.85308,
+    62.17885
+  ],
+  "waterLevelM": 1334.78,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1962; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1962-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tordsvatnet-288-r1.pmtiles",
+    "size": 3181916,
+    "sha256": "8c67e55cff0f048825c26fe55f6872629e6a92709962e7e2730ccebe66ea4c58"
+  },
+  "contentSha256": "696c2ef006416ab021d7c57d6cc1c0c33376d2b8bcf23a33b9437ba4ca96e8c8"
+}

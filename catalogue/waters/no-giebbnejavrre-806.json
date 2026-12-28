@@ -1,0 +1,27 @@
+{
+  "id": "no-giebbnejavrre-806",
+  "name": "Giebbnejávrre",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    15.38609,
+    66.73847,
+    15.42745,
+    66.76862
+  ],
+  "waterLevelM": 626.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1952; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1952-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-giebbnejavrre-806-r1.pmtiles",
+    "size": 2312987,
+    "sha256": "744d786e22e3f0915eddbafd5f4b5ee2afb479395c916be67734bd1993578ad6"
+  },
+  "contentSha256": "1895fe76751e4094558ebed84697835157a44822da52134b99956476a4d95d59"
+}

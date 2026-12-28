@@ -1,0 +1,28 @@
+{
+  "id": "de-ferchesarer-see",
+  "name": "Ferchesarer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.40563,
+    52.64591,
+    12.44767,
+    52.65848
+  ],
+  "waterLevelM": 25.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-ferchesarer-see-r1.pmtiles",
+    "size": 1758855,
+    "sha256": "55aa7ca3285bb44e72aa004d6f960539e8e10015e02156b5d5b531e9e367294d"
+  },
+  "contentSha256": "45c2b1b8c3647810ae70f9b723e237355d73240e0d3d6895a609aa59eda9ae68"
+}

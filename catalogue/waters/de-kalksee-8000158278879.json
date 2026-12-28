@@ -1,0 +1,28 @@
+{
+  "id": "de-kalksee-8000158278879",
+  "name": "Kalksee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.76175,
+    52.44703,
+    13.78217,
+    52.46701
+  ],
+  "waterLevelM": 34.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kalksee-8000158278879-r1.pmtiles",
+    "size": 1905077,
+    "sha256": "4e9e863c56e5cdba7f4cc609e368a0b2f0684660ad201c5c8401c20fd69d1f0c"
+  },
+  "contentSha256": "a1f93236608d3d34245853d4307991c2520c1d55db582755d0dfe4e086ce47c8"
+}

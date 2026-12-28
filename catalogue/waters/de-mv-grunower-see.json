@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grunower-see",
+  "name": "Grünower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.2707,
+    53.32859,
+    13.2894,
+    53.34592
+  ],
+  "waterLevelM": 75.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grunower-see-r1.pmtiles",
+    "size": 1568137,
+    "sha256": "d604f0da47d7c78a3920fb937f95702cf2ff9e14a277339b8104b2f96bbc17ec"
+  },
+  "contentSha256": "ed655fbea977f6cc22c8afc97af68f48a39dc6d0227e1ecc18359cda5ff2402a"
+}

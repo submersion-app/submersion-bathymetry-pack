@@ -1,0 +1,23 @@
+{
+  "id": "ch-hallwilersee",
+  "name": "Hallwilersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.19721,
+    47.24541,
+    8.23407,
+    47.31938
+  ],
+  "waterLevelM": 448.7,
+  "sourceDatetime": "2023-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-hallwilersee-r3.pmtiles",
+    "size": 14436233,
+    "sha256": "afc2e7c5035793d9985b4db64d4e1b16e57a74df53cf5bcbfe780775f61b484c"
+  },
+  "contentSha256": "d65dc5001ce9e0404b820df3ba3bb9e0d4337ca76531f5f81641a0e724fbefda"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-parumer-see",
+  "name": "Parumer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.09828,
+    53.78136,
+    12.12745,
+    53.80939
+  ],
+  "waterLevelM": 3.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-parumer-see-r1.pmtiles",
+    "size": 2011341,
+    "sha256": "d15bc8a395dbc1ee7bacf1a9c5396476d87d460e6e8c3097c14da8266c8a79ca"
+  },
+  "contentSha256": "6a5ac055ca5cbcd16988429db2a0378092feef6f370e97694888d1b0dd0334ca"
+}

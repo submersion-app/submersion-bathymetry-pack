@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-muhlenteich-27118",
+  "name": "Mühlenteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.25752,
+    53.31628,
+    13.27064,
+    53.32545
+  ],
+  "waterLevelM": 70.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-muhlenteich-27118-r1.pmtiles",
+    "size": 1208663,
+    "sha256": "0011862648b9fd69ffc7a17bcbd88d3b3354a582231f34af7732ac2538ee94c7"
+  },
+  "contentSha256": "b2da17dffd6a7a53ef55b5d02aa10cd93c4442b804c63ad4fa22f06b95130550"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-tostolvatnet-1696",
+  "name": "Tostølvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.49056,
+    60.32097,
+    6.5183,
+    60.3328
+  ],
+  "waterLevelM": 793.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tostolvatnet-1696-r1.pmtiles",
+    "size": 1204483,
+    "sha256": "463b118ad9e3ae0cdce3e28b24af41075a23cb5c2fd4db490d12eec931f48a03"
+  },
+  "contentSha256": "5187b3324eef93e772b0600be9992567acf4a27c7b469f2945c947ed14331238"
+}

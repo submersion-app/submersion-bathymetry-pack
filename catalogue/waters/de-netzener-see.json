@@ -1,0 +1,28 @@
+{
+  "id": "de-netzener-see",
+  "name": "Netzener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.69693,
+    52.33912,
+    12.73087,
+    52.35773
+  ],
+  "waterLevelM": 29.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1996-07-31T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-netzener-see-r1.pmtiles",
+    "size": 1572852,
+    "sha256": "15d4e1bc155f0cd82078d0b73de68528add706ef88c0bd1bd5d681b31e605d2b"
+  },
+  "contentSha256": "1f210177c7547864312b3bf58ef4f044216d4078f19463be63157f971ec4b953"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-harestuvatnet-116",
+  "name": "Harestuvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.69977,
+    60.16397,
+    10.72738,
+    60.2041
+  ],
+  "waterLevelM": 233.9,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1959; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1959-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-harestuvatnet-116-r1.pmtiles",
+    "size": 1787085,
+    "sha256": "0c4ea5d5091cd5ff7702e5b99b23fe358f6234dfba83415664e0266bc78a55dc"
+  },
+  "contentSha256": "6598e3293323fdf9bf9c95ce29c111ce5c58cf95ee72cc999f5a85d8aee4387f"
+}

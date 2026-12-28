@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-la-touche-poupard-n4105053",
+  "name": "Retenue de la Touche Poupard",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.23692,
+    46.45822,
+    -0.18475,
+    46.50504
+  ],
+  "waterLevelM": 130.3,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-la-touche-poupard-n4105053-r1.pmtiles",
+    "size": 363104,
+    "sha256": "1a9ffaf4039c63ccfa67bfef14ea6093cf170eccd76ef0aedc1ef2c3933dfe5c"
+  },
+  "contentSha256": "cb4d50408f7b86e26b9dee25bdd67f0cba68233b43dbb73f57495474339e8ae8"
+}

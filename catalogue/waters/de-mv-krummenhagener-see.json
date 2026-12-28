@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-krummenhagener-see",
+  "name": "Krummenhagener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.02249,
+    54.23731,
+    13.05517,
+    54.24772
+  ],
+  "waterLevelM": 14.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-krummenhagener-see-r1.pmtiles",
+    "size": 1460502,
+    "sha256": "ca1e182185233139c3d8e1f8e5165549546abe76b4aef1e997ca197d9d6335da"
+  },
+  "contentSha256": "c3b83e3cf2f7ce942e9d0fc9ff5e5cce3ae197221009501029f6f89b82baa319"
+}

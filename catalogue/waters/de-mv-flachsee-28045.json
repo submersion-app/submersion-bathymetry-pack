@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-flachsee-28045",
+  "name": "Flachsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.34635,
+    53.35964,
+    14.35016,
+    53.36325
+  ],
+  "waterLevelM": 22.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-flachsee-28045-r1.pmtiles",
+    "size": 755742,
+    "sha256": "f820b1c3400d4f3da32dd31397ae2b6910ed09b211562c4acd92991deed010fc"
+  },
+  "contentSha256": "f9e5a23c002ccc8fbc2456ca0008df683733ffdbe35d1818c17e0570d1d2678d"
+}

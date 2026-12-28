@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-pelsiner-see",
+  "name": "Pelsiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.69356,
+    53.80282,
+    13.70056,
+    53.80828
+  ],
+  "waterLevelM": 3.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-pelsiner-see-r1.pmtiles",
+    "size": 614771,
+    "sha256": "84cb98ddf17c986accae6b33b691e49aeed4d04006ee805489f5576f3c7d9601"
+  },
+  "contentSha256": "14e159e8f7c0c578b4c2f3b4a7946692ac32d2600911d537594664bc730c870d"
+}

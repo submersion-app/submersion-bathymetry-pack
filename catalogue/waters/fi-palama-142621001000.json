@@ -1,0 +1,27 @@
+{
+  "id": "fi-palama-142621001000",
+  "name": "Pälämä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.1405,
+    61.70913,
+    25.17161,
+    61.73958
+  ],
+  "waterLevelM": 89.86,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-palama-142621001000-r1.pmtiles",
+    "size": 485198,
+    "sha256": "49d79e475104fc3d9da98dd31c548e22bd009d500775b6d847a13011f5e8430f"
+  },
+  "contentSha256": "3805b8faabdcc81a364fa0b6053385162e17b5f23c34c962368b4ea79d1e3953"
+}

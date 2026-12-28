@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-trobel",
+  "name": "Tröbel",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.67103,
+    53.6937,
+    12.67491,
+    53.69557
+  ],
+  "waterLevelM": 11.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-trobel-r1.pmtiles",
+    "size": 699825,
+    "sha256": "95d6d8a442dfa3d6107b2f7295c8ed146dd3f91da69fc5c1c89116ed50fe30de"
+  },
+  "contentSha256": "ff23226add8ab72a4a39054d3fdc004958f06cd24dab3fb145f5bdfd5fd98e5c"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-roblinsee",
+  "name": "Röblinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.10704,
+    53.17978,
+    13.13732,
+    53.18879
+  ],
+  "waterLevelM": 53.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-roblinsee-r1.pmtiles",
+    "size": 1629023,
+    "sha256": "961982e29e2e96229db538390d9cfa3d68014489690f7df178e1f91f8d2918ce"
+  },
+  "contentSha256": "8e98a32cf851c91d3ab59b96540695d28fa25ca0189dff79d12747cc1c5b4125"
+}

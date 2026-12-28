@@ -1,0 +1,27 @@
+{
+  "id": "fi-ihalanjarvi-041271055000",
+  "name": "Ihalanjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.8585,
+    61.48978,
+    28.91718,
+    61.51391
+  ],
+  "waterLevelM": 98.66,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ihalanjarvi-041271055000-r1.pmtiles",
+    "size": 645074,
+    "sha256": "9c61dd185e82e7fdcf405d726a2d25281037281ddcdb383192eeb11808e80e5c"
+  },
+  "contentSha256": "69004b3f8a9ee03c5f87190d6f9fcae4a8ea3a50a5240ae7d574d594b52dd370"
+}

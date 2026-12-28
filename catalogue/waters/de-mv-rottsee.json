@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rottsee",
+  "name": "Röttsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.32113,
+    53.59547,
+    13.32575,
+    53.59778
+  ],
+  "waterLevelM": 36.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rottsee-r1.pmtiles",
+    "size": 653708,
+    "sha256": "15a8311fedbb10f4afc84445404b97ba68ef226554c05b569e09db94bc07da3b"
+  },
+  "contentSha256": "c07678c0c36b6318240fe5bd444e491916346c0bb1e7a12ce847682339f2917d"
+}

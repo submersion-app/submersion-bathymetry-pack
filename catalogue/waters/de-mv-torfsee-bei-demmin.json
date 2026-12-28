@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-torfsee-bei-demmin",
+  "name": "Torfsee bei Demmin",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.03566,
+    53.91085,
+    13.0404,
+    53.91452
+  ],
+  "waterLevelM": -0.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-torfsee-bei-demmin-r1.pmtiles",
+    "size": 723060,
+    "sha256": "45b4e685cfb359d99ebd37aefedf9daad07393db48b27ae9c31907ed94949908"
+  },
+  "contentSha256": "bea126cfdd1c5fe48ef7ba3b17b60a89afdd78c2b6faa504de04cb3dfac38910"
+}

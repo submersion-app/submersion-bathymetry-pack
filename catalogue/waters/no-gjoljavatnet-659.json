@@ -1,0 +1,28 @@
+{
+  "id": "no-gjoljavatnet-659",
+  "name": "Gjøljavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.95806,
+    63.78497,
+    10.06614,
+    63.82203
+  ],
+  "waterLevelM": 51.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gjoljavatnet-659-r1.pmtiles",
+    "size": 3920956,
+    "sha256": "bfef423a351e1da7831faa969bdd809d1e5cb18f08a5958529fade55fd781a65"
+  },
+  "contentSha256": "d306096a430f57ddde203eecc907c65ffb57cab59e20110c0b7957cc83110c1f"
+}

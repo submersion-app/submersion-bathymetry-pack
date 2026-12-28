@@ -1,0 +1,27 @@
+{
+  "id": "no-byrtevatn-49",
+  "name": "Byrtevatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.80552,
+    59.49346,
+    7.84533,
+    59.58238
+  ],
+  "waterLevelM": 444.42,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1959; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1959-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-byrtevatn-49-r1.pmtiles",
+    "size": 4266791,
+    "sha256": "3db1e3ca016a6fe489c5c2a0432a3e156bc9fcd4790c9a7127e493bb5a0a1329"
+  },
+  "contentSha256": "82f2507a3e7213c2d7ded5a27a5dc75612cd14db1844112baced68018c9df7d9"
+}

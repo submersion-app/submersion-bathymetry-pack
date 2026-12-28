@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-penziner-see",
+  "name": "Penziner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.74803,
+    53.76112,
+    11.75195,
+    53.76302
+  ],
+  "waterLevelM": 26.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-penziner-see-r1.pmtiles",
+    "size": 729711,
+    "sha256": "fc5eed0ef8c2380dfbd07c5515c9e00d093c97445d0ca7854499fe61e647b432"
+  },
+  "contentSha256": "062b9dab9b12d95933898018025b2b07788f90022a26ba8d5121a3fbf7142ab4"
+}

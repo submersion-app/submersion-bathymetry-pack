@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-peranka-595841001000",
+  "name": "Iso-Peranka",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.87689,
+    65.37081,
+    29.0239,
+    65.39779
+  ],
+  "waterLevelM": 241.84,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-peranka-595841001000-r1.pmtiles",
+    "size": 1481589,
+    "sha256": "03aad217ff1441916f780128a4a7074fbb1fd5641b5a2a1eb6be2ccbcd63229f"
+  },
+  "contentSha256": "132199d6ac338dc4be2f51922d02c9458f5d8c2fb201c98adf3b9a6bce099c62"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-palitzsee",
+  "name": "Großer Pälitzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.93983,
+    53.17157,
+    12.99559,
+    53.21292
+  ],
+  "waterLevelM": 56.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-palitzsee-r1.pmtiles",
+    "size": 3189862,
+    "sha256": "1e6e78683f722aae833f054f260f02dd680070072e84908926e72689e48ab29d"
+  },
+  "contentSha256": "2aab17269d257c1ff9c15b691d8877582dd4c8ce7865c5910d63a6af5b8e312e"
+}

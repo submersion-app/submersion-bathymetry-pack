@@ -1,0 +1,28 @@
+{
+  "id": "gb-edno-34243",
+  "name": "Edno",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.99815,
+    53.02607,
+    -3.99275,
+    53.0302
+  ],
+  "waterLevelM": 547.75,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-edno-34243-r1.pmtiles",
+    "size": 1439485,
+    "sha256": "9b8e65dd09af52c86f2da42feedfee9286aa0d5aecb9f657b7853ef3efb92abe"
+  },
+  "contentSha256": "356e37145a4feeffd41af35bd1ce3371ab10926af5b1270a4c7c4f0c1651c8aa"
+}

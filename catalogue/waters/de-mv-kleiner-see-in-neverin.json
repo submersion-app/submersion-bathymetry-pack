@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-see-in-neverin",
+  "name": "Kleiner See in Neverin",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.33012,
+    53.61728,
+    13.33551,
+    53.62005
+  ],
+  "waterLevelM": 60.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-see-in-neverin-r1.pmtiles",
+    "size": 668602,
+    "sha256": "f479df0463b790f86c0b20f5d9cf0e9f76b6b0b8425291b590988b52fe760115"
+  },
+  "contentSha256": "f96a7adeadf5a561971789d6292207cac7301b979fbb1f8cbcb17005d8841eea"
+}

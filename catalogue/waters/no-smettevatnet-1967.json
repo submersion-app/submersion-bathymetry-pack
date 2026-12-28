@@ -1,0 +1,28 @@
+{
+  "id": "no-smettevatnet-1967",
+  "name": "Smettevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.6891,
+    62.16501,
+    7.69814,
+    62.17516
+  ],
+  "waterLevelM": 1147.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1973; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1973-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-smettevatnet-1967-r1.pmtiles",
+    "size": 950775,
+    "sha256": "330e75dbe29143ef148dc4b761810fae0e3b2d1b72b0e7d3a8a4e3bbc56ad011"
+  },
+  "contentSha256": "8acfe83f166990a42779fdbd967adf01fc039deffc574ca52707a8b194b76e7d"
+}

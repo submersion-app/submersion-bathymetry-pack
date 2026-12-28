@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-conventer-see",
+  "name": "Conventer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.87357,
+    54.13675,
+    11.90092,
+    54.14552
+  ],
+  "waterLevelM": -0.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-conventer-see-r1.pmtiles",
+    "size": 1252865,
+    "sha256": "48742258a3173a64f843abd8b8b1c6b8ff5df4733f79e40a8d1187f043fa79f0"
+  },
+  "contentSha256": "8318175f06969196b39dd54d606743780ddc7139dfe3062132288ae059272aa6"
+}

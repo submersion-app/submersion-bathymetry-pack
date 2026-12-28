@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-harmssee",
+  "name": "Harmssee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.73948,
+    53.76577,
+    11.74431,
+    53.76948
+  ],
+  "waterLevelM": 28.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-harmssee-r1.pmtiles",
+    "size": 792013,
+    "sha256": "b79465ed79d16056266d917d3b4155ce07e27eb0c5204581ffe1a7d0152e317b"
+  },
+  "contentSha256": "07916bfe7676062151f3148084375a017a5c457a1496d43d9b5fd382146114ed"
+}

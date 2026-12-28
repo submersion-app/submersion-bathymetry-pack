@@ -1,0 +1,28 @@
+{
+  "id": "gb-gwynant-34153",
+  "name": "Gwynant",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.03273,
+    53.04262,
+    -4.01593,
+    53.05143
+  ],
+  "waterLevelM": 66.47,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-gwynant-34153-r1.pmtiles",
+    "size": 2242210,
+    "sha256": "3c0ba1b58b0b2de06d15d1fa1429764b112d053cb272ef0dde8e62dc2d6bbb3f"
+  },
+  "contentSha256": "22a4328efd642f279acdc9aa10896129aa10aebf41714b52716b3b9b22db135f"
+}

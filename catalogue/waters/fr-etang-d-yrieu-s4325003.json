@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-d-yrieu-s4325003",
+  "name": "Étang d'Yrieux",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.42765,
+    43.55746,
+    -1.40668,
+    43.57398
+  ],
+  "waterLevelM": 16.7,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-d-yrieu-s4325003-r1.pmtiles",
+    "size": 89059,
+    "sha256": "a0b86140e7e394e61cea9760dc84feed04b76677c8ab5815017ee079d06a8125"
+  },
+  "contentSha256": "8034d057cf252823790537cf17b9fed538a96cfe5e611521750763dc0ca08454"
+}

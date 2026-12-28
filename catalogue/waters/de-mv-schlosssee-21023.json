@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schlosssee-21023",
+  "name": "Schloßsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.86707,
+    53.91741,
+    13.87329,
+    53.92241
+  ],
+  "waterLevelM": -0.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schlosssee-21023-r1.pmtiles",
+    "size": 773495,
+    "sha256": "d6724205f9e41eed26a45cccbfb86c8a015ad85cae51c271f70db1164c842c04"
+  },
+  "contentSha256": "cfb0bc663498f0777a5c6c1755822b82a611af73abe969949a9cb3460038ea5e"
+}

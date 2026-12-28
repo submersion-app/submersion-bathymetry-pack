@@ -1,0 +1,27 @@
+{
+  "id": "fi-palvalahti-042111067000",
+  "name": "Palvalahti",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.39114,
+    62.22513,
+    28.47551,
+    62.26053
+  ],
+  "waterLevelM": 76.17,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-palvalahti-042111067000-r1.pmtiles",
+    "size": 847852,
+    "sha256": "8d81d7787c526d3d4a44585f5bdec724314ee5adc6898da54285a9dd9e461f87"
+  },
+  "contentSha256": "8b9fe7b70dca0c71bebf0d7914de77dbb58f0dc3f98eae5808c1ca551fc5dfc6"
+}

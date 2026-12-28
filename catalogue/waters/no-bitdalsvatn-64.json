@@ -1,0 +1,28 @@
+{
+  "id": "no-bitdalsvatn-64",
+  "name": "Bitdalsvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.75745,
+    59.76676,
+    7.97405,
+    59.82744
+  ],
+  "waterLevelM": 972.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1959; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1959-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bitdalsvatn-64-r1.pmtiles",
+    "size": 4843160,
+    "sha256": "4d8e6fa984ca717bb111d1e91a46baae9ac007b1d70dcfc5321e3bc1fd8e33ef"
+  },
+  "contentSha256": "7f16af3e63c6eca6f7b2b779a7bef70652ae84e8f5cffa03b3e70a4f52126887"
+}

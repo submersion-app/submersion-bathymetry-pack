@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kolpiensee",
+  "name": "Kölpiensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.77475,
+    54.14176,
+    13.78416,
+    54.14949
+  ],
+  "waterLevelM": 0.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kolpiensee-r1.pmtiles",
+    "size": 1037684,
+    "sha256": "136656aeb19e167ca3da15668155f2413d8267d04a5eea890f3e48a6686e3365"
+  },
+  "contentSha256": "63706d3fb7601729676ea26aaa62d97e54bb3e0e4fcd5e08e00fa5a2854e1c91"
+}

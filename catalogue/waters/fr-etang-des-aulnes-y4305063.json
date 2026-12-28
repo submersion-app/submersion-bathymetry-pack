@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-des-aulnes-y4305063",
+  "name": "Étang des Aulnes",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.78335,
+    43.58465,
+    4.80108,
+    43.59797
+  ],
+  "waterLevelM": 11.17,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2010-02-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-des-aulnes-y4305063-r1.pmtiles",
+    "size": 86861,
+    "sha256": "d6355011830183a7f8bdfb65d401ffdae0deb401f5c14dbd606fdd935d6335d4"
+  },
+  "contentSha256": "8ecf530c4ded48b16fccb27d609cdccc45d1de937cb0f11b7aabdaf5b0f5a371"
+}

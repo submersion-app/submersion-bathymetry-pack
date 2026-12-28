@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-barniner-see",
+  "name": "Barniner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.662,
+    53.58927,
+    11.71982,
+    53.61639
+  ],
+  "waterLevelM": 36.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-barniner-see-r1.pmtiles",
+    "size": 2244307,
+    "sha256": "e22e3567a2f0b23f0acf56acb2089745d3c62412ac636477bad810f8c30c4167"
+  },
+  "contentSha256": "cec7cc3d7bba24a94138d5ab41f81ded7d1549e4fa60a0e9c72635c12684fe3e"
+}

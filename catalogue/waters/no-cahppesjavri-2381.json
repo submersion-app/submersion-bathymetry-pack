@@ -1,0 +1,28 @@
+{
+  "id": "no-cahppesjavri-2381",
+  "name": "Čáhppesjávri",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.79399,
+    69.35623,
+    17.86373,
+    69.41412
+  ],
+  "waterLevelM": 22.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-cahppesjavri-2381-r1.pmtiles",
+    "size": 4586287,
+    "sha256": "c2bfb000c89f887d28f0f4acd2112e9d7e9b7f7dd2d2d1b9a6312138d32dfcd5"
+  },
+  "contentSha256": "90a3cc1aabaefb85fba06be0ce09404f18e37ab8b7811ae1143e8bc7138a4288"
+}

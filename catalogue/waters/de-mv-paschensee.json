@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-paschensee",
+  "name": "Paschensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.22322,
+    53.58004,
+    12.23748,
+    53.59068
+  ],
+  "waterLevelM": 50.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-paschensee-r1.pmtiles",
+    "size": 1322421,
+    "sha256": "c51c69377256c6e47513a7d547c4dec445997fe8d517fd3e1a5e57458c941b58"
+  },
+  "contentSha256": "9b581fb5bfea5432744547e4d6cc3c7530e122e46b939c750e0d7d591db015aa"
+}

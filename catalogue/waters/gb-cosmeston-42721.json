@@ -1,0 +1,28 @@
+{
+  "id": "gb-cosmeston-42721",
+  "name": "Cosmeston",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.19037,
+    51.4132,
+    -3.18235,
+    51.41778
+  ],
+  "waterLevelM": 11.26,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-cosmeston-42721-r1.pmtiles",
+    "size": 905866,
+    "sha256": "9a0c3069723647e101cc7cc4f5bbc15154fb7d8a09c3cb2eed944996882861b5"
+  },
+  "contentSha256": "7fd6d7429289c23b841418965d22688e6bb3c36b633a180f8cbfdae27cac4494"
+}

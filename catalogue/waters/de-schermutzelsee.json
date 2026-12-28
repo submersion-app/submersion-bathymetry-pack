@@ -1,0 +1,28 @@
+{
+  "id": "de-schermutzelsee",
+  "name": "Schermützelsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.04977,
+    52.55814,
+    14.07158,
+    52.57808
+  ],
+  "waterLevelM": 26.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-27T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schermutzelsee-r1.pmtiles",
+    "size": 2181596,
+    "sha256": "2eb5bf22838212fcc977688117bf59db28fe854b9f2a9f1357b32d4a8d61a201"
+  },
+  "contentSha256": "f231df53ec2d720ccf5f276866a7cb15fbad6c8d7faa3f9b1e7e71a4fe3a3cb6"
+}

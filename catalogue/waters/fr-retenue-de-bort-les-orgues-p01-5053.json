@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-bort-les-orgues-p01-5053",
+  "name": "Retenue de Bort les Orgues",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.47048,
+    45.41023,
+    2.5344,
+    45.54468
+  ],
+  "waterLevelM": 537.2,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 110,
+    "interpolated": true
+  },
+  "sourceDatetime": "2009-03-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-bort-les-orgues-p01-5053-r1.pmtiles",
+    "size": 2031663,
+    "sha256": "defde558aa2ea89e50c4bb5e9ca2d92bfe4e0edb083f830d092c6756557c6470"
+  },
+  "contentSha256": "7fe1a50d83fc09b6dbe730e5e8da16a860921ea55d512d258bf856edb6545567"
+}

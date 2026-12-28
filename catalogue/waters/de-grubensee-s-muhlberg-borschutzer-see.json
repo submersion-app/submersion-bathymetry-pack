@@ -1,0 +1,28 @@
+{
+  "id": "de-grubensee-s-muhlberg-borschutzer-see",
+  "name": "Grubensee s Mühlberg (Borschützer See)",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.20414,
+    51.41057,
+    13.22286,
+    51.43017
+  ],
+  "waterLevelM": 86.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grubensee-s-muhlberg-borschutzer-see-r1.pmtiles",
+    "size": 1416249,
+    "sha256": "36bc3f6a2a14d46bdf3a844387db0eaa0aae5be7bfa11996ac9f373eaf8e428f"
+  },
+  "contentSha256": "609d9fff50d49984885aaee10ad5c81913cf5895b9c374fe442c748a83109bc2"
+}

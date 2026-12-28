@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-burgersee",
+  "name": "Kleiner Bürgersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.04067,
+    53.34339,
+    13.0453,
+    53.34616
+  ],
+  "waterLevelM": 59.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-burgersee-r1.pmtiles",
+    "size": 787688,
+    "sha256": "ac8a13274431cbcc1e479e62d747bbe4dc0ef9847b6fee487213b9c1643c1a11"
+  },
+  "contentSha256": "42ef174683a274d2912ddb58671e8404c7d51977e39f0e732f3dfdf5cfba9c74"
+}

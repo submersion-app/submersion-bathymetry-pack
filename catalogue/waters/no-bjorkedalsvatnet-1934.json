@@ -1,0 +1,28 @@
+{
+  "id": "no-bjorkedalsvatnet-1934",
+  "name": "Bjørkedalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.03563,
+    61.99249,
+    6.08804,
+    62.02896
+  ],
+  "waterLevelM": 26.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1992; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1992-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bjorkedalsvatnet-1934-r1.pmtiles",
+    "size": 2665076,
+    "sha256": "3f75768fb8c1a84569b9c4825ca60247ea49d16071d8025310b59f0fba496fd6"
+  },
+  "contentSha256": "13fcf50f95461c4b3e38e761ec90e16ae0f34ba01d3ec4a0665f02cd6b6460fc"
+}

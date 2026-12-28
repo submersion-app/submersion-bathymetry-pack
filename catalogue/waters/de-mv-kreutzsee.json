@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kreutzsee",
+  "name": "Kreutzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.97022,
+    53.44549,
+    12.97955,
+    53.45193
+  ],
+  "waterLevelM": 72.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kreutzsee-r1.pmtiles",
+    "size": 1007496,
+    "sha256": "f69cf73f70e6c972f0c4a6cd2ce97bda4ca635aa6765881d91fed6fec26c539f"
+  },
+  "contentSha256": "ae4b1d068f213f7eb7d54d1b36cd0b89f5972405ac23e2664764223ac7eb0ebc"
+}

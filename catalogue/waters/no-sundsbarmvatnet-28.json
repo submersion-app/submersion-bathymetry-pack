@@ -1,0 +1,27 @@
+{
+  "id": "no-sundsbarmvatnet-28",
+  "name": "Sundsbarmvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.36029,
+    59.49544,
+    8.52493,
+    59.59029
+  ],
+  "waterLevelM": 607.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1966; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1966-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sundsbarmvatnet-28-r1.pmtiles",
+    "size": 5848835,
+    "sha256": "5d4000e33ae62349d02f7686ea58c2b80a5facca0efde7f6e26d56068355f804"
+  },
+  "contentSha256": "773b70794a8ccff29b8efe7fdf4581bc6697e64a6dfc4667fb609acf58c42582"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-niskajarvi-149411001000",
+  "name": "Niskajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.59663,
+    61.09782,
+    26.6727,
+    61.17389
+  ],
+  "waterLevelM": 73.59,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-niskajarvi-149411001000-r1.pmtiles",
+    "size": 2346033,
+    "sha256": "1c5aa50c54be11254311f16aaa2f53f40566640de088170859b3429736c1714a"
+  },
+  "contentSha256": "5b702f41d405b4f007ff0b4bab4837911b34acd235a1d6902f78bd0d34c25eba"
+}

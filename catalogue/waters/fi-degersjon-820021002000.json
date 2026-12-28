@@ -1,0 +1,27 @@
+{
+  "id": "fi-degersjon-820021002000",
+  "name": "Degersjön",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.5542,
+    60.11897,
+    23.62228,
+    60.15336
+  ],
+  "waterLevelM": 19.33,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-degersjon-820021002000-r1.pmtiles",
+    "size": 936688,
+    "sha256": "1afa1b2c498f7eacfbd0e7b3c49f5995490e066611861b8545357441cb032ec4"
+  },
+  "contentSha256": "31a1d9c761c56de3cbed0d7da333717d5d0e6786a8a2186c6f3c6f1f22d67618"
+}

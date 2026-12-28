@@ -1,0 +1,28 @@
+{
+  "id": "no-dingevatnet-1446",
+  "name": "Dingevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.04932,
+    61.01524,
+    5.11532,
+    61.04951
+  ],
+  "waterLevelM": 25.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-dingevatnet-1446-r1.pmtiles",
+    "size": 2690379,
+    "sha256": "bf3e0862d21533c657bbafdf4948383a24dbfa44fd054bf4102520a125b1bc86"
+  },
+  "contentSha256": "728c7f91def78803f9132fb7e17d401ce5ed0980e85a48b5977897db5a7611eb"
+}

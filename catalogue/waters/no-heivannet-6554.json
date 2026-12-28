@@ -1,0 +1,28 @@
+{
+  "id": "no-heivannet-6554",
+  "name": "Heivannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.6606,
+    59.25694,
+    9.6898,
+    59.26613
+  ],
+  "waterLevelM": 238.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heivannet-6554-r1.pmtiles",
+    "size": 1011154,
+    "sha256": "dc99e0d4b7f19230a2b2ed1a66834343bf1c7bc1fc9892a811b376af21b7171c"
+  },
+  "contentSha256": "ad69a5cf49ca3e466de90ed620e6c66602199aa2d98d8aae06de4856694b76bd"
+}

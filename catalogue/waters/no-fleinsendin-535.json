@@ -1,0 +1,28 @@
+{
+  "id": "no-fleinsendin-535",
+  "name": "Fleinsendin",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.69862,
+    61.2492,
+    8.74397,
+    61.28313
+  ],
+  "waterLevelM": 952.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1987; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1987-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fleinsendin-535-r1.pmtiles",
+    "size": 2114355,
+    "sha256": "4618ea8cf4969355ef4802eb17ac01586047f95bda2829cccd2b772de60811f5"
+  },
+  "contentSha256": "e94c17229c760e0264ce5c8b2a1ee0e0dd7b6dcb1ad18adff7a45e2aa7c78f5d"
+}

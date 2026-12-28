@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-mittelsee",
+  "name": "Mittelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.1091,
+    53.39778,
+    13.12433,
+    53.40251
+  ],
+  "waterLevelM": 68.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-mittelsee-r1.pmtiles",
+    "size": 983766,
+    "sha256": "65d055baf4335d082bb5a7e867703002f429c5197f4674df2e9ff050abba1ebf"
+  },
+  "contentSha256": "e8d0a9c3ba959e9c6c6db2888033a13f7f3585a5e17128d6f624ff637c424c78"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-kossenblatter-see",
+  "name": "Großer Kossenblatter See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.09069,
+    52.12508,
+    14.11512,
+    52.14145
+  ],
+  "waterLevelM": 43.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-04T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-kossenblatter-see-r1.pmtiles",
+    "size": 1337528,
+    "sha256": "7bb5ff37839161b911cc3243d0fc4766dacc3ecae89222eda7d4bdf64e0c4250"
+  },
+  "contentSha256": "3c41d30e196ce1002d7aa03a831f61528df107b2ccc0f48c3166eb87cc4c23f2"
+}

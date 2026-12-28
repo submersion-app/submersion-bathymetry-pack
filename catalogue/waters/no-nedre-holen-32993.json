@@ -1,0 +1,28 @@
+{
+  "id": "no-nedre-holen-32993",
+  "name": "Nedre Hølen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.93222,
+    61.19538,
+    8.94141,
+    61.20022
+  ],
+  "waterLevelM": 654.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "opploddet, 1984; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1984-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nedre-holen-32993-r1.pmtiles",
+    "size": 598051,
+    "sha256": "96bfc2515ae1c63451de2bc6f9042948a5f41b126884eae9dea237ec38b4557d"
+  },
+  "contentSha256": "8aa5edd0e68a4fac8ee293578d5a1c6848ccf15f6206f006143a23b14e852b1d"
+}

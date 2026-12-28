@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-galenbecker-see",
+  "name": "Galenbecker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.70529,
+    53.60994,
+    13.76365,
+    53.6411
+  ],
+  "waterLevelM": 9.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-galenbecker-see-r1.pmtiles",
+    "size": 1969192,
+    "sha256": "73c1dcb8c573b347bcb2396ebf1be5f88971f7748a4aa5ff17bd29d0e7eaca61"
+  },
+  "contentSha256": "29fe3b9931e25c3cd0ed5a6baa6ee71efeffb4104bfed3a0362cebba6db3b234"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-liebenberger-see",
+  "name": "Liebenberger See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.93327,
+    52.45942,
+    13.95631,
+    52.46951
+  ],
+  "waterLevelM": 39.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-liebenberger-see-r1.pmtiles",
+    "size": 1204806,
+    "sha256": "c5e0131606d8cc72121b0e76f8ab2b47424e64b794375a7854c3168e508a55a7"
+  },
+  "contentSha256": "5abc9f5ad72f13472c255afb188d083a62ad6eeb47cf903b887f35954f122dc0"
+}

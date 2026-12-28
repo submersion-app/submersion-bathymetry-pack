@@ -1,0 +1,28 @@
+{
+  "id": "no-vaggatem-2441",
+  "name": "Vaggetem",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    29.13901,
+    69.18401,
+    29.39234,
+    69.33574
+  ],
+  "waterLevelM": 50.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vaggatem-2441-r1.pmtiles",
+    "size": 9401763,
+    "sha256": "6da6b6d6146918dbb48c6953053a74c3177cb479011565c8f70cbebe11ceb06d"
+  },
+  "contentSha256": "1723db022b71c2fe518b6af58420053ec5e826ca346e115a3e59d0834abd4530"
+}

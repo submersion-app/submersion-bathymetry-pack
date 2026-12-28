@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-georgendorfer-see",
+  "name": "Georgendorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.41387,
+    53.55545,
+    13.41773,
+    53.55775
+  ],
+  "waterLevelM": 52.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-georgendorfer-see-r1.pmtiles",
+    "size": 685829,
+    "sha256": "0937092480c43391186953f8b7eb17d8dbf31096198a012471044b9cb4101ba8"
+  },
+  "contentSha256": "90108b8c14d8980c4b50a9ec4ed169261ccefbf46ae6f85ba2233f8139111242"
+}

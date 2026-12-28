@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-heegesee",
+  "name": "Heegesee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.94842,
+    53.23496,
+    12.95397,
+    53.24134
+  ],
+  "waterLevelM": 57.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-heegesee-r1.pmtiles",
+    "size": 786484,
+    "sha256": "6e3b24d5e116fd420f60cb8002dbea40e8800c5b49538bf6674014351067216a"
+  },
+  "contentSha256": "5d5239bb666f90d5c51a583071004f4a60ffc157abfc2e52e811cbeebc4113a3"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-sternberger-see",
+  "name": "Großer Sternberger See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.82152,
+    53.70498,
+    11.86862,
+    53.72906
+  ],
+  "waterLevelM": 8.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-sternberger-see-r1.pmtiles",
+    "size": 2459182,
+    "sha256": "8a9e66d34d5619db846052ba0be10efa3666790f4d62226fd731cebe94815cd4"
+  },
+  "contentSha256": "d3a1deee5a7546447120fda67225eb1ed121eddab154ad9e00e9c886e4bef554"
+}

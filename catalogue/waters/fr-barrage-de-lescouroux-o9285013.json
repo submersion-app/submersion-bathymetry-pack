@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-lescouroux-o9285013",
+  "name": "Lac de l'Escourou",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.34291,
+    44.66328,
+    0.36108,
+    44.68798
+  ],
+  "waterLevelM": 60.47,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-lescouroux-o9285013-r1.pmtiles",
+    "size": 150065,
+    "sha256": "994a5b3b96a19b3b5386a58a9a7b8c4571a9ca5d1106ad9d0616a88a107b3344"
+  },
+  "contentSha256": "96ba1107198d5562ae416b72bf2c1f85e55cdd1a906003f43de1b8df474945ab"
+}

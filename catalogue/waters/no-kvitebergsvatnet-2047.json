@@ -1,0 +1,28 @@
+{
+  "id": "no-kvitebergsvatnet-2047",
+  "name": "Kvitebergsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.83102,
+    60.01383,
+    5.87883,
+    60.0389
+  ],
+  "waterLevelM": 9.12,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kvitebergsvatnet-2047-r1.pmtiles",
+    "size": 1838261,
+    "sha256": "007a6f237ab79dd0d625424f6571ae35c4dac706896123d4282dd02fdc4e018f"
+  },
+  "contentSha256": "aa4d7d088bf0b0e98906615f8396332b893dd303af7a32e27b38a5852040e995"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-saarijarvi-149851005000",
+  "name": "Saarijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.87107,
+    61.19494,
+    26.90182,
+    61.20933
+  ],
+  "waterLevelM": 102.56,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-saarijarvi-149851005000-r1.pmtiles",
+    "size": 307099,
+    "sha256": "5f3d242ffa3ba9a111ac7aa32180b270304f846a132a642fa8c8e435c77d502a"
+  },
+  "contentSha256": "b5ac3c11e6f68d7483daddb27775f96706553e830919ef919e95d0bdb424d326"
+}

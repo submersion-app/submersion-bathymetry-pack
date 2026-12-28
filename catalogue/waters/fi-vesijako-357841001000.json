@@ -1,0 +1,27 @@
+{
+  "id": "fi-vesijako-357841001000",
+  "name": "Vesijako",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.93659,
+    61.34965,
+    25.06107,
+    61.42588
+  ],
+  "waterLevelM": 109.06,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-vesijako-357841001000-r1.pmtiles",
+    "size": 3500396,
+    "sha256": "9a0ee48b81ed7efbacb649525af029e2ad510d5e2d749b0b29f8c5da6e199055"
+  },
+  "contentSha256": "7c4260187abe4dcb82e2203b948cfbed85397a1270ead3b28e6aa6091380af66"
+}

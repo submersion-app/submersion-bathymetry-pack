@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-labussee",
+  "name": "Kleiner Labussee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.9383,
+    53.291,
+    12.94753,
+    53.2961
+  ],
+  "waterLevelM": 56.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-labussee-r1.pmtiles",
+    "size": 786383,
+    "sha256": "3474c05e760cff04697660b1600656993479886012b645ee0cde6ca14cf21bc5"
+  },
+  "contentSha256": "1b39120c7f9a8fdcc34b70fe1e4ff04adb14c33699ae87697b295b9fe781eca5"
+}

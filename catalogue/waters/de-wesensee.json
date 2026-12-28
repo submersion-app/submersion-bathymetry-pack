@@ -1,0 +1,28 @@
+{
+  "id": "de-wesensee",
+  "name": "Wesensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.96839,
+    52.90219,
+    13.98503,
+    52.91446
+  ],
+  "waterLevelM": 42.2,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-09-17T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-wesensee-r1.pmtiles",
+    "size": 1323334,
+    "sha256": "9f27267affdc8a4f802484c219e9cb658dbc24d862ec2d55c01efb2e4a9a38d5"
+  },
+  "contentSha256": "0086f88bc489fe55f42da361b0ba1dae4f0117f5d64438249fb510585d1a807e"
+}

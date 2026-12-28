@@ -1,0 +1,28 @@
+{
+  "id": "no-reppvatnet-47909",
+  "name": "Reppvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.60009,
+    68.18555,
+    13.62962,
+    68.19566
+  ],
+  "waterLevelM": 10.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-reppvatnet-47909-r1.pmtiles",
+    "size": 1266904,
+    "sha256": "6f9bba88ee0adc81962057eceb4dbc763f65a6d3c64d910867f3fe166b80889b"
+  },
+  "contentSha256": "9718ed2e438c5b45c56982bff27ee58686b156558de2f24b18fb27631e526e13"
+}

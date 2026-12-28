@@ -1,0 +1,146 @@
+[
+  {
+    "id": "swissbathy3d",
+    "name": "swissBATHY3D",
+    "attribution": "© swisstopo",
+    "license": "Open Government Data (OGD), free use with attribution",
+    "licenseUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+    "url": "https://www.swisstopo.admin.ch/en/height-model-swissbathy3d"
+  },
+  {
+    "id": "swissalti3d",
+    "name": "swissALTI3D",
+    "attribution": "© swisstopo",
+    "license": "Open Government Data (OGD), free use with attribution",
+    "licenseUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+    "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d"
+  },
+  {
+    "id": "viadonau-sga",
+    "name": "Sohlgrundaufnahmen der Donau (multibeam, 0.5 m) and KWD 2020",
+    "attribution": "viadonau, data.gv.at, CC BY 4.0, modified",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; modified: gridded, heights shifted so the mean water level (KWD 2020) is flat per section, reprojected, resampled, tiled",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://www.data.gv.at/katalog/datasets/sohlgrundaufnahmen-der-donau"
+  },
+  {
+    "id": "bev-als-dtm",
+    "name": "ALS DTM Höhenraster 1 m (BEV)",
+    "attribution": "© BEV, CC BY 4.0, modified",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, as listed on data.gv.at and confirmed by BEV customer service on 2026-12-21 (ticket IN-0066193); modified: reprojected, resampled, cut to a 1 km shore ring, tiled; along the Danube heights shifted per river km like the river bed (relative to mean water)",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://data.bev.gv.at/download/ALS/DTM/"
+  },
+  {
+    "id": "ktn-woerthersee",
+    "name": "Tiefenmodell (1m) - Wörthersee",
+    "attribution": "Land Kärnten, data.gv.at, CC BY (version not stated: 4.0 or 3.0 AT), modified",
+    "license": "CC BY, version not stated by the publisher (data.gv.at lists only CC BY), so both candidate texts are given: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, or CC BY 3.0 AT, https://creativecommons.org/licenses/by/3.0/at/; modified: reprojected, resampled, tiled",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://www.data.gv.at/katalog/datasets/106c4955-616d-4b11-97eb-8e4a64169306"
+  },
+  {
+    "id": "lfu-bb-seenvermessung",
+    "name": "Seenvermessung mit Tiefenangaben im Land Brandenburg",
+    "attribution": "Landesamt für Umwelt Brandenburg (LfU), Seenvermessung, Stand 22.09.2025, dl-de/by-2-0, Daten geändert",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0), https://www.govdata.de/dl-de/by-2-0; Daten geändert (modified): depth bands interpolated to a grid, reprojected, tiled",
+    "licenseUrl": "https://www.govdata.de/dl-de/by-2-0",
+    "url": "https://data.geobasis-bb.de/geofachdaten/Wasser/Hydrologie/seenvermessung.zip"
+  },
+  {
+    "id": "geobasis-bb-dgm1",
+    "name": "Digitales Geländemodell (DGM1) Brandenburg",
+    "attribution": "© GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0), https://www.govdata.de/dl-de/by-2-0; Daten geändert (modified): reprojected, resampled, tiled",
+    "licenseUrl": "https://www.govdata.de/dl-de/by-2-0",
+    "url": "https://data.geobasis-bb.de/geobasis/daten/dgm/tif/"
+  },
+  {
+    "id": "pangaea-laacher-see",
+    "name": "Multibeam bathymetry processed data (NORBIT WBMS entire dataset) from 2021, Laacher See, Germany",
+    "attribution": "Albers, Vandorpe, De Batist (2026), PANGAEA, CC BY 4.0, modified",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; cite as: Albers, Stijn; Vandorpe, Thomas; De Batist, Marc (2026): Multibeam bathymetry processed data (NORBIT WBMS entire dataset) from 2021, Laacher See, Germany [dataset]. PANGAEA, https://doi.org/10.1594/PANGAEA.997464; modified: reprojected, depths turned into elevations below the water level, the unsurveyed nearshore zone interpolated to the shore line, tiled",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://doi.org/10.1594/PANGAEA.997464"
+  },
+  {
+    "id": "geobasis-rp-dgm1",
+    "name": "Digitales Geländemodell DGM1 Rheinland-Pfalz",
+    "attribution": "©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0), https://www.govdata.de/dl-de/by-2-0; Daten bearbeitet (modified): water level read over the lake, shore ring cut to 1 km, reprojected, tiled",
+    "licenseUrl": "https://www.govdata.de/dl-de/by-2-0",
+    "url": "https://geoshop.rlp.de/opendata-dgm1.html"
+  },
+  {
+    "id": "syke-syvyys",
+    "name": "Järvien ja jokien luotauspisteet; Järvien ja jokien syvyys; Ranta10 - rantaviiva 1:10 000 (water level)",
+    "attribution": "Lähde: Syke, MML (Ranta10), CC BY 4.0, modified",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; Ranta10 is based on the topographic database of the National Land Survey of Finland (MML); modified: soundings triangulated to a grid, reprojected, tiled",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7B80B4FB0F-C60E-4290-8183-1309E8AD8B76%7D"
+  },
+  {
+    "id": "ofb-bathy",
+    "name": "Bathymétrie plans d'eau (OFB); BD TOPO plan_d_eau and RGE ALTI (IGN, shore line and water level)",
+    "attribution": "OFB, Bathymétrie plans d'eau (2023-08-01); IGN, BD TOPO, RGE ALTI; Licence Ouverte 2.0, modified",
+    "license": "Licence Ouverte / Open Licence 2.0 (Etalab), https://www.etalab.gouv.fr/licence-ouverte-open-licence/; modified: soundings filtered and triangulated to a grid, shore line from BD TOPO, water level from RGE ALTI, reprojected, tiled",
+    "licenseUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "url": "https://www.data.gouv.fr/datasets/bathymetrie-plans-deau"
+  },
+  {
+    "id": "nrw-lakes-bathy",
+    "name": "Welsh Lakes Bathymetry Data (NRW)",
+    "attribution": "Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved. Centre for Ecology & Hydrology © UKRI (CEH). © ENSIS-ECRC, University College London. OGL, modified",
+    "license": "Open Government Licence v3.0, https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/, acknowledging the source and NRW's copyright (NRW metadata NRW_DS102203); modified: 0.5 m depth bands interpolated to a grid, reprojected, tiled",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "url": "https://www.data.gov.uk/dataset/welsh-lakes-bathymetry-data"
+  },
+  {
+    "id": "wg-lidar-dtm",
+    "name": "Welsh Government LiDAR DTM 1 m (2020-2023)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (Welsh Government LiDAR), modified",
+    "license": "Open Government Licence v3.0, https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/; modified: water level read over the lake, shore ring cut to 1 km, reprojected, tiled",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "url": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023"
+  },
+  {
+    "id": "nve-dybdekart",
+    "name": "Innsjødatabase, Dybdekart (NVE)",
+    "attribution": "Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av NVE, modified",
+    "license": "Norsk lisens for offentlige data (NLOD) 1.0, https://data.norge.no/nlod/no/1.0; modified: depth contours interpolated to a grid, reprojected, tiled",
+    "licenseUrl": "https://data.norge.no/nlod/no/1.0",
+    "url": "https://kartkatalog.geonorge.no/metadata/9285f93e-d6d7-498c-a289-35700d795fc1"
+  },
+  {
+    "id": "kartverket-dtm",
+    "name": "Nasjonal høydemodell DTM 1 m (Kartverket)",
+    "attribution": "© Kartverket, CC BY 4.0, modified",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; modified: water level read over the lake, shore ring cut to 1 km, tiled",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://www.kartverket.no/api-og-data/terrengdata"
+  },
+  {
+    "id": "sraac-lagoas",
+    "name": "Batimetria das Lagoas; Lagoas (Secretaria Regional do Ambiente e Ação Climática, Governo dos Açores)",
+    "attribution": "© SRAAC/GRA, Batimetria das Lagoas, Lagoas, CC BY 4.0, modified",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ (metadata 2827d9cb-7bfd-45b7-8cad-0ae35f6a9d5f and fd254cb9-0181-40ee-8e49-1a1ed5ddb7c2); modified: depth contours interpolated to a grid, reprojected, tiled; water level = the lake's elevation on the 1:25 000 map",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://sma.idea.azores.gov.pt/geonetwork/srv/por/catalog.search#/metadata/2827d9cb-7bfd-45b7-8cad-0ae35f6a9d5f"
+  },
+  {
+    "id": "lung-mv-tiefenflaechen",
+    "name": "Standgewässer Mecklenburg-Vorpommern: Tiefenflächen (FIS Gewässer)",
+    "attribution": "© LUNG MV (CC BY-SA 3.0), Standgewässer Tiefenflächen, Daten geändert (modified); abgeleitete Archive dieser Gewässer / derived archives of these waters: CC BY-SA 3.0",
+    "license": "Creative Commons Namensnennung - Weitergabe unter gleichen Bedingungen 3.0 Deutschland (CC BY-SA 3.0 DE), https://creativecommons.org/licenses/by-sa/3.0/de/legalcode; Daten geändert (modified): depth areas rasterised and interpolated to a grid, reprojected, tiled. Share-alike: the archives derived from these data (every water of this source, with its shore ring) are made available under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/de/legalcode), unlike the other waters of the pack",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/legalcode",
+    "url": "https://metaver.de/trefferanzeige?docuuid=9297986c-07e3-427d-9165-5dd830ed8ebf"
+  },
+  {
+    "id": "geobasis-mv-dgm1",
+    "name": "Digitales Geländemodell (DGM1) Mecklenburg-Vorpommern",
+    "attribution": "© GeoBasis-DE/M-V 2026, CC BY 4.0, Daten geändert (modified)",
+    "license": "Creative Commons Namensnennung 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; Daten geändert (modified): reprojected, resampled, tiled; part of an archive that is shared under CC BY-SA 3.0 (see the lake data source)",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://www.geodaten-mv.de/dienste/dgm_atom"
+  }
+]

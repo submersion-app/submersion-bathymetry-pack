@@ -1,0 +1,27 @@
+{
+  "id": "fi-kolhinselka-evajarvi-357231018000",
+  "name": "Kolhinselkä Eväjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.79779,
+    61.7846,
+    24.85901,
+    61.85994
+  ],
+  "waterLevelM": 111.41,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kolhinselka-evajarvi-357231018000-r1.pmtiles",
+    "size": 1365988,
+    "sha256": "147a68ad003f58756d7774f1b05f3bda103f0bb3a389085057dae2f0fa29ccdd"
+  },
+  "contentSha256": "fc9584742004179f141886d00e763b2d98ccb657c62790a4633b3cbc15417945"
+}

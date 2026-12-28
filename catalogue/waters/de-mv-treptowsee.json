@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-treptowsee",
+  "name": "Treptowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.98863,
+    53.35052,
+    12.00277,
+    53.35984
+  ],
+  "waterLevelM": 56.09,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-treptowsee-r1.pmtiles",
+    "size": 905752,
+    "sha256": "a0605961859e8195545ad3ccbe8f2561e420a7ed7502e75d4889a3bfe37c1585"
+  },
+  "contentSha256": "836afff9654918a7fb9fa6204590ebb8dc557b65951ef023474a052e3531821a"
+}

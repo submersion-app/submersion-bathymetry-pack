@@ -1,0 +1,27 @@
+{
+  "id": "fi-kuorinka-043171001000",
+  "name": "Kuorinka",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    29.3669,
+    62.58198,
+    29.44886,
+    62.63399
+  ],
+  "waterLevelM": 87.69,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kuorinka-043171001000-r1.pmtiles",
+    "size": 2026954,
+    "sha256": "8c2c0dc8d9f9e52c554cf8ad95af4f3822ad7b7c68ac7d4a2346f870fb767abc"
+  },
+  "contentSha256": "37db907cb96b13c043e3b6eef1b6cefcfa0650a42afc7af21beef53fced109b3"
+}

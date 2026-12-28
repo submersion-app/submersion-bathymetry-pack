@@ -1,0 +1,28 @@
+{
+  "id": "no-ousdalsvatn-1424",
+  "name": "Ousdalsvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.80855,
+    58.83329,
+    6.86742,
+    58.85718
+  ],
+  "waterLevelM": 494.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1968; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1968-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ousdalsvatn-1424-r1.pmtiles",
+    "size": 1779473,
+    "sha256": "aa702142de6faebfccf6cbc287f6188f12fedf0a0ab1326be3b0aba4fda98b6f"
+  },
+  "contentSha256": "eb2195b8182cac29ab8ff70f3a8a7e4cad6538d8967c233d7365d58429c52ec4"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dope",
+  "name": "Döpe",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.52095,
+    53.76813,
+    11.54057,
+    53.78615
+  ],
+  "waterLevelM": 37.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dope-r1.pmtiles",
+    "size": 1336238,
+    "sha256": "e6db98c42927715c79136893981114008f252aef5c6404c10778f24cd2eecc47"
+  },
+  "contentSha256": "7111aa3ac19c1030f933528638b1749c3f1fd9e2a62af18cf77c723c1aec51dc"
+}

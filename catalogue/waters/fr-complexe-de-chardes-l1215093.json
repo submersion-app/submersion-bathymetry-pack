@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-chardes-l1215093",
+  "name": "Complexe de Chardes (chardes)",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.66855,
+    46.23249,
+    0.68998,
+    46.24866
+  ],
+  "waterLevelM": 97.55,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 270,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-01-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-chardes-l1215093-r1.pmtiles",
+    "size": 49903,
+    "sha256": "82307d35ce89d8e730124abaede9bb180e5034baeb86212ca6af785e3429e56b"
+  },
+  "contentSha256": "b3d43b860c8adce435a3206f6266bd146a83acd72d4671c3bb5947821a5ee027"
+}

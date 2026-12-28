@@ -1,0 +1,28 @@
+{
+  "id": "no-olstappen-210",
+  "name": "Olstappen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.36182,
+    61.46562,
+    9.41226,
+    61.51381
+  ],
+  "waterLevelM": 666.92,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "opploddet, 1944; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1944-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-olstappen-210-r1.pmtiles",
+    "size": 2592236,
+    "sha256": "ae53b20aec82f5027ae29c499a0aaddacae4fd9e27072fa45f869760d07d9ca9"
+  },
+  "contentSha256": "67674fb1b4c7be494316dcb274733d2813e7afaa4b97f1e53338fb93477f0b45"
+}

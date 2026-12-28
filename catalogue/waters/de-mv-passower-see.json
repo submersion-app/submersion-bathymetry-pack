@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-passower-see",
+  "name": "Passower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.04838,
+    53.48915,
+    12.0575,
+    53.50148
+  ],
+  "waterLevelM": 51.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-passower-see-r1.pmtiles",
+    "size": 1057979,
+    "sha256": "8734af37809a8b423aeca457ca9e45fffac0095229a5a90beaa009c9216dc195"
+  },
+  "contentSha256": "44c4a1f9db5b6d0806048e28b5e3c66eccc44d1183ba754f132cb39c726efdeb"
+}

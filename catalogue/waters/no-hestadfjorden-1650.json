@@ -1,0 +1,28 @@
+{
+  "id": "no-hestadfjorden-1650",
+  "name": "Hestadfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.884,
+    61.31751,
+    5.9428,
+    61.34233
+  ],
+  "waterLevelM": 144.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1990; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1990-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hestadfjorden-1650-r1.pmtiles",
+    "size": 2099539,
+    "sha256": "f3578bb24765ecc6c4f98ac45b5c553b73001afeaf0fbfc47e89111372883f47"
+  },
+  "contentSha256": "4b7237f608750be9d50e315256d96b09f213eca2899088a09a63a56be686f337"
+}

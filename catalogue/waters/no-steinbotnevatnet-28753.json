@@ -1,0 +1,28 @@
+{
+  "id": "no-steinbotnevatnet-28753",
+  "name": "Steinbotnevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.48059,
+    61.20116,
+    5.49883,
+    61.20505
+  ],
+  "waterLevelM": 599.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-steinbotnevatnet-28753-r1.pmtiles",
+    "size": 746848,
+    "sha256": "c39839e6fb12d685ab47bdb6fec363fa6c6c6b1b9602979ecf14762d74fd436a"
+  },
+  "contentSha256": "0770ecfc193b6928b18a49982a17f977d00329a1190eeb42e25c3193eea89df6"
+}

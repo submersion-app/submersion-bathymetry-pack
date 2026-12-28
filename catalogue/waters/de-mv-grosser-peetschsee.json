@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-peetschsee",
+  "name": "Großer Peetschsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.85097,
+    53.2027,
+    12.85795,
+    53.20776
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-peetschsee-r1.pmtiles",
+    "size": 731468,
+    "sha256": "5a4fdd4f05abcc3057e32c3d44922dffac3096e0fba65e6cb986437b7884230e"
+  },
+  "contentSha256": "e677741af1c93f2a59af1b233e26bbbc991f3c84e7aa0593d881ab10f5f78700"
+}

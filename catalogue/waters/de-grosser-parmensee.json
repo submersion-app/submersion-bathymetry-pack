@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-parmensee",
+  "name": "Großer Parmensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.54938,
+    53.35466,
+    13.5933,
+    53.36597
+  ],
+  "waterLevelM": 89.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-09-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-parmensee-r1.pmtiles",
+    "size": 1935233,
+    "sha256": "6f28b41a076cc3d4f3cfa15d63107a47ebfee8975c4ff718395ca84ce4dc047a"
+  },
+  "contentSha256": "aa2e1f3b311e867db4029fc340f5934bea12dd8a15bb0eac1d1d30f65c28dee9"
+}

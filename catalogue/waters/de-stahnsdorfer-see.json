@@ -1,0 +1,28 @@
+{
+  "id": "de-stahnsdorfer-see",
+  "name": "Stahnsdorfer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.88021,
+    52.2839,
+    13.8959,
+    52.29618
+  ],
+  "waterLevelM": 34.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-26T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-stahnsdorfer-see-r1.pmtiles",
+    "size": 1023369,
+    "sha256": "f2a839a698cf1433271feae37dcd76685ac4a98487047a81b2956b0c00dd4b27"
+  },
+  "contentSha256": "932ecf810c5272728e52ebb440a0fcd1538ba9f20813f52502d24385f1136c20"
+}

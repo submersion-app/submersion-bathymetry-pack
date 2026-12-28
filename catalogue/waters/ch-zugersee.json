@@ -1,0 +1,23 @@
+{
+  "id": "ch-zugersee",
+  "name": "Zugersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.45023,
+    47.0612,
+    8.53057,
+    47.18282
+  ],
+  "waterLevelM": 413.7,
+  "sourceDatetime": "2016-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-zugersee-r3.pmtiles",
+    "size": 45329438,
+    "sha256": "fb130bad9ce53d122896184df46e24cc934b375242a240867dc5779c63626911"
+  },
+  "contentSha256": "2fbf171e3175a4bc7b6cf50c0ac6373a00dbbfad7fa5adb12367b5e040652aec"
+}

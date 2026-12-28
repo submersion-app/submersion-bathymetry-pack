@@ -1,0 +1,28 @@
+{
+  "id": "de-maxsee",
+  "name": "Maxsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.98579,
+    52.46338,
+    14.00818,
+    52.4775
+  ],
+  "waterLevelM": 38.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-maxsee-r1.pmtiles",
+    "size": 1472563,
+    "sha256": "de8a317c63332652abc167b30ae843617d7929f8a92cb16052594446e040f67d"
+  },
+  "contentSha256": "7ac3c91d8db391a05521fa532f212004d2ab5bc73baf4c7de7e568a400cd5850"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-vasslivatnet-17616",
+  "name": "Vasslivatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.04741,
+    60.31637,
+    7.08713,
+    60.32708
+  ],
+  "waterLevelM": 1041.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1966; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1966-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vasslivatnet-17616-r1.pmtiles",
+    "size": 1145681,
+    "sha256": "0867463229351c254389a35e120baac709f6bfbef06dcc1795f8cde2f66be939"
+  },
+  "contentSha256": "3b2ba375217cda57c773b203881d5e294144cba0113e2f6a638880daf95baad7"
+}

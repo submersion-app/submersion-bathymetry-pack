@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rittermannshagener-see",
+  "name": "Rittermannshagener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.75077,
+    53.60536,
+    12.77287,
+    53.62372
+  ],
+  "waterLevelM": 32.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rittermannshagener-see-r1.pmtiles",
+    "size": 1366609,
+    "sha256": "639bb5b7e87803bcce6d192ef42a695bda6b877c68ed0969f7039c3710f71044"
+  },
+  "contentSha256": "3a888b3d9fd81740c8637b8a2d76879b8922b303a2577de7ad59a1d0f922d9f1"
+}

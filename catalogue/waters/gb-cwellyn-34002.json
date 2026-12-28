@@ -1,0 +1,28 @@
+{
+  "id": "gb-cwellyn-34002",
+  "name": "Cwellyn",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.16239,
+    53.06546,
+    -4.14018,
+    53.07753
+  ],
+  "waterLevelM": 141.3,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-cwellyn-34002-r1.pmtiles",
+    "size": 2386330,
+    "sha256": "3172c8e4b907986112f1e55e8ecff3e920485948139299fb068073ee08135219"
+  },
+  "contentSha256": "6cd971dbeff161a36b24ad6ff7bbaf893c694b86cae6468c1ecff8a2222833ab"
+}

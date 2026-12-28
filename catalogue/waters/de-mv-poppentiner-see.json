@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-poppentiner-see",
+  "name": "Poppentiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.52774,
+    53.46174,
+    12.53171,
+    53.46541
+  ],
+  "waterLevelM": 76.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-poppentiner-see-r1.pmtiles",
+    "size": 673684,
+    "sha256": "c5ac6e76751dae43cf500b60b49499d1d49531ac8b526053c4c025f7ce2ae47f"
+  },
+  "contentSha256": "e44209476787be4a438af40c2b8fc4e2e2ad7bcbf1eccb1c61eb9d6346f8a26d"
+}

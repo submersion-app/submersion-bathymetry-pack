@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kachliner-see",
+  "name": "Kachliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.07421,
+    53.89946,
+    14.09122,
+    53.91172
+  ],
+  "waterLevelM": -0.25,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kachliner-see-r1.pmtiles",
+    "size": 1078763,
+    "sha256": "073be22e8f62abc560c5dff1ad8c376d1de9e08740824e9ab6e4b4eb0c10f65b"
+  },
+  "contentSha256": "eacbc40f4ef241f322681d4fad14f0b92431129065850cbe8a282da91c06cd7d"
+}

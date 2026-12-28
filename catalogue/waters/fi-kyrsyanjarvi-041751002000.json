@@ -1,0 +1,27 @@
+{
+  "id": "fi-kyrsyanjarvi-041751002000",
+  "name": "Kyrsyänjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.15288,
+    61.81083,
+    28.24647,
+    61.85067
+  ],
+  "waterLevelM": 87.3,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kyrsyanjarvi-041751002000-r1.pmtiles",
+    "size": 1323229,
+    "sha256": "27297a55489658211fb7b96d15a1eb5fac28c5d1ca9f5d15dd2e2820ea184454"
+  },
+  "contentSha256": "e140b2c3cc29e85fd3a082390f820d4966c2df5ef666e0d134c0e7dbdf4628d2"
+}

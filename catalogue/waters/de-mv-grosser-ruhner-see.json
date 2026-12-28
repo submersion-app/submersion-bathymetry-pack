@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-ruhner-see",
+  "name": "Großer Rühner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.93023,
+    53.82739,
+    11.95381,
+    53.83919
+  ],
+  "waterLevelM": 3.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-ruhner-see-r1.pmtiles",
+    "size": 1255342,
+    "sha256": "a4926e86316d4dc32ff5808457909cf31b3cda3f3f0e415374f0c94854c7985e"
+  },
+  "contentSha256": "99abad17f0231ff119d2b737877252f551d47f0368ceabf187440a62b40d995f"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-techentinsee",
+  "name": "Techentinsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.95891,
+    53.37321,
+    12.96279,
+    53.37597
+  ],
+  "waterLevelM": 60.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-techentinsee-r1.pmtiles",
+    "size": 703177,
+    "sha256": "8e858f7ce8ebf018b7b3ccb8e31299e17edfb9c2254b4ae5ad2dc86d9acfc844"
+  },
+  "contentSha256": "dedb0b6fc9773705f9c597d31a8bac13175db8701a16cbbf11b523b623024f01"
+}

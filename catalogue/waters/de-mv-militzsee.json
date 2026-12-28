@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-militzsee",
+  "name": "Militzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.62425,
+    53.54999,
+    11.63089,
+    53.55779
+  ],
+  "waterLevelM": 42.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-militzsee-r1.pmtiles",
+    "size": 933602,
+    "sha256": "4ab3e6bfbf567fb605f31d5020030bce77efea9c6fc5aab3c0e2d44230f569c9"
+  },
+  "contentSha256": "e4eee9e118cddc7b53100e56aece4f9f9a2678a1e0888aebf346a971acbad450"
+}

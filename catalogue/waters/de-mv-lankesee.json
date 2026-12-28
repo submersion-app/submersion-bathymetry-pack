@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lankesee",
+  "name": "Lankesee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.23021,
+    53.29914,
+    14.237,
+    53.30143
+  ],
+  "waterLevelM": 26.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lankesee-r1.pmtiles",
+    "size": 666821,
+    "sha256": "90980de98d76b0631d2a28c9dd4b5c945e18576ed353f1b0d10dc60f81e0505f"
+  },
+  "contentSha256": "713eaff8ee991586862b5235e974d85c3c2e2ed06f0da21cf5a5639ae7a82035"
+}

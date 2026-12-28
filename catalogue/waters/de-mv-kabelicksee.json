@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kabelicksee",
+  "name": "Käbelicksee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.92869,
+    53.4031,
+    12.95544,
+    53.42824
+  ],
+  "waterLevelM": 62.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kabelicksee-r1.pmtiles",
+    "size": 2092352,
+    "sha256": "e09ae49325fda92e10521a9ff5c1168df43e0aebc63a41bcf09babcf8d10c651"
+  },
+  "contentSha256": "250fb59693e1e7f0b63b257fa3010a618825340aa5a4cd49289cc376d131abfc"
+}

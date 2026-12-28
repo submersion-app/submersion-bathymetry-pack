@@ -1,0 +1,28 @@
+{
+  "id": "de-kleiner-prussnicksee",
+  "name": "Kleiner Prüßnicksee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.7677,
+    53.03717,
+    13.78436,
+    53.04632
+  ],
+  "waterLevelM": 62.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-03T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kleiner-prussnicksee-r1.pmtiles",
+    "size": 1220753,
+    "sha256": "332fec781b2a6fdd87aca7b678900702a75e7074f83f1b0ea7171360aa2c6dcc"
+  },
+  "contentSha256": "7410ff2bec33e2439c43e26f7cc36fe438abb318302fe1cbc08c41484d4d001a"
+}

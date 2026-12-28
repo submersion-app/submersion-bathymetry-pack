@@ -1,0 +1,28 @@
+{
+  "id": "de-klarer-see",
+  "name": "Klarer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.73996,
+    53.09293,
+    13.7574,
+    53.10255
+  ],
+  "waterLevelM": 66.87,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-klarer-see-r1.pmtiles",
+    "size": 1266108,
+    "sha256": "ac54f17561c1f59206bb3a2e87623a63e74ddf48c6069e9e4049167050aef508"
+  },
+  "contentSha256": "425b06aedb2ef0ab5b2dfdd1c51826aeb89142b2111222d60999a75c98e3a9fb"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schwandter-see",
+  "name": "Schwandter See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.02795,
+    53.58475,
+    13.03961,
+    53.59212
+  ],
+  "waterLevelM": 50.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schwandter-see-r1.pmtiles",
+    "size": 874447,
+    "sha256": "5ec8b1ec1a3a677589a46878674456ce8588193cbaad847804961e9567134c53"
+  },
+  "contentSha256": "f87a418fff9d12cccfc0c11435c06e4c31834ef12e24c3e241c26d99fcdf0b8e"
+}

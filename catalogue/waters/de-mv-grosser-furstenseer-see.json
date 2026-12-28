@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-furstenseer-see",
+  "name": "Großer Fürstenseer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.1489,
+    53.29759,
+    13.18442,
+    53.32193
+  ],
+  "waterLevelM": 63.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-furstenseer-see-r1.pmtiles",
+    "size": 2633545,
+    "sha256": "b03eacc0f9caaa54093d111263bacd150358cde12fd176f34c4674c5ba3fcbf9"
+  },
+  "contentSha256": "ae189b2803528b1b2dd74afb2cd944f3d2036d33d938abcb9c23336fe2d6a399"
+}

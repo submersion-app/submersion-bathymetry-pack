@@ -1,0 +1,28 @@
+{
+  "id": "no-vengsvatnet-26924",
+  "name": "Vengsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.80633,
+    60.24242,
+    5.84091,
+    60.25656
+  ],
+  "waterLevelM": 76.43,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vengsvatnet-26924-r1.pmtiles",
+    "size": 1192780,
+    "sha256": "5edfaf8fba87a9e34d32444244f9899dc3bc06c86091c955fff0da44394f6b25"
+  },
+  "contentSha256": "1216de59968233bb1046609ada87dccaad784a26de97d8adab1eb618268ecf9c"
+}

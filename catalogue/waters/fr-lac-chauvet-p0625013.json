@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-chauvet-p0625013",
+  "name": "Lac Chauvet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.82546,
+    45.4551,
+    2.83636,
+    45.46368
+  ],
+  "waterLevelM": 1160.7,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-09-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-chauvet-p0625013-r1.pmtiles",
+    "size": 103392,
+    "sha256": "db0121440f01115f94d01681f98e3c4e4d32e3fcf2ad5e892ab091f0bfa78357"
+  },
+  "contentSha256": "13c9e89504c6636554d3413f7a4f242e6fd5cf282520c601eb01c2a8fc683c29"
+}

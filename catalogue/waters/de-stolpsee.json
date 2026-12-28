@@ -1,0 +1,28 @@
+{
+  "id": "de-stolpsee",
+  "name": "Stolpsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.18347,
+    53.16235,
+    13.23743,
+    53.18426
+  ],
+  "waterLevelM": 51.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-03-03T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-stolpsee-r1.pmtiles",
+    "size": 2550655,
+    "sha256": "4c739dffb55f72dcf684ea97706fde42d3c14189afdf253c2a0185643578c578"
+  },
+  "contentSha256": "7eceaaf3f992170303ab91c31c835a929b5478b171c9a4f798d40a02414df319"
+}

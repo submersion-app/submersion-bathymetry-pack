@@ -1,0 +1,27 @@
+{
+  "id": "no-vavatn-626",
+  "name": "Vavatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.39726,
+    60.94385,
+    8.46701,
+    60.97375
+  ],
+  "waterLevelM": 1124.41,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1955; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1955-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vavatn-626-r1.pmtiles",
+    "size": 2380256,
+    "sha256": "a9a521f5b879ff3ba3dc832c1e0bd5be649091cf272307e29d33b0fce130668e"
+  },
+  "contentSha256": "c13b6c8973b72dd1b4069fd8354942787d780abf9634b8cdfbc05de9d5863df0"
+}

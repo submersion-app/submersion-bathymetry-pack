@@ -1,0 +1,27 @@
+{
+  "id": "fi-nytkimenjarvi-142261026000",
+  "name": "Nytkimenjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.91402,
+    61.83759,
+    24.98056,
+    61.88204
+  ],
+  "waterLevelM": 145.48,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-nytkimenjarvi-142261026000-r1.pmtiles",
+    "size": 1208122,
+    "sha256": "59a5bcce7927ff6af613185dbdee045f0ca73649d994552afc463a80da57e6aa"
+  },
+  "contentSha256": "8cf17fa9987f81b682499161296ae7af13778973f41bede485c4c9d2b1257d02"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-schonhof",
+  "name": "See bei Schönhof",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.30691,
+    53.7875,
+    11.31166,
+    53.78988
+  ],
+  "waterLevelM": 67.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-schonhof-r1.pmtiles",
+    "size": 652734,
+    "sha256": "8cf2a0450860ef36eca85d3817a80454dc209e110df2966a0362b86b037b4f22"
+  },
+  "contentSha256": "a296ba3c7d38b887f7af66520cd9a20005b73b569bdb38ccdf2e56659febb4a9"
+}

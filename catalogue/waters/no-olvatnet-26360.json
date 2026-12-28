@@ -1,0 +1,28 @@
+{
+  "id": "no-olvatnet-26360",
+  "name": "Ølvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.09968,
+    60.60668,
+    5.13592,
+    60.63574
+  ],
+  "waterLevelM": 12.23,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-olvatnet-26360-r1.pmtiles",
+    "size": 1728448,
+    "sha256": "527b46e917aa3326cdbcdb7a28e23d57a8b41dd4504373821bb5c5572e12a988"
+  },
+  "contentSha256": "67cd947a52612333ad990064c7881987aa0f3c719942d4b20785fe1bbaa54edc"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "no-hakkloa-303",
+  "name": "Hakkloa",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.66217,
+    60.08264,
+    10.69005,
+    60.125
+  ],
+  "waterLevelM": 372.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1965; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hakkloa-303-r1.pmtiles",
+    "size": 1988325,
+    "sha256": "1846fac324e5f009eece44947bb3f43b9e852c13735aa73dc324f655e4111c89"
+  },
+  "contentSha256": "c43e8cfe77a84d3940eae55babfd3088e3d5128a992611ea3ced74b4e4da76f6"
+}

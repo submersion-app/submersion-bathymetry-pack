@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kuhlensee",
+  "name": "Kühlensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.67215,
+    53.70888,
+    11.67614,
+    53.71168
+  ],
+  "waterLevelM": 18.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kuhlensee-r1.pmtiles",
+    "size": 717452,
+    "sha256": "9c06d3936d089555f6bd0a6177bc34653702eaa3c43536cebce1c1a8455a7677"
+  },
+  "contentSha256": "6edec3a66ae8b0b11e09461852982bb4393253fd98620fe6e7505ae6d2f7a973"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-ormajarvi-357921001000",
+  "name": "Ormajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.93309,
+    61.08584,
+    24.99921,
+    61.12045
+  ],
+  "waterLevelM": 94.73,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ormajarvi-357921001000-r1.pmtiles",
+    "size": 955701,
+    "sha256": "946c7b56e54d10bc1f7b0ab3d8b6c7e0e13ffc3367e62c1dcc42880e5eb24b49"
+  },
+  "contentSha256": "7eb5bf8ae6e7732b9d1323808e9f003393db113a893a7f6f8888a8b1f9326be4"
+}

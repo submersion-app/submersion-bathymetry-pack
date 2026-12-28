@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-neuklostersee",
+  "name": "Neuklostersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.68053,
+    53.83958,
+    11.71582,
+    53.86473
+  ],
+  "waterLevelM": 25.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-neuklostersee-r1.pmtiles",
+    "size": 2704063,
+    "sha256": "bd36c53c8b2a8349c2dd71d1d5ecd37d0bda5676430efd10275191907753126c"
+  },
+  "contentSha256": "3b7aa7177d6e8b2c9452eced6513597cc9f390c3eda4082153533bd6f7e30608"
+}

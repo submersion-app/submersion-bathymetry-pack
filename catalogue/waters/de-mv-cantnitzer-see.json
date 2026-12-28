@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-cantnitzer-see",
+  "name": "Cantnitzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.38721,
+    53.36925,
+    13.39352,
+    53.37742
+  ],
+  "waterLevelM": 86.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-cantnitzer-see-r1.pmtiles",
+    "size": 958835,
+    "sha256": "3d06b9ac1ffda9fa98e752c97e2e6d43102efb960aaa8adcf5d3a73a7da8ca8a"
+  },
+  "contentSha256": "a256baa9e8ff3e762e31789f05b15f92b6e26cfb6aa4d4875f0b3f88eb4288df"
+}

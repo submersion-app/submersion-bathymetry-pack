@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-migouelou-q4615043",
+  "name": "Lac de Migouélou",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.30999,
+    42.8781,
+    -0.29774,
+    42.88969
+  ],
+  "waterLevelM": 2249.48,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2013-10-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-migouelou-q4615043-r1.pmtiles",
+    "size": 144160,
+    "sha256": "0e22917b59e8a06a5f944f14a33349bfeaccad5d81364409151d5c718b9fac32"
+  },
+  "contentSha256": "254b42600602ab13d286b1f4e2ace8e29791fd8d8e715678d44d8579b82466e4"
+}

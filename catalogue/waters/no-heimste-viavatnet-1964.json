@@ -1,0 +1,28 @@
+{
+  "id": "no-heimste-viavatnet-1964",
+  "name": "Fremste Viavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.37896,
+    62.09022,
+    7.42604,
+    62.10993
+  ],
+  "waterLevelM": 998.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1920; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1920-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heimste-viavatnet-1964-r1.pmtiles",
+    "size": 1874796,
+    "sha256": "2aea9510967800dde5bc30886bd3a9e31a9dbd72de11660ae7f9a86dfef51e86"
+  },
+  "contentSha256": "3b29331f3ec4a280e74b2800fa0d9c438fa7fcc2c8bb9d07bf593ad0ff2cb936"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-sperillen-514",
+  "name": "Sperillen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.97445,
+    60.34923,
+    10.11828,
+    60.56004
+  ],
+  "waterLevelM": 150.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1960; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1960-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sperillen-514-r1.pmtiles",
+    "size": 11483798,
+    "sha256": "9fd103aa8ba01b7dc4694e3f02a4114dcad4877966ac06d36f2b093344fe308d"
+  },
+  "contentSha256": "9e302ceda7c26f4d608290bfbc1b797409dbfd6e73fac2e52ddfe90ad098d3d8"
+}

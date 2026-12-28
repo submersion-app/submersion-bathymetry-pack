@@ -1,0 +1,28 @@
+{
+  "id": "de-wandlitzer-see",
+  "name": "Wandlitzer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.43427,
+    52.7483,
+    13.47186,
+    52.76451
+  ],
+  "waterLevelM": 48.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-wandlitzer-see-r1.pmtiles",
+    "size": 2104193,
+    "sha256": "4e1ff4a722f961e4a6773a6e227a33726b5adb8fc0467dab68e26f494e906f98"
+  },
+  "contentSha256": "1e32b2b0a89754b50897363149727cd70bf2e63027c619d76ffa24a101efba3b"
+}

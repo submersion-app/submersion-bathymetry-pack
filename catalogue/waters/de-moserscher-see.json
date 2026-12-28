@@ -1,0 +1,28 @@
+{
+  "id": "de-moserscher-see",
+  "name": "Möserscher See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.42726,
+    52.36152,
+    12.4688,
+    52.39561
+  ],
+  "waterLevelM": 28.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-11-30T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-moserscher-see-r1.pmtiles",
+    "size": 1871518,
+    "sha256": "ccabc2083eefa08211bc543e0f89d6dd8466a05f85da42965fe840ca1906ec96"
+  },
+  "contentSha256": "e47396034c9f191e9d1bcc45c57c785b962043a82cbdb2cee2940ec0c903e504"
+}

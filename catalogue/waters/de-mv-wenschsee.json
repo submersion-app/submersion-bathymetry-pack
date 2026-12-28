@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wenschsee",
+  "name": "Wenschsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.94639,
+    53.34394,
+    12.95329,
+    53.3472
+  ],
+  "waterLevelM": 59.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wenschsee-r1.pmtiles",
+    "size": 696541,
+    "sha256": "16e4508c8132780dd31b5328622f893a1958dcc7aaee321e823b2301e29551d2"
+  },
+  "contentSha256": "25643d6efdc1df6c9f1c12bb1359fbb4bca701a76522845ec54cdfd0eff848d3"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-burgersee",
+  "name": "Großer Bürgersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.04414,
+    53.33933,
+    13.04958,
+    53.34346
+  ],
+  "waterLevelM": 59.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-burgersee-r1.pmtiles",
+    "size": 896997,
+    "sha256": "0ae794ee343452935ecfe2d057dca699f81d771853e89307e0f2ce74bc7e0f07"
+  },
+  "contentSha256": "f27a2046a30f6121afc1290ebe93f524e520e5380d3060d44f027c148cc555d4"
+}

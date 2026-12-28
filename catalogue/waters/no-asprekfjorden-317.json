@@ -1,0 +1,28 @@
+{
+  "id": "no-asprekfjorden-317",
+  "name": "Asprekfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.63844,
+    59.14173,
+    11.66641,
+    59.15184
+  ],
+  "waterLevelM": 105.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "unknown method, 1985; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-asprekfjorden-317-r1.pmtiles",
+    "size": 907377,
+    "sha256": "e96a4a4f8f412f127c7713934e4a2e8c1f17ab46150ebf4a327f422134103e8b"
+  },
+  "contentSha256": "c78a1729927c26f061ac64f61db4f5895976782070ff5b009f7e4e72b1a7c0a4"
+}

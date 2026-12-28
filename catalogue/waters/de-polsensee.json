@@ -1,0 +1,28 @@
+{
+  "id": "de-polsensee",
+  "name": "Polsensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.53209,
+    53.05221,
+    13.55991,
+    53.05928
+  ],
+  "waterLevelM": 47.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-24T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-polsensee-r1.pmtiles",
+    "size": 1408030,
+    "sha256": "14ae9b645f6c4fc89a34245a29bbf5e82c515cb40b0216201b62909d6da734c1"
+  },
+  "contentSha256": "f1eac677eb981926a3b8e7865b708517dc9412dc1873582f5d37edd4d7ab80a0"
+}

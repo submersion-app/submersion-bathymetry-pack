@@ -1,0 +1,28 @@
+{
+  "id": "de-sacrow-paretzer-kanal",
+  "name": "Sacrow-Paretzer Kanal",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.96172,
+    52.43889,
+    13.0322,
+    52.454
+  ],
+  "waterLevelM": 29.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2014-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-sacrow-paretzer-kanal-r1.pmtiles",
+    "size": 1902781,
+    "sha256": "02e7c2f287d243dade50760cd4603dde05d09d4317f6d59501e779ef3393e749"
+  },
+  "contentSha256": "d2df4004ebaaa64443b487e10a51e265a34e43896362d16ef88f098ff29fe9d4"
+}

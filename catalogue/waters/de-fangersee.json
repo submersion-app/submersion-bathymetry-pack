@@ -1,0 +1,28 @@
+{
+  "id": "de-fangersee",
+  "name": "Fängersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.82627,
+    52.58063,
+    13.83991,
+    52.59424
+  ],
+  "waterLevelM": 60.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-fangersee-r1.pmtiles",
+    "size": 1215007,
+    "sha256": "59dd9e1e649bb0149ffc52ec277b9266b818b9bf64d9fe8ad462b9202a6f7b62"
+  },
+  "contentSha256": "ea51a7858a54f888dffab0e64970f1fc353a1674a9f6f7a3e9230b6ca2977ad6"
+}

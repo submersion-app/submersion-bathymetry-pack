@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rohrsee",
+  "name": "Rohrsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.94345,
+    53.32193,
+    12.94658,
+    53.32467
+  ],
+  "waterLevelM": 58.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rohrsee-r1.pmtiles",
+    "size": 674312,
+    "sha256": "73e1624aff623c378911e6114779112ce2800736d68421be49f8ed499068ab25"
+  },
+  "contentSha256": "552af5a5b7fced25ec80e7a11960245d8caa7d0f916863f6d9e4e04fe2366256"
+}

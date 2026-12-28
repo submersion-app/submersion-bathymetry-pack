@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-woseriner-see",
+  "name": "Woseriner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.00561,
+    53.65691,
+    12.04637,
+    53.67853
+  ],
+  "waterLevelM": 37.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-woseriner-see-r1.pmtiles",
+    "size": 2413744,
+    "sha256": "5e097852268f6d8b3ea41858525d545c01b34ce60bf2597f1305621e57c22dd5"
+  },
+  "contentSha256": "ed64ad46455b96255fc72e28f213536da84de98d908e9dc7511bc8073a57d429"
+}

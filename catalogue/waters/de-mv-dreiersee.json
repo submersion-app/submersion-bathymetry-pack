@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dreiersee",
+  "name": "Dreiersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.3239,
+    53.55073,
+    12.33485,
+    53.55725
+  ],
+  "waterLevelM": 61.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dreiersee-r1.pmtiles",
+    "size": 960719,
+    "sha256": "f7618b566d045ec27dc58bef3e071b6a1b0922fd0083d0d585f3c1df4843c5dc"
+  },
+  "contentSha256": "435f9951a52e8b48e8b1b21bb3e1df35a4e6ba12706dd098493fcf6c957261df"
+}

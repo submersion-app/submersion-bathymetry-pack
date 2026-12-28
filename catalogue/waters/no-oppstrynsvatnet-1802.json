@@ -1,0 +1,28 @@
+{
+  "id": "no-oppstrynsvatnet-1802",
+  "name": "Oppstrynsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.83759,
+    61.87932,
+    7.12069,
+    61.96023
+  ],
+  "waterLevelM": 28.68,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1983; NVE depth contours every 25 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 25.0
+  },
+  "sourceDatetime": "1983-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-oppstrynsvatnet-1802-r1.pmtiles",
+    "size": 9293991,
+    "sha256": "621178533a42b9c405f57a4f25608c5c493b96f8ae0aa80748fa87914a1210bd"
+  },
+  "contentSha256": "cde09f37577885f2e069b0bba5ea59230b029b256451c236656cb8b170ad1f46"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-useriner-see",
+  "name": "Useriner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.95529,
+    53.32009,
+    12.98569,
+    53.36011
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-useriner-see-r1.pmtiles",
+    "size": 2815664,
+    "sha256": "0723ad612ccffd5e64afefc5ee437cc0a067d0738796a7bcdcc2579c59ff003a"
+  },
+  "contentSha256": "77235610416b0cc503d81ccb5eb6a79258025cecfb18cbbd5c34941a6befe52b"
+}

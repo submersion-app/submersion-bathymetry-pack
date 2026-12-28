@@ -1,0 +1,27 @@
+{
+  "id": "fi-syva-kankainen-046391010000",
+  "name": "Syvä-Kankainen",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.08024,
+    63.39862,
+    28.10291,
+    63.41584
+  ],
+  "waterLevelM": 121.23,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-syva-kankainen-046391010000-r1.pmtiles",
+    "size": 233827,
+    "sha256": "9804c6d2e8efe482223d0dcf1965848d627c007e3cd9d472dd4c8ac175b7c2f2"
+  },
+  "contentSha256": "e6cafa8fa749361d2f30145c2e5e161107b1cdef85ea7c73cb9fe2c24f31c582"
+}

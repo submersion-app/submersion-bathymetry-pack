@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-moorsee",
+  "name": "Moorsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.33619,
+    53.8405,
+    11.34265,
+    53.84517
+  ],
+  "waterLevelM": 50.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-moorsee-r1.pmtiles",
+    "size": 870855,
+    "sha256": "1872ce6be4232622f73e8e289cdf44f530af3dc8c950dd332a5893ebc76d0853"
+  },
+  "contentSha256": "1d83ddd2b505454eb853ad6f12337101526400be7066d631812eb23c3b705c2b"
+}

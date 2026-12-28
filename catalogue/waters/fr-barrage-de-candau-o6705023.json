@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-candau-o6705023",
+  "name": "Barrage du Candau",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.17022,
+    43.71308,
+    0.18156,
+    43.72954
+  ],
+  "waterLevelM": 171.6,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-candau-o6705023-r1.pmtiles",
+    "size": 62751,
+    "sha256": "7df392f7f7e7c579960ac90b0ca1a20a178d9f6633aade70fef6410dfa8efb20"
+  },
+  "contentSha256": "75a9793ec6d27b732ddbd103d7ba8055541283f2ca011722c06ac1895b2e4d02"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-beetzsee-bei-butzow",
+  "name": "Beetzsee bei Butzow",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.5926,
+    52.47761,
+    12.64777,
+    52.49218
+  ],
+  "waterLevelM": 28.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-beetzsee-bei-butzow-r1.pmtiles",
+    "size": 2018897,
+    "sha256": "f12ee166309d2689b6c9161c012d0688c8ea42059ac67e3c1e0b29a1be019bf2"
+  },
+  "contentSha256": "fe26de539611df94ef825a5cc755a9dcf01195330909305ab08eb18ba8f5fa59"
+}

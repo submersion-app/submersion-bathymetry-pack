@@ -1,0 +1,28 @@
+{
+  "id": "no-alnsjoen-2512",
+  "name": "Alnsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.84114,
+    59.96117,
+    10.86046,
+    59.97338
+  ],
+  "waterLevelM": 237.93,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1979; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1979-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-alnsjoen-2512-r1.pmtiles",
+    "size": 945311,
+    "sha256": "a012b6e31ddb14ed653d4db3329e65e58b49d9084f617d5db34a871c1a184db8"
+  },
+  "contentSha256": "e09a8bddb55278284734e5cd0cbaccccb7d4e015b90488648e14661e61c3af82"
+}

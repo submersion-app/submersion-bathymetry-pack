@@ -1,0 +1,27 @@
+{
+  "id": "no-flaevatn-589",
+  "name": "Flævatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.19445,
+    60.81323,
+    8.3961,
+    60.85245
+  ],
+  "waterLevelM": 1108.23,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-flaevatn-589-r1.pmtiles",
+    "size": 4220457,
+    "sha256": "6f44931ebff425b5b60f1b7d2551961c096c47b0ec336cb392e9e04af7629896"
+  },
+  "contentSha256": "354246355aef35ee29d0bca6980f7a4d40b3cc2a89999f9ba4efc82843638f57"
+}

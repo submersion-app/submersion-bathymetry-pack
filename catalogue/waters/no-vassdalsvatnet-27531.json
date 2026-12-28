@@ -1,0 +1,28 @@
+{
+  "id": "no-vassdalsvatnet-27531",
+  "name": "Vassdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.38939,
+    60.26261,
+    6.39931,
+    60.27024
+  ],
+  "waterLevelM": 489.54,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vassdalsvatnet-27531-r1.pmtiles",
+    "size": 834659,
+    "sha256": "a62251b09d24bd909bb34eb1b74622de8ea12331eefff932ad0db047bb86b3d9"
+  },
+  "contentSha256": "d2a1e2be985010c2be50ed287d23ea558e1cd5cd570b47345b74fd551f2e7f0c"
+}

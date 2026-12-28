@@ -1,0 +1,28 @@
+{
+  "id": "de-schwedtsee",
+  "name": "Schwedtsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.1457,
+    53.18443,
+    13.16474,
+    53.19281
+  ],
+  "waterLevelM": 51.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schwedtsee-r1.pmtiles",
+    "size": 1227902,
+    "sha256": "7404d6837112364893c1ae674cbe8a8c2a18f25adb1a36c8de86fcc01df03bc8"
+  },
+  "contentSha256": "256960a9998d267988f75b4804d7d58708d4d12570eb1aeb1931c327202d8389"
+}

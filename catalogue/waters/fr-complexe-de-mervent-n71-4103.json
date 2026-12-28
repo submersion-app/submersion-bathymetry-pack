@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-mervent-n71-4103",
+  "name": "Barrage de Mervent",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.78878,
+    46.50362,
+    -0.74149,
+    46.53883
+  ],
+  "waterLevelM": 33.73,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 190,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-06-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-mervent-n71-4103-r1.pmtiles",
+    "size": 229368,
+    "sha256": "32ae469abfb578638a14c97b2486e561e4758212953caf9e2351799371153dd2"
+  },
+  "contentSha256": "16d7c5d105c2d6ae672b6dd9ea099b91cc1bfb115648e53edf38294ce270ade8"
+}

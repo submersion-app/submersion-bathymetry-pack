@@ -1,0 +1,28 @@
+{
+  "id": "de-mundesee",
+  "name": "Mündesee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.00176,
+    53.01972,
+    14.03337,
+    53.03346
+  ],
+  "waterLevelM": 41.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-30T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-mundesee-r1.pmtiles",
+    "size": 1841066,
+    "sha256": "9189240b72f3a6b6279d0fdf037c925bc30078c46c226084315e9a60a8479e2f"
+  },
+  "contentSha256": "0f6cc713d783dd3d369906e50c423cc4ce9f7e5465dafc86cddf28dace9a7275"
+}

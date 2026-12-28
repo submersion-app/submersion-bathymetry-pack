@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kosenowsee",
+  "name": "Kosenowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.42615,
+    53.92638,
+    13.43324,
+    53.93276
+  ],
+  "waterLevelM": 6.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kosenowsee-r1.pmtiles",
+    "size": 751675,
+    "sha256": "17abd4f566caa95448467752587613a1787281a3de2f5eefb61f3f26b34cb38c"
+  },
+  "contentSha256": "5eec9e06a4e971acef69a37019a456ad46bca286797d83235cd7890615f99c51"
+}

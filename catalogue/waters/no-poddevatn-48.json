@@ -1,0 +1,28 @@
+{
+  "id": "no-poddevatn-48",
+  "name": "Poddevatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.6235,
+    59.53238,
+    7.66842,
+    59.54768
+  ],
+  "waterLevelM": 1132.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1962; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1962-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-poddevatn-48-r1.pmtiles",
+    "size": 1478143,
+    "sha256": "f0c52aba2709a7aa006600f14699c3d310118849956f61249fc684e6e55300b9"
+  },
+  "contentSha256": "2990d27384e318584ab0d2de51abaf1a6e5386ec16f8de0b2e7ccdf376c5da1f"
+}

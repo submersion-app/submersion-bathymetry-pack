@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-poucharramet-o2035003",
+  "name": "Lac de Poucharramet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.13671,
+    43.41155,
+    1.16224,
+    43.41917
+  ],
+  "waterLevelM": 225.3,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-poucharramet-o2035003-r1.pmtiles",
+    "size": 62906,
+    "sha256": "cf71cf91761267e22f7f9892eb9f72c04ac7c039dcad988a6ccccd60df64a322"
+  },
+  "contentSha256": "3421ad0506e74a13530922ad94b3ea555aabf914592b1647a044ee1070530ae9"
+}

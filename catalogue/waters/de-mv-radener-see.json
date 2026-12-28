@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-radener-see",
+  "name": "Radener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.43761,
+    53.76515,
+    12.45922,
+    53.78445
+  ],
+  "waterLevelM": 25.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-radener-see-r1.pmtiles",
+    "size": 1434733,
+    "sha256": "e33ab20f57545f505c9d28f6ac53a26237aee1de83747525eeec114ec6a1281f"
+  },
+  "contentSha256": "6ba0f438a0be1acdb31e8753aab5a16f467b501097d243e054d16bf84869a053"
+}

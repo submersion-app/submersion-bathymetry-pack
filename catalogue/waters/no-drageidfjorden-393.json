@@ -1,0 +1,28 @@
+{
+  "id": "no-drageidfjorden-393",
+  "name": "Drageidfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.65185,
+    60.44675,
+    7.7095,
+    60.48115
+  ],
+  "waterLevelM": 1176.33,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-drageidfjorden-393-r1.pmtiles",
+    "size": 2080846,
+    "sha256": "bad1d9720d54371c5cf0914a18fded3800d20ccf547f0fa00d5cc3eb62f15fbf"
+  },
+  "contentSha256": "3904aabc88580271df01756f054599a7231591d423b8c088c70328aa47178b5c"
+}

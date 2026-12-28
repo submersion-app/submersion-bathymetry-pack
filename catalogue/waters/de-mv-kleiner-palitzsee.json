@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-palitzsee",
+  "name": "Kleiner Pälitzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.91833,
+    53.18469,
+    12.97981,
+    53.2046
+  ],
+  "waterLevelM": 56.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-palitzsee-r1.pmtiles",
+    "size": 2591035,
+    "sha256": "2bb792e03d1fc2f352e1ce32031bd0e06b426a801205af86a821111e3bc1c121"
+  },
+  "contentSha256": "1174f270a22a2a6bf4fbcc21a0f0a2d2a4efe23695120ccaed59f966ae6f24c3"
+}

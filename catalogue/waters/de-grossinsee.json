@@ -1,0 +1,28 @@
+{
+  "id": "de-grossinsee",
+  "name": "Grössinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.12049,
+    52.2471,
+    13.14094,
+    52.26359
+  ],
+  "waterLevelM": 33.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-08-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grossinsee-r1.pmtiles",
+    "size": 1200022,
+    "sha256": "357a5c60d83bfa09f2c6dcbd982bc08c4f26024ef4c1e339b34dc59fe2bed5cf"
+  },
+  "contentSha256": "a19aba7e2b4d3bd2f51922f3b62dc6d96fae1a8262ceb8948555ec49696e11a3"
+}

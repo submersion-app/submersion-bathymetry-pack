@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-huhnersee",
+  "name": "Hühnersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.46974,
+    53.61142,
+    12.47513,
+    53.61332
+  ],
+  "waterLevelM": 60.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-huhnersee-r1.pmtiles",
+    "size": 686847,
+    "sha256": "0e2cb91ff75e60e43199cb8b6776cdc3684964ac1a4e51134d3667fed134ebaa"
+  },
+  "contentSha256": "a286d4dcdbd0a84b718ef71bbd1558a8d875b6d85cdabe9f3efb208e7cfb8c4f"
+}

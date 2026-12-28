@@ -1,0 +1,27 @@
+{
+  "id": "fi-simpelejarvi-030311001000",
+  "name": "Simpelejärvi (N60 68.80)",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    29.47707,
+    61.54301,
+    29.66417,
+    61.65712
+  ],
+  "waterLevelM": 69.43,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-simpelejarvi-030311001000-r1.pmtiles",
+    "size": 3925850,
+    "sha256": "700bd90d8fb7b62c60eebfa7c603d5332f1696f25714a6480fb04209d36059a5"
+  },
+  "contentSha256": "4a7905cfc92272725617a74e9b5a2d0b57e8cad2fe5297f562e474f2770e10e2"
+}

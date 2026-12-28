@@ -1,0 +1,27 @@
+{
+  "id": "fi-lohijarvi-041261001000",
+  "name": "Lohijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.38123,
+    61.56278,
+    28.93217,
+    61.6385
+  ],
+  "waterLevelM": 83.86,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-lohijarvi-041261001000-r1.pmtiles",
+    "size": 2152040,
+    "sha256": "ebaba549b086ae2564a92a212e1d76e82e683b2931008b2bde1aa59448927da1"
+  },
+  "contentSha256": "e0dd4fad9ac6373e799758fea698e204e80bf4188e0301e0bbd5c7dde914e838"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bibower-see",
+  "name": "Bibower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.63258,
+    53.78494,
+    11.66043,
+    53.79289
+  ],
+  "waterLevelM": 20.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bibower-see-r1.pmtiles",
+    "size": 1446577,
+    "sha256": "b01bb781e029acf40abbda83a3f03c20c5431e4eb0057c6a62422127cdfe0ff7"
+  },
+  "contentSha256": "81135f1da5abbf2a10d828fc10d5d378a501c74af44e0013f79e3ef148ea0b36"
+}

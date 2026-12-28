@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-entenmoor",
+  "name": "Entenmoor",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.74411,
+    53.95929,
+    11.74985,
+    53.96481
+  ],
+  "waterLevelM": 77.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-entenmoor-r1.pmtiles",
+    "size": 871922,
+    "sha256": "c0dc0bf698aff25509ed7cfbf8c20ca0fa46c2ba627e3799c94f0cc74b626217"
+  },
+  "contentSha256": "0deeaf712bf0c210e3d79b4041f9f20408a3f2c088373e8ea960becdeb6bce39"
+}

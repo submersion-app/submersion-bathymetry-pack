@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-torcy-vieux-k1355303",
+  "name": "Grand Étang de Torcy",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.45563,
+    46.77845,
+    4.48222,
+    46.79274
+  ],
+  "waterLevelM": 320.52,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-24T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-torcy-vieux-k1355303-r1.pmtiles",
+    "size": 102956,
+    "sha256": "2d9e0c9482e5635b3f0450089774fa714c790c8eb2095585b94e27e836dfb33b"
+  },
+  "contentSha256": "1c21d47a17135c0daac87c11586dae7ac4e801ce38cc07dd168ddccae1d339df"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-suuri-kivisto-041291008000",
+  "name": "Suuri-Kivistö",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.62357,
+    61.43008,
+    28.64983,
+    61.44878
+  ],
+  "waterLevelM": 90.92,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-suuri-kivisto-041291008000-r1.pmtiles",
+    "size": 258605,
+    "sha256": "52332a82d4ade576d34a4437540217d3d8672a4f3569c2fee3898b72a4b613ef"
+  },
+  "contentSha256": "b71d1d9f0499648d5ffdf67eaec33fa1ecfd5eb8d40937b29c7cdf4eb39094de"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-moosbruch",
+  "name": "Moosbruch",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.92613,
+    53.61162,
+    13.93227,
+    53.61572
+  ],
+  "waterLevelM": 9.75,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-moosbruch-r1.pmtiles",
+    "size": 749906,
+    "sha256": "65dea073aff9fadf2f9a41cc88b9922fc67d65d6ad4ae4ace8cdb56f9e16f1f0"
+  },
+  "contentSha256": "30ffeccfb7205bfe3904dc00fb2acf16ba0e984bce8e31a7ba2542c58830a55c"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-demenzsee",
+  "name": "Demenzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.79836,
+    53.54544,
+    13.80316,
+    53.55537
+  ],
+  "waterLevelM": 48.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-demenzsee-r1.pmtiles",
+    "size": 974426,
+    "sha256": "15b36bd71fa6a5c5955d795fdcc49d2e50cd695c147a3daedc6a75769cccdc20"
+  },
+  "contentSha256": "a43b69b63b281150a83d7a35daced5fd5797ef4fe5eeee9fe6713f1264133b99"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-du-pont-du-roi-k1235303",
+  "name": "Barrage du Pont du Roi",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.46216,
+    46.91259,
+    4.48498,
+    46.93043
+  ],
+  "waterLevelM": 422.59,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-24T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-du-pont-du-roi-k1235303-r1.pmtiles",
+    "size": 96710,
+    "sha256": "85305b3f96b2ba1c6bfdf7eb476dcb5d527c0f2007290ab27546faa5721e371b"
+  },
+  "contentSha256": "9c0ca49c566ea1ff67c7308c3c3c4e303ca42cfabc161daa3727de5fa2de7927"
+}

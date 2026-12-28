@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-scharteisensee",
+  "name": "Scharteisensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.46095,
+    53.32856,
+    13.46785,
+    53.33269
+  ],
+  "waterLevelM": 87.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-scharteisensee-r1.pmtiles",
+    "size": 795367,
+    "sha256": "26ec1cc1a4f4d4f7e04fa83b701abd9b34149349719b8f96a369dca950a7fe27"
+  },
+  "contentSha256": "79e53e4061262b9f95449136ca439fa6abe3649d2d17539608362a6eaf8a5c20"
+}

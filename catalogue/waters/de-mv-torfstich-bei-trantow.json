@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-torfstich-bei-trantow",
+  "name": "Torfstich bei Trantow",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.20819,
+    53.95771,
+    13.21311,
+    53.96586
+  ],
+  "waterLevelM": 0.39,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-torfstich-bei-trantow-r1.pmtiles",
+    "size": 644947,
+    "sha256": "b8db23cb59ea35d9c13c54ea5c6d6fc4e64545e24fd13632eb6d6b024df60c3c"
+  },
+  "contentSha256": "8c3cbe069724acc29c47aa1c427f08a0749a605c250dff0ace6a1814214c0f98"
+}

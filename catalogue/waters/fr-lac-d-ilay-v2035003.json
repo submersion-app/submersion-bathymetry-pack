@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-d-ilay-v2035003",
+  "name": "Lac de la Motte ou d'Ilay",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    5.88838,
+    46.61638,
+    5.90619,
+    46.63256
+  ],
+  "waterLevelM": 773.6,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 40,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-d-ilay-v2035003-r1.pmtiles",
+    "size": 143176,
+    "sha256": "00d6424e97f7e78bde00820a80def69fe479d486fc9a5860c1f8dcc6a18a9626"
+  },
+  "contentSha256": "adec9b863b7a99e5c07bf07a9bf17e5c629ff27e841a275a96a12b06837a0ba6"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-barnerstucker-see",
+  "name": "Barnerstücker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.39184,
+    53.68323,
+    11.39691,
+    53.68965
+  ],
+  "waterLevelM": 39.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-barnerstucker-see-r1.pmtiles",
+    "size": 812402,
+    "sha256": "85c04289fdb35db8a564c8c6ec7a368dca480b03964ac3b3cc3e3aabf330cdba"
+  },
+  "contentSha256": "cd27e787f15a8b1ac716e9c773adc76a9d3476777c3d438bdc11303bac968497"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-polmakvannet-2274",
+  "name": "Polmakvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    27.93213,
+    69.93275,
+    28.08938,
+    70.02562
+  ],
+  "waterLevelM": 14.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1986; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1986-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-polmakvannet-2274-r1.pmtiles",
+    "size": 5859596,
+    "sha256": "4a320d50de7595880707d7f9f6cdd03a10aedb9d0d7e8c602c58fdc5ff4cc8a4"
+  },
+  "contentSha256": "aecd56dff15da67620e9afa1fc32972d5e21e6f3c54eaf22a4a97f2885c739c2"
+}

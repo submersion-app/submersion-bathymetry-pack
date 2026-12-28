@@ -1,0 +1,27 @@
+{
+  "id": "fi-ruokojarvi-041211152000",
+  "name": "Ruokojärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.37784,
+    61.62219,
+    28.41366,
+    61.64318
+  ],
+  "waterLevelM": 82.37,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ruokojarvi-041211152000-r1.pmtiles",
+    "size": 337862,
+    "sha256": "c40388053cb26c86edfa28b2aefb2cf1864b7acdabe6f24bcabce8f143a7d623"
+  },
+  "contentSha256": "140aa1c41729dc422cd908ce28e9113d9b010f613082f01acb8d359827cfd199"
+}

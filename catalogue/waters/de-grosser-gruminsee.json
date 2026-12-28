@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-gruminsee",
+  "name": "Großer Gruminsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.8302,
+    52.98741,
+    13.84241,
+    52.99831
+  ],
+  "waterLevelM": 60.27,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-02T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-gruminsee-r1.pmtiles",
+    "size": 1406276,
+    "sha256": "dc3eb1bef17c2f702fc0dc417d2fe2111000e6bd6f0d7d4650a5ca5d66dbb4ec"
+  },
+  "contentSha256": "a201475b0bedbb4befd5fda23be00d2a0f0b0cddfec128316c06295c5de21241"
+}

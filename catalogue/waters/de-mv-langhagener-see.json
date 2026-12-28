@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-langhagener-see",
+  "name": "Langhagener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.44057,
+    53.68684,
+    12.44759,
+    53.69058
+  ],
+  "waterLevelM": 71.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-langhagener-see-r1.pmtiles",
+    "size": 923808,
+    "sha256": "9cc64d3adccbf56aea849dd56de97ed4c60d03077bcf23b75ca8e50dfc4c4e4f"
+  },
+  "contentSha256": "131763f81c88beb4dcc325e91e866a325688f60ab52093c7ee9a8eb50c36f204"
+}

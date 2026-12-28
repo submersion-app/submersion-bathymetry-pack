@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hofsee-24116",
+  "name": "Hofsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.58032,
+    53.65942,
+    11.58431,
+    53.66221
+  ],
+  "waterLevelM": 23.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hofsee-24116-r1.pmtiles",
+    "size": 831974,
+    "sha256": "d1bd94921560d0112e7fe316f0550b46250c426843617746efe63faa160ce9f4"
+  },
+  "contentSha256": "226a71dc88e47eca8e92387166ef6c2a170fdeb51758858b8677692c0c2e52ee"
+}

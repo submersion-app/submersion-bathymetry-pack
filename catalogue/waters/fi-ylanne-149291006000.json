@@ -1,0 +1,27 @@
+{
+  "id": "fi-ylanne-149291006000",
+  "name": "Ylänne",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.0353,
+    61.73562,
+    27.06287,
+    61.79398
+  ],
+  "waterLevelM": 108.91,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ylanne-149291006000-r1.pmtiles",
+    "size": 887257,
+    "sha256": "7ea560761eda58f23df948f5c587682e8931786bc2091ef46a480d88ef0af02c"
+  },
+  "contentSha256": "53e359e15a2701479d10113f41d2c93b9cf3d04bc13488159a8316dcded307c1"
+}

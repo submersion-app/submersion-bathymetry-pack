@@ -1,0 +1,28 @@
+{
+  "id": "no-oymarksjoen-4983",
+  "name": "Øymarksjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.59983,
+    59.2978,
+    11.73509,
+    59.47026
+  ],
+  "waterLevelM": 108.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1985; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-oymarksjoen-4983-r1.pmtiles",
+    "size": 7689278,
+    "sha256": "90e9cb7c880ff16feb4a01fe4cbfdedbee6b0dc6d9e6590d55e1541655d1cf55"
+  },
+  "contentSha256": "9579fca552c8f00c2170186c27fc52e154be37e0906c3fce324b21c47c89462d"
+}

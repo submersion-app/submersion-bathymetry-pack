@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-canower-see",
+  "name": "Canower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.90456,
+    53.19275,
+    12.92438,
+    53.20073
+  ],
+  "waterLevelM": 56.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-canower-see-r1.pmtiles",
+    "size": 931627,
+    "sha256": "5a6d8a9838ca39366f987cbbf6a29428f80e74d53ca028e1bb06492084d67d95"
+  },
+  "contentSha256": "ce6fb6a585e6863cfed5083a135d62bf5a644995e1950b7c0eb687ce461e2b73"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lohmer-see",
+  "name": "Lohmer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.08462,
+    53.68595,
+    12.10042,
+    53.69619
+  ],
+  "waterLevelM": 41.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lohmer-see-r1.pmtiles",
+    "size": 1174589,
+    "sha256": "54eaaef3edc721fa890cd3337ccdae53380dde66ddc40797861ca704fc8c57e9"
+  },
+  "contentSha256": "b1b67ec2067f1d7555fb596439bab015d2279f0c4bdaab6d08b360eb0d2bfc82"
+}

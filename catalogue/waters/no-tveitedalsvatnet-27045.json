@@ -1,0 +1,28 @@
+{
+  "id": "no-tveitedalsvatnet-27045",
+  "name": "Tveitedalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.20998,
+    60.06827,
+    6.22704,
+    60.07987
+  ],
+  "waterLevelM": 936.83,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1964; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1964-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tveitedalsvatnet-27045-r1.pmtiles",
+    "size": 1027644,
+    "sha256": "eab9f88b79b3c3fb54704e05a64e0fe67bb7470d2230013e38d61cfea25bac83"
+  },
+  "contentSha256": "aa7d2bac0e059c7ad9bcb98908d5980a95ba29d20ed6d846521db6b3e29579b0"
+}

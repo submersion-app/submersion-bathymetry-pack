@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-altenwoerth",
+  "name": "Donau, Stauraum Altenwörth",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    15.64031,
+    48.36925,
+    15.85455,
+    48.40556
+  ],
+  "waterLevelM": 193.54,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2022-03-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-altenwoerth-r5.pmtiles",
+    "size": 21831732,
+    "sha256": "af26406e5307e68a0bf4cc86238750c926b8bff7d5822685fc00941b377bf774"
+  },
+  "contentSha256": "459758b600de8e32bcc29a232d845d6802717f342f0454e9e0bde4f35afacf7e"
+}

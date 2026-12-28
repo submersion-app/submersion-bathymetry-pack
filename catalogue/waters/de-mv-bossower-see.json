@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bossower-see",
+  "name": "Bossower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.23991,
+    53.6016,
+    12.25413,
+    53.61179
+  ],
+  "waterLevelM": 49.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bossower-see-r1.pmtiles",
+    "size": 1133165,
+    "sha256": "dcaa88c8141a257466067bcc8217d83809fca65323cc20a1eb5adbd39dd08741"
+  },
+  "contentSha256": "a9763ba7faa44d8032a93fffaac91ab48595bec14cff1eda66e35e45e2c3867c"
+}

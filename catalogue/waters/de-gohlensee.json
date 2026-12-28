@@ -1,0 +1,28 @@
+{
+  "id": "de-gohlensee",
+  "name": "Göhlensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.56215,
+    52.01586,
+    14.58343,
+    52.03167
+  ],
+  "waterLevelM": 71.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-gohlensee-r1.pmtiles",
+    "size": 1550861,
+    "sha256": "6cbd0be95589f76f30e8c1438627b8751664ce4591d435ad79f90b7955ad7ccb"
+  },
+  "contentSha256": "afc8c418b79254ee9e6b53a9bb6e4bc7203919afbe66c3f1febb92db4288e9fa"
+}

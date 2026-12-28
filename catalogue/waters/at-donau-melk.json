@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-melk",
+  "name": "Donau, Stauraum Melk",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    15.06856,
+    48.1693,
+    15.30113,
+    48.22614
+  ],
+  "waterLevelM": 214.12,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2020-08-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-melk-r5.pmtiles",
+    "size": 28263435,
+    "sha256": "adbdd960c30fdca6d8b5a85514782bf21495021e3e63693ffbc8c5d18c4d28a2"
+  },
+  "contentSha256": "e2b847dd040aa8f7fe8062162ccd9f83bd6037dbfec209f7412c0967c9889f74"
+}

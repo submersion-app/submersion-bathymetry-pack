@@ -1,0 +1,28 @@
+{
+  "id": "no-nigardsbrevatnet-29369",
+  "name": "Nigardsbrevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.21401,
+    61.66479,
+    7.24302,
+    61.6774
+  ],
+  "waterLevelM": 284.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1968; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1968-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nigardsbrevatnet-29369-r1.pmtiles",
+    "size": 1328313,
+    "sha256": "77901d84b50ac879d148fcdd82bf8d21293af6050c5f85bc915fce19fe55e602"
+  },
+  "contentSha256": "4e1e096fc3f856fa2cebc89f3d6ac574a7f0ae7e816de4bf914051d148d0a7f4"
+}

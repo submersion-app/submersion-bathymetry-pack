@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-stuerscher-see",
+  "name": "Stuerscher See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.34299,
+    53.37679,
+    12.36549,
+    53.38895
+  ],
+  "waterLevelM": 86.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-stuerscher-see-r1.pmtiles",
+    "size": 1200795,
+    "sha256": "514e859459120c36a6d934d572325a4a334bba7bccc086299f21057f21c972a0"
+  },
+  "contentSha256": "1d25cdc6823f2e1e04a8ee43b566476c8f4f2d70c2935c41ae1a6326bc0658bb"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kraazer-see",
+  "name": "Kraazer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.4552,
+    53.5854,
+    12.46633,
+    53.59506
+  ],
+  "waterLevelM": 59.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kraazer-see-r1.pmtiles",
+    "size": 862341,
+    "sha256": "c681197c1904d1bac8c0724835e9f184600b449facac83dfde6b308c7f094fc1"
+  },
+  "contentSha256": "8896e1f557953c7bfdeea76f8fe4b8145799d6863e39944dee11848fd7a67784"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-kuhpanzsee",
+  "name": "Kuhpanzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.4398,
+    52.88282,
+    13.46762,
+    52.89262
+  ],
+  "waterLevelM": 43.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-28T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kuhpanzsee-r1.pmtiles",
+    "size": 1063484,
+    "sha256": "787ded1fb1c1d9226a8e44f34d80dba03f2f350cbce12b8fa397c5dd627d0077"
+  },
+  "contentSha256": "108d6410ece55755ce7f7eac5f6d9389cecd8735e255e812a35012a3a81213bc"
+}

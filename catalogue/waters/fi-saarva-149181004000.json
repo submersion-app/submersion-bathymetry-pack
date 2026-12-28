@@ -1,0 +1,27 @@
+{
+  "id": "fi-saarva-149181004000",
+  "name": "Saarva",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.77303,
+    61.55503,
+    26.81469,
+    61.58965
+  ],
+  "waterLevelM": 101.9,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-saarva-149181004000-r1.pmtiles",
+    "size": 664097,
+    "sha256": "627a994c8d499d258424dd5f3b5f9def8d6def67f0c8ec1d9a85607be226308a"
+  },
+  "contentSha256": "3ed74e0f05db9f9ed6459a30c50a6ad4c5f1cb8f3e9b8980ee95e12922dee55f"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-lummene-357841033000",
+  "name": "Lummene",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.93393,
+    61.4601,
+    25.13925,
+    61.51953
+  ],
+  "waterLevelM": 114.85,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-lummene-357841033000-r1.pmtiles",
+    "size": 3291762,
+    "sha256": "02260ce3afbbd351538961c1caa3a76fcf071b8191ac2454f69882d2290bc43d"
+  },
+  "contentSha256": "6c96ad28302744dcdbdf3eae1846d5e344d35da2f1da4c4bf38ebd16d1ad675c"
+}

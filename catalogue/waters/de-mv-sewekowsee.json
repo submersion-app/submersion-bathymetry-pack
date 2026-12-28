@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sewekowsee",
+  "name": "Sewekowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.6602,
+    53.24971,
+    12.66975,
+    53.26021
+  ],
+  "waterLevelM": 62.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sewekowsee-r1.pmtiles",
+    "size": 1010803,
+    "sha256": "07724e2bb074a13397bf966e493e1071996cadae2f8cde532ecb502210796b53"
+  },
+  "contentSha256": "21e2c46f340f24043be5974f5f2382f826bbacd89581966322ce5deeb9164f65"
+}

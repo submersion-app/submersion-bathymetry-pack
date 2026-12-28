@@ -1,0 +1,28 @@
+{
+  "id": "no-sovatnet-976",
+  "name": "Søvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.3078,
+    63.20472,
+    9.44217,
+    63.23398
+  ],
+  "waterLevelM": 278.6,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1961; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1961-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sovatnet-976-r1.pmtiles",
+    "size": 4087009,
+    "sha256": "aa265c6941b397689d6055f81b048c88f8dd9fca332877caf3782a18911343a4"
+  },
+  "contentSha256": "b10fee90528440035831569c9ac783d08b4af0ef08edebcb0d9511a2928040b9"
+}

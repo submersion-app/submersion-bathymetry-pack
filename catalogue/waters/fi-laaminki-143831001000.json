@@ -1,0 +1,27 @@
+{
+  "id": "fi-laaminki-143831001000",
+  "name": "Lääminki",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.50096,
+    62.14264,
+    26.56634,
+    62.21107
+  ],
+  "waterLevelM": 123.89,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-laaminki-143831001000-r1.pmtiles",
+    "size": 1014417,
+    "sha256": "f8992cfca8a8e357d847dea5f403654ccd95acd27f217195b5149f6a9b9af5a1"
+  },
+  "contentSha256": "43db40b8cce79dfbbcd52c4c533f2ec820b4dcdd030a45a81318940082058da1"
+}

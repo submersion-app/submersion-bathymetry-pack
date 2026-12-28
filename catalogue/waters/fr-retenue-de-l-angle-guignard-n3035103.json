@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-l-angle-guignard-n3035103",
+  "name": "Retenue de l'Angle Guignard",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.07334,
+    46.6305,
+    -1.04889,
+    46.66141
+  ],
+  "waterLevelM": 28.8,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-l-angle-guignard-n3035103-r1.pmtiles",
+    "size": 96256,
+    "sha256": "9a6e737d69b220c17720ca503050c01f8abc51e8e41ba359507314b003a71ea8"
+  },
+  "contentSha256": "91591f2358a2061562864d5fa988e9a3c0e39cf6ea06437c1d07e7c56a3e7d4c"
+}

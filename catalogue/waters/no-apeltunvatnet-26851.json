@@ -1,0 +1,28 @@
+{
+  "id": "no-apeltunvatnet-26851",
+  "name": "Apeltunvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.33002,
+    60.29375,
+    5.33838,
+    60.30128
+  ],
+  "waterLevelM": 30.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1989; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1989-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-apeltunvatnet-26851-r1.pmtiles",
+    "size": 715491,
+    "sha256": "9f3dbadced2e2542775e674d3de884f258cec27578b871154d48da5d47ce346f"
+  },
+  "contentSha256": "b15d95022b8c46fcae4ccb7ecec56d4a309a404fd14e2734f4ca6530018466ee"
+}

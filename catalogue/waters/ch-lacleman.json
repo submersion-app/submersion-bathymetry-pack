@@ -1,0 +1,23 @@
+{
+  "id": "ch-lacleman",
+  "name": "Lac Léman",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    6.12675,
+    46.20346,
+    6.93277,
+    46.52204
+  ],
+  "waterLevelM": 372.1,
+  "sourceDatetime": "2016-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-lacleman-r3.pmtiles",
+    "size": 271750187,
+    "sha256": "9e72d3876c3e96b3a9b328d9de5c60fd3732ae71d0ea886c29e0f5869a39f979"
+  },
+  "contentSha256": "54408936634c04060b2efe8961025a7a2566fc707a9e0640402cff1c8fbdf63e"
+}

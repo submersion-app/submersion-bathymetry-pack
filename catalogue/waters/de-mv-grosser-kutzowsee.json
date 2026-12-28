@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-kutzowsee",
+  "name": "Großer Kutzowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.29259,
+    53.46767,
+    14.30098,
+    53.47446
+  ],
+  "waterLevelM": 18.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-kutzowsee-r1.pmtiles",
+    "size": 943465,
+    "sha256": "c4fd35ac2e35a2d8c5613c2268d85f76458bb538c35020aa41de25399e7e1cfc"
+  },
+  "contentSha256": "31ece089e552544d3ebdeabdbe8d474a1e14eb5ebf9955f94696096ca11961d1"
+}

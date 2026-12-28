@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-nordlicher-burgersee",
+  "name": "Nördlicher Bürgersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.25166,
+    53.30454,
+    14.26748,
+    53.30823
+  ],
+  "waterLevelM": 25.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-nordlicher-burgersee-r1.pmtiles",
+    "size": 974997,
+    "sha256": "970e5de1d0b7fae263a38b1df65fd8939a4d6d853da117ca2c1e9907a64e62d4"
+  },
+  "contentSha256": "e135c8e3bdcced9f7e02751a7b4d06b6a603f4519e35c7345782ca76b105b111"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-wariner-see",
+  "name": "Großer Wariner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.67704,
+    53.80257,
+    11.70779,
+    53.82804
+  ],
+  "waterLevelM": 21.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-wariner-see-r1.pmtiles",
+    "size": 2277746,
+    "sha256": "cf694b833056ecc3b01c1c23888369aa35e7114bb93ac751a5c8fe715a63a337"
+  },
+  "contentSha256": "e2f7ae290167dbc61f38b5313fb8bb2a890aea334614a251bc19971836e8bfde"
+}

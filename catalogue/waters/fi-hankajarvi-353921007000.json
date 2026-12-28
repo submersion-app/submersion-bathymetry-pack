@@ -1,0 +1,27 @@
+{
+  "id": "fi-hankajarvi-353921007000",
+  "name": "Hankajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.06095,
+    61.66104,
+    24.10149,
+    61.67175
+  ],
+  "waterLevelM": 134.55,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-hankajarvi-353921007000-r1.pmtiles",
+    "size": 297126,
+    "sha256": "503ffc46f1107a1aae0e01721e9309361504b1addf8162b92b2350c889d04a71"
+  },
+  "contentSha256": "b24f4b8d302c59945f106ebee0a576eb30dc38af6940392f33f0e3db2a81e55d"
+}

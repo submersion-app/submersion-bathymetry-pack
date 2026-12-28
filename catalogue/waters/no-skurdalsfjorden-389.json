@@ -1,0 +1,28 @@
+{
+  "id": "no-skurdalsfjorden-389",
+  "name": "Skurdalsfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.25468,
+    60.45667,
+    8.31728,
+    60.48277
+  ],
+  "waterLevelM": 782.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skurdalsfjorden-389-r1.pmtiles",
+    "size": 1681996,
+    "sha256": "8b8a1a09ba5c4dc1a26a47c793d65d653cc56bff310296d005542e48dcedfb6f"
+  },
+  "contentSha256": "12516e720597c0ccdc0c4fab8c21881a922e60881d93c486fa21ce7c452bc1e3"
+}

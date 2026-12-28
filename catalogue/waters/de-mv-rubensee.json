@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rubensee",
+  "name": "Rübensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.70815,
+    53.78324,
+    11.71467,
+    53.78924
+  ],
+  "waterLevelM": 19.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rubensee-r1.pmtiles",
+    "size": 953924,
+    "sha256": "e8d2b505dc1a363114a81ff8575dfcfc1668ebb3a95598e10497e8df48c447ee"
+  },
+  "contentSha256": "af5f132c5a2a5f8dab2972914ae64108b6fcaebd73a917533b2fa5d17dfbd957"
+}

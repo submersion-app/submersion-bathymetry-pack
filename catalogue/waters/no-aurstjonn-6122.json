@@ -1,0 +1,28 @@
+{
+  "id": "no-aurstjonn-6122",
+  "name": "Aurstjønn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.25136,
+    59.72141,
+    9.25952,
+    59.72798
+  ],
+  "waterLevelM": 342.91,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1987; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1987-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-aurstjonn-6122-r1.pmtiles",
+    "size": 586560,
+    "sha256": "2b4a93b6ded95d90ea6e81a5daea9daa60a0b3c61c76239613e745ed39c0b495"
+  },
+  "contentSha256": "38ef485843da05abb6f54e2b4ca1bc85e92e3c5ea36b51679041ae8f8715f5a1"
+}

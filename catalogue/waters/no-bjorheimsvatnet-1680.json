@@ -1,0 +1,28 @@
+{
+  "id": "no-bjorheimsvatnet-1680",
+  "name": "Bjørheimsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.93134,
+    59.05411,
+    6.02281,
+    59.07402
+  ],
+  "waterLevelM": 32.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bjorheimsvatnet-1680-r1.pmtiles",
+    "size": 2043521,
+    "sha256": "f8869bdd6c93178d7c776664dc976785220c0e0bc316342d47b693b666003f1c"
+  },
+  "contentSha256": "b905130b9723c4a7261c8ca451affd45e0a23a001d66b6789dfdb41089a0a6c4"
+}

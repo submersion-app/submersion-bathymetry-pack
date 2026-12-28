@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rother-see",
+  "name": "Rother See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.72251,
+    53.71731,
+    11.72887,
+    53.72151
+  ],
+  "waterLevelM": 22.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rother-see-r1.pmtiles",
+    "size": 955798,
+    "sha256": "f813d0c91c1f08208788228213a5f4f2a42302732fc14b829f94b20f451d1c9a"
+  },
+  "contentSha256": "5c567ba8ba7c07f77c74bee42748b8b69af543e89159d51431e8d61ac44cfd00"
+}

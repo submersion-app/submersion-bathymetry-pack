@@ -1,0 +1,23 @@
+{
+  "id": "ch-sempachersee",
+  "name": "Sempachersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.1205,
+    47.11778,
+    8.19274,
+    47.17388
+  ],
+  "waterLevelM": 503.8,
+  "sourceDatetime": "2024-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-sempachersee-r3.pmtiles",
+    "size": 16379270,
+    "sha256": "a9b432ff951d248b134a942f28be01f39e70339ea20b71787eab96180f6010d4"
+  },
+  "contentSha256": "666d4abd87fc5ee8c5cc3963207edfd57d165a926a63624c65153905abf7baf9"
+}

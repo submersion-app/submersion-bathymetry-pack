@@ -1,0 +1,27 @@
+{
+  "id": "no-garin-648",
+  "name": "Garin",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.69687,
+    60.94029,
+    9.74073,
+    60.96244
+  ],
+  "waterLevelM": 790.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1979; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1979-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-garin-648-r1.pmtiles",
+    "size": 1596925,
+    "sha256": "3c742934df6fb2e8c691f6f474950f2aec0dd93475ba86871431597c4b072b4a"
+  },
+  "contentSha256": "c839d7d08d1d61d819ab10d8c1043e4fc9b068da68d626fc25733ba96328ec63"
+}

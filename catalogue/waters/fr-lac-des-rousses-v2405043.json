@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-des-rousses-v2405043",
+  "name": "Lac des Rousses",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    6.0779,
+    46.49669,
+    6.10282,
+    46.51174
+  ],
+  "waterLevelM": 1058.33,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 130,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-des-rousses-v2405043-r1.pmtiles",
+    "size": 131913,
+    "sha256": "ba8215856b566310a3af487202541ffb2f9a8e4fe2850eac41d94eb25f4dfe9d"
+  },
+  "contentSha256": "044df010457ead66921755a3dd7cdfce42329501f1cb4ef6bd3686c400902f84"
+}

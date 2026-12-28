@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-matgendorfer-teich",
+  "name": "Matgendorfer Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.49468,
+    53.86041,
+    12.49864,
+    53.86318
+  ],
+  "waterLevelM": 38.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-matgendorfer-teich-r1.pmtiles",
+    "size": 691063,
+    "sha256": "da5de3e8abab6289db4a81fbe3bdc4e4f2b07501673e54764dc7d125f432afb2"
+  },
+  "contentSha256": "800ab6af66314e4a087d3dff35b0d5644849a81c1407ec87835174e625718554"
+}

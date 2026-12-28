@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lehmsee-25130",
+  "name": "Lehmsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.93501,
+    53.45343,
+    12.93967,
+    53.45665
+  ],
+  "waterLevelM": 63.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lehmsee-25130-r1.pmtiles",
+    "size": 683753,
+    "sha256": "ebb94c1f6d1351c28426dd1c442dfddec72166d43487c3fe48ad34307c03b446"
+  },
+  "contentSha256": "ca4b1ac969a5c45a39c99acb240fff221aebfcb3a72243185c89543a36acd048"
+}

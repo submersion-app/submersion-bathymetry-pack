@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-woterfitzsee",
+  "name": "Woterfitzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.80449,
+    53.35721,
+    12.83636,
+    53.37888
+  ],
+  "waterLevelM": 58.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-woterfitzsee-r1.pmtiles",
+    "size": 1602933,
+    "sha256": "1857a21880eb06a3a3646773e9298d8b9ef5ada05e9acfa94b64cbcf54041c7d"
+  },
+  "contentSha256": "d00e80cb08ce7ab4bff181d9a7aba2df8ac1207008ba009f9c935a545775ee95"
+}

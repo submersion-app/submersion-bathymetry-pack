@@ -1,0 +1,28 @@
+{
+  "id": "no-ardalsvatnet-1571",
+  "name": "Årdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.70202,
+    61.24173,
+    7.80846,
+    61.31077
+  ],
+  "waterLevelM": 2.73,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1965; NVE depth contours every 20 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 20.0
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ardalsvatnet-1571-r1.pmtiles",
+    "size": 5247085,
+    "sha256": "c1eee18719f020d85dc18d3b9477c84ee148b7546e192fb3fcf9a5ff47a0a542"
+  },
+  "contentSha256": "831750fd7613e46e472b427eee8a2f2aa48cd698637fa7e2c8c20add12d1e75b"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-funda-lagoas25k-flo-1",
+  "name": "Lagoa Funda",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -31.22252,
+    39.40176,
+    -31.21305,
+    39.40911
+  ],
+  "waterLevelM": 360.0,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-funda-lagoas25k-flo-1-r1.pmtiles",
+    "size": 20103,
+    "sha256": "64042dde115d8b4d91ca0948e928c2ae76d05c881835a681560b91f3179d69f9"
+  },
+  "contentSha256": "5b1e8b8fabe768921b33e9ca84f38e91a37f8fd19c36c7e466dcebd748f0e37d"
+}

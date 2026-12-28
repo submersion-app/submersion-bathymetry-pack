@@ -1,0 +1,28 @@
+{
+  "id": "no-sysenvatnet-1907",
+  "name": "Sysenvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.36654,
+    60.40041,
+    7.46869,
+    60.44226
+  ],
+  "waterLevelM": 938.77,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1964; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1964-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sysenvatnet-1907-r1.pmtiles",
+    "size": 2923575,
+    "sha256": "9cd456d87c48a7667fb80a37f63ebd3531cf6a681aac35b955cb16d8e098275c"
+  },
+  "contentSha256": "b67dffa0a3604a5f44c4df6a9930389c3a15d189fba2cb45296be136336352bb"
+}

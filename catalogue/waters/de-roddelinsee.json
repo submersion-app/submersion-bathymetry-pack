@@ -1,0 +1,28 @@
+{
+  "id": "de-roddelinsee",
+  "name": "Röddelinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.41193,
+    53.08236,
+    13.46288,
+    53.10908
+  ],
+  "waterLevelM": 47.21,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-roddelinsee-r1.pmtiles",
+    "size": 2606258,
+    "sha256": "4742a7501253dcd4907cfe74fb59af5c64a832899c5add00961b4ddfafc425b8"
+  },
+  "contentSha256": "f115b2b020e3df06917d09b5b6d2e12b9a0b4af6ba910823741af1cadb0cec16"
+}

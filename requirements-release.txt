@@ -1,0 +1,2 @@
+# What checking, assembling and releasing the catalogue needs: no build packages.
+jsonschema==4.26.0

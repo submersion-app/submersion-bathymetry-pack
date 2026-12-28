@@ -1,0 +1,23 @@
+{
+  "id": "ch-lagomaggiore",
+  "name": "Lago Maggiore",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.69008,
+    46.05446,
+    8.85618,
+    46.18141
+  ],
+  "waterLevelM": 193.4,
+  "sourceDatetime": "2023-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-lagomaggiore-r3.pmtiles",
+    "size": 53897211,
+    "sha256": "67dbf7f9030615d4fd7ac190392098b7034f22a37194992e0c5e1ed7e0271d74"
+  },
+  "contentSha256": "9ea19b5cd78ff22c8d7f0694c736ca1f0816399f91ae5089d74446a3b1a7ad87"
+}

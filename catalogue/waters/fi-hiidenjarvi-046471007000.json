@@ -1,0 +1,27 @@
+{
+  "id": "fi-hiidenjarvi-046471007000",
+  "name": "Hiidenjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.22008,
+    63.78581,
+    28.24653,
+    63.8107
+  ],
+  "waterLevelM": 222.09,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-hiidenjarvi-046471007000-r1.pmtiles",
+    "size": 322653,
+    "sha256": "2e038609d23120acf4351e5f80ac1dd3061d53c53209ea1ddd860528080757e6"
+  },
+  "contentSha256": "259e0d96b0bc49a43cbdfbf1960568a5c553b3a45deebb9535cffb77d8254c08"
+}

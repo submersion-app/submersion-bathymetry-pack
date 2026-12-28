@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-la-raviege-o4055003",
+  "name": "Lac de la Raviège",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.59324,
+    43.5872,
+    2.68565,
+    43.6154
+  ],
+  "waterLevelM": 659.85,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 120,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-06-30T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-la-raviege-o4055003-r1.pmtiles",
+    "size": 613461,
+    "sha256": "c4d72a7ea0ba7c62f08af98b3919fa7823c24d80b736c6025d76909594e675a8"
+  },
+  "contentSha256": "7d3b0eb0f4d95eb9bad2a5628b077e4f152db796ea3c93f0439ff0f45f4b0de8"
+}

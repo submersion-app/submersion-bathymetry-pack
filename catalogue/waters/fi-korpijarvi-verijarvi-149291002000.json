@@ -1,0 +1,27 @@
+{
+  "id": "fi-korpijarvi-verijarvi-149291002000",
+  "name": "Korpijärvi-Verijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.06387,
+    61.70758,
+    27.16059,
+    61.75927
+  ],
+  "waterLevelM": 104.37,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-korpijarvi-verijarvi-149291002000-r1.pmtiles",
+    "size": 2153425,
+    "sha256": "abc914a32cf36a93513827f4f41b36cb7aeb87be5ef8f114160591e653b3bb4a"
+  },
+  "contentSha256": "be6137bb52adcc03f8e84ad7133219dfeae760367491dce2b9806bfae99deb50"
+}

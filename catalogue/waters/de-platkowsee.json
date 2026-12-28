@@ -1,0 +1,28 @@
+{
+  "id": "de-platkowsee",
+  "name": "Platkowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.35094,
+    53.16858,
+    13.38889,
+    53.18391
+  ],
+  "waterLevelM": 54.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-08-27T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-platkowsee-r1.pmtiles",
+    "size": 1998215,
+    "sha256": "4b229807c7a9b3e435e3b0743741a52fd6d254437dea2317cc6c891277a18724"
+  },
+  "contentSha256": "1298bfd9cc465156907a916df8db86fabe6bff35270b30e93671f91d927108e3"
+}

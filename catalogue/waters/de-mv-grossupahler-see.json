@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grossupahler-see",
+  "name": "Großupahler See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.03567,
+    53.70736,
+    12.06275,
+    53.72729
+  ],
+  "waterLevelM": 41.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grossupahler-see-r1.pmtiles",
+    "size": 1801211,
+    "sha256": "ec0216dd3b60aee60f46c62a8b4feb3b1e9214108b1c7ca5f2e956cfa819fd3c"
+  },
+  "contentSha256": "05a7710065da4790d3c6af8b18d21bdd574ce38d7738ee6d6706a08ead8ab47b"
+}

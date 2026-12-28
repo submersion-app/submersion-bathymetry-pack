@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-camminer-see",
+  "name": "Camminer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.29897,
+    53.42979,
+    13.32346,
+    53.44047
+  ],
+  "waterLevelM": 61.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-camminer-see-r1.pmtiles",
+    "size": 1227937,
+    "sha256": "0fcd06aa8d3d60e39826ec602871d3c691a33574fe6988a8ee024eaa3c041d80"
+  },
+  "contentSha256": "ee0bc7dd2327e88991a0887770d28d8a6bd06fda023e7e5eda44834638ef170d"
+}

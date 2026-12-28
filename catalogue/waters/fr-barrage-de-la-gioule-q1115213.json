@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-la-gioule-q1115213",
+  "name": "Lac de la Gioule",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.26884,
+    43.76379,
+    -0.24418,
+    43.77261
+  ],
+  "waterLevelM": 90.1,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-la-gioule-q1115213-r1.pmtiles",
+    "size": 74871,
+    "sha256": "5efd2d2f7e3bed3bca74c138c578a8037394b763229781a388f5a710ef2f2c4d"
+  },
+  "contentSha256": "ffbe69768d4a18ea6c8825863d2724bf52a3e684b5dbc4b279b3e3b210b0951d"
+}

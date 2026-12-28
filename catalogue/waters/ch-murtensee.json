@@ -1,0 +1,23 @@
+{
+  "id": "ch-murtensee",
+  "name": "Murtensee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    7.02763,
+    46.90083,
+    7.1395,
+    46.96182
+  ],
+  "waterLevelM": 429.3,
+  "sourceDatetime": "2023-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-murtensee-r3.pmtiles",
+    "size": 22309529,
+    "sha256": "06eb1ea9c624bcd0777fdc51125693b6df7653bb30be7a0435bbb97369cf1e54"
+  },
+  "contentSha256": "665f360b6effd323bd18d836179e225568af2469409a52202ec724871315f90a"
+}

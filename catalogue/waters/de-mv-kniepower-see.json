@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kniepower-see",
+  "name": "Kniepower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.35222,
+    54.34409,
+    13.36093,
+    54.35049
+  ],
+  "waterLevelM": 7.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kniepower-see-r1.pmtiles",
+    "size": 1037431,
+    "sha256": "47d1e3e4df13834be79a53e21141372725632d5fb07fca66a735988eea6b1ef2"
+  },
+  "contentSha256": "5e6fdcbad5fde99ffd06c8d56c371b594b164fe81465b0bdfef1ba603bf08912"
+}

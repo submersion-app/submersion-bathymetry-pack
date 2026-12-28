@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-viersee-19134",
+  "name": "Viersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.97797,
+    53.82703,
+    11.98195,
+    53.82982
+  ],
+  "waterLevelM": 1.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-viersee-19134-r1.pmtiles",
+    "size": 687825,
+    "sha256": "57288fb320b49e383a86c840bc6072f38fbabd7e86283a05acec8f043e63b09f"
+  },
+  "contentSha256": "c75857711c193f5faf7a8622ed3b9780cdeb6807d0c58d13ddb54924f46a7211"
+}

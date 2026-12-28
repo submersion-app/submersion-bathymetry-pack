@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gothensee",
+  "name": "Gothensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.10486,
+    53.91754,
+    14.15066,
+    53.95965
+  ],
+  "waterLevelM": 0.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gothensee-r1.pmtiles",
+    "size": 3586949,
+    "sha256": "874489654e93a51d096654bc583402a1f75069f9936c542ceb43a4f067f1fb3c"
+  },
+  "contentSha256": "2d729440d4a5ee65c019f406f6e8626d427de481e5ed106513f7be3d7e6dcb2c"
+}

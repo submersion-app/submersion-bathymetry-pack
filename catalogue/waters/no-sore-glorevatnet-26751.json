@@ -1,0 +1,27 @@
+{
+  "id": "no-sore-glorevatnet-26751",
+  "name": "Søre Gløvrevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.40004,
+    60.35174,
+    5.40697,
+    60.35744
+  ],
+  "waterLevelM": 360.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sore-glorevatnet-26751-r1.pmtiles",
+    "size": 696239,
+    "sha256": "0d7aa4d911ad493683e4785bbac790f2f9c5dcb25995da7ff02df15652e43f42"
+  },
+  "contentSha256": "4d72bf1148389c502a44f99b3b584a18a4adba09d49202150644d065e0cc946b"
+}

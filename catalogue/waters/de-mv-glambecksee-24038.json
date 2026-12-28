@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-glambecksee-24038",
+  "name": "Glambecksee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.63126,
+    53.63812,
+    11.64631,
+    53.6475
+  ],
+  "waterLevelM": 26.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-glambecksee-24038-r1.pmtiles",
+    "size": 1180881,
+    "sha256": "c282353167f4f9fea3cd968b86f62379a9fa194e56202adae1d40a6d082af9a7"
+  },
+  "contentSha256": "e09da280130e55687331cf16b3ff1d051c65cdb9d4f322a31077e3b49e1ea1ba"
+}

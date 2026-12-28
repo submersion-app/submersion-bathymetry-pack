@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tressower-see",
+  "name": "Tressower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.30751,
+    53.84278,
+    11.32645,
+    53.86036
+  ],
+  "waterLevelM": 39.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tressower-see-r1.pmtiles",
+    "size": 1623151,
+    "sha256": "9bddd5fc84e0f358b95d7ec8d661f31748567b19e3519c1ce71345508a7f6490"
+  },
+  "contentSha256": "df8a7d64bb2fc294d781face293d1bdd93574c501862494a8ebb57bf76a89e95"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "no-hofreistae-1526",
+  "name": "Hofreistæ",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.15192,
+    58.66732,
+    6.20057,
+    58.69073
+  ],
+  "waterLevelM": 166.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1970; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1970-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hofreistae-1526-r1.pmtiles",
+    "size": 1648757,
+    "sha256": "71037b39ab002b29db35cea768cc3869fd8b2fb9e01247d68820d6191681b4be"
+  },
+  "contentSha256": "f6d50441460068e1aa344209c207dd60750595b6db37c93a4eb271b956db9f09"
+}

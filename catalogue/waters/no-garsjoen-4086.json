@@ -1,0 +1,28 @@
+{
+  "id": "no-garsjoen-4086",
+  "name": "Garsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.44721,
+    60.28587,
+    11.4594,
+    60.2987
+  ],
+  "waterLevelM": 215.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1997; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1997-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-garsjoen-4086-r1.pmtiles",
+    "size": 767666,
+    "sha256": "54aa98f337b199adbe7eb2fc195e069a5853cc470b618f636c5c17e760b2f6a6"
+  },
+  "contentSha256": "7fc8b4f26f05a40e78032ff25ca2b84a55a7267e8595e0865d6b43a2960a16fc"
+}

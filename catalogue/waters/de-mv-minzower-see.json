@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-minzower-see",
+  "name": "Minzower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.49845,
+    53.37875,
+    12.50464,
+    53.38202
+  ],
+  "waterLevelM": 73.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-minzower-see-r1.pmtiles",
+    "size": 655828,
+    "sha256": "048c739cda883333b2c5b48224849856118bb4d49778434212ddfedd189e4e10"
+  },
+  "contentSha256": "f6c76b9680fc186a597a5b16451dc26165f1924b270533e30d9103077349ee9a"
+}

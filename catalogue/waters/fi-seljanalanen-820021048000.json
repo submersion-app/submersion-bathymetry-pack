@@ -1,0 +1,27 @@
+{
+  "id": "fi-seljanalanen-820021048000",
+  "name": "Seljänalanen",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.58669,
+    60.17593,
+    23.64208,
+    60.20819
+  ],
+  "waterLevelM": 41.0,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-seljanalanen-820021048000-r1.pmtiles",
+    "size": 588496,
+    "sha256": "9be5e0eefede353025caecaeb09bc30616d754c550f59b41bc5ca01d29f77a74"
+  },
+  "contentSha256": "d17a5aaa413fad87be104ff0b336da68e12e85246b7c2aa23b23e95951e37a0d"
+}

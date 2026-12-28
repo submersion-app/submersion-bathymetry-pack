@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dabelowsee",
+  "name": "Dabelowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.19868,
+    53.25111,
+    13.22324,
+    53.26539
+  ],
+  "waterLevelM": 60.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dabelowsee-r1.pmtiles",
+    "size": 1681903,
+    "sha256": "94ed2c37fed3426653e8ab56f6b8624f1fa472fa9004a63da4767c7a034fecbf"
+  },
+  "contentSha256": "55cbf6c2f416e77bbb15e71bd0e9814b55abec94cb9801e1e8cff2756f9f345a"
+}

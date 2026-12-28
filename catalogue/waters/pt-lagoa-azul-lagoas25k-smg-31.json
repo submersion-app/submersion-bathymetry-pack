@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-azul-lagoas25k-smg-31",
+  "name": "Lagoa Azul",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -25.79433,
+    37.85451,
+    -25.76551,
+    37.87913
+  ],
+  "waterLevelM": 260.0,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-azul-lagoas25k-smg-31-r1.pmtiles",
+    "size": 119297,
+    "sha256": "e726334ff195063f752b0ff06a1a234ca815215b86ef73253a0135c6e1950300"
+  },
+  "contentSha256": "18e3ab7d22413126368d8171b0e4c131642f3995934db6e100e30f6eb0f0de6c"
+}

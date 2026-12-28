@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-nonnensee",
+  "name": "Nonnensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.40493,
+    54.42797,
+    13.42005,
+    54.44074
+  ],
+  "waterLevelM": 16.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-nonnensee-r1.pmtiles",
+    "size": 1353165,
+    "sha256": "519dac96e555b10e8e55d1e40194f8608971494cdafeaf7c4027be6a78038011"
+  },
+  "contentSha256": "dfca815397b6a2255cbcf3ac9138c8b6a2bf53813c3dd832064ef167ec854502"
+}

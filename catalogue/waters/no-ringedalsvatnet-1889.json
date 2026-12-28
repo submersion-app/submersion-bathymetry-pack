@@ -1,0 +1,28 @@
+{
+  "id": "no-ringedalsvatnet-1889",
+  "name": "Ringedalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.62518,
+    60.09939,
+    6.76158,
+    60.13642
+  ],
+  "waterLevelM": 452.91,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1980; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ringedalsvatnet-1889-r1.pmtiles",
+    "size": 4544978,
+    "sha256": "40205460cc0372814f9d7a9455fa7f467375361e34ef650a5b0a096d456d0068"
+  },
+  "contentSha256": "7302f366a879fd763133c7c29bc7b3fc641f481b5b8a1d545b5204fadd6f9ddc"
+}

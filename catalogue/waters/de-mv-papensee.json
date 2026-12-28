@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-papensee",
+  "name": "Papensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.19564,
+    53.91752,
+    12.20291,
+    53.92396
+  ],
+  "waterLevelM": 23.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-papensee-r1.pmtiles",
+    "size": 658132,
+    "sha256": "33f16d0479d9f489d2989563b712ebe524d38cb14223c832359f83444cc73788"
+  },
+  "contentSha256": "dd1d2b8c24cad03a9b56e5a729ef725ebc9709bf6c05e91669dd6b5202cf2e7a"
+}

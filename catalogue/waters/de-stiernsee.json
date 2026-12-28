@@ -1,0 +1,28 @@
+{
+  "id": "de-stiernsee",
+  "name": "Stiernsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.69293,
+    53.14308,
+    13.70665,
+    53.15222
+  ],
+  "waterLevelM": 57.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-30T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-stiernsee-r1.pmtiles",
+    "size": 1280793,
+    "sha256": "5b9100044769432e719b38ec4b098c1dfb46ec4006b20028fa91d42ef0d38624"
+  },
+  "contentSha256": "6e014193f7f74442feb77a756500bfb89ac9e8f739ffa1abd0d017d39f36161e"
+}

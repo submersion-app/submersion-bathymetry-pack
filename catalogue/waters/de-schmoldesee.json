@@ -1,0 +1,28 @@
+{
+  "id": "de-schmoldesee",
+  "name": "Schmöldesee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.71833,
+    52.19556,
+    13.76216,
+    52.21984
+  ],
+  "waterLevelM": 33.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-12T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schmoldesee-r1.pmtiles",
+    "size": 2074094,
+    "sha256": "1a406108121b1c6f26411feeaf96fdfbb28d57ffc88785334c7e8f34f0b7b7b5"
+  },
+  "contentSha256": "09b664fa1045127303ac176e82411b4f0d1544e89ac68590594adcf5eba27f3e"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schmachter-see",
+  "name": "Schmachter See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.58553,
+    54.38786,
+    13.6084,
+    54.40429
+  ],
+  "waterLevelM": 1.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schmachter-see-r1.pmtiles",
+    "size": 1827198,
+    "sha256": "cfe1696ea057baf1582fbbef1301acb1f6a6e52aa9daba4fd93012cfd4ebe23a"
+  },
+  "contentSha256": "84cfdcf54013f50a02a582aafbb4c7927c8a9a241b1cdc57a377f61d5edba017"
+}

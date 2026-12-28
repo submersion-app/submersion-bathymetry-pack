@@ -1,0 +1,28 @@
+{
+  "id": "de-vorder-oder-haussee",
+  "name": "Vorder- oder Haussee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.16671,
+    52.54142,
+    14.18459,
+    52.55143
+  ],
+  "waterLevelM": 43.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-vorder-oder-haussee-r1.pmtiles",
+    "size": 1346616,
+    "sha256": "a9185d3002c486b3f2c4c2c6fc2cc3eab29d71caa5ec621f4a0d0646b3eefdb9"
+  },
+  "contentSha256": "0c1df56f0fb5fbcca7f457d1bdb33380712328848bd2465feecb289f319c125f"
+}

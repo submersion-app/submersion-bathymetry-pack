@@ -1,0 +1,28 @@
+{
+  "id": "de-rangsdorfer-see-8000158286839",
+  "name": "Rangsdorfer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.39128,
+    52.2761,
+    13.41941,
+    52.30478
+  ],
+  "waterLevelM": 36.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-09-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-rangsdorfer-see-8000158286839-r1.pmtiles",
+    "size": 1860783,
+    "sha256": "56f891303e092c2ebdb3fa190fa71a4702e4e0a6deb829710a7df9551375faf4"
+  },
+  "contentSha256": "4411f6638848b13bfdb50253f6cbfc5487adb451865fec0a78d5900e6b6066f3"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schmollensee",
+  "name": "Schmollensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.06705,
+    53.94471,
+    14.10665,
+    53.97871
+  ],
+  "waterLevelM": 0.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schmollensee-r1.pmtiles",
+    "size": 2949283,
+    "sha256": "72d67438441ccb9ba75cece810843613140fa56fe8d8a41ecbeb64dc61b1f898"
+  },
+  "contentSha256": "c18a112b510ec8070ea6ce4d7b7ee3ce4f2e794436221016b6510fc08d7ead7d"
+}

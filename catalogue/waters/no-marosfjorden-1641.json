@@ -1,0 +1,28 @@
+{
+  "id": "no-marosfjorden-1641",
+  "name": "Marosfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.40823,
+    61.23208,
+    5.50345,
+    61.25833
+  ],
+  "waterLevelM": 46.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-marosfjorden-1641-r1.pmtiles",
+    "size": 3458005,
+    "sha256": "be4e6b04fb653af8b3a784651e29e425d307a6ccd3f88c34f1123be8b1932639"
+  },
+  "contentSha256": "18a183998c63bf09ef8ac10bc72e9de3649b31f8edc31b007c5be865ca050529"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-tinnsja-2",
+  "name": "Tinnsjå",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.76039,
+    59.7067,
+    9.05194,
+    60.00087
+  ],
+  "waterLevelM": 190.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1947; NVE depth contours every 50 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 50.0
+  },
+  "sourceDatetime": "1947-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tinnsja-2-r1.pmtiles",
+    "size": 19114941,
+    "sha256": "286f99ad8c3f97be5682cd204a8c70f3db7a3b01bdb1acedfd4c21e57b30d26a"
+  },
+  "contentSha256": "954c0da345a33540042b88a2440db4627f0025126e20ba173336d802b7c97a8c"
+}

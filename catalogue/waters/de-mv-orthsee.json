@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-orthsee",
+  "name": "Orthsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.42862,
+    53.60668,
+    12.46004,
+    53.61498
+  ],
+  "waterLevelM": 59.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-orthsee-r1.pmtiles",
+    "size": 1416464,
+    "sha256": "1baad6ed1445d30cec2318b56ff15592a7a0452555ff68a16d5814a19898779e"
+  },
+  "contentSha256": "a13ae5504e3d1b4ec28400fa34a9ecd56019d5f545db5685e304a97e1d50cdb7"
+}

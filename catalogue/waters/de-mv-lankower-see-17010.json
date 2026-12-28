@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lankower-see-17010",
+  "name": "Lankower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.84275,
+    53.69963,
+    10.8702,
+    53.71845
+  ],
+  "waterLevelM": 31.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lankower-see-17010-r1.pmtiles",
+    "size": 1494108,
+    "sha256": "e007b6df1adc21f3df707079d2761a28c8b59aced14a48e6f425bbaad6f84196"
+  },
+  "contentSha256": "73cd269a3eb40892b6a6787393ea9a9af4ed7dbd8185833c5e26b1aa1240e839"
+}

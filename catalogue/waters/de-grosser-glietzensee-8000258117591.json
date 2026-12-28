@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-glietzensee-8000258117591",
+  "name": "Großer Glietzensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.03599,
+    53.17575,
+    13.05412,
+    53.18009
+  ],
+  "waterLevelM": 58.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1996-06-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-glietzensee-8000258117591-r1.pmtiles",
+    "size": 1125424,
+    "sha256": "9a0e8fc91628b70d8005a29ebeb26af8222ba83a63b0ef6cd467cfd1c2907543"
+  },
+  "contentSha256": "56a9344b7aa85ed8c0cf16a0525a024a9665448099a8f3a875545d89c388929d"
+}

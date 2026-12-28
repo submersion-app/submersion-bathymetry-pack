@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-mellsee",
+  "name": "Kleiner Mellsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.35567,
+    53.79368,
+    12.36036,
+    53.79602
+  ],
+  "waterLevelM": 24.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-mellsee-r1.pmtiles",
+    "size": 816274,
+    "sha256": "62d90012425cb7210c5efcee205f391181ea0ac073939c4036cf829265994a50"
+  },
+  "contentSha256": "22e3d7482aee0a71bd48a106c879cea9178b9b0129cc7c1ce0182266953d5d50"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-remoray-u2015003",
+  "name": "Lac de Remoray",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    6.25692,
+    46.7625,
+    6.27519,
+    46.78368
+  ],
+  "waterLevelM": 850.53,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-remoray-u2015003-r1.pmtiles",
+    "size": 142087,
+    "sha256": "86e19c475626eda8a97ad180c0a2c4a0c97f78e00dbe21956eec5130f3f05509"
+  },
+  "contentSha256": "b81871185753bc1a14b7d65bfa7294d95888bd1b17e07bc6ffbfb9714e71e432"
+}

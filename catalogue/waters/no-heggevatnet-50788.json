@@ -1,0 +1,28 @@
+{
+  "id": "no-heggevatnet-50788",
+  "name": "Heggevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.72253,
+    69.35807,
+    17.74843,
+    69.3625
+  ],
+  "waterLevelM": 55.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heggevatnet-50788-r1.pmtiles",
+    "size": 1420826,
+    "sha256": "8c1b140333cae9dcb0d82509d5f3bb75227315d3a76834d7ddb1f5652b2be4f5"
+  },
+  "contentSha256": "0cf84fae4bdedba95d2e27502cd9c76075ca5e967c4f2147e90ecdd53508fc68"
+}

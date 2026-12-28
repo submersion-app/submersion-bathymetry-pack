@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sildemower-see",
+  "name": "Sildemower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.1338,
+    54.0458,
+    12.14101,
+    54.0509
+  ],
+  "waterLevelM": 13.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sildemower-see-r1.pmtiles",
+    "size": 854665,
+    "sha256": "974cc32f600226ce7dca6e0905065c7eff6b7ce82053cb1c09474fbbb63fb07d"
+  },
+  "contentSha256": "cd294710e5b9b1c0fda77269e99963e999c8f9fd1249d253059248dd73473572"
+}

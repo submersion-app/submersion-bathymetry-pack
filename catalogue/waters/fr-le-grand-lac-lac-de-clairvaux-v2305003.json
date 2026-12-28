@@ -1,0 +1,27 @@
+{
+  "id": "fr-le-grand-lac-lac-de-clairvaux-v2305003",
+  "name": "le Grand Lac",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    5.74446,
+    46.55982,
+    5.75483,
+    46.57175
+  ],
+  "waterLevelM": 526.44,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-le-grand-lac-lac-de-clairvaux-v2305003-r1.pmtiles",
+    "size": 90090,
+    "sha256": "48fa91d1fee32c75c5cf8a668121f856aa75c208f7fd45d729b5a428ee2043fc"
+  },
+  "contentSha256": "3664227ab0a9dc00cf65951663f0d9a1dfb66ec301a804391b135e9758c161b0"
+}

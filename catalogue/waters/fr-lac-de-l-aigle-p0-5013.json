@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-l-aigle-p0-5013",
+  "name": "Lac de l'Aigle",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.22201,
+    45.24279,
+    2.37283,
+    45.36573
+  ],
+  "waterLevelM": 332.82,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-05-17T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-l-aigle-p0-5013-r1.pmtiles",
+    "size": 1562728,
+    "sha256": "78b6f3728d65073ad67896cbf6af09801bd19c46d6c3f49bfd8f95259c723640"
+  },
+  "contentSha256": "f43ae2fd34e35c654daedd0b099e8886a195c1c9066ff283eca2bc94ede58959"
+}

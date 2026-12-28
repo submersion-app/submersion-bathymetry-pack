@@ -1,0 +1,28 @@
+{
+  "id": "de-gordensee",
+  "name": "Gördensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.48264,
+    52.42885,
+    12.49572,
+    52.43945
+  ],
+  "waterLevelM": 28.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-02T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-gordensee-r1.pmtiles",
+    "size": 1103771,
+    "sha256": "396da07b2512d62a52f2216d2c17f81d552f38820cae1da71ae3b56e3847b4a3"
+  },
+  "contentSha256": "428c0059bbf37579167f1727fa76f478b15284a746a8c7348401427ccfc9a518"
+}

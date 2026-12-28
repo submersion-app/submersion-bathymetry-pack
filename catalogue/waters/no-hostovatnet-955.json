@@ -1,0 +1,28 @@
+{
+  "id": "no-hostovatnet-955",
+  "name": "Hostovatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.54458,
+    63.17664,
+    9.59215,
+    63.20508
+  ],
+  "waterLevelM": 196.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hostovatnet-955-r1.pmtiles",
+    "size": 1763260,
+    "sha256": "1078ba5149c3d35829e0cab613def6c8b636d5e56b730638d0be1eae9ac42278"
+  },
+  "contentSha256": "ba9f365a34df8665e4b404b8a4d5437ab41ec404aae6befd2b23ab62a39d099d"
+}

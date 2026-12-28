@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-kiever-see",
+  "name": "Großer Kiever See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.60365,
+    53.25956,
+    12.62178,
+    53.27607
+  ],
+  "waterLevelM": 63.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-kiever-see-r1.pmtiles",
+    "size": 1212873,
+    "sha256": "4f82e67af78389bb958922bcc02f810a45a1dd2ba50781d54caa589fdcde5c18"
+  },
+  "contentSha256": "e3dc0d9ea8aff80f64c84cf4baf96a4cd7b21f47df138d6fd3f49074cd15d4c5"
+}

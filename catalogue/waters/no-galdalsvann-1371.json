@@ -1,0 +1,28 @@
+{
+  "id": "no-galdalsvann-1371",
+  "name": "Galdalsvann",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.994,
+    58.41617,
+    7.01904,
+    58.45632
+  ],
+  "waterLevelM": 231.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-galdalsvann-1371-r1.pmtiles",
+    "size": 1840892,
+    "sha256": "cd889ea83f88d973fd08d3a2cc8285fe37c8af7d919f53ebb78d215ae549d654"
+  },
+  "contentSha256": "40e50e4d0e4c07fe54fa6a853de434d1bd17583152c1a53bbae90832712f38b4"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-lastioulles-p0-3003",
+  "name": "Lac de Lastioulles",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.64985,
+    45.3872,
+    2.67935,
+    45.4044
+  ],
+  "waterLevelM": 851.21,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-lastioulles-p0-3003-r1.pmtiles",
+    "size": 201158,
+    "sha256": "96d65c56381d78e4f59525991ce2b1e477b5fb730798402397e03e4fd24ffd83"
+  },
+  "contentSha256": "7167d488f9dcd8b94b3084d55ead212bf7d6bdba28e105bcd73355c982c74bc7"
+}

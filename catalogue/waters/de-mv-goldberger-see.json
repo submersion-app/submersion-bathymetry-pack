@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-goldberger-see",
+  "name": "Goldberger See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.10067,
+    53.57682,
+    12.14612,
+    53.61376
+  ],
+  "waterLevelM": 47.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-goldberger-see-r1.pmtiles",
+    "size": 2449168,
+    "sha256": "4a8bede3f37b1603d065e39c9606c80b4d1ef5dbd82da77bff87e8a8ec0fb97b"
+  },
+  "contentSha256": "e9b305eb3924240ac16c842c6a9ed2a3fbbcb29b3ae4e3c1ae28e47b68dcb70d"
+}

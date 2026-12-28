@@ -1,0 +1,28 @@
+{
+  "id": "de-netzowsee",
+  "name": "Netzowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.46675,
+    53.13936,
+    13.53313,
+    53.15771
+  ],
+  "waterLevelM": 51.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-12-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-netzowsee-r1.pmtiles",
+    "size": 2647932,
+    "sha256": "a43c6c3899b4b6178b48216a2b4c69374d6f1be2a01c2fe28828d7dee61efbde"
+  },
+  "contentSha256": "55507a41f7f7593cfb575736e80274a8360393d55546cfed3c76b9b32cac0864"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-du-gast-i7005803",
+  "name": "Lac du Gast",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.06695,
+    48.79304,
+    -1.04704,
+    48.80492
+  ],
+  "waterLevelM": 252.7,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 130,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-du-gast-i7005803-r1.pmtiles",
+    "size": 87286,
+    "sha256": "2550b29dbaa6a22359f5923fd991a182b05baa80067d8550d6e24a603e73d5c5"
+  },
+  "contentSha256": "ff27d21bc533967c69cc6a7b060faecd44110343731d42786e72d09097ce1d79"
+}

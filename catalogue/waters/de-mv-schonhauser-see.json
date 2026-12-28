@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schonhauser-see",
+  "name": "Schönhauser See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.70103,
+    53.55121,
+    13.70956,
+    53.55893
+  ],
+  "waterLevelM": 98.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schonhauser-see-r1.pmtiles",
+    "size": 961764,
+    "sha256": "8e8c4f458b9b4d1b3ab75c5456d15a080be585823d408958dc4e299fbdf4bf33"
+  },
+  "contentSha256": "0d456d5d0f9b3d3324276568ae4bed1834fcc9f716f6828c287d9770472ea9dd"
+}

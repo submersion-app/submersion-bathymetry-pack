@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-borgermoor",
+  "name": "Börgermoor",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.91705,
+    54.13227,
+    11.92732,
+    54.13701
+  ],
+  "waterLevelM": -1.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-borgermoor-r1.pmtiles",
+    "size": 781217,
+    "sha256": "2553df7db83cef21eea3c2dd7fb0e440e4a564577a0590564fbf7891589d0504"
+  },
+  "contentSha256": "c294001ab5ac21057bf13f751613c916df56aed61412f69f7431891daec3173c"
+}

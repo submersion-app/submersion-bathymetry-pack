@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-treppelsee",
+  "name": "Großer Treppelsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.44765,
+    52.13354,
+    14.45888,
+    52.15517
+  ],
+  "waterLevelM": 51.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-treppelsee-r1.pmtiles",
+    "size": 1976475,
+    "sha256": "ce2e79137a23dc05e61d19c6f8d9ab0b7cf21b62f520ca21768109e8cfd610b8"
+  },
+  "contentSha256": "8dda85e32d1728ed3724b1c24110cbe72ce5525916e2381a73b02e097ea01c09"
+}

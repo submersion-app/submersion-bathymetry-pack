@@ -1,0 +1,28 @@
+{
+  "id": "no-isteren-1347",
+  "name": "Isteren",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.70596,
+    61.90552,
+    11.83264,
+    62.06091
+  ],
+  "waterLevelM": 646.26,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1950; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1950-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-isteren-1347-r1.pmtiles",
+    "size": 6777511,
+    "sha256": "3f3d4c04f2b81c769d5941e2fdbd4da5490838a6093fbc4ae541ee945eeb0656"
+  },
+  "contentSha256": "c819fefd5e751382090d1122d19a265d32b7234cfbffac48b020ef7268079d7d"
+}

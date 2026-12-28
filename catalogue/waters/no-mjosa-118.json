@@ -1,0 +1,28 @@
+{
+  "id": "no-mjosa-118",
+  "name": "Mjøsa",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.38734,
+    60.37352,
+    11.31384,
+    61.17007
+  ],
+  "waterLevelM": 121.68,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1900; NVE depth contours every 20 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 20.0
+  },
+  "sourceDatetime": "1900-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-mjosa-118-r1.pmtiles",
+    "size": 62560513,
+    "sha256": "4902d8aec34c29c68c0fa2f2cfcc3eda5371e29b07990737f1da36080f516424"
+  },
+  "contentSha256": "1ee8482b819b7dffe20b3cc81c0f624e197a020ba387004229dcaae7eab17cc3"
+}

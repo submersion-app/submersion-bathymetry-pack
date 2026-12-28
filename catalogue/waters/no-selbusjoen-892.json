@@ -1,0 +1,28 @@
+{
+  "id": "no-selbusjoen-892",
+  "name": "Selbusjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.48291,
+    63.19088,
+    11.09639,
+    63.29061
+  ],
+  "waterLevelM": 158.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1960; NVE depth contours every 30 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 30.0
+  },
+  "sourceDatetime": "1960-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-selbusjoen-892-r1.pmtiles",
+    "size": 18154249,
+    "sha256": "90babefbae9b032776b64bc1147b68791ba02c6c07e0eab5abfb26b34eaf87ce"
+  },
+  "contentSha256": "039b30576c0852018ca39482e7554aecf310196cafe9522aa3adaf4bf157e31a"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-oarddojavri-2423",
+  "name": "Oarddojávri",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    29.18901,
+    70.45267,
+    29.26482,
+    70.49192
+  ],
+  "waterLevelM": 222.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1978; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1978-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-oarddojavri-2423-r1.pmtiles",
+    "size": 2903753,
+    "sha256": "6fcca691abcfc686f57ae5e80f37ae4dde229983e04edbf5fdddd3e7af215068"
+  },
+  "contentSha256": "dba693deff480add7499fb15e4f52af9b5cd6a1efec592b83da858cc0e6e1d7b"
+}

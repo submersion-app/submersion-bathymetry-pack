@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-lavaud-gelade-l0205103",
+  "name": "Lac de la Vaud Gelade",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.94651,
+    45.82572,
+    1.98642,
+    45.85894
+  ],
+  "waterLevelM": 671.3,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 190,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-05-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-lavaud-gelade-l0205103-r1.pmtiles",
+    "size": 349548,
+    "sha256": "92a4a571c7ffff779cd0f7237e2f95391b4b04bbffd45a66418d1d546af04a48"
+  },
+  "contentSha256": "8ab00a5cf335e4d9cdf82fee75f4e8a7875113e0f983083f046fcd6b936711db"
+}

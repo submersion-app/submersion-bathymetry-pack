@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-cantnitz",
+  "name": "See bei Cantnitz",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.40093,
+    53.38661,
+    13.40783,
+    53.39029
+  ],
+  "waterLevelM": 94.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-cantnitz-r1.pmtiles",
+    "size": 797797,
+    "sha256": "abcfe121e6be8c7265f042d04ca2b221bacb890cf8b2ad738cf24b6f3ed96f35"
+  },
+  "contentSha256": "6b2edb44ed478bf8160e85c9e4c01d2ed8620143ced76cb2b67f3d0da7c6bdc4"
+}

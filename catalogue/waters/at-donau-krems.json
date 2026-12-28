@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-krems",
+  "name": "Donau, freie Strecke bei Krems",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    15.51016,
+    48.38242,
+    15.65004,
+    48.40655
+  ],
+  "waterLevelM": 193.82,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2025-06-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-krems-r5.pmtiles",
+    "size": 19151783,
+    "sha256": "4c2122059040f8ba037344c33cba531fac6cf15b91a3e74fb20f73e0e6b40ea7"
+  },
+  "contentSha256": "8e258d1b91c18b98390044f4d26a048867634565e20de6e60e2e18d7975bd3ae"
+}

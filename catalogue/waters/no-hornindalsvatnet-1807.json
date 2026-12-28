@@ -1,0 +1,28 @@
+{
+  "id": "no-hornindalsvatnet-1807",
+  "name": "Hornindalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.09554,
+    61.89378,
+    6.53801,
+    61.98591
+  ],
+  "waterLevelM": 53.12,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1931; NVE depth contours every 50 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 50.0
+  },
+  "sourceDatetime": "1931-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hornindalsvatnet-1807-r1.pmtiles",
+    "size": 16124445,
+    "sha256": "1b8331e9974dfb25a0125c874a50eb26df56db741678e0d3a3af00abb2c8d105"
+  },
+  "contentSha256": "e8402171d8ec3fd17cd5a70a17e6a3b68c5b3f71bf079d6826abab20f5086d66"
+}

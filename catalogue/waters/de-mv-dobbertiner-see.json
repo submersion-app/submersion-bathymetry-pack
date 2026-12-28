@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dobbertiner-see",
+  "name": "Dobbertiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.01746,
+    53.60241,
+    12.09932,
+    53.62011
+  ],
+  "waterLevelM": 44.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dobbertiner-see-r1.pmtiles",
+    "size": 2932578,
+    "sha256": "5e7e6a76c3e9bb48a57522559cac77e436e3193ab733591d2478a36df042f3e1"
+  },
+  "contentSha256": "2c03c954ee65377fe81eb127c7d6cb7665a2b2397c7517f5b4c0a277384cdc91"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-specker-see",
+  "name": "Specker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.79362,
+    53.42748,
+    12.81823,
+    53.45305
+  ],
+  "waterLevelM": 62.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-specker-see-r1.pmtiles",
+    "size": 1557475,
+    "sha256": "94788e0f7d72ae966d1964e4e4d701d75d5a3c8327a6d2da15a4a2f70c02b687"
+  },
+  "contentSha256": "91f97b3625028de65ce8ee264ebb2cd09a0cc3609f725109e155b200584a3364"
+}

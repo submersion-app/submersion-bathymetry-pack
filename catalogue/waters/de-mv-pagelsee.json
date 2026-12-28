@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-pagelsee",
+  "name": "Pagelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.87922,
+    53.38889,
+    12.89781,
+    53.40044
+  ],
+  "waterLevelM": 60.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-pagelsee-r1.pmtiles",
+    "size": 1298791,
+    "sha256": "14ec359112a91ce0684875cf38bae223482247f296816cbd542c5e46eb47e27c"
+  },
+  "contentSha256": "4a62fabb4dc8befc2d3691710126bcd8650fcc08b10168f5de4d44eddc1300f3"
+}

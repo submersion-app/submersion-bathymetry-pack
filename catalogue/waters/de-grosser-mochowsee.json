@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-mochowsee",
+  "name": "Großer Mochowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.18978,
+    51.97379,
+    14.21491,
+    51.99553
+  ],
+  "waterLevelM": 45.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-11-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-mochowsee-r1.pmtiles",
+    "size": 1838689,
+    "sha256": "fb0c59e36b0e83d57740a694a294c3c1733120b8f68728f23f462fb078e6bf26"
+  },
+  "contentSha256": "9a78b248f7ee53fe684f484f55fcd5663d638dd705cad896d9a6966258740d32"
+}

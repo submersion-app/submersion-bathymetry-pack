@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-saint-marc-l0325083",
+  "name": "Complexe de Saint Marc (chauvan)",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.45353,
+    45.9266,
+    1.53501,
+    45.95783
+  ],
+  "waterLevelM": 280.06,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 170,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-02-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-saint-marc-l0325083-r1.pmtiles",
+    "size": 271806,
+    "sha256": "51b3e475185bea0709f8ea6b75c3628af204a9f1079cc8d327ed7cb17cadb5ba"
+  },
+  "contentSha256": "1067879920dec767898bd9d7f63face269ab31ede5ad929834708a5bbc016753"
+}

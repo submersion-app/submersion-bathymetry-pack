@@ -1,0 +1,28 @@
+{
+  "id": "no-ytre-fiskelausvatnet-2417",
+  "name": "Ytre Fiskelausvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    18.86057,
+    69.22668,
+    18.97905,
+    69.26368
+  ],
+  "waterLevelM": 158.81,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ytre-fiskelausvatnet-2417-r1.pmtiles",
+    "size": 4897506,
+    "sha256": "ebe1d04e097afbc4d4c820ac5578dbdae68d8979249064ebe732bb4c15d5f8d3"
+  },
+  "contentSha256": "e99e5be461ae9729bbfd8c8383b79c9ef38cdca3401bff28bbf01b086e5f269f"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-vesle-ossjoen-162",
+  "name": "Vesle Ossjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.72816,
+    61.08349,
+    11.99894,
+    61.31782
+  ],
+  "waterLevelM": 437.06,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1978; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1978-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vesle-ossjoen-162-r1.pmtiles",
+    "size": 11322876,
+    "sha256": "19e63fba0a4e595683f1f842fee9dfc187a6b4e34877cd317cc1a444985013fc"
+  },
+  "contentSha256": "6575a4330a68777efeb7dbeb08f2177996fe0bfbaca76c39eac5f43f62f03dff"
+}

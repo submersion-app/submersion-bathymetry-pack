@@ -1,0 +1,28 @@
+{
+  "id": "de-neuendorfer-see-80001582863639",
+  "name": "Neuendorfer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.36959,
+    52.12233,
+    13.38093,
+    52.13327
+  ],
+  "waterLevelM": 45.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-neuendorfer-see-80001582863639-r1.pmtiles",
+    "size": 1033691,
+    "sha256": "ac825477230e2e7bc4c95fe6fcd8fd6d43f99715fd3e57be6ad2edb3e9a6e2d9"
+  },
+  "contentSha256": "cd30522ae4186318e7139a7e27548224aaef9155b7862efe0734ff1608f32ca2"
+}

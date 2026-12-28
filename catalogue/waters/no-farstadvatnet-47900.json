@@ -1,0 +1,28 @@
+{
+  "id": "no-farstadvatnet-47900",
+  "name": "Farstadvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.62565,
+    68.18286,
+    13.66438,
+    68.20603
+  ],
+  "waterLevelM": 4.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-farstadvatnet-47900-r1.pmtiles",
+    "size": 1807875,
+    "sha256": "adab15bf741add62839b3a811945a74a02b3c6badd9c463936cef9b7fa7067a8"
+  },
+  "contentSha256": "58eb7cf755325f307e726ab52e0aa5f4d887ecfd834051d1c81878b2d69262ae"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-mossel",
+  "name": "Mössel",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.80948,
+    53.32636,
+    12.81519,
+    53.33544
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-mossel-r1.pmtiles",
+    "size": 923772,
+    "sha256": "07a2d5f268af89b8633a3c24bd0c9494accf3d37b86e921eda8771357b009a62"
+  },
+  "contentSha256": "612c7303ff3c5caca06a8f0ddb1e493d956348d64fd30f64a8296de58d48eac6"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-stolsvatnet-22189",
+  "name": "Stølsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.14286,
+    59.83777,
+    6.15471,
+    59.85294
+  ],
+  "waterLevelM": 763.91,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1996; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1996-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-stolsvatnet-22189-r1.pmtiles",
+    "size": 1074714,
+    "sha256": "fa29160016157a8ad07ffbbb2f16a28d09326d6e96a24ebd27706923e523db13"
+  },
+  "contentSha256": "62b61c17690d6e3464c6b8658caff40d5ac96a55464210ab1e608004ea737d39"
+}

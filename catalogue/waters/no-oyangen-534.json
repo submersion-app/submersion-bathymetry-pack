@@ -1,0 +1,27 @@
+{
+  "id": "no-oyangen-534",
+  "name": "Øyangen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.85411,
+    61.19445,
+    8.92552,
+    61.23617
+  ],
+  "waterLevelM": 675.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1988; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1988-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-oyangen-534-r1.pmtiles",
+    "size": 2711579,
+    "sha256": "be94509e6345c40a2b0b308382bc7035c6c9b4990b2f552cd96479e620e04ec5"
+  },
+  "contentSha256": "26283d868c08a585dbee133cd73c5d8af14fd0136a1ec02e8c7242c07d43ec88"
+}

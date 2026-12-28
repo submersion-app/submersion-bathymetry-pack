@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-putzarer-see",
+  "name": "Putzarer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.65505,
+    53.69734,
+    13.69248,
+    53.70808
+  ],
+  "waterLevelM": 6.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-putzarer-see-r1.pmtiles",
+    "size": 1298999,
+    "sha256": "cd244dabd307634ae982ee9d5d320fc8d9e3fecd7f6643db81f9f8e34cbbd25a"
+  },
+  "contentSha256": "0d873d2dc8c25d5959f825fddd197b9e7305703457e90e78998a3a4d47e1cffc"
+}

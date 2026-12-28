@@ -1,0 +1,28 @@
+{
+  "id": "de-zeesener-see",
+  "name": "Zeesener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.64163,
+    52.25843,
+    13.65621,
+    52.28016
+  ],
+  "waterLevelM": 32.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-zeesener-see-r1.pmtiles",
+    "size": 1471081,
+    "sha256": "1ab8b721d3c86bf6d19ebf83e7300a68b57748983043282a52f22b6a6576afe7"
+  },
+  "contentSha256": "3a89c31a5a0fb9d532ed527f3f4fa3cd4309e335e8832d1a876b9f26a622ef0a"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-reeck-kanal",
+  "name": "Reeck-Kanal",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.61852,
+    53.5055,
+    12.63605,
+    53.50944
+  ],
+  "waterLevelM": 61.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-reeck-kanal-r1.pmtiles",
+    "size": 920762,
+    "sha256": "36ded2b2451973fd8f6bc3932a41ad57c7efbf6e54a36f7634ca26842e759643"
+  },
+  "contentSha256": "ab65aa7c6eb259279a30c964994d943ff3af2484d781336b2c7a58c2b5e25564"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-gross-glienicker-see",
+  "name": "Groß Glienicker See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.10479,
+    52.45734,
+    13.12021,
+    52.4742
+  ],
+  "waterLevelM": 30.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-08-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-gross-glienicker-see-r1.pmtiles",
+    "size": 1650805,
+    "sha256": "eb8d13629c0cb3adbcf23e30df3af7f0f7ff7b4a8a16881e0041b954d7528b6a"
+  },
+  "contentSha256": "6c9e42733852e77905cc1d9add2ae653257567db9b75a98c1ef42603d49276c3"
+}

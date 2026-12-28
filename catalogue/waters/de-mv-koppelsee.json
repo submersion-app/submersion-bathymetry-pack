@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-koppelsee",
+  "name": "Koppelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.39452,
+    53.5344,
+    13.40067,
+    53.53763
+  ],
+  "waterLevelM": 60.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-koppelsee-r1.pmtiles",
+    "size": 671256,
+    "sha256": "00808f36635b8874f51006536f6dca603766a64e9f48f215043cb17c6a011e31"
+  },
+  "contentSha256": "cbe4e6526172e37063d792ad406a258bd05e1cf005050fa1ba4f7738c80d9d08"
+}

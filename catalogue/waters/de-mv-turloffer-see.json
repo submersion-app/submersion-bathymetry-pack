@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-turloffer-see",
+  "name": "Turloffer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.84343,
+    53.64646,
+    11.84758,
+    53.6515
+  ],
+  "waterLevelM": 41.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-turloffer-see-r1.pmtiles",
+    "size": 700047,
+    "sha256": "7ae6e40de201dec21e44ae394fe628bd1d0f54e1a65a44e8e9ae7e96b57401bf"
+  },
+  "contentSha256": "e061e712be973a7c3028027b6adc120d317a77c453ab0171d9d614351320f931"
+}

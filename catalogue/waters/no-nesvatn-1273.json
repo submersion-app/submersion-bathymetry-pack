@@ -1,0 +1,28 @@
+{
+  "id": "no-nesvatn-1273",
+  "name": "Nesvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.02168,
+    58.95918,
+    8.09955,
+    59.06521
+  ],
+  "waterLevelM": 508.77,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1962; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1962-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nesvatn-1273-r1.pmtiles",
+    "size": 5673823,
+    "sha256": "f4785a7e2c1c993d6db825cf95f7b717a3abd2f2b8e9f175eb3fdc7e511ef9aa"
+  },
+  "contentSha256": "f9ed417e0c61714c35509b493d12827aa732f63932f21d2ed1fc13d14ed0340e"
+}

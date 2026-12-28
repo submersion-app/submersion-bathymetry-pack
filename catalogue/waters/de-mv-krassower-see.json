@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-krassower-see",
+  "name": "Krassower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.42305,
+    53.81286,
+    12.43162,
+    53.81663
+  ],
+  "waterLevelM": 29.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-krassower-see-r1.pmtiles",
+    "size": 857708,
+    "sha256": "a835359a526dc66b5f5a3a130955344888531603836cd9861c660d2ade88ee29"
+  },
+  "contentSha256": "654fee7ce5533cf3114bb83e7541dcd433a9e2c0245fd8c32b0729ced475cbd5"
+}

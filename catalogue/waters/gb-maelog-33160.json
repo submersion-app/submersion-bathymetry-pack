@@ -1,0 +1,28 @@
+{
+  "id": "gb-maelog-33160",
+  "name": "Maelog",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.51353,
+    53.22463,
+    -4.50344,
+    53.23112
+  ],
+  "waterLevelM": 3.51,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-maelog-33160-r1.pmtiles",
+    "size": 1110495,
+    "sha256": "a48ea6888ce5ad94dc7d529b1d7843b40ea69e0e9acc88148aea38826fdf8d9c"
+  },
+  "contentSha256": "f107fa039483ae2f1519cfbb5704a7f9a72b83ffe714c425e4c6e9076999a472"
+}

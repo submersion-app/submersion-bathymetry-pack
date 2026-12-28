@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-menzendorfer-see",
+  "name": "Menzendorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.99654,
+    53.84059,
+    11.01226,
+    53.84692
+  ],
+  "waterLevelM": 16.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-menzendorfer-see-r1.pmtiles",
+    "size": 993848,
+    "sha256": "c32a828239f4e01c91bc0fc06113c3fd613c8f36bbcd65a91623c7610f7b5d37"
+  },
+  "contentSha256": "758d4122b11854c3f4ebc144362632646f715c0ea7a8e83cfc253fc744edaf7c"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-stribbowsee",
+  "name": "Stribbowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.07575,
+    53.43058,
+    13.07961,
+    53.43289
+  ],
+  "waterLevelM": 40.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-stribbowsee-r1.pmtiles",
+    "size": 824710,
+    "sha256": "832457a3b52c88b231e717448af5077ce988c7cb99ec912a3992528ab3a8961b"
+  },
+  "contentSha256": "7d1a2c62e6ee9f636815cc6c954cdf2bba3deb1a9567e13e26891f6b1abb2510"
+}

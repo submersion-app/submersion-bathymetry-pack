@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-ottensheim",
+  "name": "Donau, Stauraum Ottensheim-Wilhering",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    14.01902,
+    48.30773,
+    14.14722,
+    48.38516
+  ],
+  "waterLevelM": 264.27,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2025-02-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-ottensheim-r5.pmtiles",
+    "size": 17769167,
+    "sha256": "6c7673d7a280ffea79f2a76fb083e52c27ec5a4c499eb766c08c648f2e104dc3"
+  },
+  "contentSha256": "af5123591f2ab137068c32913f6e891be1be6f662ecf2d16151291dcc7afd7d0"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-stienitzsee",
+  "name": "Stienitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.80094,
+    52.49153,
+    13.84276,
+    52.51351
+  ],
+  "waterLevelM": 34.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-09-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-stienitzsee-r1.pmtiles",
+    "size": 2509865,
+    "sha256": "f47ecb847a114fea2259f07bc221c2e35dcc68b38ee702cb45e33c941e43e6cd"
+  },
+  "contentSha256": "0e511aea93018bcf645e85bb9dc9c20c3912368edbcfb759ea5e1dbaf20cc27b"
+}

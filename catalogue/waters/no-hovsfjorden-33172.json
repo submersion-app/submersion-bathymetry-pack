@@ -1,0 +1,28 @@
+{
+  "id": "no-hovsfjorden-33172",
+  "name": "Hovsfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.11203,
+    61.06016,
+    9.14568,
+    61.07403
+  ],
+  "waterLevelM": 427.39,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1975; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1975-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hovsfjorden-33172-r1.pmtiles",
+    "size": 1132737,
+    "sha256": "b3a49773647e0f14956d33863efdc21d83d323646bc278d1e1b138fe484f75d4"
+  },
+  "contentSha256": "39c07cef25d0d7e0ff63f9001eb05f7ee173e81fac4130caf52216f401d8a97e"
+}

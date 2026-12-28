@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-krummer-woklowsee",
+  "name": "Krummer Woklowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.91606,
+    53.23578,
+    12.93717,
+    53.25455
+  ],
+  "waterLevelM": 59.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-krummer-woklowsee-r1.pmtiles",
+    "size": 1617538,
+    "sha256": "a1e611671db5ba8f216791f755b1e79b7197c0cdd5b7b5b4fbec31cadb85f88f"
+  },
+  "contentSha256": "14feb813cd72a1a7ecb88742764e988037bb1fa2384de65d01a34201e047b4d6"
+}

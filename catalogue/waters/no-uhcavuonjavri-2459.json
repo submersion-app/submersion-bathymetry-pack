@@ -1,0 +1,28 @@
+{
+  "id": "no-uhcavuonjavri-2459",
+  "name": "Uhcavuonjávri",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    29.90631,
+    69.52131,
+    30.01603,
+    69.58532
+  ],
+  "waterLevelM": 6.48,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-uhcavuonjavri-2459-r1.pmtiles",
+    "size": 3969968,
+    "sha256": "d6f9a141c466c7732dbd8b2ab95164dc6212415ebd84538d896e9e99bb291461"
+  },
+  "contentSha256": "dff442a336b77cdcd6ca6173f9095d7de17bee124665fd7f39c1b397c44f9231"
+}

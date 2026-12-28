@@ -1,0 +1,28 @@
+{
+  "id": "no-kjelavatn-61",
+  "name": "Kjelavatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.18165,
+    59.78093,
+    7.26538,
+    59.81135
+  ],
+  "waterLevelM": 934.71,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1958; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1958-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kjelavatn-61-r1.pmtiles",
+    "size": 2795133,
+    "sha256": "22391fe2f77b0c6169593ac3ecf4166a1fa514e3f2f1bccd19145c1e783bfa14"
+  },
+  "contentSha256": "2a22c9b84ddd6efac09beb25153a65b81f215b0502f29c85cf15df00ade197db"
+}

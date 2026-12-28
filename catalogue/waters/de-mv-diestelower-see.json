@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-diestelower-see",
+  "name": "Diestelower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.05966,
+    53.54456,
+    12.06679,
+    53.54967
+  ],
+  "waterLevelM": 55.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-diestelower-see-r1.pmtiles",
+    "size": 785676,
+    "sha256": "8f59da27a7ca34caba257dee82e68a5387a3d6c2e3a6e410aa208fae3e6d7733"
+  },
+  "contentSha256": "e782c538bc111e5bc998537313a2ec7be97f2a8ef308e1463de5be8a4cd5d9e7"
+}

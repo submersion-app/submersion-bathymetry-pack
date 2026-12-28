@@ -1,0 +1,28 @@
+{
+  "id": "no-coadgejavri-1036",
+  "name": "Čoađgejávri",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.34024,
+    68.09602,
+    17.39607,
+    68.1259
+  ],
+  "waterLevelM": 614.18,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1965; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-coadgejavri-1036-r1.pmtiles",
+    "size": 2865114,
+    "sha256": "20dca2506720ec3fa7f851332b5f9bdfa263229fb6975becd59a1d8d8e660016"
+  },
+  "contentSha256": "d9f3af35caaec984120a2c7e4501eef9159bc563326b75399286edc8cd629d87"
+}

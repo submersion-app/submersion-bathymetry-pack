@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-ruhmas-149441007000",
+  "name": "Iso-Ruhmas",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.46474,
+    61.05979,
+    26.52916,
+    61.09055
+  ],
+  "waterLevelM": 77.23,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-ruhmas-149441007000-r1.pmtiles",
+    "size": 880895,
+    "sha256": "1009378b7d5f5b3ce147554be48c7c458ee29012297c2585f27200e37b8e507f"
+  },
+  "contentSha256": "5afae13e96a4b54e7e47337c00c7d65b27ca58b68891ac00463302bbded16850"
+}

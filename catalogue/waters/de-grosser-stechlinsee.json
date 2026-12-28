@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-stechlinsee",
+  "name": "Großer Stechlinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.9937,
+    53.13865,
+    13.04519,
+    53.17048
+  ],
+  "waterLevelM": 59.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-09-03T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-stechlinsee-r1.pmtiles",
+    "size": 3616861,
+    "sha256": "ea52c316ed1315d65b24a3db4c8d57fe92f6fce4273e3b0ca81d23c7b46bac89"
+  },
+  "contentSha256": "687fdbf3138611c59069bc25ea6063ddd6d09848b82524bc7697942f7f6f3379"
+}

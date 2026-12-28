@@ -1,0 +1,28 @@
+{
+  "id": "no-trollavatnet-1735",
+  "name": "Trollavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.64451,
+    61.48113,
+    6.68016,
+    61.49818
+  ],
+  "waterLevelM": 1002.04,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1962; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1962-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-trollavatnet-1735-r1.pmtiles",
+    "size": 1606606,
+    "sha256": "06ccb71809f9fec5f1e3e865fb32d7e70c7ae874644f829083a8241c81b647c6"
+  },
+  "contentSha256": "ac60509c4350d9d1a919495ae3a07e49300801f145cd34e4805ec1863e7f11af"
+}

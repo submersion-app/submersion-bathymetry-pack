@@ -1,0 +1,28 @@
+{
+  "id": "de-dranser-see",
+  "name": "Dranser See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.61856,
+    53.17829,
+    12.65332,
+    53.19917
+  ],
+  "waterLevelM": 71.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-dranser-see-r1.pmtiles",
+    "size": 2108326,
+    "sha256": "d64296ebeea8bebc607c7fa68dd713dcdd65333f36ccbbbb956465aada4f923a"
+  },
+  "contentSha256": "c16b2fd9292d2071b0639409e1c91114dbf1d36a036e1d88fe382775be25f38b"
+}

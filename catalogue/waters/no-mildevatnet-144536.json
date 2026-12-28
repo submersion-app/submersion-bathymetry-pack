@@ -1,0 +1,28 @@
+{
+  "id": "no-mildevatnet-144536",
+  "name": "Mildevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.25062,
+    60.24676,
+    5.26263,
+    60.25198
+  ],
+  "waterLevelM": 1.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-mildevatnet-144536-r1.pmtiles",
+    "size": 493318,
+    "sha256": "6260c1c63029a9ac19cfa2a8e56e9838d16b28d65f7d3b04182441c34ace642b"
+  },
+  "contentSha256": "640c9e0a57f6e52385f9db5c360249809ca32dff063fbdc5d2dc68d5d336d9d2"
+}

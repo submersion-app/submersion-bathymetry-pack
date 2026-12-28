@@ -1,0 +1,28 @@
+{
+  "id": "no-ingebrikttjorna-28750",
+  "name": "Ingebrikttjørna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.52514,
+    61.20373,
+    5.53709,
+    61.20761
+  ],
+  "waterLevelM": 534.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ingebrikttjorna-28750-r1.pmtiles",
+    "size": 631435,
+    "sha256": "88fcb402f7f5300fcec5879789a73afe6869a454979f240b2db02524b5ab7f1d"
+  },
+  "contentSha256": "ac286ea2dbce595d4c2920a372f26b330bcd11d7b036287fa620069e7056d10d"
+}

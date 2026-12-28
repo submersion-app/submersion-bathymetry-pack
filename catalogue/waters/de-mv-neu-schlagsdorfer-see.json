@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-neu-schlagsdorfer-see",
+  "name": "Neu Schlagsdorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.52773,
+    53.75559,
+    11.53795,
+    53.76037
+  ],
+  "waterLevelM": 31.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-neu-schlagsdorfer-see-r1.pmtiles",
+    "size": 942093,
+    "sha256": "a791b7b9758d41b43a367ca53337a041e3257227beb4a929387a70355d73910b"
+  },
+  "contentSha256": "76e029fc4f287aaa1daafab8d7c850e67a49e7b6b93d181082a7b4b3e12f8331"
+}

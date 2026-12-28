@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tolziner-see",
+  "name": "Tolziner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.36685,
+    53.81788,
+    12.37839,
+    53.82083
+  ],
+  "waterLevelM": 49.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tolziner-see-r1.pmtiles",
+    "size": 884964,
+    "sha256": "0bd3f56af9509eda90ec427f170b533f35786053935eef5eb8020901d5bdb89e"
+  },
+  "contentSha256": "dc4f76dbbe29ede94118a202de21ed139256c4df6428adf594d82ded0f71e6ee"
+}

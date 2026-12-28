@@ -1,0 +1,28 @@
+{
+  "id": "no-hauglandsvatnet-26854",
+  "name": "Hauglandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.43588,
+    60.26629,
+    5.49514,
+    60.29571
+  ],
+  "waterLevelM": 52.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1986; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1986-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hauglandsvatnet-26854-r1.pmtiles",
+    "size": 1839865,
+    "sha256": "e9db6dfc6042b3f38db7c422732de2f52ed8897b520fd4adc77a68e3b32bbfee"
+  },
+  "contentSha256": "998652faa33fc62e1e9c08c693fa41d474c58c0177ecadb1e05b3095194f2236"
+}

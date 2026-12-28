@@ -1,0 +1,28 @@
+{
+  "id": "no-langvatnet-47429",
+  "name": "Langvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    15.67419,
+    68.61386,
+    15.7543,
+    68.62182
+  ],
+  "waterLevelM": 27.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-langvatnet-47429-r1.pmtiles",
+    "size": 2537272,
+    "sha256": "5e157a59ef8248ff478dbe70bf6de0d5d8dc33001303d040e3768af469c2bfde"
+  },
+  "contentSha256": "ec58e1d16a15bda564557d5012d9fc0437e5fb25dc1cba0b1f4488074ac001f0"
+}

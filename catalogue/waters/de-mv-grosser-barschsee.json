@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-barschsee",
+  "name": "Großer Barschsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.73492,
+    53.78102,
+    11.73967,
+    53.78384
+  ],
+  "waterLevelM": 29.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-barschsee-r1.pmtiles",
+    "size": 820953,
+    "sha256": "3c2e11f2599943e71d4b90d91a9b1a7b40adda1a5122da1ae5fdec12c197247f"
+  },
+  "contentSha256": "4e064edf193903eb49f0725c75103e31513ed3fd4d62cebb7aff623d8beb9a95"
+}

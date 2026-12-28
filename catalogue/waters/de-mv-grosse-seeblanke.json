@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosse-seeblanke",
+  "name": "Große Seeblänke",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.34396,
+    53.51261,
+    13.34708,
+    53.51535
+  ],
+  "waterLevelM": 64.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosse-seeblanke-r1.pmtiles",
+    "size": 714173,
+    "sha256": "95e7afe16d64bc92cd04d9e0491e00eb79f35f83d60ec69195d831cb8e4a2f0a"
+  },
+  "contentSha256": "119e8937508014e2f9cd08c0713ef19a91422bd2c3150c752e32e20c9b046a6e"
+}

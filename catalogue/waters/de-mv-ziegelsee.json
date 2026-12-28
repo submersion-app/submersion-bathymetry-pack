@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ziegelsee",
+  "name": "Ziegelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.40787,
+    53.63619,
+    11.4518,
+    53.67464
+  ],
+  "waterLevelM": 37.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ziegelsee-r1.pmtiles",
+    "size": 3120785,
+    "sha256": "dd3103082f61474df7bbab56bd9cf767d413726d8ce957bc178ac75610fd77b8"
+  },
+  "contentSha256": "955e3df8b8f4993e455ce0e59a918c05ef797d6f8ff2cd8ccb690a3152584e4b"
+}

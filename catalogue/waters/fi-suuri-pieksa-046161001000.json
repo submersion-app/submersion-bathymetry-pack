@@ -1,0 +1,27 @@
+{
+  "id": "fi-suuri-pieksa-046161001000",
+  "name": "Suuri-Pieksä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.9323,
+    63.0497,
+    28.09947,
+    63.10562
+  ],
+  "waterLevelM": 87.01,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-suuri-pieksa-046161001000-r1.pmtiles",
+    "size": 2660489,
+    "sha256": "9f5b23e78a9781feda41c32573aa72ca4114be365e36a33b002ed6bca1886c3f"
+  },
+  "contentSha256": "4080515bb2d8a9c184cb1fd1df88ad99cd24ff981ec0bd66cc6e0763dd7856ef"
+}

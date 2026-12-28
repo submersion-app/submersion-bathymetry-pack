@@ -1,0 +1,28 @@
+{
+  "id": "no-maldalsvatnet-23666",
+  "name": "Maldalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.34996,
+    59.60361,
+    6.3668,
+    59.61215
+  ],
+  "waterLevelM": 360.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1991; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1991-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-maldalsvatnet-23666-r1.pmtiles",
+    "size": 920115,
+    "sha256": "df449e2b0b10f562275c1033b9a69521a1fa256ebb7527783f814f748f06be0c"
+  },
+  "contentSha256": "49f4389d25e62e38786580d9ac9dca3d3b0d0bda978e494de04d5d4f198c2a34"
+}

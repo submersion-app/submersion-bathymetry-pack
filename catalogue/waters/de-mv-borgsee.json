@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-borgsee",
+  "name": "Borgsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.55787,
+    54.05957,
+    12.56179,
+    54.06144
+  ],
+  "waterLevelM": 9.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-borgsee-r1.pmtiles",
+    "size": 772955,
+    "sha256": "02d720fc47c903584313ddd0343327ab2b11a6204a1eb8b0159233d8886d26ec"
+  },
+  "contentSha256": "8bb519fd5c9506b1dd11f6b08be5c8b1e10f19985da7917cb1df99383d7b0395"
+}

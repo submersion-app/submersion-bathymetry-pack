@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bibelsee",
+  "name": "Bibelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.4933,
+    53.30128,
+    13.49797,
+    53.30628
+  ],
+  "waterLevelM": 85.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bibelsee-r1.pmtiles",
+    "size": 807313,
+    "sha256": "8ef0270d6d05a35c986170d7dc5901d673a3d466a1cf2b61d41bee4ab9c722a3"
+  },
+  "contentSha256": "bab8ca066125b8a8cc1515f986ad9408676b62fcf3c98e42919e0df358725287"
+}

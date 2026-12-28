@@ -1,0 +1,28 @@
+{
+  "id": "no-skredvatn-1277",
+  "name": "Skredvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.08231,
+    59.31446,
+    8.14783,
+    59.35233
+  ],
+  "waterLevelM": 340.09,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 4 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 4.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skredvatn-1277-r1.pmtiles",
+    "size": 2378259,
+    "sha256": "780d902f986d9ccbd48aed3a659d1df1a3c8dbc5d5d69b710b8d2056dbb663fc"
+  },
+  "contentSha256": "67199f65702d7d897855c83249dcdadaaf47f96f1e3beba7bcb6bfbded0091fa"
+}

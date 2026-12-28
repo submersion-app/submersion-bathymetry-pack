@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-buckowsee",
+  "name": "Großer Buckowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.69495,
+    52.87315,
+    13.71677,
+    52.88283
+  ],
+  "waterLevelM": 35.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-26T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-buckowsee-r1.pmtiles",
+    "size": 1471124,
+    "sha256": "27306e9fe55b383297aa509306c093cae9d8f4b2e8eb8551fc64dc4f849dce12"
+  },
+  "contentSha256": "a06feb06f3d333eef59ea7b46863b899170cb6906e405e4c0b4caaef5daa307b"
+}

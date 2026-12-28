@@ -1,0 +1,28 @@
+{
+  "id": "de-oberuckersee",
+  "name": "Oberuckersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.84487,
+    53.16547,
+    13.88963,
+    53.21756
+  ],
+  "waterLevelM": 17.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1999-12-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-oberuckersee-r1.pmtiles",
+    "size": 3521920,
+    "sha256": "28933492cf887264027db97373103514e9231ac6b8df07765ee7f3f908ed5f46"
+  },
+  "contentSha256": "5dddb39f0f7f048f7a9ba4a0460e1ebbf4056fa0e41cd3f28a8dd82e3f92cb00"
+}

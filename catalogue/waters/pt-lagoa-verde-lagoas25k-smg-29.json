@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-verde-lagoas25k-smg-29",
+  "name": "Lagoa Verde",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -25.7945,
+    37.841,
+    -25.78403,
+    37.85552
+  ],
+  "waterLevelM": 260.0,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-verde-lagoas25k-smg-29-r1.pmtiles",
+    "size": 37363,
+    "sha256": "16db1a687354fc1d20cc6601abc4ad90666a462cea4b0e5366b5d222d3049d3d"
+  },
+  "contentSha256": "6101c464bccca54b8a84a18738c391eeff14ae83f072f152f3e183ed9186213c"
+}

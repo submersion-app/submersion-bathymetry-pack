@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-studsee",
+  "name": "Großer Stüdsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.63244,
+    53.66027,
+    12.63645,
+    53.66438
+  ],
+  "waterLevelM": 11.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-studsee-r1.pmtiles",
+    "size": 789115,
+    "sha256": "ac7fb575416f5af7e94c14b78810af8a6e4c274037d6f26105af577ca1dbecc6"
+  },
+  "contentSha256": "a25a07dec4a791f79c0f5a80844249c81e6aeb7bcf0d8e2d4d09a6b4c48ef88b"
+}

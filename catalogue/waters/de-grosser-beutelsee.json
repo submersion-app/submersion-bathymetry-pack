@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-beutelsee",
+  "name": "Großer Beutelsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.35785,
+    53.09872,
+    13.39024,
+    53.1068
+  ],
+  "waterLevelM": 48.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-beutelsee-r1.pmtiles",
+    "size": 1808809,
+    "sha256": "0fd533d38366c9cfa8cf90a1dfd6245dc32519b3310396b810e66fe50d62fa09"
+  },
+  "contentSha256": "3e31837d23bb9dea35440cc32ac634b36f85da6323eb3ab0ee5281e02e2f3cae"
+}

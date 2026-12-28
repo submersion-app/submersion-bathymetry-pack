@@ -1,0 +1,28 @@
+{
+  "id": "no-ubergsvann-1257",
+  "name": "Ubergsvann",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.79622,
+    58.64937,
+    8.84739,
+    58.67441
+  ],
+  "waterLevelM": 75.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ubergsvann-1257-r1.pmtiles",
+    "size": 1923749,
+    "sha256": "31c44d455f46afbbe0a5a094c91cc662fcb170d86f1e2e4bba5b1f469f45ee35"
+  },
+  "contentSha256": "34110596ae84651632e67e8244ad8af3e3ece817c2c1fb288bcf374e99b683e6"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-ramsgjelvatnet-788",
+  "name": "Ramsgjelvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    14.85217,
+    66.92413,
+    14.9106,
+    66.94615
+  ],
+  "waterLevelM": 308.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1977; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1977-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ramsgjelvatnet-788-r1.pmtiles",
+    "size": 2448383,
+    "sha256": "59b690f6b506eff02da9c92815353933cee26af951a3840ee8e157a529a668c2"
+  },
+  "contentSha256": "119da7b18cd6cccb3383daedde7ab1dda6f419f41aabb0f5f0a2b215475b05db"
+}

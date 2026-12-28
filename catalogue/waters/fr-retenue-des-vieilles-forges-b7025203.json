@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-des-vieilles-forges-b7025203",
+  "name": "Lac des Vieilles Forges",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.58148,
+    49.85964,
+    4.63337,
+    49.87559
+  ],
+  "waterLevelM": 242.85,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "2012-03-12T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-des-vieilles-forges-b7025203-r1.pmtiles",
+    "size": 150320,
+    "sha256": "6c681c51ce7f925e7d85635def7d13392a188f4664148c02eea7bedeff7e9b2a"
+  },
+  "contentSha256": "5852ffd0456964e57674d49fab43969620a12ace357eeb74009a87e5ca3702f8"
+}

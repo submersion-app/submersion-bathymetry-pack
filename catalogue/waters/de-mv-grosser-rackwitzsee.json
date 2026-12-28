@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-rackwitzsee",
+  "name": "Großer Rackwitzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.9893,
+    53.4087,
+    12.99393,
+    53.41147
+  ],
+  "waterLevelM": 65.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-rackwitzsee-r1.pmtiles",
+    "size": 709652,
+    "sha256": "2d44717f7f6cd6decc61501e2fbc45f07028c9ffaf52dfc1189a49ab810465cf"
+  },
+  "contentSha256": "d974a662f4f6f3e42b5ba1249542fbdd34322b966feded18babd03155c962392"
+}

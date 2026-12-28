@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-mielan-o6805003",
+  "name": "Lac de Miélan",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.31708,
+    43.43176,
+    0.32903,
+    43.45001
+  ],
+  "waterLevelM": 215.3,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-mielan-o6805003-r1.pmtiles",
+    "size": 85225,
+    "sha256": "b7750646aa925d2ca2df1091f258c7814b475db78bdb67c4baa4ec57f827904c"
+  },
+  "contentSha256": "e517d7974338f13c314ed48f82bb52dff38113bea3b7b61aefc2d3d6a13925c2"
+}

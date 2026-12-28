@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-brohmer-stausee",
+  "name": "Brohmer Stausee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.59831,
+    53.60628,
+    13.61916,
+    53.61999
+  ],
+  "waterLevelM": 29.72,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-brohmer-stausee-r1.pmtiles",
+    "size": 1150322,
+    "sha256": "b7facf728d248d4ec70573aba7e18b62596e85fafc3a592ef7023b60809d4041"
+  },
+  "contentSha256": "fd9317925f8b4655cc0845b70e094def8132d9734468bcf772e5795332416c2b"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-motzener-see",
+  "name": "Motzener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.55794,
+    52.19349,
+    13.58534,
+    52.22706
+  ],
+  "waterLevelM": 35.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-11-12T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-motzener-see-r1.pmtiles",
+    "size": 2418527,
+    "sha256": "1a68bab93caab3b13d6487e305779f17f4c431be8f0dd6c015f169e2a6a4a6e1"
+  },
+  "contentSha256": "0c5a80327394ec6c2cabaa5fa715044ba89f706c059cede4770d641dad497fe2"
+}

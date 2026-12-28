@@ -1,0 +1,28 @@
+{
+  "id": "no-ulsrudvannet-5386",
+  "name": "Ulsrudvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.86003,
+    59.88643,
+    10.86928,
+    59.8894
+  ],
+  "waterLevelM": 185.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1979; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1979-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ulsrudvannet-5386-r1.pmtiles",
+    "size": 535834,
+    "sha256": "cfb49d007a34c778286ef0f62263b0c76c5fb2689153c30bed0d65f445d537c5"
+  },
+  "contentSha256": "4630bda076002dbe9ac4722d5db4c25022b20118d09d161f315ab33011065f31"
+}

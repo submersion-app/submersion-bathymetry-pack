@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-pohle",
+  "name": "Pöhle",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.20069,
+    53.31224,
+    13.20461,
+    53.31634
+  ],
+  "waterLevelM": 64.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-pohle-r1.pmtiles",
+    "size": 717072,
+    "sha256": "82f0c3fdc27f328502d9207111fc4e05e28e76f7fc218e444ffa3994b6d829e8"
+  },
+  "contentSha256": "d7a433c7135ea553e49ec8bf25672db49313bb77a1fa43d28651677c2442d437"
+}

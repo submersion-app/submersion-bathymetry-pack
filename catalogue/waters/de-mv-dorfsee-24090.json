@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dorfsee-24090",
+  "name": "Dorfsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.75773,
+    53.62645,
+    11.76401,
+    53.62976
+  ],
+  "waterLevelM": 39.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dorfsee-24090-r1.pmtiles",
+    "size": 650036,
+    "sha256": "54f75257f0f92a9ee8cfa8802bb5e99dab3e5c6ef33c0826217db2b8807e3242"
+  },
+  "contentSha256": "8f128d028f5b21921d0655d65110c2d1f8c4caf19529ddc8d200be554d18bf9a"
+}

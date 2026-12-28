@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-lobber-see",
+  "name": "Großer Lobber See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.71126,
+    54.32252,
+    13.72059,
+    54.32622
+  ],
+  "waterLevelM": -0.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-lobber-see-r1.pmtiles",
+    "size": 658167,
+    "sha256": "db32057552d764b4d63e2abe49a0c010b3d30705e350034ffd4f920b82766acb"
+  },
+  "contentSha256": "1b5e1cfd51fcd4a39645e9c5e7a968b70dd74d21789cc4f462d1022994b077c5"
+}

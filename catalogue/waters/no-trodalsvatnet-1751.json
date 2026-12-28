@@ -1,0 +1,28 @@
+{
+  "id": "no-trodalsvatnet-1751",
+  "name": "Trodalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.96254,
+    61.52928,
+    5.99301,
+    61.55869
+  ],
+  "waterLevelM": 417.6,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1973; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1973-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-trodalsvatnet-1751-r1.pmtiles",
+    "size": 1943332,
+    "sha256": "1e9e2f491ecf9da9e6ff69608f8e66dfd1c86cde8b5b4c207edd41abb9bbee7f"
+  },
+  "contentSha256": "4c2606b6e42e59eb14d3584fb94c4dac21d752765a108d62657029b044cc69f2"
+}

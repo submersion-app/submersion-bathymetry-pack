@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-vorderer-kargowsee",
+  "name": "Vorderer Kargowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.55822,
+    53.52769,
+    12.56594,
+    53.53098
+  ],
+  "waterLevelM": 62.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-vorderer-kargowsee-r1.pmtiles",
+    "size": 622886,
+    "sha256": "4f57c45461652f9d40bf0176e5046742db87775e7d660c21291c2adadb2fe120"
+  },
+  "contentSha256": "2e2d7ad1c4d6feb4d82c0b9ed4ef30d686bb17f3cc7bd25d6f2aa267e950ec69"
+}

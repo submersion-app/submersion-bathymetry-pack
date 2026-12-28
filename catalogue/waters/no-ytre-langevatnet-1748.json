@@ -1,0 +1,28 @@
+{
+  "id": "no-ytre-langevatnet-1748",
+  "name": "Ytre Langevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.15701,
+    61.60972,
+    6.20867,
+    61.62091
+  ],
+  "waterLevelM": 750.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1973; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1973-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ytre-langevatnet-1748-r1.pmtiles",
+    "size": 1576400,
+    "sha256": "997a164a1ee9bd74a6da3c19dc03d42107b9ddec93d86c7e6293131e70d608f0"
+  },
+  "contentSha256": "8f55b43c9d0efe20a42e3b1fe70207caa03cfbab8d651611b46be8d269dc391e"
+}

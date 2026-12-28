@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hertasee",
+  "name": "Hertasee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.44151,
+    53.71347,
+    13.44696,
+    53.71758
+  ],
+  "waterLevelM": 14.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hertasee-r1.pmtiles",
+    "size": 646989,
+    "sha256": "c5747ff2c18952bca16e6baf585beedcd4d98cb66a56f1678aeb5b47e8deaf22"
+  },
+  "contentSha256": "7e0aa4a9c48d68707c65206d5ea8c30abe5ec59d8f1aad941168b90caa4f354f"
+}

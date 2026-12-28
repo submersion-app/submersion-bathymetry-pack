@@ -1,0 +1,27 @@
+{
+  "id": "fi-ankeleenjarvi-042531022000",
+  "name": "Ankeleenjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.38917,
+    62.05022,
+    27.43251,
+    62.07234
+  ],
+  "waterLevelM": 105.35,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ankeleenjarvi-042531022000-r1.pmtiles",
+    "size": 334253,
+    "sha256": "5c2c69293c972d431a55a902c59b959d15b89e25995f7f08a386f771f0a10d38"
+  },
+  "contentSha256": "f9cf24df8f297d610b273f47dcf1b5eff211d0aba444fea083c8a0fee8ef65b1"
+}

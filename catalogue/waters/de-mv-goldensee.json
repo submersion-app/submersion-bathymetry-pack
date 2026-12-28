@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-goldensee",
+  "name": "Goldensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.91751,
+    53.68278,
+    10.94663,
+    53.69583
+  ],
+  "waterLevelM": 34.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-goldensee-r1.pmtiles",
+    "size": 1512961,
+    "sha256": "1650d1077ca8641ce2f444ab561e9a8a964ed662f9a45a50d1a728dc8387bc00"
+  },
+  "contentSha256": "b7764c513d1b08fc8bb11ff06a725a096c87766f207593c82830824fbd8bc2a9"
+}

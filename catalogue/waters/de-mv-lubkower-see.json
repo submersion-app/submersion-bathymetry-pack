@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lubkower-see",
+  "name": "Lübkower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.11209,
+    53.4925,
+    13.12159,
+    53.50298
+  ],
+  "waterLevelM": 43.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lubkower-see-r1.pmtiles",
+    "size": 1050381,
+    "sha256": "05284da3e6b51d7dc75a512fe16e347d0631dc92c8316833f1cd533ef7323bb0"
+  },
+  "contentSha256": "ee27e6d50aaf0057eaa30bc3a77169b5bc1505ac1b734cc567a72f630ca9f98e"
+}

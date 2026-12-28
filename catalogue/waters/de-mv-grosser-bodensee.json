@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-bodensee",
+  "name": "Großer Bodensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.96945,
+    53.40235,
+    12.98557,
+    53.4098
+  ],
+  "waterLevelM": 64.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-bodensee-r1.pmtiles",
+    "size": 1178809,
+    "sha256": "45d2931925d019c58ac7bbc15b35c6b55ede1d54e09392e6cea95a2b11a28239"
+  },
+  "contentSha256": "9a0bac6c02a380d130253da4b179897e635a5ec5bf8d9acb6349d21d5b4650be"
+}

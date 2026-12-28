@@ -1,0 +1,28 @@
+{
+  "id": "no-gravdalsvatnet-26692",
+  "name": "Gravdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.25709,
+    60.37859,
+    5.26856,
+    60.38766
+  ],
+  "waterLevelM": 12.84,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1992; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1992-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gravdalsvatnet-26692-r1.pmtiles",
+    "size": 801070,
+    "sha256": "28d767f99d5d145f93a6e229b46e1ee2b2e8a3d17dac4acbff9ac22dc88fb585"
+  },
+  "contentSha256": "ec904ac8949c60ee470d37d76190a55c55c421adb004150b711b4ee20b066313"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-tervajarvi-149841002000",
+  "name": "Tervajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.86702,
+    61.15635,
+    26.90984,
+    61.17659
+  ],
+  "waterLevelM": 79.19,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-tervajarvi-149841002000-r1.pmtiles",
+    "size": 336190,
+    "sha256": "c1f26e39e009bebc1f6bc172d11aacba856373c6d73df39fd9807e3ef5b8709a"
+  },
+  "contentSha256": "ad2f4bb92dd3f060e33a05f7a1360d2c234c850488b8f2b6641e83788abac653"
+}

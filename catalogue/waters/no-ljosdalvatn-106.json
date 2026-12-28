@@ -1,0 +1,28 @@
+{
+  "id": "no-ljosdalvatn-106",
+  "name": "Ljosdalvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.19558,
+    59.5249,
+    8.22286,
+    59.53955
+  ],
+  "waterLevelM": 645.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1960; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1960-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ljosdalvatn-106-r1.pmtiles",
+    "size": 1182960,
+    "sha256": "5aaa2f7d2d9d121bc07520c358254103917838509f913f614e2199247eff6ba0"
+  },
+  "contentSha256": "5d8dd5f5e27d097f0ede00a919ebe8c06de93dd7fb71e5f30ffe9e81bda59c00"
+}

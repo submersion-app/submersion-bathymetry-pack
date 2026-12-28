@@ -1,0 +1,27 @@
+{
+  "id": "fi-punelia-230531008000",
+  "name": "Punelia",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.18256,
+    60.65956,
+    24.24254,
+    60.73018
+  ],
+  "waterLevelM": 108.38,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-punelia-230531008000-r1.pmtiles",
+    "size": 1428725,
+    "sha256": "5ac6bee718387bc9f5e59fbac9901d255ef65461a30e93026f301c5627fb7b31"
+  },
+  "contentSha256": "8a3818272b16a23e35eff5ec148589efa2564b5bd1828840d57a8447ee2df3b7"
+}

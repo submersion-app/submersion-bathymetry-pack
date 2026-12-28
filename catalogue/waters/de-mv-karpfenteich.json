@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-karpfenteich",
+  "name": "Karpfenteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.32837,
+    54.06761,
+    12.33544,
+    54.07091
+  ],
+  "waterLevelM": 31.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-karpfenteich-r1.pmtiles",
+    "size": 687617,
+    "sha256": "f709902887013036a3b1bb725094fb732bc79a464099683f657502c66eded458"
+  },
+  "contentSha256": "6aef9eb59f37164f1d60140d7f14c9f8447d61a77885f489c9dfbcf2347da3c3"
+}

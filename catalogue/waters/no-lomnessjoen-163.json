@@ -1,0 +1,28 @@
+{
+  "id": "no-lomnessjoen-163",
+  "name": "Lomnessjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.15579,
+    61.73105,
+    11.21308,
+    61.77549
+  ],
+  "waterLevelM": 255.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1960; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1960-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lomnessjoen-163-r1.pmtiles",
+    "size": 2343925,
+    "sha256": "afe25c1e943ef9b7f190fb179c9931b10321ca75cf68e9a534e26225ef648745"
+  },
+  "contentSha256": "d0031da0bf193f5d76b0c0ccfaeed7ec3807b4a4fa00afa0c21dbad6348302bd"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-puydarrieux-o6525013",
+  "name": "Lac de Puydarrieux",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.4157,
+    43.27199,
+    0.43219,
+    43.29708
+  ],
+  "waterLevelM": 267.1,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 130,
+    "interpolated": true
+  },
+  "sourceDatetime": "2013-04-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-puydarrieux-o6525013-r1.pmtiles",
+    "size": 215904,
+    "sha256": "70e12697f8f3381b7340f2e9c38c2f6d1e7b362747e03f8756b80996a8a32825"
+  },
+  "contentSha256": "a31dbac70fa435af52b32a74c158b733eb105cb6a0dc95b68d82aa9e3fe9f2c2"
+}

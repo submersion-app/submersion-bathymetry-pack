@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tiefer-see-24100",
+  "name": "Tiefer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.7669,
+    53.63054,
+    11.77534,
+    53.63256
+  ],
+  "waterLevelM": 40.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tiefer-see-24100-r1.pmtiles",
+    "size": 617680,
+    "sha256": "4c71a80e0497d5258fd0c8c9491ebeb4d4975960ddbaaf1925a93bc9f7322d81"
+  },
+  "contentSha256": "1299e2383021be822e1d37b715081fce1748c6bc90e622771e3a462130054005"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-birkelandsvatnet2-26823",
+  "name": "Birkelandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.37214,
+    60.30576,
+    5.38277,
+    60.31216
+  ],
+  "waterLevelM": 54.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-birkelandsvatnet2-26823-r1.pmtiles",
+    "size": 723370,
+    "sha256": "d39d5a84827eda2c6a399740cf7f798ea5397c1fa40eceb575a89b6550eb8c48"
+  },
+  "contentSha256": "05177b222ea30f927e56ab44baad8351ccba0e278dd37b329f154032f1127669"
+}

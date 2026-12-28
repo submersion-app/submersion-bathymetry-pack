@@ -1,0 +1,28 @@
+{
+  "id": "de-wittwesee",
+  "name": "Wittwesee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.92625,
+    53.11557,
+    12.95917,
+    53.1332
+  ],
+  "waterLevelM": 60.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2014-11-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-wittwesee-r1.pmtiles",
+    "size": 1832220,
+    "sha256": "0c6efd2f184dc7c29c307f987c1450a56f5f655b03ec1fca9a1d1cbcf43dfa44"
+  },
+  "contentSha256": "5204cd377dee78af557659381bc633da5d7661827217ccd47e55454f27d42f56"
+}

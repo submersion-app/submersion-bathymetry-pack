@@ -1,0 +1,27 @@
+{
+  "id": "no-salsvatnet-723",
+  "name": "Salsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.44147,
+    64.65797,
+    11.94898,
+    64.76043
+  ],
+  "waterLevelM": 9.69,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1970; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1970-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-salsvatnet-723-r1.pmtiles",
+    "size": 20904855,
+    "sha256": "d8dcf512e93be0de14c5a9aa01eb8d092629f56faaf9fdc90eb5f405c963757b"
+  },
+  "contentSha256": "abe90721eedcbf9b2b60c16e568945af5ba89fb3355a1412ff751bd34ebe116a"
+}

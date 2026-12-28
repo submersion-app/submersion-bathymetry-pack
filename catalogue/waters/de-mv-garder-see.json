@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-garder-see",
+  "name": "Garder See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.04714,
+    53.67419,
+    12.07105,
+    53.69225
+  ],
+  "waterLevelM": 38.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-garder-see-r1.pmtiles",
+    "size": 1739562,
+    "sha256": "8221f776ad9d420c6a0387fa7d2aeff60e6d137f40f95e3840c4183c570beee9"
+  },
+  "contentSha256": "5bef25a1301126ec9bbd68426e51c66060b4b4e9c1a771b349370f24f03b8983"
+}

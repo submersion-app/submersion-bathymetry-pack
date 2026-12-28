@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-barschsee",
+  "name": "Kleiner Barschsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.73715,
+    53.78351,
+    11.74032,
+    53.78539
+  ],
+  "waterLevelM": 29.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-barschsee-r1.pmtiles",
+    "size": 735022,
+    "sha256": "bd5fcdd54f00bcfddb9cf098ca3c024127fd92c7f219e48f64b9c699966daa2d"
+  },
+  "contentSha256": "3afc00d0e265cc5c5c2834a4c4f01c807a63423b33c0e1728b477283fb61e9fa"
+}

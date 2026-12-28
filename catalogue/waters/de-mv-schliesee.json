@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schliesee",
+  "name": "Schliesee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.12854,
+    53.25258,
+    13.13538,
+    53.25493
+  ],
+  "waterLevelM": 57.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schliesee-r1.pmtiles",
+    "size": 751426,
+    "sha256": "a616a16b2706c4ee496fc860c122c9fbf154f05f9a8230dba485c09f3d26722d"
+  },
+  "contentSha256": "f9f6430550da2af970c3bedc2c5a0b161d101f0e978c17828b76cdd668ca0133"
+}

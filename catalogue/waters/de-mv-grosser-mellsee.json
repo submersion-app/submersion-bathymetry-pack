@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-mellsee",
+  "name": "Großer Mellsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.36306,
+    53.79087,
+    12.36938,
+    53.79505
+  ],
+  "waterLevelM": 24.27,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-mellsee-r1.pmtiles",
+    "size": 845934,
+    "sha256": "198847fbdba1f3f38a1e079cd2512f8dd83a424d795133b3099e5bcb9807c67e"
+  },
+  "contentSha256": "c19a087f56b2a2f7d30732fff3ecdc1526f5b04cbecab9c677599ed119868ac5"
+}

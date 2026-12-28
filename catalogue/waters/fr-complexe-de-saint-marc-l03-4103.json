@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-saint-marc-l03-4103",
+  "name": "Complexe de Saint Marc (saint Marc)",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.45353,
+    45.9266,
+    1.53501,
+    45.95783
+  ],
+  "waterLevelM": 280.06,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 170,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-02-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-saint-marc-l03-4103-r1.pmtiles",
+    "size": 271710,
+    "sha256": "7a7141b229b9571e3eeecae2446e52ab6513333736c1a50783f5cc08e69489e8"
+  },
+  "contentSha256": "83159ed5b75b463dcd55373c0e3b573027f876522ae729a8e212eef0f1761e31"
+}

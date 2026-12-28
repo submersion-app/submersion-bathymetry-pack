@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-vorderteich",
+  "name": "Vorderteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.90433,
+    53.85289,
+    12.90824,
+    53.8552
+  ],
+  "waterLevelM": 1.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-vorderteich-r1.pmtiles",
+    "size": 570245,
+    "sha256": "9f06bf4082b540526b996fc10e5b3c6d989d9364f7784e76d1285706530e1354"
+  },
+  "contentSha256": "3aed49970a64c7f8f86c65a53e009057babebbc4f60d571e946890e7e6689bdf"
+}

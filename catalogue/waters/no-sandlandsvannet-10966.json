@@ -1,0 +1,28 @@
+{
+  "id": "no-sandlandsvannet-10966",
+  "name": "Sandlandsvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.68558,
+    58.34549,
+    7.70754,
+    58.36656
+  ],
+  "waterLevelM": 253.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 4 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 4.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sandlandsvannet-10966-r1.pmtiles",
+    "size": 1210245,
+    "sha256": "2de9b166a2079ed0415d3b63254d9630fcba1a3c0cf4b0f46062cf93e18107a0"
+  },
+  "contentSha256": "5268f7a7e9311ea47703e681c4c502f4fc54e7ba5d622b3130270fe3112cba94"
+}

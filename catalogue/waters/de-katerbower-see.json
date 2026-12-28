@@ -1,0 +1,28 @@
+{
+  "id": "de-katerbower-see",
+  "name": "Katerbower See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.65144,
+    52.97104,
+    12.66429,
+    52.98879
+  ],
+  "waterLevelM": 49.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-katerbower-see-r1.pmtiles",
+    "size": 1256484,
+    "sha256": "1942c37cc0d5a042722bb9011d413a4a4968d7f4e2a906b4da4b336e985102fd"
+  },
+  "contentSha256": "323921d984225f1a7b5be98fb330967ac47aa88a25da3b43fdd1384122afbfc9"
+}

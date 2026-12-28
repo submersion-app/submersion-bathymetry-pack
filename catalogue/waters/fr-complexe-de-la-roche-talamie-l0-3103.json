@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-la-roche-talamie-l0-3103",
+  "name": "Complexe de la Roche Talamy",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.61967,
+    45.9987,
+    1.67713,
+    46.02369
+  ],
+  "waterLevelM": 377.43,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 140,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-04-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-la-roche-talamie-l0-3103-r1.pmtiles",
+    "size": 165717,
+    "sha256": "fb16e91c1dec90c8038354b8b56e138af7a4c5710b62ed8b9d625338abdd3551"
+  },
+  "contentSha256": "5344eeb7fded9745c9f0d45926051d0b109ddf6a3cd871715e4d05cec7a57138"
+}

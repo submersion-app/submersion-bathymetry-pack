@@ -1,0 +1,28 @@
+{
+  "id": "de-glindowersee",
+  "name": "Glindowersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.91245,
+    52.34394,
+    12.94817,
+    52.37105
+  ],
+  "waterLevelM": 29.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1996-05-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-glindowersee-r1.pmtiles",
+    "size": 2323565,
+    "sha256": "9f5b8061629a6904e2d17c208591bbf413adbd8801660a394245bb365eb20644"
+  },
+  "contentSha256": "7df91753aac48215bf955980ce4782523cd411af935342b8efc13fdcbcbe25c4"
+}

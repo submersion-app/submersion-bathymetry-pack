@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-roggeliner-see",
+  "name": "Röggeliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.9176,
+    53.71906,
+    10.94761,
+    53.74108
+  ],
+  "waterLevelM": 37.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-roggeliner-see-r1.pmtiles",
+    "size": 1982723,
+    "sha256": "89ff2a90b6df2df9789d812acd53515c4d27eb8628fe1e152c352a5463a70edc"
+  },
+  "contentSha256": "bd231273b03d4805bb8d2b9034f4a23e6c9bb44b07e2a90810f086a2cc5a9d68"
+}

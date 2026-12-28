@@ -1,0 +1,28 @@
+{
+  "id": "no-myravatnet-26784",
+  "name": "Myravatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.35444,
+    60.33056,
+    5.36187,
+    60.335
+  ],
+  "waterLevelM": 30.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-myravatnet-26784-r1.pmtiles",
+    "size": 620912,
+    "sha256": "c09dc94a5a35c1b3954f16ecb3a8e59d0476f49b53d4eb83ac8d3b3739893812"
+  },
+  "contentSha256": "28c1887284a874ad5329e06f48a3d5ee4e26f893fa183a7b520b508159d886bf"
+}

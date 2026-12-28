@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-mechower-see",
+  "name": "Mechower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.80582,
+    53.70794,
+    10.83912,
+    53.73233
+  ],
+  "waterLevelM": 30.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-mechower-see-r1.pmtiles",
+    "size": 1910059,
+    "sha256": "6449f53bf34647524801f62b88d920b4195c8d6bac7fe09a6500aa9ba8b1c477"
+  },
+  "contentSha256": "2ba0fe52f34a9b789f0bcfe7f17a69f86c4cdbe7a4789a0cfffc141224d1f40e"
+}

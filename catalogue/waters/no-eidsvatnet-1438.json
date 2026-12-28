@@ -1,0 +1,28 @@
+{
+  "id": "no-eidsvatnet-1438",
+  "name": "Eidsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.32328,
+    58.44447,
+    6.37086,
+    58.47521
+  ],
+  "waterLevelM": 152.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-eidsvatnet-1438-r1.pmtiles",
+    "size": 1828875,
+    "sha256": "9347a02338a28bcb844a76840e8872cbdd4fe5d92c312bf58b68531b48bee9be"
+  },
+  "contentSha256": "5b2f54038b8b6399160ff80c3de5c39f066db75f0d9297f29a9dfa122461a627"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-liepener-see",
+  "name": "Großer Liepener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.41759,
+    53.62596,
+    12.42488,
+    53.63418
+  ],
+  "waterLevelM": 59.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-liepener-see-r1.pmtiles",
+    "size": 825313,
+    "sha256": "ad44cfc84a9b895f8ce093faa8a419d53d870531a4fdd49e4b8d399cbe025be9"
+  },
+  "contentSha256": "31e0872913d929c41716909bd2feb61b7b227ad8931e14e0e533dff82041c428"
+}

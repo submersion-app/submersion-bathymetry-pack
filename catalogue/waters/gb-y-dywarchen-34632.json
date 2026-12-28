@@ -1,0 +1,28 @@
+{
+  "id": "gb-y-dywarchen-34632",
+  "name": "y Dywarchen",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.84556,
+    52.95958,
+    -3.84099,
+    52.96235
+  ],
+  "waterLevelM": 500.25,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-y-dywarchen-34632-r1.pmtiles",
+    "size": 946118,
+    "sha256": "f1507ec7432804b3f1912fcc2c5299e61cf143bbec23bccd2f6c0dc2f3b5fcc9"
+  },
+  "contentSha256": "55661f09f3414d7bc9e3b938c7bbfc068df6352c98d29753823dcef5681d5444"
+}

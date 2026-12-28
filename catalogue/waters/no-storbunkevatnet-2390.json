@@ -1,0 +1,28 @@
+{
+  "id": "no-storbunkevatnet-2390",
+  "name": "Storbunkevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.06906,
+    69.1025,
+    17.10792,
+    69.12848
+  ],
+  "waterLevelM": 54.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1976; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1976-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-storbunkevatnet-2390-r1.pmtiles",
+    "size": 2710604,
+    "sha256": "56eca45d5552f20f749b1a47c092b99e47d7efe2c8ab76e08fe22c5bfec71f22"
+  },
+  "contentSha256": "3c4737622f3a735adabf24d3b5eef1b6dcb09fdb143ab501475ccc79cdc1cbb3"
+}

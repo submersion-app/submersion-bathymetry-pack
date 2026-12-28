@@ -1,0 +1,28 @@
+{
+  "id": "no-frotveitvatnet-26807",
+  "name": "Frotveitvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.47926,
+    60.31505,
+    5.49103,
+    60.3224
+  ],
+  "waterLevelM": 264.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-frotveitvatnet-26807-r1.pmtiles",
+    "size": 815576,
+    "sha256": "48c261a02385f216a00fbba8fc367be311365465b4ba8a91af23e15b823b43c3"
+  },
+  "contentSha256": "85472679d4f6a6bbd554388809ef681af29fd59439b54c091a0d77bd724d18ce"
+}

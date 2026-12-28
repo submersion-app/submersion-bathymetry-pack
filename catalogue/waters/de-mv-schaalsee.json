@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schaalsee",
+  "name": "Schaalsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.86235,
+    53.54468,
+    10.96516,
+    53.67553
+  ],
+  "waterLevelM": 35.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schaalsee-r1.pmtiles",
+    "size": 11847790,
+    "sha256": "e130de056b4d01ea708aa6805b24ed55c6b98b5a803caef5fa35246cdf6dcebc"
+  },
+  "contentSha256": "ea6c3369f66ad0e15322cd1ea35d2c4a4a3530c146cc2671aa6fe5f79d1dbf75"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sagersee",
+  "name": "Sägersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.12658,
+    53.24801,
+    13.13123,
+    53.25167
+  ],
+  "waterLevelM": 56.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sagersee-r1.pmtiles",
+    "size": 798408,
+    "sha256": "80a37f975263b4255920389d8a23b5b769de83caf7b27322c1c512594d36d2d1"
+  },
+  "contentSha256": "0148e505910d594c16a0cea2d284589ca0e523d0c68924fe4055910dbf4045b6"
+}

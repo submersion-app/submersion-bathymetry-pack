@@ -1,0 +1,28 @@
+{
+  "id": "no-kaldhussaetervatnet-fremste-1961",
+  "name": "Kaldhussætervatnet, fremste",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.41515,
+    62.14708,
+    7.44016,
+    62.17565
+  ],
+  "waterLevelM": 571.63,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1922; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1922-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kaldhussaetervatnet-fremste-1961-r1.pmtiles",
+    "size": 2016516,
+    "sha256": "6edd2eeb3a3a00ff16546cd2be33640493621b8ce39673fd7d611553edcd6c58"
+  },
+  "contentSha256": "075b9ab187a267f6b75c088932b5dcfc62900cba50409f8532c13e6a71e71be5"
+}

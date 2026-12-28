@@ -1,0 +1,28 @@
+{
+  "id": "no-angardsvatnet-2104",
+  "name": "Ångardsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.12229,
+    62.65897,
+    9.21286,
+    62.68356
+  ],
+  "waterLevelM": 581.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-angardsvatnet-2104-r1.pmtiles",
+    "size": 2301062,
+    "sha256": "3428776502f5c159e0dbced9ea64d8054a6b2fddfb23e1b673edf5a586d93005"
+  },
+  "contentSha256": "155173272d36f964000094e3831d4e1891837da1cb6089fd3d5f48c498a874d2"
+}

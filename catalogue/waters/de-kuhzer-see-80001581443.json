@@ -1,0 +1,28 @@
+{
+  "id": "de-kuhzer-see-80001581443",
+  "name": "Kuhzer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.63435,
+    53.19246,
+    13.67567,
+    53.22167
+  ],
+  "waterLevelM": 69.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kuhzer-see-80001581443-r1.pmtiles",
+    "size": 2999654,
+    "sha256": "d5e739d87676437259a8494c917f706d2fa76a7ab742a38ecc829592ce61ab0c"
+  },
+  "contentSha256": "c823e9ac9f2c279b6f5c3f48b4355f058fb94f763f2ffb582ac492a601a08489"
+}

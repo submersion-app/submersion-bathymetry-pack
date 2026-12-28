@@ -1,0 +1,28 @@
+{
+  "id": "gb-hiraethlyn-34928",
+  "name": "Hiraethlyn",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.87236,
+    52.91342,
+    -3.86773,
+    52.91754
+  ],
+  "waterLevelM": 308.05,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-hiraethlyn-34928-r1.pmtiles",
+    "size": 1081392,
+    "sha256": "ea257fd3bc237f9484aff610540bd4122e6914ee936c7a9838942c63a6742d18"
+  },
+  "contentSha256": "b3bc14106abb948b36254c19404ebf479cde4a6baaea4b3c78703783ed13770a"
+}

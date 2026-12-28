@@ -1,0 +1,28 @@
+{
+  "id": "no-glupekilen-1187",
+  "name": "Glupekilen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.56935,
+    58.05024,
+    7.60648,
+    58.07704
+  ],
+  "waterLevelM": 1.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-glupekilen-1187-r1.pmtiles",
+    "size": 1707143,
+    "sha256": "d1c881df47a68ff00bcd5d1810c7f7bb65d490891ef61b67eaae2c278f2c39a4"
+  },
+  "contentSha256": "507bb609006d60c15bc142a2fcbad62479ee2334f1b0bb81d49b66f349159d33"
+}

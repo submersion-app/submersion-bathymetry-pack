@@ -1,0 +1,28 @@
+{
+  "id": "de-redernswalder-see",
+  "name": "Redernswalder See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.84443,
+    53.04234,
+    13.86849,
+    53.05021
+  ],
+  "waterLevelM": 51.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-06-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-redernswalder-see-r1.pmtiles",
+    "size": 1716365,
+    "sha256": "08edac8f28297b42d523d9dffd3e205449e12524d3fc71405b8f0cd0f382c955"
+  },
+  "contentSha256": "b6072682b2d70c75c4a90c3f71cb16799112f5dabb12029cc1cd08de88f15fc5"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-nedre-sandgrovvatn-31499",
+  "name": "Nedre Sandgrovvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.10604,
+    62.43149,
+    8.12612,
+    62.44438
+  ],
+  "waterLevelM": 1066.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1963; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nedre-sandgrovvatn-31499-r1.pmtiles",
+    "size": 1086730,
+    "sha256": "ad993e2f27a6bb33f0a9397f84a7ab0c1ebff72a14e04b6a3ddd473007ced815"
+  },
+  "contentSha256": "8d00f38eb10c43106e4141a378748b6833aa0fc9b7a86cb795a3a2636d324605"
+}

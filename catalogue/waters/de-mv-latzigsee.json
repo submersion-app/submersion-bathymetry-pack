@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-latzigsee",
+  "name": "Latzigsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.18838,
+    53.53735,
+    14.20662,
+    53.54466
+  ],
+  "waterLevelM": 5.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-latzigsee-r1.pmtiles",
+    "size": 805954,
+    "sha256": "f3461e80cd74228d16f14b0fc56558b7ab46d0f2a828c9bbb5ca1a3be43b87e4"
+  },
+  "contentSha256": "24a499db536cc55ddece75d9a48778795ba4047c1cf326655b51fc3e691fd995"
+}

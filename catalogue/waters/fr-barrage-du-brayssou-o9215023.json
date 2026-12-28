@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-du-brayssou-o9215023",
+  "name": "Lac du Brayssou",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.79598,
+    44.66783,
+    0.82086,
+    44.67552
+  ],
+  "waterLevelM": 114.41,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "2009-04-08T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-du-brayssou-o9215023-r1.pmtiles",
+    "size": 84221,
+    "sha256": "9da0d40ee42b5112c711ce7ea9a8a2462c6493d68c229896c8b66335e26608af"
+  },
+  "contentSha256": "10c0d6fa7975893ed75e411738fbaee1ee6e307bf093a999eb2297b39e8bcae1"
+}

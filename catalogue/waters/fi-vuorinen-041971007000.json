@@ -1,0 +1,27 @@
+{
+  "id": "fi-vuorinen-041971007000",
+  "name": "Vuorinen",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    29.00598,
+    61.36405,
+    29.04281,
+    61.38477
+  ],
+  "waterLevelM": 110.34,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-vuorinen-041971007000-r1.pmtiles",
+    "size": 294519,
+    "sha256": "afcbd7cfa65bcb4fbb9adbe9e83169f632e9e78f81def1f116b95f0214ef7a27"
+  },
+  "contentSha256": "a0265048bc4c122c6e2b2aa170799acf3e6146330884102d92d20e96d9b448d5"
+}

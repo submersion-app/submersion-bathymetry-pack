@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-la-bultiere-m7415003",
+  "name": "Retenue de la Bultière",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.2148,
+    46.90642,
+    -1.16648,
+    46.92207
+  ],
+  "waterLevelM": 58.9,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-06-04T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-la-bultiere-m7415003-r1.pmtiles",
+    "size": 132843,
+    "sha256": "bf5cae8cd4ece023b935bd36533fc39100554cd30743cad93cd7e5b63fe96962"
+  },
+  "contentSha256": "d538ffbca6ee895a4c2eceb1d309a67aaa2d05d5fef3a9c48c2dd17de40f71c3"
+}

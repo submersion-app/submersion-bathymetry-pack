@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-d-argentat-p1-5003",
+  "name": "Barrage d'Argentat",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.95237,
+    45.10289,
+    2.01175,
+    45.1516
+  ],
+  "waterLevelM": 189.82,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-d-argentat-p1-5003-r1.pmtiles",
+    "size": 207058,
+    "sha256": "780f33c3bf47f47a941d8eb71911accec50473d709e233d705984e865203ca07"
+  },
+  "contentSha256": "3dd7b1caf34b9b74eb96c3fa334fb6fc29dc5a11f1d05ee3b5718140002f50ca"
+}

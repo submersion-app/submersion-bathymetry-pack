@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-besenreepsee",
+  "name": "Besenreepsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.10678,
+    53.25138,
+    13.1144,
+    53.25465
+  ],
+  "waterLevelM": 56.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-besenreepsee-r1.pmtiles",
+    "size": 894510,
+    "sha256": "1230e5659f8f4e0926a5193c297f488152e3b26caa1587cea31c987ee67771ce"
+  },
+  "contentSha256": "b00f3195173305a198a9f989c6272a723b21ea0cd3a5d7cc1568867ef360df78"
+}

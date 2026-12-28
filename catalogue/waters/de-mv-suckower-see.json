@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-suckower-see",
+  "name": "Suckower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.3036,
+    53.40671,
+    12.30825,
+    53.40906
+  ],
+  "waterLevelM": 62.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-suckower-see-r1.pmtiles",
+    "size": 439984,
+    "sha256": "5d093be115efeedc4c381f4bf6b211574c8e5ea983dbfaeaf9273fa5447ed3e1"
+  },
+  "contentSha256": "d6e2501c45ae4006b787b4a144f499b0247364daef479008726590d2e630e9dc"
+}

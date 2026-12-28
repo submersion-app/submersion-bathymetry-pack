@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-d-oredon-o0115183",
+  "name": "Lac d'Orédon",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.15448,
+    42.82109,
+    0.17014,
+    42.82959
+  ],
+  "waterLevelM": 1843.48,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-d-oredon-o0115183-r1.pmtiles",
+    "size": 94350,
+    "sha256": "c653863d50f72fdab8ced0491b38ea9fc291972b2d57762060b02d3b5e2b2878"
+  },
+  "contentSha256": "a25920cbe54a948538229e769fbd43fdb49c5510f469274867d0f4ec97b28185"
+}

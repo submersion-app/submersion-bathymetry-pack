@@ -1,0 +1,27 @@
+{
+  "id": "fi-keurusselka-x1-356211001000",
+  "name": "Keurusselkä (N60 105.40)x1",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.48797,
+    62.017,
+    24.79965,
+    62.31743
+  ],
+  "waterLevelM": 106.53,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-keurusselka-x1-356211001000-r1.pmtiles",
+    "size": 16296554,
+    "sha256": "cc4ae84b826d39823a06a5551a513fe04cb57353931408e0779005d20c1db3c4"
+  },
+  "contentSha256": "f4066167ae69e0dcdc3ecdec3b418936799143289542760444e04c1c4373d77c"
+}

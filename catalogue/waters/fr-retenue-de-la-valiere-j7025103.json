@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-la-valiere-j7025103",
+  "name": "Plan d'Eau de la Valière",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.16988,
+    48.08127,
+    -1.15336,
+    48.10426
+  ],
+  "waterLevelM": 84.7,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-la-valiere-j7025103-r1.pmtiles",
+    "size": 123263,
+    "sha256": "5ff3f257aab17ecebcbe8bb5b1672002a1f622a948e572d37215a77e7dec9d0a"
+  },
+  "contentSha256": "c3a85874c918fd01586e96037b13ab2e55a1059e0e84270fb7228423b66a78e2"
+}

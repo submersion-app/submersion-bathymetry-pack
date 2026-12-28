@@ -1,0 +1,27 @@
+{
+  "id": "fi-iijarvi-690311001000",
+  "name": "Iijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.6076,
+    69.38278,
+    28.0388,
+    69.51482
+  ],
+  "waterLevelM": 192.56,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iijarvi-690311001000-r1.pmtiles",
+    "size": 10132191,
+    "sha256": "b5f4db50a81943adf1dd732db1f236dafc59aa9fc68c19049083019208aacf0c"
+  },
+  "contentSha256": "b562fe8932193748447f0c050dd2c80f162917d8915570050555a61484f4882f"
+}

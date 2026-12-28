@@ -1,0 +1,28 @@
+{
+  "id": "no-sattonjargjavrre-46838",
+  "name": "Sáttonjárgjávrre",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    15.90524,
+    67.83832,
+    16.01787,
+    67.86184
+  ],
+  "waterLevelM": 45.31,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sattonjargjavrre-46838-r1.pmtiles",
+    "size": 3722714,
+    "sha256": "cd79323be92d0e65ce01662c217669c4741f9945d13380b9aad8bea3db278f42"
+  },
+  "contentSha256": "59e307ec50e030589d9b318955faf5c6b24dc3384a70046b990ee10805325704"
+}

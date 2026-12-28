@@ -1,0 +1,28 @@
+{
+  "id": "no-geitoyvatnet-2161",
+  "name": "Geitøyvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.84881,
+    63.03815,
+    8.92371,
+    63.05156
+  ],
+  "waterLevelM": 331.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-geitoyvatnet-2161-r1.pmtiles",
+    "size": 1676277,
+    "sha256": "c427e3443e2a01f56a004a32771ef4d91cb5a153249af3092e97e1360d82b7ed"
+  },
+  "contentSha256": "3f35944f3fcd8766dfc63bf5f4babe55ca88c7169e10520d2d8f585a7dd359b0"
+}

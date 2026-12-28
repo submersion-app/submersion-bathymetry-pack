@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-lanz",
+  "name": "Kleiner Lanz",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.14751,
+    53.3148,
+    13.1529,
+    53.31802
+  ],
+  "waterLevelM": 63.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-lanz-r1.pmtiles",
+    "size": 704573,
+    "sha256": "08cdaf0a7cc52139830d66b6ab5ceb4c52fa3d3ccbff1e0e0a2832a574dd65f5"
+  },
+  "contentSha256": "2f3f4591919af0c8f4f5ac15eb2b86e91188b5ca2ae15de4ecb2deb16efeeea2"
+}

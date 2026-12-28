@@ -1,0 +1,28 @@
+{
+  "id": "no-heldalsvatnet-28717",
+  "name": "Heldalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.65633,
+    61.21917,
+    5.67053,
+    61.22753
+  ],
+  "waterLevelM": 393.21,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heldalsvatnet-28717-r1.pmtiles",
+    "size": 887981,
+    "sha256": "c4ae7c6b98dcbd1435fee855058a2540d0b64e12074bf6f7634c607403b64981"
+  },
+  "contentSha256": "d919df5b7ebd0cbe84cb53ec67b003f9aa85b89e0318a6cfc3b9304ea7449843"
+}

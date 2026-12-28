@@ -1,0 +1,27 @@
+{
+  "id": "fi-ylimmainen-141471020000",
+  "name": "Ylimmäinen",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.93382,
+    61.35669,
+    26.03559,
+    61.4086
+  ],
+  "waterLevelM": 111.51,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ylimmainen-141471020000-r1.pmtiles",
+    "size": 1086020,
+    "sha256": "d4abb19f00224c5e6100a9aaafc745f53328773ef0b4ccc7dc40953f4b737870"
+  },
+  "contentSha256": "37883a7f9d263267936eb3e0d71cbeb95d85bdab11718d3a845d0e28f8b524fe"
+}

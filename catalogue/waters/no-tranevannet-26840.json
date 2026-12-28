@@ -1,0 +1,28 @@
+{
+  "id": "no-tranevannet-26840",
+  "name": "Tranevannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.35418,
+    60.30243,
+    5.36211,
+    60.30561
+  ],
+  "waterLevelM": 52.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1989; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1989-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tranevannet-26840-r1.pmtiles",
+    "size": 584997,
+    "sha256": "295d8082bf3e7379d9dd7a93ec2ab38cf3ee967eab17ec2845f4205362a6063e"
+  },
+  "contentSha256": "02b3d545a244c4da99890826aea14f97aea7c5626857ade37cb33238637405f1"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gross-keller-see",
+  "name": "Groß Keller See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.54343,
+    53.39845,
+    12.55429,
+    53.40451
+  ],
+  "waterLevelM": 64.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gross-keller-see-r1.pmtiles",
+    "size": 881969,
+    "sha256": "5a2fc7d60d809c1a32b92438bdd6f62a859ed41997707f52bc001806b71a8fdb"
+  },
+  "contentSha256": "41e9b169f04a7cef0ec3fed3d024111a8bfbf9fd22a9862fdbcdcbe7b7308dbd"
+}

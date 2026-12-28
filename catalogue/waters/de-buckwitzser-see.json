@@ -1,0 +1,28 @@
+{
+  "id": "de-buckwitzser-see",
+  "name": "Bückwitzser See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.47564,
+    52.86739,
+    12.5029,
+    52.87738
+  ],
+  "waterLevelM": 33.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-10-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-buckwitzser-see-r1.pmtiles",
+    "size": 1105042,
+    "sha256": "62bd8351cd9323938819e1d88c4f746be723df99f9413f5d510a23ca6e2cad8a"
+  },
+  "contentSha256": "f1f5b67e6850852df919ab2e2f1b7dedbb490dd545209da7b2cdb9bf1abf5e24"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-veslevatnet-28258",
+  "name": "Veslevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.0429,
+    61.65629,
+    6.07053,
+    61.66637
+  ],
+  "waterLevelM": 477.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1974; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1974-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-veslevatnet-28258-r1.pmtiles",
+    "size": 965170,
+    "sha256": "4cfb4f033728a7a822b6512fadaadb2187a5944629ec0259f0c997eafed771c3"
+  },
+  "contentSha256": "2dbf45a774c37e96bec787aac5da93ea0e4182e4800351c4a361cf56b19e41f7"
+}

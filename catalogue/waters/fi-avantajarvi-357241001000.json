@@ -1,0 +1,27 @@
+{
+  "id": "fi-avantajarvi-357241001000",
+  "name": "Äväntäjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.63825,
+    61.74408,
+    24.70771,
+    61.7999
+  ],
+  "waterLevelM": 97.94,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-avantajarvi-357241001000-r1.pmtiles",
+    "size": 931645,
+    "sha256": "ac3419f88792eb67f86c9cd555f68dc82845567d4c86154bcfdd0cc472481c72"
+  },
+  "contentSha256": "7ae17c20bc25afa8dca889961a350e79ea77b9f613e3d23fff19f8223d2543cf"
+}

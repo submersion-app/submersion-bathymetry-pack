@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-burgwallsee",
+  "name": "Burgwallsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.22796,
+    53.43639,
+    14.23327,
+    53.43867
+  ],
+  "waterLevelM": 8.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-burgwallsee-r1.pmtiles",
+    "size": 537241,
+    "sha256": "c788f849eb9b984213e254cb9dd5e18ebb546b169d01c65b3aa0c4872e4c20a8"
+  },
+  "contentSha256": "4e5b32dbba7f2de687ba3168f826a5a1c3f0aa5363d534e717a42daa16e86272"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-sore-okteren-405",
+  "name": "Søre Økteren",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.05862,
+    60.34174,
+    9.09841,
+    60.35902
+  ],
+  "waterLevelM": 970.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1965; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sore-okteren-405-r1.pmtiles",
+    "size": 1174109,
+    "sha256": "624f57598d9e50b647278c47f4d9dd3563f28f7d7da195dd93b4c8664c0bb8d5"
+  },
+  "contentSha256": "b843d8de7301ce42c51a1d22a24b63637be23a429de1db84f876a85cc42d1d69"
+}

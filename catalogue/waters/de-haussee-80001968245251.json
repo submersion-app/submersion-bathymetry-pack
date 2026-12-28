@@ -1,0 +1,28 @@
+{
+  "id": "de-haussee-80001968245251",
+  "name": "Haussee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.51128,
+    53.24144,
+    13.56711,
+    53.2538
+  ],
+  "waterLevelM": 68.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-11-27T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-haussee-80001968245251-r1.pmtiles",
+    "size": 2772904,
+    "sha256": "6d3367460a215a3e02df1c9d555b4dba99d76f61dedfc3340e250c2316cf05bf"
+  },
+  "contentSha256": "aeda9c5a909f774eedac5edf5e8ca469e70a5643b8dd93d93593d8fb83207b14"
+}

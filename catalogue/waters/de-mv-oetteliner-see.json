@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-oetteliner-see",
+  "name": "Oetteliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.01999,
+    53.86597,
+    12.02794,
+    53.87109
+  ],
+  "waterLevelM": 0.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-oetteliner-see-r1.pmtiles",
+    "size": 765695,
+    "sha256": "bbb5b7d25ff393b2f94a0831306b14c897c5965106786143e44b652152db01c1"
+  },
+  "contentSha256": "de61c13004875d7b92b5c89ab9380b1f5ba0d359c30c5302afa79dfdcfcb0442"
+}

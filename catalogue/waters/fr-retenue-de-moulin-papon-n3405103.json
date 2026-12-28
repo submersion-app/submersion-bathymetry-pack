@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-moulin-papon-n3405103",
+  "name": "Barrage de Moulin Papon",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.41595,
+    46.69103,
+    -1.38693,
+    46.72755
+  ],
+  "waterLevelM": 53.18,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 110,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-08T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-moulin-papon-n3405103-r1.pmtiles",
+    "size": 146540,
+    "sha256": "7ab22e4351beec8b673b0c12b10ed1bfb1dcec255f6f0bac677ab351d12b7912"
+  },
+  "contentSha256": "591ed1c385c82b4bd64787164c0154890b05d83087ef55839df7fcbe6aaa07b3"
+}

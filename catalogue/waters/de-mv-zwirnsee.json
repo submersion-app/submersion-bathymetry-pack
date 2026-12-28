@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zwirnsee",
+  "name": "Zwirnsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.16029,
+    53.3194,
+    13.17345,
+    53.32903
+  ],
+  "waterLevelM": 63.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zwirnsee-r1.pmtiles",
+    "size": 1086401,
+    "sha256": "eb28594d09bee886723c10b763e25c2df937c41c30b30a73f41e824c991bc20e"
+  },
+  "contentSha256": "359045edfb5fc8cae308d9f81e78d2f7b7949f65dc9122e80c305a3bf28e52bc"
+}

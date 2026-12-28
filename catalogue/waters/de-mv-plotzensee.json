@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-plotzensee",
+  "name": "Plötzensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.28016,
+    53.43503,
+    12.28568,
+    53.43919
+  ],
+  "waterLevelM": 64.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-plotzensee-r1.pmtiles",
+    "size": 513870,
+    "sha256": "0b5aad7e15211f8441eb743b6d330152485b69fc4a8221542a9f610125d4e03d"
+  },
+  "contentSha256": "aa7a183fc603067c0665bed24ec069efca75cb2f02af1bdda080667f58cd5c6c"
+}

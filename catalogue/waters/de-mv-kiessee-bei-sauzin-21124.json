@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kiessee-bei-sauzin-21124",
+  "name": "Kiessee bei Sauzin",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.79359,
+    54.02696,
+    13.7998,
+    54.03062
+  ],
+  "waterLevelM": 0.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kiessee-bei-sauzin-21124-r1.pmtiles",
+    "size": 560240,
+    "sha256": "e45a23d62a78da227a5ffe5e8946b12daf2bdbf038dce4ace8ca42ab1df62554"
+  },
+  "contentSha256": "e20b2e99eeed57ffdc8bc5fb01d46956c0001460dda070ca1e01d21586cbc3c0"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-werbellinsee",
+  "name": "Werbellinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.64605,
+    52.90108,
+    13.74967,
+    52.96016
+  ],
+  "waterLevelM": 43.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-06-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-werbellinsee-r1.pmtiles",
+    "size": 6741334,
+    "sha256": "fea3dde10b7b0822ec0644136ade76bf38b62dc34076b1d2f27735f275272df8"
+  },
+  "contentSha256": "751f029691770bcf01446a5eb9f17b089f243e01514267f775d4129a560aebd5"
+}

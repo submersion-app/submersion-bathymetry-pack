@@ -1,0 +1,28 @@
+{
+  "id": "no-heggmovatnet-833",
+  "name": "Heggmovatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    14.88237,
+    67.36114,
+    15.10388,
+    67.39886
+  ],
+  "waterLevelM": 126.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1950; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1950-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heggmovatnet-833-r1.pmtiles",
+    "size": 7209885,
+    "sha256": "3d5d6c8b5002df9edf9047af04acd6cb61c71310a76fcc16a067e82a1e6753ec"
+  },
+  "contentSha256": "af58d86dd58e6eedaeeb787e862ad3eafdbff752ab48899ce7e98038ddb954f2"
+}

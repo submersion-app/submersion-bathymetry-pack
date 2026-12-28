@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-knieperteich",
+  "name": "Knieperteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.0795,
+    54.30916,
+    13.08915,
+    54.31874
+  ],
+  "waterLevelM": 2.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-knieperteich-r1.pmtiles",
+    "size": 960430,
+    "sha256": "efe9c7e502d7109e48682f9136f27b63a942005091986839c611ff1911f69043"
+  },
+  "contentSha256": "0302998cb3f05e86acd4598f40e7cf1f6d39ff5a870274b5a13defe9c933d58a"
+}

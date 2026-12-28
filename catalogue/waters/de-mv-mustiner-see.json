@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-mustiner-see",
+  "name": "Mustiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.97428,
+    53.69493,
+    11.98051,
+    53.70808
+  ],
+  "waterLevelM": 36.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-mustiner-see-r1.pmtiles",
+    "size": 1070698,
+    "sha256": "4969a6d6ba7dcd6a95c939a25911bb91d9af81ec1188dd33922d5e11ee99882d"
+  },
+  "contentSha256": "2412045e72a7bda4829aabc95804bc1d2dcb8cf2cc9ec7c8a6bca83497542ee6"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-wostevitzer-teich",
+  "name": "Kleiner Wostevitzer Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.5604,
+    54.48335,
+    13.57453,
+    54.49025
+  ],
+  "waterLevelM": 0.45,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-wostevitzer-teich-r1.pmtiles",
+    "size": 1063337,
+    "sha256": "da28aa450e9b5f81c430788b5ebce8ee5206007de31f4c4db26361718d7432fd"
+  },
+  "contentSha256": "017d8e8cb40d3f4863fe8180f2cfbc5039d8224de6fcd74e050761aa9b71fa9f"
+}

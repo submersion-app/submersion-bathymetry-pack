@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-lenzen",
+  "name": "See bei Lenzen",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.00303,
+    53.70901,
+    12.00697,
+    53.71135
+  ],
+  "waterLevelM": 45.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-lenzen-r1.pmtiles",
+    "size": 726657,
+    "sha256": "ecdd4c0c7c5efb85bc6e9044cc9d8dc933ae57a679dec80817b3c71ef77701f5"
+  },
+  "contentSha256": "b40d41114b429249fb818604aedc1c7d432cde702bc211bbd92fa274ae9605fb"
+}

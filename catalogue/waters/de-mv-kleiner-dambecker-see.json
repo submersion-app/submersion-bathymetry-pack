@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-dambecker-see",
+  "name": "Kleiner Dambecker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.37282,
+    53.78445,
+    11.39188,
+    53.79532
+  ],
+  "waterLevelM": 52.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-dambecker-see-r1.pmtiles",
+    "size": 1160286,
+    "sha256": "2e86bb8f5437d8746586a465587790e822aa55490ab5f3d8feea75cf18f4513f"
+  },
+  "contentSha256": "425a3a2e3ecb51d1aa62cd73d1e5356c786ae6975c3f7a53a4c3aa3b94d0b615"
+}

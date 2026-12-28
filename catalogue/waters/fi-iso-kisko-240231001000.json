@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-kisko-240231001000",
+  "name": "Iso-Kisko",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.4278,
+    60.16692,
+    23.49849,
+    60.22332
+  ],
+  "waterLevelM": 34.29,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-kisko-240231001000-r1.pmtiles",
+    "size": 1419496,
+    "sha256": "5fb700567f218fbe315d357a109401a1178032508baca364cd47e19e5d77825c"
+  },
+  "contentSha256": "4d11f1c0d74581e2490e21622301df9e5a50af8e917fdc49a75f3998ba126bb8"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-kvitblikvatnet-46290",
+  "name": "Kvitblikvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    15.46102,
+    67.3221,
+    15.48919,
+    67.33608
+  ],
+  "waterLevelM": 30.09,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kvitblikvatnet-46290-r1.pmtiles",
+    "size": 1051976,
+    "sha256": "437a53e1249ce9ba480c3181ee165e9b399356982a4c107f27949453bb1e19a9"
+  },
+  "contentSha256": "1fdf4b8628e77203b8ccda5a622d4531b318ab44d0fca2cfadb26cf06346048a"
+}

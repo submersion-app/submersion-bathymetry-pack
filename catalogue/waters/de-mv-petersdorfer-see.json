@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-petersdorfer-see",
+  "name": "Petersdorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.35097,
+    53.45865,
+    12.39742,
+    53.46864
+  ],
+  "waterLevelM": 61.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-petersdorfer-see-r1.pmtiles",
+    "size": 1848230,
+    "sha256": "95fed5e531c0f3a4a7c48fa2e01531e3bb9847d8e1e9bbbbae3b9dfc076fcccd"
+  },
+  "contentSha256": "099f773cc9066244a6133d0d452d3b5a43e84b5cfc1b341352b4e452eed94220"
+}

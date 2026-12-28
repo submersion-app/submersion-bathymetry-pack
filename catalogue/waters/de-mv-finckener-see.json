@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-finckener-see",
+  "name": "Finckener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.43,
+    53.35324,
+    12.44,
+    53.35749
+  ],
+  "waterLevelM": 71.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-finckener-see-r1.pmtiles",
+    "size": 862729,
+    "sha256": "eb038a70d633ca59e4055d0b9486e1c2b14d8cf35954a11153436260043d4278"
+  },
+  "contentSha256": "6c5b50af3ebfcb478c41f010291618ed278eac08c46da621ff50ff30231b09bf"
+}

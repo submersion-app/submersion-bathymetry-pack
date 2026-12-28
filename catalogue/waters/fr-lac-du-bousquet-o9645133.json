@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-du-bousquet-o9645133",
+  "name": "Lac de Bousquey",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.63163,
+    44.49365,
+    -0.6152,
+    44.5054
+  ],
+  "waterLevelM": 68.65,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-du-bousquet-o9645133-r1.pmtiles",
+    "size": 106261,
+    "sha256": "1418b122a515620300bb3488273258747fa07e41cfcf440c8672ddd88ead8177"
+  },
+  "contentSha256": "00e7e5edec676adb69a9ac514ae4089eb989af8a49d4d291992a49e45bced111"
+}

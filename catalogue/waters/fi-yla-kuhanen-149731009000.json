@@ -1,0 +1,27 @@
+{
+  "id": "fi-yla-kuhanen-149731009000",
+  "name": "Ylä-Kuhanen",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.11293,
+    61.31277,
+    27.18689,
+    61.34786
+  ],
+  "waterLevelM": 81.84,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-yla-kuhanen-149731009000-r1.pmtiles",
+    "size": 1040490,
+    "sha256": "e84ac0149422e52de37b35e55d6181845d582c681222435767a15171ccb42651"
+  },
+  "contentSha256": "c39463d9471dd101ab01c2cc2dc1d2f0943cd8b0adf211f86abb1380fb17628d"
+}

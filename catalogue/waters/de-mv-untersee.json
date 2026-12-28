@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-untersee",
+  "name": "Untersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.30682,
+    53.50697,
+    14.31063,
+    53.50924
+  ],
+  "waterLevelM": 23.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-untersee-r1.pmtiles",
+    "size": 677236,
+    "sha256": "554a79c67803c62b6b235dba5a2272caab7ec11550351f7ea469d2fd483b5759"
+  },
+  "contentSha256": "e9580bab8667fdb1cd67d1c8d268eab3e2684a3e33782f4fc48a89706629400f"
+}

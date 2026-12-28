@@ -1,0 +1,28 @@
+{
+  "id": "no-eikesdalsvatnet-1994",
+  "name": "Eikesdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.09695,
+    62.47386,
+    8.20396,
+    62.63552
+  ],
+  "waterLevelM": 22.37,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1915; NVE depth contours every 30 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 30.0
+  },
+  "sourceDatetime": "1915-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-eikesdalsvatnet-1994-r1.pmtiles",
+    "size": 11056092,
+    "sha256": "40821ff5bcc3cc46eaf3b57352e4f3f40910fb9236515d094f2a65a721af0fab"
+  },
+  "contentSha256": "2a20f9f6f29456fa89efd42cd1d3ae23d56a06ad1cf8eb8c15fb06b5388da8c5"
+}

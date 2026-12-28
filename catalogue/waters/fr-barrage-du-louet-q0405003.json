@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-du-louet-q0405003",
+  "name": "Lac du Louet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.06812,
+    43.33071,
+    -0.06049,
+    43.34709
+  ],
+  "waterLevelM": 319.1,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-du-louet-q0405003-r1.pmtiles",
+    "size": 75931,
+    "sha256": "dbd9df85008cdd7437217de639022ad0436e96d637c67adfca212ef6dd853559"
+  },
+  "contentSha256": "37ea2e3eab3a6a983f37d3d7e51381a95f5db675c4743dd83f247b834142bf01"
+}

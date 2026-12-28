@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-des-settons-f3105253",
+  "name": "Lac des Settons",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.05418,
+    47.16733,
+    4.09176,
+    47.19828
+  ],
+  "waterLevelM": 583.46,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 190,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-des-settons-f3105253-r1.pmtiles",
+    "size": 278636,
+    "sha256": "413d340b1bd6817b6b35a2f2b249b0c428ff8bc03bf370d3cd7632d597900712"
+  },
+  "contentSha256": "946eeeb96f760b0009beba01ecdd3ad0c76b6befcf665906f018e6e98f00991d"
+}

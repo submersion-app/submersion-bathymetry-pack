@@ -1,0 +1,28 @@
+{
+  "id": "no-sudndalsfjorden-601",
+  "name": "Sudndalsfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.02399,
+    60.62778,
+    8.07366,
+    60.65416
+  ],
+  "waterLevelM": 731.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sudndalsfjorden-601-r1.pmtiles",
+    "size": 1738920,
+    "sha256": "3772555bff393f1f9a4a1d3831cd845ca336dd28b546fd93993149503ef77d3c"
+  },
+  "contentSha256": "afd6a5853d82c0b5cf9a153c166e330be26d52ad4e3ff86df0739d1ec280d2b2"
+}

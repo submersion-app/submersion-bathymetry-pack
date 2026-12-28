@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-trinnensee",
+  "name": "Trinnensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.92052,
+    53.46459,
+    12.92749,
+    53.46875
+  ],
+  "waterLevelM": 65.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-trinnensee-r1.pmtiles",
+    "size": 738078,
+    "sha256": "554abe753e9a7811928a33abd4563a7b68d4ea0f1ce81fa1aa134b7b6672c98c"
+  },
+  "contentSha256": "c85e3b7ba2142c80058a4087c509ee2a385edcee5f6b236e8f3e644ee762629d"
+}

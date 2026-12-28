@@ -1,0 +1,28 @@
+{
+  "id": "no-fjellsendetjorna-28745",
+  "name": "Fjellsendetjørna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.63512,
+    61.20801,
+    5.64248,
+    61.21156
+  ],
+  "waterLevelM": 562.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fjellsendetjorna-28745-r1.pmtiles",
+    "size": 649991,
+    "sha256": "d1ea6d322bcfb3956d38a91381f5c59479b0e58f8d8e73d17e615595c5be50e1"
+  },
+  "contentSha256": "acb6d6712eafb0ce56c19ed0bcc897b8de7f6427fb597519c344326aaa65212c"
+}

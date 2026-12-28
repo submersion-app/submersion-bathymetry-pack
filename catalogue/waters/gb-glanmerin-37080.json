@@ -1,0 +1,28 @@
+{
+  "id": "gb-glanmerin-37080",
+  "name": "Glanmerin",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.84005,
+    52.57369,
+    -3.83625,
+    52.57645
+  ],
+  "waterLevelM": 191.03,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-glanmerin-37080-r1.pmtiles",
+    "size": 1148087,
+    "sha256": "89605004f89916ab7b7b8a09d8ddd7ed5dd66bb3a46e661157da8d2f15378bea"
+  },
+  "contentSha256": "093d1669b7d044b29c2b8561c20a1dd1f74787f9dd5c4ff5c4f72c153b39e1eb"
+}

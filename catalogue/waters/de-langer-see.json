@@ -1,0 +1,28 @@
+{
+  "id": "de-langer-see",
+  "name": "Langer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.7692,
+    52.23132,
+    13.79756,
+    52.25138
+  ],
+  "waterLevelM": 33.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-16T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-langer-see-r1.pmtiles",
+    "size": 1651350,
+    "sha256": "b49f4199fa1b4bc41df4d7c432b9abeaaecab7b8ed495b1a1c538a604e31f63d"
+  },
+  "contentSha256": "25ec0d97ac9c7cf83467334ecf18a08044c9d5c666e4e9ce223bf4cc00b2e738"
+}

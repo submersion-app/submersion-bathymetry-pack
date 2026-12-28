@@ -1,0 +1,28 @@
+{
+  "id": "no-breidfla-1081",
+  "name": "Breidflå",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.7638,
+    58.53932,
+    7.80669,
+    58.55935
+  ],
+  "waterLevelM": 167.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-breidfla-1081-r1.pmtiles",
+    "size": 1290499,
+    "sha256": "f3619a9f8ddd19dec44681a7d06bf13bf4bfd4d92cc74b22e17bbca3be16a8d8"
+  },
+  "contentSha256": "77c9c51ad94338beaf31c19a2f11553c9bb6fe6340dd7304130675033bc230f9"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "gb-talley-upper-39813",
+  "name": "Talley Upper",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.99502,
+    51.97753,
+    -3.98977,
+    51.98121
+  ],
+  "waterLevelM": 105.15,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-talley-upper-39813-r1.pmtiles",
+    "size": 1060424,
+    "sha256": "e4ed772dd7fbba6bf64f51eb3dc4e49eec7d53ae214643ad3f337d3efefd2e18"
+  },
+  "contentSha256": "f3bae3aa3dfdb1c63a23ed1422c9da418c6774e403a718cefb6dbca353bd03b3"
+}

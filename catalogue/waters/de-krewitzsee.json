@@ -1,0 +1,28 @@
+{
+  "id": "de-krewitzsee",
+  "name": "Krewitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.53123,
+    53.28519,
+    13.55242,
+    53.29129
+  ],
+  "waterLevelM": 77.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-02T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-krewitzsee-r1.pmtiles",
+    "size": 1213284,
+    "sha256": "0d80e295cb15d2aea7f88582d51a5acb3b79d35ab1148573530db872195cfab0"
+  },
+  "contentSha256": "eae070581386d8908594ef05b4d58d2444cb7903e9436dbe0971948273432377"
+}

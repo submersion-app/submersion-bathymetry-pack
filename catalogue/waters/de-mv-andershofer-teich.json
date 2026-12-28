@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-andershofer-teich",
+  "name": "Andershöfer Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.09664,
+    54.27745,
+    13.10222,
+    54.28202
+  ],
+  "waterLevelM": 10.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-andershofer-teich-r1.pmtiles",
+    "size": 739113,
+    "sha256": "b4dff2b409d0ea01ce876b1215cc27b179ab13de666d0a45915330918166ba22"
+  },
+  "contentSha256": "8b94e1df76d694e42db29baf867822b2416c99b885b4d9b24ddd0520c9e0e564"
+}

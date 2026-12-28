@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-lunax-o2705023",
+  "name": "Lac de la Gimone",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.63408,
+    43.30069,
+    0.68485,
+    43.33907
+  ],
+  "waterLevelM": 265.4,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2009-03-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-lunax-o2705023-r1.pmtiles",
+    "size": 371692,
+    "sha256": "2c96be9fa739663b296a5958ebed0b3542285bcbc88aaffcfcfbafef21093d26"
+  },
+  "contentSha256": "38d67f1a81c74a1cf713ff108fa98418783a1756488601d303327fb021974262"
+}

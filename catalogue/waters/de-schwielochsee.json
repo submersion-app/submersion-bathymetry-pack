@@ -1,0 +1,28 @@
+{
+  "id": "de-schwielochsee",
+  "name": "Schwielochsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.17611,
+    52.02645,
+    14.24645,
+    52.0876
+  ],
+  "waterLevelM": 41.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schwielochsee-r1.pmtiles",
+    "size": 4042141,
+    "sha256": "0d031f793bdd6b19de3a45c1801c3b6c09f932f68bde578d1042d0ea8e9d5cc0"
+  },
+  "contentSha256": "45a4bb1a7b5c7308530e4d78d5be1ae1f4299579918b869f2c1210a257bb86bc"
+}

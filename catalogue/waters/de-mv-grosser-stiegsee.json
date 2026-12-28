@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-stiegsee",
+  "name": "Großer Stiegsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.14044,
+    53.27147,
+    13.14659,
+    53.27515
+  ],
+  "waterLevelM": 60.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-stiegsee-r1.pmtiles",
+    "size": 781882,
+    "sha256": "eabc8bddec7771dbbadabbd39da628f3479116dd33441e1d263e7828ed7c01df"
+  },
+  "contentSha256": "182c6a2c69631396990419a0790aa2f432479db46c925b25c196167f0ec540c9"
+}

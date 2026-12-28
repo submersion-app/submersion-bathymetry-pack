@@ -1,0 +1,28 @@
+{
+  "id": "de-ost-see",
+  "name": "Ost-See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.24647,
+    51.43351,
+    13.26276,
+    51.44588
+  ],
+  "waterLevelM": 86.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-12-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-ost-see-r1.pmtiles",
+    "size": 1171232,
+    "sha256": "9b92420ca835082a14aa7f6ea05e6d32246c562846e37fe894dd2418e3bce574"
+  },
+  "contentSha256": "e0759a32b9b2cd53c361dbc439b201af9495006608977432aed938577f619b7c"
+}

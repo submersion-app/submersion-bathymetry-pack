@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-la-sillonniere-n3115003",
+  "name": "Retenue de la Sillonnière",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.18752,
+    46.65262,
+    -1.1325,
+    46.67389
+  ],
+  "waterLevelM": 50.1,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-la-sillonniere-n3115003-r1.pmtiles",
+    "size": 167942,
+    "sha256": "ae0913194757495bbe95a7c014addcb2b9609a032a851830e1ac7a716a1f2288"
+  },
+  "contentSha256": "463adb90215582c3a312bbf2cce684a8ddc7b349917a9ce39ee08b6837000444"
+}

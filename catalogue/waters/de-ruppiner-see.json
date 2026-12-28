@@ -1,0 +1,28 @@
+{
+  "id": "de-ruppiner-see",
+  "name": "Ruppiner See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.79843,
+    52.84663,
+    12.88815,
+    52.94968
+  ],
+  "waterLevelM": 36.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-ruppiner-see-r1.pmtiles",
+    "size": 6759433,
+    "sha256": "a9bab676d1c08f14b23af2ba9ddbf08bf4238df240b9827ecebc95bfa7dd4f05"
+  },
+  "contentSha256": "584cd8130207232af4bc5b9497942f434cbd593c4d1e33d9bb793875d3b0c2c3"
+}

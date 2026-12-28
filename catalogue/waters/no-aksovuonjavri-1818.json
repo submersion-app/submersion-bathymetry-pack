@@ -1,0 +1,28 @@
+{
+  "id": "no-aksovuonjavri-1818",
+  "name": "Ákšovuonjávri",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    21.32226,
+    69.87483,
+    21.44772,
+    69.90404
+  ],
+  "waterLevelM": 7.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-aksovuonjavri-1818-r1.pmtiles",
+    "size": 4189970,
+    "sha256": "3553c87b87af99baf760caf78e90b8be0dd20b78a54cf76761675acc1c55d2af"
+  },
+  "contentSha256": "2ff5399823a0a5d56165ef90628830bddb101bcbdb759c2f18d2391509bef191"
+}

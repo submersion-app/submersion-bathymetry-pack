@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gadebehner-see",
+  "name": "Gädebehner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.08182,
+    53.60394,
+    13.08902,
+    53.61304
+  ],
+  "waterLevelM": 43.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gadebehner-see-r1.pmtiles",
+    "size": 835289,
+    "sha256": "dd72487a27b4e0db04fe5824eefb6d4021a482e173aafe600b83992ba0c781b0"
+  },
+  "contentSha256": "db293c393799f996ed0d1d6135a3a7ced4482e3bb6791a38932db72bcc9f9758"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-vangsvatnet-2085",
+  "name": "Vangsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.27672,
+    60.59832,
+    6.42557,
+    60.64028
+  ],
+  "waterLevelM": 46.41,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vangsvatnet-2085-r1.pmtiles",
+    "size": 3916038,
+    "sha256": "2e25f34b69f35e1d4d7ac5c62fadb7ad7a5555c21d16dff3b5dbc626870fde8a"
+  },
+  "contentSha256": "6fe12054c349794be24f26182572a5c116cf8bd922660819973e19f4a16861c2"
+}

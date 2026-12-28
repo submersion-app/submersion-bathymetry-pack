@@ -1,0 +1,28 @@
+{
+  "id": "no-gaustadvatnet-890",
+  "name": "Gaustadvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.09422,
+    63.14177,
+    10.124,
+    63.1668
+  ],
+  "waterLevelM": 163.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gaustadvatnet-890-r1.pmtiles",
+    "size": 1727916,
+    "sha256": "d12ca3dae4bb129503f8df64061cedd3f87670bdf8533016569f184d94cece4e"
+  },
+  "contentSha256": "1496ec3cffb9166fb77979f0f3d867e380d65a7c815592d6c369d4817ad54ed2"
+}

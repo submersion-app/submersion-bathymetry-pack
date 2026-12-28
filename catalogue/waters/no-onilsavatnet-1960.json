@@ -1,0 +1,28 @@
+{
+  "id": "no-onilsavatnet-1960",
+  "name": "Onilsavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.42329,
+    62.20633,
+    7.45249,
+    62.22153
+  ],
+  "waterLevelM": 173.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1920; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1920-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-onilsavatnet-1960-r1.pmtiles",
+    "size": 1566366,
+    "sha256": "8ab46469beb6037a837e66c6932cbef4f02abb6be8fa18acced77a11b767d573"
+  },
+  "contentSha256": "a87228c44a7e844362943ff20a5c2317bcfe4e904424666e8c116d5b6e84acf0"
+}

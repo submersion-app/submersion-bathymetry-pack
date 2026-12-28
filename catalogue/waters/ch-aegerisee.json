@@ -1,0 +1,23 @@
+{
+  "id": "ch-aegerisee",
+  "name": "Ägerisee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.58778,
+    47.10168,
+    8.64396,
+    47.13842
+  ],
+  "waterLevelM": 724.1,
+  "sourceDatetime": "2015-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-aegerisee-r3.pmtiles",
+    "size": 16131349,
+    "sha256": "1920e213ba717a996faf150726fa111d3c1754214182065cdacdeaaee9108ad0"
+  },
+  "contentSha256": "ece97096091ba69cb67a5148f3dcc9885181f3355e5f462e9581a89b8032f31a"
+}

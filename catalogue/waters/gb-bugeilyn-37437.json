@@ -1,0 +1,28 @@
+{
+  "id": "gb-bugeilyn-37437",
+  "name": "Bugeilyn",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.74039,
+    52.51218,
+    -3.73277,
+    52.51858
+  ],
+  "waterLevelM": 455.25,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-bugeilyn-37437-r1.pmtiles",
+    "size": 1322846,
+    "sha256": "9b6335dd165ac45e99f92a3eb8e5834ba6e5717f0efa7ff726519890c86a6dd1"
+  },
+  "contentSha256": "875c6558a06b5b30b7e6865895f90c13c9c9a5d0a28ec9dbc6290b99b8cc6386"
+}

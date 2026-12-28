@@ -1,0 +1,28 @@
+{
+  "id": "gb-gafr-36159",
+  "name": "Gafr",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.91159,
+    52.70803,
+    -3.90779,
+    52.71034
+  ],
+  "waterLevelM": 409.45,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-gafr-36159-r1.pmtiles",
+    "size": 1263971,
+    "sha256": "000640adbd07a1ba1ceb333c81589f739b0785c601335ce34bec7f7a9a34dce7"
+  },
+  "contentSha256": "9aa3967ba6781bdf8fa38b07102cabf714acfb54024525a545f9e9cd908e428d"
+}

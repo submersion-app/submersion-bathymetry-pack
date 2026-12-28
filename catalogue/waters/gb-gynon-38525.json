@@ -1,0 +1,28 @@
+{
+  "id": "gb-gynon-38525",
+  "name": "Gynon",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.76641,
+    52.2639,
+    -3.75374,
+    52.26948
+  ],
+  "waterLevelM": 421.05,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-gynon-38525-r1.pmtiles",
+    "size": 1269429,
+    "sha256": "2950214027c02ea72134c5583665962c180c114e209ef7a93bb2315d6371fce5"
+  },
+  "contentSha256": "ad368bd1a2aba34d94cdfc321e72ae629bd26ee4788f022ed98b2628db5c4b81"
+}

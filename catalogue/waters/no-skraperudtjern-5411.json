@@ -1,0 +1,28 @@
+{
+  "id": "no-skraperudtjern-5411",
+  "name": "Skraperudtjern",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.84949,
+    59.86664,
+    10.8545,
+    59.87126
+  ],
+  "waterLevelM": 119.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1979; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1979-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skraperudtjern-5411-r1.pmtiles",
+    "size": 543248,
+    "sha256": "2a0dce8e674755b0a9ee8ccc61a17ecf8696f5d70e59f48e11161d78e88fe55d"
+  },
+  "contentSha256": "bca310cc3797f38a9335499c1dce124b2d78460d0357397468c3c70365a49a3f"
+}

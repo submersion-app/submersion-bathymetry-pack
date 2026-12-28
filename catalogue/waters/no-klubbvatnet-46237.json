@@ -1,0 +1,28 @@
+{
+  "id": "no-klubbvatnet-46237",
+  "name": "Klubbvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    14.81438,
+    67.36072,
+    14.8389,
+    67.37061
+  ],
+  "waterLevelM": 29.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1950; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1950-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-klubbvatnet-46237-r1.pmtiles",
+    "size": 1377005,
+    "sha256": "9dd89f1e9aec02a9aed5ef178ecc013b68aa79159625e579e7919ca23abd15d8"
+  },
+  "contentSha256": "9af0c34703e6ddb8ba9cf30170c258a293b917655bed8358ea874d4ea118f112"
+}

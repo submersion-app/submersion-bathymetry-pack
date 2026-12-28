@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dammsee",
+  "name": "Dammsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.338,
+    53.33083,
+    14.34256,
+    53.3349
+  ],
+  "waterLevelM": 23.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dammsee-r1.pmtiles",
+    "size": 773035,
+    "sha256": "551fbd89335c715d8d5ceed439cd3ff5e04b519d72fb79fff72657d120e05dba"
+  },
+  "contentSha256": "f0af3090c60b607e9367ba6740574ca861d6712b9f3eea878d43f7b78b8eb552"
+}

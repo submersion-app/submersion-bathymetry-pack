@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-krummer-see-27218",
+  "name": "Krummer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.09472,
+    53.28066,
+    13.09939,
+    53.28477
+  ],
+  "waterLevelM": 60.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-krummer-see-27218-r1.pmtiles",
+    "size": 843495,
+    "sha256": "77ddf89f355db9bfff4d8feb69195bafeaa4f7caad56a67ed7051d9f7cb88c0b"
+  },
+  "contentSha256": "3be9daf9435b1e3c11fe522c3f6f9bee7dfb49003f0bccd6c1caf0c0842c39a1"
+}

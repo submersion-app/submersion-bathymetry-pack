@@ -1,0 +1,28 @@
+{
+  "id": "no-vatnevatnet-1945",
+  "name": "Vatnevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.21589,
+    62.13474,
+    6.25269,
+    62.15886
+  ],
+  "waterLevelM": 86.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vatnevatnet-1945-r1.pmtiles",
+    "size": 1535376,
+    "sha256": "d99c1d351ea18271f737fb91f7f20f1c51522e0ab95227a4feded4dd2fb286d1"
+  },
+  "contentSha256": "49e693c76e612fb1ac0ae43b9c7ab9216e108c79956c0f1649ec202f2cc8eb9f"
+}

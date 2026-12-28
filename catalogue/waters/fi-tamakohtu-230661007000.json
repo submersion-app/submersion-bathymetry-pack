@@ -1,0 +1,27 @@
+{
+  "id": "fi-tamakohtu-230661007000",
+  "name": "Tämäkohtu",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.05036,
+    60.54983,
+    24.08937,
+    60.56903
+  ],
+  "waterLevelM": 115.63,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-tamakohtu-230661007000-r1.pmtiles",
+    "size": 325541,
+    "sha256": "d9802ccae54d65952993acc9acbb42520e8947d3909ee6d2bede4d0f7d973031"
+  },
+  "contentSha256": "de54b95f1706f48d66215fa53b5924923bbc9d1de5623f0879306dde61603d4d"
+}

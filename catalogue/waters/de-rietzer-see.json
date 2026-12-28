@@ -1,0 +1,28 @@
+{
+  "id": "de-rietzer-see",
+  "name": "Rietzer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.62855,
+    52.35761,
+    12.69218,
+    52.38265
+  ],
+  "waterLevelM": 29.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-11-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-rietzer-see-r1.pmtiles",
+    "size": 2153731,
+    "sha256": "4a6f84ba4ecdbcdd684f375fc90433a1a948560d1ca9b8e5c385c025bbb5aa99"
+  },
+  "contentSha256": "646f90e8b3ce5881bf2ddd7ace7245703732b88148bf9cc5618b268ec4605bd6"
+}

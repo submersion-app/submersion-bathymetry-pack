@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kramssee",
+  "name": "Kramssee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.95899,
+    53.35841,
+    12.98137,
+    53.37136
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kramssee-r1.pmtiles",
+    "size": 1506527,
+    "sha256": "61198900606c0de1d7e956d339e36a1dd63ce9969df6a3e629ebaa8430b91d25"
+  },
+  "contentSha256": "d6bc2a81863fe8ec2b3a9b824443de78b9b1f08e6f0dc0628992364a5e7f60e6"
+}

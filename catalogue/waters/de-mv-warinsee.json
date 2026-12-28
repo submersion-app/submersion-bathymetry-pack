@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-warinsee",
+  "name": "Warinsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.37266,
+    53.77018,
+    12.38823,
+    53.78935
+  ],
+  "waterLevelM": 24.35,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-warinsee-r1.pmtiles",
+    "size": 1462362,
+    "sha256": "b1fcc27b84fa45a1041a4fc142079a8bd99e58de0292b60648ad863f85bf2b6e"
+  },
+  "contentSha256": "ce158cae297d29c81fba2ace1402f22dea044b6bd6f264ca78a6e22962d13fd1"
+}

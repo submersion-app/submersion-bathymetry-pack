@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-du-chammet-l0015303",
+  "name": "Lac du Chammet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.98599,
+    45.70898,
+    2.0019,
+    45.73568
+  ],
+  "waterLevelM": 713.59,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 330,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-05-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-du-chammet-l0015303-r1.pmtiles",
+    "size": 114236,
+    "sha256": "a84dcb2580bd9c1dffb9104f5abaca81a4d4f480a87436e494d495e6783fa85b"
+  },
+  "contentSha256": "a07df6215fceab3531b02172d06a11b9cdfa26795fde3d3d6b68460690660424"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wokuhlsee",
+  "name": "Wokuhlsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.07082,
+    53.53376,
+    13.07559,
+    53.53922
+  ],
+  "waterLevelM": 46.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wokuhlsee-r1.pmtiles",
+    "size": 776091,
+    "sha256": "275d95b52e02eada9a64053eeb9f025e55a9d3c3ddcb9b774946a1cdc3847a88"
+  },
+  "contentSha256": "44cb3b604bd440249cc830971043b0824f5e01d737a9c42f17a06e34c63f1183"
+}

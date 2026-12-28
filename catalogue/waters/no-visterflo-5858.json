@@ -1,0 +1,28 @@
+{
+  "id": "no-visterflo-5858",
+  "name": "Visterflo",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.97669,
+    59.27328,
+    11.02649,
+    59.31096
+  ],
+  "waterLevelM": 0.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 3 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 3.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-visterflo-5858-r1.pmtiles",
+    "size": 1544855,
+    "sha256": "6b334e160d44d898ae4e1b7f3c08e64dcda7303dbe667f97a5d226efd155a1b2"
+  },
+  "contentSha256": "9d95413aff1494f431112ce5f1da594a554f0bfb1522582c7c77dce2c3782bbd"
+}

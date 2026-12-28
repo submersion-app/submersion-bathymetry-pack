@@ -1,0 +1,28 @@
+{
+  "id": "de-rahmer-see",
+  "name": "Rahmer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.39647,
+    52.74305,
+    13.42642,
+    52.75243
+  ],
+  "waterLevelM": 48.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-rahmer-see-r1.pmtiles",
+    "size": 1296823,
+    "sha256": "9526f7deb96beb8d23b6c2862bdd3537d672334f43c3ad6b9fcf24a9ace239a9"
+  },
+  "contentSha256": "e772351773ba15f3cce8856b8cfcd1383c6d75d5e992e5de90bd68383a16099a"
+}

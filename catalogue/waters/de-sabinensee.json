@@ -1,0 +1,28 @@
+{
+  "id": "de-sabinensee",
+  "name": "Sabinensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.76025,
+    53.10778,
+    13.77553,
+    53.12006
+  ],
+  "waterLevelM": 61.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-sabinensee-r1.pmtiles",
+    "size": 1425496,
+    "sha256": "9e800ab6a7e5775d08ce150a914c10d06ac90c313871cbae76097ad493766b2b"
+  },
+  "contentSha256": "2b79b2ccaa7aed35c05d09dde0f3e9b7316caa7bc5047408a36a32a6e5eaf1c6"
+}

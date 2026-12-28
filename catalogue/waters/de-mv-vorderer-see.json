@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-vorderer-see",
+  "name": "Vorderer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.59316,
+    53.52965,
+    13.59782,
+    53.53374
+  ],
+  "waterLevelM": 88.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-vorderer-see-r1.pmtiles",
+    "size": 725983,
+    "sha256": "4f8c086f4ad8026cd124e3a25cbf54e609656dbb4650c514ed9f3d94ac0721a8"
+  },
+  "contentSha256": "3dda138a503e9a7dc1b2f34661049a86e84fc4694b8e7c04ca92bb32ee353e24"
+}

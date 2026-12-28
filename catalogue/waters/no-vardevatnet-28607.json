@@ -1,0 +1,28 @@
+{
+  "id": "no-vardevatnet-28607",
+  "name": "Vardevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.54197,
+    61.27295,
+    5.55886,
+    61.2841
+  ],
+  "waterLevelM": 576.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vardevatnet-28607-r1.pmtiles",
+    "size": 1012277,
+    "sha256": "b123a97eafb20bbcf40a5119aaeb5a8f6a5fe3403e0298821cb07a048a750d03"
+  },
+  "contentSha256": "74a1f0137176015cba097795706a85935e12f15796b9c1fd768a1d5087880247"
+}

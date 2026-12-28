@@ -1,0 +1,27 @@
+{
+  "id": "fr-bassin-de-saint-ferreol-o4515013",
+  "name": "Bassin de Saint-Ferréol",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.0188,
+    43.43273,
+    2.0399,
+    43.44011
+  ],
+  "waterLevelM": 345.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-04-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-bassin-de-saint-ferreol-o4515013-r1.pmtiles",
+    "size": 92058,
+    "sha256": "3636a1190c8acb57ab6adda184d0d013cc7e469aaa77ec7dabbcb14c730ebcc0"
+  },
+  "contentSha256": "543367cab4e95c8319c9cf988b6b16de5aa15fad5b91e985980a472a6bf73c3e"
+}

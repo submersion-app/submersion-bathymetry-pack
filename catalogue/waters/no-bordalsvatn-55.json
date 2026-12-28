@@ -1,0 +1,28 @@
+{
+  "id": "no-bordalsvatn-55",
+  "name": "Bordalsvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.30856,
+    59.7834,
+    7.41694,
+    59.84153
+  ],
+  "waterLevelM": 888.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1958; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1958-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bordalsvatn-55-r1.pmtiles",
+    "size": 3873730,
+    "sha256": "e08d1891c985d65515a96bc0fd94a6eef1b8fa77d493a93bdee8644c48a7de73"
+  },
+  "contentSha256": "4c120cbb663e45e504e0638b69b4535227cfe90b1c745435774a5784178e3991"
+}

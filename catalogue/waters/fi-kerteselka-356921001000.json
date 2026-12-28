@@ -1,0 +1,27 @@
+{
+  "id": "fi-kerteselka-356921001000",
+  "name": "Kerteselkä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.77604,
+    61.94956,
+    24.88173,
+    62.00319
+  ],
+  "waterLevelM": 105.33,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kerteselka-356921001000-r1.pmtiles",
+    "size": 1130589,
+    "sha256": "8f1aef43fd760ed0dcde88a97fdb46c36c57f809cfc375ec0569b0b90bd7bc3c"
+  },
+  "contentSha256": "5d8775eb9bb5130c3d32f323064f0b27f087f8409084a1a55e847710136edf4a"
+}

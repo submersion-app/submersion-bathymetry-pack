@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-villaumur-j7055003",
+  "name": "Plan d'Eau de la Cantache",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.29645,
+    48.12702,
+    -1.24458,
+    48.14772
+  ],
+  "waterLevelM": 60.5,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 150,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-09-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-villaumur-j7055003-r1.pmtiles",
+    "size": 208064,
+    "sha256": "c8947d6c7421bb25f62ec5cbed53819898b14a7d862d811ff9375e01a7ada190"
+  },
+  "contentSha256": "ec59a04e89da25320796f3c71d6e5d25a4d0dcbf33bc9e8cfe40ee92cc0782a8"
+}

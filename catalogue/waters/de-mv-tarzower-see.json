@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tarzower-see",
+  "name": "Tarzower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.58181,
+    53.80561,
+    11.5908,
+    53.81392
+  ],
+  "waterLevelM": 42.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tarzower-see-r1.pmtiles",
+    "size": 1085188,
+    "sha256": "9552d163b440740a277bfcd6a56350e318f28f0374bafff8c2099c3ab6a24690"
+  },
+  "contentSha256": "2dd1408b2ee8f475020865afe52ca4876a6e23b4da62eba4fa03398aa0703275"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-kolkonjarvi-042421001000",
+  "name": "Kolkonjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.03636,
+    61.95872,
+    28.26787,
+    62.04993
+  ],
+  "waterLevelM": 98.54,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kolkonjarvi-042421001000-r1.pmtiles",
+    "size": 2947839,
+    "sha256": "bbcc15d9ee436fca832aa6e8effcce7017d98eaf824f1b5e110cbaaa2fc57316"
+  },
+  "contentSha256": "fd24b8cb84aa557a3b04dfe740c21e90a4ece1e2be41be2711de62c76666470c"
+}

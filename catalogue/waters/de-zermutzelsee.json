@@ -1,0 +1,28 @@
+{
+  "id": "de-zermutzelsee",
+  "name": "Zermützelsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.81684,
+    53.00136,
+    12.84529,
+    53.01983
+  ],
+  "waterLevelM": 38.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-zermutzelsee-r1.pmtiles",
+    "size": 1947352,
+    "sha256": "3c7b8614be0c05bb593efe47d66e98362a2393a0ac22d1b60b824061746c3cf5"
+  },
+  "contentSha256": "0a89d88bb89d74efd400bc6b1aface93d4d4a61d342e1b0ea0b8720abd184564"
+}

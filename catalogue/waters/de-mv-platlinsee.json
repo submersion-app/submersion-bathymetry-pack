@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-platlinsee",
+  "name": "Plätlinsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.96886,
+    53.22005,
+    13.00465,
+    53.24938
+  ],
+  "waterLevelM": 54.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-platlinsee-r1.pmtiles",
+    "size": 2275429,
+    "sha256": "a7ffb25ff410452fdf698295c99ab73eddd08118a76f4efafbbb14ee3ad9b53e"
+  },
+  "contentSha256": "ec601db4ce07535c70daf34ae5ab82fdb1973fb7c47f041a4dfe8c95b2e5fa5f"
+}

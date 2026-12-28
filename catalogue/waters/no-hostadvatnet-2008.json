@@ -1,0 +1,28 @@
+{
+  "id": "no-hostadvatnet-2008",
+  "name": "Hostadvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.18641,
+    62.92456,
+    7.21823,
+    62.94647
+  ],
+  "waterLevelM": 25.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1992; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1992-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hostadvatnet-2008-r1.pmtiles",
+    "size": 1097342,
+    "sha256": "f719eab65ec35d5e4fba98969b600a956f59858a0e798c9fd9959d99c4d80343"
+  },
+  "contentSha256": "1b7c08a9829b27501314d58593da3fd30f360c276a3c9526cbd0ca42c42dfb22"
+}

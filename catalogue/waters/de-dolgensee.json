@@ -1,0 +1,28 @@
+{
+  "id": "de-dolgensee",
+  "name": "Dolgensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.72971,
+    52.24032,
+    13.76458,
+    52.25686
+  ],
+  "waterLevelM": 33.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-12-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-dolgensee-r1.pmtiles",
+    "size": 1569406,
+    "sha256": "7db15c3c537d7ce6d0bec4d72710b289a0aa2b40ef505c3550fdf36abbae4936"
+  },
+  "contentSha256": "d77c372dd13117eac63ccad6c28426cbeaa72f21c613256205f15cef4b2d8dc2"
+}

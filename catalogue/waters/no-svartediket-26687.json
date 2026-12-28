@@ -1,0 +1,28 @@
+{
+  "id": "no-svartediket-26687",
+  "name": "Svartediket",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.36058,
+    60.38248,
+    5.38865,
+    60.39448
+  ],
+  "waterLevelM": 76.33,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-svartediket-26687-r1.pmtiles",
+    "size": 1182515,
+    "sha256": "e11b13ebd70d48a75bfd92225f3b30d89c1200455abdc0604114099db4f90532"
+  },
+  "contentSha256": "2454dfd3ccfa4112d5e7994464e73bfd35d9257c7fc1630ef05449778dd69706"
+}

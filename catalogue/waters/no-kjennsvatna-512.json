@@ -1,0 +1,28 @@
+{
+  "id": "no-kjennsvatna-512",
+  "name": "Austre Kjennsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    14.22037,
+    66.05846,
+    14.30092,
+    66.09338
+  ],
+  "waterLevelM": 526.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 2001; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "2001-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kjennsvatna-512-r1.pmtiles",
+    "size": 3530981,
+    "sha256": "1fa80951f2e9dc54bb78e82b9439846ee6b6f8ebf7092f451dc5ae1517ab22ed"
+  },
+  "contentSha256": "9d44059c96130943f256579167907f1010d6fa1acdc2cfd1ff877328f261a544"
+}

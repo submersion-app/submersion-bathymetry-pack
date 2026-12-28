@@ -1,0 +1,28 @@
+{
+  "id": "no-bergsvatnet-28474",
+  "name": "Bergsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.55503,
+    61.38838,
+    5.57946,
+    61.39443
+  ],
+  "waterLevelM": 572.42,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bergsvatnet-28474-r1.pmtiles",
+    "size": 1026955,
+    "sha256": "3322e7f977890c13660e607045900c3613c909935e55b1361fa78fc4aee02007"
+  },
+  "contentSha256": "210f5e39ade6c7077a40ce5ddc979546957cda2fa5d338a3783aaf532bcef090"
+}

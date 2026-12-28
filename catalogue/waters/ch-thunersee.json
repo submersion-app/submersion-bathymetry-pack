@@ -1,0 +1,23 @@
+{
+  "id": "ch-thunersee",
+  "name": "Thunersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    7.62626,
+    46.65361,
+    7.83295,
+    46.74696
+  ],
+  "waterLevelM": 557.7,
+  "sourceDatetime": "2019-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-thunersee-r3.pmtiles",
+    "size": 63883164,
+    "sha256": "26ed9124dc7f2cde07bba0439964680e056079f5cf6333c350e9c447f4095ee4"
+  },
+  "contentSha256": "6e7b1ceafdac8d04af57152b022e27938b6bf27101d594fb6f1b846e52b0d32b"
+}

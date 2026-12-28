@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-viereggenhofer-teich",
+  "name": "Viereggenhöfer Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.4524,
+    53.86898,
+    11.46371,
+    53.87737
+  ],
+  "waterLevelM": 8.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-viereggenhofer-teich-r1.pmtiles",
+    "size": 1174238,
+    "sha256": "38947cee00645616f8ba3b6225d902e32965d320e0895b5d1cc1f199d371dd6a"
+  },
+  "contentSha256": "3e97cc983a5c2406fd7abcc6b19ec14309c1a9d42a44642a3377a098f136b9d6"
+}

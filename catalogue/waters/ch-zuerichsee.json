@@ -1,0 +1,23 @@
+{
+  "id": "ch-zuerichsee",
+  "name": "Zürichsee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.533,
+    47.19949,
+    8.81703,
+    47.3666
+  ],
+  "waterLevelM": 405.7,
+  "sourceDatetime": "2014-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-zuerichsee-r3.pmtiles",
+    "size": 60341290,
+    "sha256": "43df8f684655c1012374cd0de416354facc175c15a8354ab44bdd196e8f8ced4"
+  },
+  "contentSha256": "9cd19dd3adf5a837a3b5a2e38f89e68d3ba8fbc6a8efa79e9ae3998c3f261ee7"
+}

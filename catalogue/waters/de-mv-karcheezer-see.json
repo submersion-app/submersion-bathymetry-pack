@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-karcheezer-see",
+  "name": "Karcheezer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.04845,
+    53.75268,
+    12.07177,
+    53.76177
+  ],
+  "waterLevelM": 7.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-karcheezer-see-r1.pmtiles",
+    "size": 1244429,
+    "sha256": "cc0c81cbf478b31c1e1a201d882b41a5e25eacd1fe8ec846b7ac893bf8808a89"
+  },
+  "contentSha256": "7cee8ec9abf27a256f7762ca695c32ae481a4f14df4a294f9b92858bdc526b46"
+}

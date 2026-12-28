@@ -1,0 +1,28 @@
+{
+  "id": "no-svartetjerna-28467",
+  "name": "Svartetjerna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.31977,
+    61.3877,
+    5.32839,
+    61.39221
+  ],
+  "waterLevelM": 422.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-svartetjerna-28467-r1.pmtiles",
+    "size": 705439,
+    "sha256": "1c4f60d31386b1e6ecef0eb6953b675bfd2e32497d3412c48e1c26837b3678b9"
+  },
+  "contentSha256": "fbbd2e6395630b859f0fbfca4080d81a9a6c78d07135343357e3938d4d3b317c"
+}

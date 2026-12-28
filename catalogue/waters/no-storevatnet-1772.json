@@ -1,0 +1,28 @@
+{
+  "id": "no-storevatnet-1772",
+  "name": "Storevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.04695,
+    61.66573,
+    6.1167,
+    61.69467
+  ],
+  "waterLevelM": 483.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1973; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1973-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-storevatnet-1772-r1.pmtiles",
+    "size": 2103731,
+    "sha256": "65dbb63eff54ed541d9c5e59ce1122fde067f9f61bbcbd8ccc7ca6ea79b2f6a5"
+  },
+  "contentSha256": "bf7e9a1b0db3946a478a7590903179374f618326a1eb7eaa104a696e49a85ed3"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-smalvann-5105",
+  "name": "Smalvann",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.68889,
+    60.11464,
+    10.70203,
+    60.11953
+  ],
+  "waterLevelM": 378.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1997; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1997-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-smalvann-5105-r1.pmtiles",
+    "size": 550271,
+    "sha256": "4d187cb1e9cd17b7761553f1cd66ed9ae5e2e3cc80bd98d7b0e161668a873f5b"
+  },
+  "contentSha256": "a15b1e2c10eadeb4eb02b7ad405f5765663ae2eed56c14e4dd249cdfdfdcd5a5"
+}

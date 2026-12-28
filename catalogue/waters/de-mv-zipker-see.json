@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zipker-see",
+  "name": "Zipker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.79354,
+    54.34602,
+    12.7999,
+    54.35017
+  ],
+  "waterLevelM": 0.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zipker-see-r1.pmtiles",
+    "size": 641573,
+    "sha256": "3dd228ded6ad4ec34b2c0738688021c5eb38207738fbcbbbba5651d72f85f877"
+  },
+  "contentSha256": "7af1dbbe9ab9d714d7d9c29d961cd99b713d4265ba16845cb86c83c55d5f4f0c"
+}

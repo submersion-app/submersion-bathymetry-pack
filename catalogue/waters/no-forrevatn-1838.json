@@ -1,0 +1,28 @@
+{
+  "id": "no-forrevatn-1838",
+  "name": "Førrevatnet (Blåsjø)",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.67456,
+    59.28165,
+    6.88524,
+    59.39085
+  ],
+  "waterLevelM": 1054.9,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1966; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1966-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-forrevatn-1838-r1.pmtiles",
+    "size": 11256611,
+    "sha256": "6b899263a80483e4188ff5456aab9431fac17d62790e1b70cb0aba9457f08f6a"
+  },
+  "contentSha256": "dcbb1d8f044bac61e16a2887316933374aa4d7a0e5236346680cdca2f9ea13b6"
+}

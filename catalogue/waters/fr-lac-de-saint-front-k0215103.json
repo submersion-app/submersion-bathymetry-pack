@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-saint-front-k0215103",
+  "name": "Lac de Saint-Front",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.16458,
+    44.97843,
+    4.17485,
+    44.98439
+  ],
+  "waterLevelM": 1234.72,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-07-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-saint-front-k0215103-r1.pmtiles",
+    "size": 33450,
+    "sha256": "4df7b2912ac6c2ddd89a9d11fa3786b3b5ecc51237682cb36cf467ef25ae8bb3"
+  },
+  "contentSha256": "86758644e91521abbfdfb2dd09a74f8fd9f5284182364df72f1e73b0b668e88d"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-fossafjelltjonna-31474",
+  "name": "Fossafjelltjønna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.10278,
+    62.45273,
+    8.11525,
+    62.45731
+  ],
+  "waterLevelM": 983.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1965; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fossafjelltjonna-31474-r1.pmtiles",
+    "size": 727130,
+    "sha256": "5a1f8f0088e670e11f378dfd24d4de392a693429d70ff3c8d94fbcf045d9ae0f"
+  },
+  "contentSha256": "c52e8953a0e08df07b65ca930877ffb1aae612d060cb5c615e6410f8ba8ae1e6"
+}

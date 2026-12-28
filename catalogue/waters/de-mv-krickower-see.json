@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-krickower-see",
+  "name": "Krickower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.19701,
+    53.44513,
+    13.2059,
+    53.45963
+  ],
+  "waterLevelM": 44.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-krickower-see-r1.pmtiles",
+    "size": 1280141,
+    "sha256": "905edcc4cca068d41ee902aac5202935da4c1fe3c3f8a4966289d4d53276cadf"
+  },
+  "contentSha256": "ec8f0b029c6a254f9fbc105fc1f9579495e6edb0c44605cf558523b47501b0a2"
+}

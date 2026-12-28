@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-rochereau-n30-4103",
+  "name": "Retenue de Rochereau",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.9651,
+    46.68864,
+    -0.9345,
+    46.72378
+  ],
+  "waterLevelM": 52.24,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 150,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-rochereau-n30-4103-r1.pmtiles",
+    "size": 189904,
+    "sha256": "ac42fe67aeb656d01c08a833d106bf08f5e84072e62c6a147d783a23d4c4b16a"
+  },
+  "contentSha256": "8d53078a67f0bf3b74fd8208c0ea3c4580eb8ea50112493461c0aed312ce76b3"
+}

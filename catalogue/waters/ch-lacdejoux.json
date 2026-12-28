@@ -1,0 +1,23 @@
+{
+  "id": "ch-lacdejoux",
+  "name": "Lac de Joux",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    6.23898,
+    46.61067,
+    6.33251,
+    46.66834
+  ],
+  "waterLevelM": 1004.1,
+  "sourceDatetime": "2023-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-lacdejoux-r3.pmtiles",
+    "size": 17876001,
+    "sha256": "9ff0941917df022de5b524c677d96f589cfcc9698177125c556bc1f24b521d96"
+  },
+  "contentSha256": "0bcb198447018ffc2da87c6fad6a3fc0521118c0912e85f0dd59571d20a957a8"
+}

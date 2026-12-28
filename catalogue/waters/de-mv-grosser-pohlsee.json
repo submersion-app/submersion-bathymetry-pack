@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-pohlsee",
+  "name": "Großer Pohlsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.53423,
+    53.65604,
+    11.54207,
+    53.65985
+  ],
+  "waterLevelM": 30.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-pohlsee-r1.pmtiles",
+    "size": 730197,
+    "sha256": "76baa7e7512c4a06576d45d957d58c000f415a2d8fa3d24cfb0f5b6e8342e834"
+  },
+  "contentSha256": "14b735676f64ca1363502ff363d50bd18af94e1f0d996e7889e15fccb9798246"
+}

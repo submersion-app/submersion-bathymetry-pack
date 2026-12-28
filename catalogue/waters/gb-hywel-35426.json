@@ -1,0 +1,28 @@
+{
+  "id": "gb-hywel-35426",
+  "name": "Hywel",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.9868,
+    52.81927,
+    -3.98223,
+    52.82204
+  ],
+  "waterLevelM": 533.11,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-hywel-35426-r1.pmtiles",
+    "size": 1432778,
+    "sha256": "fa30e3cbff6b2e12bcb4bb61bb1cc32939a67fbbe732fa8e74ef67abe11bdfaf"
+  },
+  "contentSha256": "56a09c3d2bd176978d99d58fdcabfb99c8e3e9fd003c870a649086f67c021ad2"
+}

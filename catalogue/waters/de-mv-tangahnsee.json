@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tangahnsee",
+  "name": "Tangahnsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.47088,
+    53.3928,
+    12.48027,
+    53.39928
+  ],
+  "waterLevelM": 72.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tangahnsee-r1.pmtiles",
+    "size": 921887,
+    "sha256": "9022186c34be364174786209924874eb1ce2d557fbb806652348b382f3dce1f6"
+  },
+  "contentSha256": "eb3956228039cae6248f4439ca9f82d6c62215dc1ded8ff1b4e55021b39e460b"
+}

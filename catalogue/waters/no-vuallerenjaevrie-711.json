@@ -1,0 +1,28 @@
+{
+  "id": "no-vuallerenjaevrie-711",
+  "name": "Vuallerenjaevrie",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.41697,
+    64.38094,
+    13.52456,
+    64.3973
+  ],
+  "waterLevelM": 506.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1980; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vuallerenjaevrie-711-r1.pmtiles",
+    "size": 3034907,
+    "sha256": "598f2e214b3b7702f24742d9a97236c477e134271f80e1e57af1f530c6144746"
+  },
+  "contentSha256": "28bb415e447221c7aeda0b778e2df0fb3e71693e0dd270fbcc34e8e89c6147fd"
+}

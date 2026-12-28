@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-frankenteich",
+  "name": "Frankenteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.07997,
+    54.30222,
+    13.09731,
+    54.31192
+  ],
+  "waterLevelM": 2.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-frankenteich-r1.pmtiles",
+    "size": 1215323,
+    "sha256": "f41b3d56b81597edb27242d368952c8f05c4d90732eccda1c8cced4ec3229f9b"
+  },
+  "contentSha256": "d2c2c4505aabaf94b15c47e57dc106361ad0d184cdbd9d70012287dc2128dd9b"
+}

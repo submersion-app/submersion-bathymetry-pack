@@ -1,0 +1,28 @@
+{
+  "id": "no-jaegervatnet-1714",
+  "name": "Jægervatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    19.84433,
+    69.68708,
+    19.93475,
+    69.74064
+  ],
+  "waterLevelM": 2.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-jaegervatnet-1714-r1.pmtiles",
+    "size": 4212374,
+    "sha256": "04f1252216efe58f941c9a6acf4b506f5c6e851d77293746b9dc71b9c779d7c4"
+  },
+  "contentSha256": "d247fe6d80dface8e88f5fc8093a9408e3cd90da2526a813a865b6a343b5c848"
+}

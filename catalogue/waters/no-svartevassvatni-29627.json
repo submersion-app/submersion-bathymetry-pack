@@ -1,0 +1,28 @@
+{
+  "id": "no-svartevassvatni-29627",
+  "name": "Svartevassvatni",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.59013,
+    61.40632,
+    6.61465,
+    61.41613
+  ],
+  "waterLevelM": 966.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1972; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1972-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-svartevassvatni-29627-r1.pmtiles",
+    "size": 1128957,
+    "sha256": "23dfaf2a0befc6de7024240a58d3f2bb7292868ba42718279098e2ae8d2151ec"
+  },
+  "contentSha256": "5ba4c62305363b534160d949a43b6dd843e5c3d50fa4e4b96e7a0e84fd489bd4"
+}

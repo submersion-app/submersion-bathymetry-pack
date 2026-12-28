@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-horster-see",
+  "name": "Horster See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.40646,
+    54.0419,
+    12.41194,
+    54.04426
+  ],
+  "waterLevelM": 39.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-horster-see-r1.pmtiles",
+    "size": 744621,
+    "sha256": "c2ed125fc97eb0a87c57129577a394687fef770237135d27e5b8202a9577d7b8"
+  },
+  "contentSha256": "40af9ce73fe14e6497bd8b080c53b4fecb5601a06c9d89e28bc9429f7d3ee7f2"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-zenssee",
+  "name": "Zenssee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.32102,
+    53.1825,
+    13.35489,
+    53.20767
+  ],
+  "waterLevelM": 54.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-11-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-zenssee-r1.pmtiles",
+    "size": 2411279,
+    "sha256": "46859faeea9cb671696fab47685709b44dcee7948cc1acb01d4dd0d5a2f9751d"
+  },
+  "contentSha256": "c1518ec2d87c4bd8961a041fb9becda5572a186ea654d84e167138fa6017bd67"
+}

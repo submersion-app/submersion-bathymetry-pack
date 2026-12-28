@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-lahnajarvi-149121016000",
+  "name": "Iso Lahnajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.55415,
+    61.20587,
+    26.58416,
+    61.22302
+  ],
+  "waterLevelM": 84.33,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-lahnajarvi-149121016000-r1.pmtiles",
+    "size": 236382,
+    "sha256": "39718adb8d82974ca88f75cce807fa2aad5341f6082ecc542cef8a4fb6ba1246"
+  },
+  "contentSha256": "6b1f5ce11149b5e9969083e4f9fdec790af60c24b47890934f9f46bbdc74f892"
+}

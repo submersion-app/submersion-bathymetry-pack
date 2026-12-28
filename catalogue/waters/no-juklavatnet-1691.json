@@ -1,0 +1,28 @@
+{
+  "id": "no-juklavatnet-1691",
+  "name": "Juklavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.34278,
+    60.19846,
+    6.42191,
+    60.22588
+  ],
+  "waterLevelM": 1049.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-juklavatnet-1691-r1.pmtiles",
+    "size": 2792889,
+    "sha256": "ce548a884dee2b6bf0d5e2becf360c147f1e0dfee081541008586271495eb345"
+  },
+  "contentSha256": "4d27c806ae784ecdf19c25dd56f14610d23e92472e0a086ebe180502b1d69c8b"
+}

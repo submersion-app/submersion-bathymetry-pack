@@ -1,0 +1,28 @@
+{
+  "id": "no-brossvikvatnet-1447",
+  "name": "Brossvikvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.09972,
+    61.04346,
+    5.13988,
+    61.06069
+  ],
+  "waterLevelM": 33.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-brossvikvatnet-1447-r1.pmtiles",
+    "size": 1552880,
+    "sha256": "e95ba3c91e2adf52712830a45fe2f9d16ec4691dd4ed685bab27c17a454d97e8"
+  },
+  "contentSha256": "d071ac0b09d42dc8e4ad9dee522ad4ecc1307ef040b235a36f883546f2e66b94"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kummerower-see",
+  "name": "Kummerower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.7963,
+    53.76591,
+    12.91808,
+    53.84975
+  ],
+  "waterLevelM": 0.58,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kummerower-see-r1.pmtiles",
+    "size": 6101458,
+    "sha256": "0c9d176f460e2f231344d9b684b2cd66c95786595fb369eafb4d370f382791dd"
+  },
+  "contentSha256": "0fd7654d042e880b45540337c3f68b3a23ccb52bf3d4fc8abe131e21efe9c57c"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-d-aureilhan-s32-4003",
+  "name": "Lac d'Aureilhan",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.23401,
+    44.20972,
+    -1.18218,
+    44.23635
+  ],
+  "waterLevelM": 6.3,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 130,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-04-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-d-aureilhan-s32-4003-r1.pmtiles",
+    "size": 236174,
+    "sha256": "576e560b1105b1fb2e269260262cadf1cf3fb17c2407b724afc999da2078d61c"
+  },
+  "contentSha256": "7288e2258d27583c3553d446827771565b40d744591fcbd27d2e103aee70662f"
+}

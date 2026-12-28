@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-de-moulin-ribou-m7205203",
+  "name": "Lac de Ribou",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.84922,
+    47.02369,
+    -0.81648,
+    47.04138
+  ],
+  "waterLevelM": 86.67,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 110,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-de-moulin-ribou-m7205203-r1.pmtiles",
+    "size": 115997,
+    "sha256": "fdda235bce9dcd25a6746316102bb34163be4caef4e7c8884ee49ef3576227a9"
+  },
+  "contentSha256": "3f6b69c476c38c5a99ba8b3bfb6039b8069ef22a93a883fdd6ee9097d6e187a1"
+}

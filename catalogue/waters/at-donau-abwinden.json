@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-abwinden",
+  "name": "Donau, Stauraum Abwinden-Asten",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    14.14286,
+    48.25021,
+    14.43144,
+    48.33276
+  ],
+  "waterLevelM": 251.22,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2022-08-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-abwinden-r5.pmtiles",
+    "size": 35223650,
+    "sha256": "7d24ce443ff9213a040d7a31bd62175aa016825fae842c171302af973b89fde5"
+  },
+  "contentSha256": "eb8abdaf98a978fe0e5ffa9d2661e35cce8bc0d1e8d76803e34b416e8e5f8832"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-du-bouchet-k0129003",
+  "name": "Lac du Bouchet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    3.78508,
+    44.90507,
+    3.79595,
+    44.91235
+  ],
+  "waterLevelM": 1206.51,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 150,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-04-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-du-bouchet-k0129003-r1.pmtiles",
+    "size": 63242,
+    "sha256": "63b63b7629de681ca29340f02c1aee14d0c2ffb111c4b8a42da03a0596c8aaa5"
+  },
+  "contentSha256": "50fe9cb191d11affc9bfff26fd124eebe84841baf03f85f5de4b6ea38832b888"
+}

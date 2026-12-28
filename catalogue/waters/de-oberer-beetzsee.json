@@ -1,0 +1,28 @@
+{
+  "id": "de-oberer-beetzsee",
+  "name": "Oberer Beetzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.64447,
+    52.48238,
+    12.71301,
+    52.51334
+  ],
+  "waterLevelM": 28.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-27T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-oberer-beetzsee-r1.pmtiles",
+    "size": 2741463,
+    "sha256": "19bbbf4c36009ac9ab90d024010fb33253d77aace90a600fb2763c1848fba069"
+  },
+  "contentSha256": "af68ccaeb3ee3773bd2e7b7a2ebb45f1fc2e3e060d83c45b6555bfb823de9d82"
+}

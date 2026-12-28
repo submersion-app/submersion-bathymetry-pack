@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-freudenau",
+  "name": "Donau, Stauraum Freudenau",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    16.2428,
+    48.17739,
+    16.47786,
+    48.35629
+  ],
+  "waterLevelM": 161.58,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2026-03-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-freudenau-r5.pmtiles",
+    "size": 32103133,
+    "sha256": "f236e4c6c62148f556548cfa3bc1c5ebf8f0d3033c6d2e93f40dcfd52e9c3e0e"
+  },
+  "contentSha256": "a6c636b5774de646aef61757015fc09ab24085c1d829a7f20f2a47f60d89a889"
+}

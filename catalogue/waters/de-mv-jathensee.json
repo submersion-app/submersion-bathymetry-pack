@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-jathensee",
+  "name": "Jäthensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.87982,
+    53.34207,
+    12.91213,
+    53.35834
+  ],
+  "waterLevelM": 59.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-jathensee-r1.pmtiles",
+    "size": 1642830,
+    "sha256": "e7990c1d6526a58a2713f5b29ef52b9a1acb3f6f6d69e1e930f4defa4f9ba312"
+  },
+  "contentSha256": "042ea16004d152ada138fcb6660623912362add14cf10a6e0a36c529042dcca5"
+}

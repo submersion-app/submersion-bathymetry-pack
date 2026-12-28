@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-boissower-see",
+  "name": "Boissower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.97232,
+    53.56341,
+    10.98125,
+    53.57041
+  ],
+  "waterLevelM": 36.86,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-boissower-see-r1.pmtiles",
+    "size": 851010,
+    "sha256": "b33f56ddf01f192014061081ac5a7ae76e102140a4b3f296622a798ccc0015ae"
+  },
+  "contentSha256": "73c599de108d462c4799de4adc8925246b8532abf6ab94fa835c5258237d884a"
+}

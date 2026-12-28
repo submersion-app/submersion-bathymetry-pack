@@ -1,0 +1,28 @@
+{
+  "id": "de-werlsee",
+  "name": "Werlsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.80182,
+    52.4175,
+    13.82037,
+    52.42397
+  ],
+  "waterLevelM": 32.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-werlsee-r1.pmtiles",
+    "size": 1181664,
+    "sha256": "e3e51c0940daf880454fe69b181c21a8931db764540f6f3c3a7af5237608f233"
+  },
+  "contentSha256": "47638283c2937bcfeef82a118fe31e64d69eb718130b1428124ec74552040711"
+}

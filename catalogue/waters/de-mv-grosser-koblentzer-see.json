@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-koblentzer-see",
+  "name": "Großer Koblentzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.11226,
+    53.52658,
+    14.12623,
+    53.54556
+  ],
+  "waterLevelM": 6.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-koblentzer-see-r1.pmtiles",
+    "size": 1066859,
+    "sha256": "5550b380040e0eba86fdf3ec7f67f87114eb8341e9803b6ac5706d5e09439229"
+  },
+  "contentSha256": "d3e361b5449924df14dafd0df33d53a4048ece6af7603ad8b8964e5fd3cfef08"
+}

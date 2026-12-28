@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-weitendorfer-haussee",
+  "name": "Weitendorfer Haussee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.39453,
+    53.35607,
+    13.40074,
+    53.36154
+  ],
+  "waterLevelM": 86.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-weitendorfer-haussee-r1.pmtiles",
+    "size": 881389,
+    "sha256": "39a0caccbfc734e2d1cb61ae7962ef7e577a55a8683ef9ec202bb800968eb91a"
+  },
+  "contentSha256": "43f154e83c8c75fb19163dd0ed3b12c6f2d3a05a8ffa0af8741e66dd9fb4854c"
+}

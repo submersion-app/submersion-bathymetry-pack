@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-teich-bei-kuchelmiss",
+  "name": "Teich bei Kuchelmiss",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.34789,
+    53.67871,
+    12.35268,
+    53.68285
+  ],
+  "waterLevelM": 40.21,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-teich-bei-kuchelmiss-r1.pmtiles",
+    "size": 810813,
+    "sha256": "839d5484781d5c18afec91f72861701bac2ef126087cbc786b9668d2eb967ebf"
+  },
+  "contentSha256": "2a37aa3f3e3201420c59d71d7df1269b2cf4571b3656a49abd0e860a0c21a6f1"
+}

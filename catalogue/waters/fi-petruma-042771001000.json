@@ -1,0 +1,27 @@
+{
+  "id": "fi-petruma-042771001000",
+  "name": "Petruma",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.7431,
+    62.46773,
+    28.89758,
+    62.52174
+  ],
+  "waterLevelM": 89.95,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-petruma-042771001000-r1.pmtiles",
+    "size": 2102455,
+    "sha256": "bbdd515005825128f3623189f8a0a66ffe97bf3ec39edf67b1feac92bd4e2164"
+  },
+  "contentSha256": "0a4ac071ed09e124acee3081a202a5b30f84f031a3276a54b9f0a718e68ef1e0"
+}

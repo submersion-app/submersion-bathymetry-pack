@@ -1,0 +1,28 @@
+{
+  "id": "no-altevatnet-2396",
+  "name": "Altevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    18.85854,
+    68.48269,
+    19.84782,
+    68.68181
+  ],
+  "waterLevelM": 487.0,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1959; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1959-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-altevatnet-2396-r1.pmtiles",
+    "size": 25378372,
+    "sha256": "5654208b6b98aed1a66f030236adea374f83ceaa6fd5f4980ec97b84085cc96b"
+  },
+  "contentSha256": "d57961b1b1f05f5899a2bc44fe554518f8933e1f6fc653e375a080a5898117b6"
+}

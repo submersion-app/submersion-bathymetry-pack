@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lenzener-see",
+  "name": "Lenzener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.0037,
+    53.71116,
+    12.02411,
+    53.72197
+  ],
+  "waterLevelM": 40.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lenzener-see-r1.pmtiles",
+    "size": 1584073,
+    "sha256": "568a74bf4224b8385ab40129f87476c71f5a0a11948433c887478bf464baed5f"
+  },
+  "contentSha256": "d63b04d44edbe6dd4093db54835d23de1ef11759d637554133628c0e9b829a27"
+}

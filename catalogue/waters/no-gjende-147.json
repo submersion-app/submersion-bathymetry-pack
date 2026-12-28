@@ -1,0 +1,28 @@
+{
+  "id": "no-gjende-147",
+  "name": "Gjende",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.47625,
+    61.44491,
+    8.82088,
+    61.50389
+  ],
+  "waterLevelM": 984.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1968; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1968-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gjende-147-r1.pmtiles",
+    "size": 8834070,
+    "sha256": "f9d521704ec68910a19d43bff0daae725c9ad3d51f6cc60c4598331ce35895e2"
+  },
+  "contentSha256": "7858ebb5824cc74b12588013eb44c28e25c4384a6407b2f504390275dc552216"
+}

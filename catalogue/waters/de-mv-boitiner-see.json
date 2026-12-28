@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-boitiner-see",
+  "name": "Boitiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.98056,
+    53.75276,
+    11.98622,
+    53.75783
+  ],
+  "waterLevelM": 40.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-boitiner-see-r1.pmtiles",
+    "size": 783381,
+    "sha256": "ea5bd3f6db2873afe2360d388027a6665483b63afde5e61f306aaf1f4d6972b3"
+  },
+  "contentSha256": "d59fb46ac075ae0c22ba9bf13518d6641088a73e5e6e42ce525e3db01ca1f76b"
+}

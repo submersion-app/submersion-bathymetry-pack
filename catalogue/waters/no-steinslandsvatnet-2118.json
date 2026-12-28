@@ -1,0 +1,28 @@
+{
+  "id": "no-steinslandsvatnet-2118",
+  "name": "Steinslandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.96027,
+    60.87241,
+    5.99337,
+    60.92595
+  ],
+  "waterLevelM": 116.88,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1991; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1991-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-steinslandsvatnet-2118-r1.pmtiles",
+    "size": 2973548,
+    "sha256": "7e82856aa97cb905a6b273a1a569249779943160fdf516dfec8c97a5e89e0e9a"
+  },
+  "contentSha256": "4b974e85ebebacc98311e50529d52825d6ed9f6796ba228e53f946e07bde6035"
+}

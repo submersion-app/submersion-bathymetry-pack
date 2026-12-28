@@ -1,0 +1,27 @@
+{
+  "id": "fi-velaatanjarvi-353821001000",
+  "name": "Velaatanjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.89612,
+    61.72226,
+    23.97216,
+    61.7566
+  ],
+  "waterLevelM": 112.83,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-velaatanjarvi-353821001000-r1.pmtiles",
+    "size": 771179,
+    "sha256": "8405259f31fe7e41f0998809159ae60478294d23a2cc495472e1f7fa195f9947"
+  },
+  "contentSha256": "2294a45653555b2d326b129b2f4450db5f0ea4708a6bfe296109b43ef1238831"
+}

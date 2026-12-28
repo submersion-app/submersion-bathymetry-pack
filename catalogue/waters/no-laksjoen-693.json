@@ -1,0 +1,28 @@
+{
+  "id": "no-laksjoen-693",
+  "name": "Laksjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.40381,
+    64.43426,
+    13.62592,
+    64.47147
+  ],
+  "waterLevelM": 398.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1973; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1973-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-laksjoen-693-r1.pmtiles",
+    "size": 6375787,
+    "sha256": "56639271abc7dc1738c97fc796dc26c6066746169c85433b21b40c1c319b4e63"
+  },
+  "contentSha256": "a6b87aa7fa30520dcae00e0c3fc882b6faa9f131baf3fe0177741dc156db9eba"
+}

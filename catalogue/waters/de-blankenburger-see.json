@@ -1,0 +1,28 @@
+{
+  "id": "de-blankenburger-see",
+  "name": "Blankenburger See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.92572,
+    53.222,
+    13.94393,
+    53.23205
+  ],
+  "waterLevelM": 51.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-09-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-blankenburger-see-r1.pmtiles",
+    "size": 1139524,
+    "sha256": "9489480f41f2bba81ffd577a70754ded805e2511c06251532e739e3b3f552224"
+  },
+  "contentSha256": "c08db1eafeb8aee1b3f1268922dbddf4aa31e2f04c4ef74d439c2d706dda1332"
+}

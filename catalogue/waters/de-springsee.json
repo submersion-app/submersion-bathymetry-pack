@@ -1,0 +1,28 @@
+{
+  "id": "de-springsee",
+  "name": "Springsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.98745,
+    52.17099,
+    14.00161,
+    52.18325
+  ],
+  "waterLevelM": 39.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-springsee-r1.pmtiles",
+    "size": 1440355,
+    "sha256": "ac6a9edbfd812f2accb6508277854cd761e8eccd87fcbcca4bca309d789f6868"
+  },
+  "contentSha256": "970d4edea3755391f243e0f9194adcf05fda281427b4edb6fa0fb3a8adb3f0c5"
+}

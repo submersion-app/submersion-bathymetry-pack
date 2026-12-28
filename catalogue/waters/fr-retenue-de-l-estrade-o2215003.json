@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-l-estrade-o2215003",
+  "name": "Lac de la Ganguise",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.7863,
+    43.2981,
+    1.84121,
+    43.33333
+  ],
+  "waterLevelM": 231.3,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 160,
+    "interpolated": true
+  },
+  "sourceDatetime": "2009-03-13T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-l-estrade-o2215003-r1.pmtiles",
+    "size": 514528,
+    "sha256": "b166127927ed049254c69a49d5061b71ad5abb0d277c514847dfb5e2eaed0c54"
+  },
+  "contentSha256": "48bbdcea43582ca97ec98547bc7db26f434460a4d542f7fc7a38b95b32085d89"
+}

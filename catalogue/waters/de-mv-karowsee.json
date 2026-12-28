@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-karowsee",
+  "name": "Karowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.26175,
+    54.33752,
+    13.26578,
+    54.34206
+  ],
+  "waterLevelM": 4.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-karowsee-r1.pmtiles",
+    "size": 654800,
+    "sha256": "62870af58a639848702ebbdd66f865403df226290ac7fb62e861700ffaf29ccd"
+  },
+  "contentSha256": "c565604f37832ea1f477762a4bf1c1fe1938b2c5cead089209e39860323306a4"
+}

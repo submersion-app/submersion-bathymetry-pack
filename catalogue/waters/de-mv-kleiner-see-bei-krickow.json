@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-see-bei-krickow",
+  "name": "Kleiner See bei Krickow",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.2021,
+    53.46033,
+    13.20601,
+    53.46398
+  ],
+  "waterLevelM": 44.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-see-bei-krickow-r1.pmtiles",
+    "size": 673111,
+    "sha256": "bc711b410c9fdef2194d980b00a45bad772a46c5d2d2ab052e7aab706442ffd0"
+  },
+  "contentSha256": "df4f087e440e8bb73b2ca0aa3bc63f6b15156659d12d1b0aefd355da56e80dd4"
+}

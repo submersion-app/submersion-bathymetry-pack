@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-mickowsee",
+  "name": "Mickowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.61963,
+    53.69662,
+    11.63431,
+    53.71046
+  ],
+  "waterLevelM": 15.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-mickowsee-r1.pmtiles",
+    "size": 1283203,
+    "sha256": "0074de1c62adee52a49924bcc35d9e064936c6e8b6b69c74d26d6e227c10a375"
+  },
+  "contentSha256": "b7928deab0eb7da916fb240e753f09f4af1a185565841fb9de9d5014e233c69b"
+}

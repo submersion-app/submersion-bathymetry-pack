@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-rederank",
+  "name": "Kleiner Rederank",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.30469,
+    53.56764,
+    12.30782,
+    53.56951
+  ],
+  "waterLevelM": 58.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-rederank-r1.pmtiles",
+    "size": 712404,
+    "sha256": "f9d845106aa4188e4fe55906984fe0fa327eaab86c208ca2bce45192424bd368"
+  },
+  "contentSha256": "9dbde30df974f9493f49806fc780cbc69c82ac1b2ef90b1c1ea045c4c3448048"
+}

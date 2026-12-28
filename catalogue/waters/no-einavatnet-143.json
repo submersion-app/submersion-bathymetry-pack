@@ -1,0 +1,28 @@
+{
+  "id": "no-einavatnet-143",
+  "name": "Einavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.57009,
+    60.51524,
+    10.65992,
+    60.63004
+  ],
+  "waterLevelM": 398.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-einavatnet-143-r1.pmtiles",
+    "size": 4425990,
+    "sha256": "119eca88f195c1c43a7994a0f73f2821c505834164fdcc156e9b933f56775445"
+  },
+  "contentSha256": "63ff33ba1dca0876cf2b4e9ac91f2492eb039c1eae245ddf12e72a99c838f7e4"
+}

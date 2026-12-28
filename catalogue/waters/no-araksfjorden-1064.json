@@ -1,0 +1,28 @@
+{
+  "id": "no-araksfjorden-1064",
+  "name": "Åraksfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.68593,
+    58.84693,
+    7.75579,
+    58.95211
+  ],
+  "waterLevelM": 202.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1968; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1968-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-araksfjorden-1064-r1.pmtiles",
+    "size": 5488769,
+    "sha256": "6102aa1d277041e7b84b1c1222261e10484fba2d694b9530e08db58858c00eae"
+  },
+  "contentSha256": "be7d6dd3aae82c87d5f0682bc71385a68667c835fe1532f1ce0aba77721d942c"
+}

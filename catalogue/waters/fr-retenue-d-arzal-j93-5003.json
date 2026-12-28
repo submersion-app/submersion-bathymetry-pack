@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-d-arzal-j93-5003",
+  "name": "Retenue d'Arzal",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -2.3948,
+    47.49359,
+    -2.11504,
+    47.59875
+  ],
+  "waterLevelM": 1.73,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 240,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-06-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-d-arzal-j93-5003-r1.pmtiles",
+    "size": 1037131,
+    "sha256": "04e7a0e0c33fc86f7231c4a617b2a9fab9e7e215f50266406c76747d402cd065"
+  },
+  "contentSha256": "8402d73dd57ed5fba66cc2cf3d280ad0a230e86fdd58bb9bb3d3e8af646ebd47"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-prerower-grube",
+  "name": "Prerower Grube",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.64474,
+    54.43483,
+    12.64954,
+    54.43807
+  ],
+  "waterLevelM": 0.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-prerower-grube-r1.pmtiles",
+    "size": 721732,
+    "sha256": "7bcfd4c6f6ed4602fac5a8c8a3c19f4c268d8a22c426f7839d6b7ebf0885be5f"
+  },
+  "contentSha256": "56ae1e1574a07e5033932a7adb83f15fd74e016afe66e13501bd1ab70b51b39e"
+}

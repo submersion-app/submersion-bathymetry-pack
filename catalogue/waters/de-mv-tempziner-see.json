@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tempziner-see",
+  "name": "Tempziner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.68616,
+    53.75654,
+    11.71129,
+    53.77828
+  ],
+  "waterLevelM": 17.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tempziner-see-r1.pmtiles",
+    "size": 1942637,
+    "sha256": "cedb69b7e2bbecd2d78acaa7486a32abef3c59c27a8db43e4f07183de7efae60"
+  },
+  "contentSha256": "8c8e967f675acdcb72b753b82a170cf6aff93ab6436ddc90a18e75c8f4d365e9"
+}

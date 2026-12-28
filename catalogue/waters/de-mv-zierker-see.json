@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zierker-see",
+  "name": "Zierker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.01739,
+    53.34889,
+    13.05603,
+    53.37331
+  ],
+  "waterLevelM": 58.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zierker-see-r1.pmtiles",
+    "size": 2252519,
+    "sha256": "4690d0b07cf2dca87d9ef11f78e0d82fb44f73d3a34fb5ddc651c7ed70aae5ee"
+  },
+  "contentSha256": "31587d9d930a9c4e1455a08dbf7ac0dc87cca175dab8ae15fbe0fdea6ffe4ed3"
+}

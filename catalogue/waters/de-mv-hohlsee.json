@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hohlsee",
+  "name": "Hohlsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.70904,
+    53.71199,
+    11.71761,
+    53.71536
+  ],
+  "waterLevelM": 20.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hohlsee-r1.pmtiles",
+    "size": 951086,
+    "sha256": "b20d221625fe9035d452a9736413db4367da791956270fe8549a5a87bb1ac636"
+  },
+  "contentSha256": "e6a06886ec088461b9162705dd2072d08257cd4f98d40a5d375fba8f2a23f0f3"
+}

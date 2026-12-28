@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-chamboux-k1265153",
+  "name": "Lac de Chamboux",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.18715,
+    47.243,
+    4.20723,
+    47.25446
+  ],
+  "waterLevelM": 503.7,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-chamboux-k1265153-r1.pmtiles",
+    "size": 95255,
+    "sha256": "093f089d78a705107dd591232cb588082111d59ee3afb891822afcb4d85c258d"
+  },
+  "contentSha256": "8594a032b326ebe3f5efaf9237b0906f8ebb163970a0cd7565a845625db0183d"
+}

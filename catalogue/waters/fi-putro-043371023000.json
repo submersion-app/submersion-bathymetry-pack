@@ -1,0 +1,27 @@
+{
+  "id": "fi-putro-043371023000",
+  "name": "Putro",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    30.11039,
+    62.56553,
+    30.11664,
+    62.56969
+  ],
+  "waterLevelM": 114.66,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-putro-043371023000-r1.pmtiles",
+    "size": 24367,
+    "sha256": "6ca8aaf85ff8605b11d56d922674366a47c61610df8634b6b282759a101c959c"
+  },
+  "contentSha256": "65ad79029c537b4af36b98999880b27748905e09c013ec2fe9dc79dbf1bc52ec"
+}

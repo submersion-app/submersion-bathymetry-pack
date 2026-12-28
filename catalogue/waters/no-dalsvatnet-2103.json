@@ -1,0 +1,28 @@
+{
+  "id": "no-dalsvatnet-2103",
+  "name": "Dalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.23689,
+    62.65912,
+    9.26635,
+    62.66697
+  ],
+  "waterLevelM": 582.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-dalsvatnet-2103-r1.pmtiles",
+    "size": 1023231,
+    "sha256": "7bc148501ff4acfcb1711ffcad996eabd7f24b17ac5efded2d8f8ffe97d9e2f9"
+  },
+  "contentSha256": "4c3b03dc277749e13d8f6e48606008044d677366ccf943ee5e7404ef8ab835c7"
+}

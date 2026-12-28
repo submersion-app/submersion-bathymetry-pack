@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hohensprenzer-see",
+  "name": "Hohensprenzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.19555,
+    53.90586,
+    12.22832,
+    53.93037
+  ],
+  "waterLevelM": 23.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hohensprenzer-see-r1.pmtiles",
+    "size": 2142318,
+    "sha256": "74ee070f00ba7e3cbd80ef6fd218a3cb9c2b9aca9c3ca4ff79c985d95719f26a"
+  },
+  "contentSha256": "2df01ab527fd95209cd31913ef23c7d66967f83b1a059842c0bc974df06b553f"
+}

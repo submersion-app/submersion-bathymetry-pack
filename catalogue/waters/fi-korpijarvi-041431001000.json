@@ -1,0 +1,27 @@
+{
+  "id": "fi-korpijarvi-041431001000",
+  "name": "Korpijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.06708,
+    61.18086,
+    27.24464,
+    61.29778
+  ],
+  "waterLevelM": 83.05,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-korpijarvi-041431001000-r1.pmtiles",
+    "size": 5806144,
+    "sha256": "3b7f679efecd9c360edc99ad132be7d17d683525ae17e34574f5ac6f8da93893"
+  },
+  "contentSha256": "f13bb70216ff0b4a11c10e871bc3f6dae500c8db24ba83caae312c0b746b280e"
+}

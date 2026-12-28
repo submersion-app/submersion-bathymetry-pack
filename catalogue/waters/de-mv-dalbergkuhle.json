@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dalbergkuhle",
+  "name": "Dalbergkuhle",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.27611,
+    53.72159,
+    11.28024,
+    53.72574
+  ],
+  "waterLevelM": 43.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dalbergkuhle-r1.pmtiles",
+    "size": 697042,
+    "sha256": "746c768f2cea33193ba9892077e0fb3f3dca99bcc003b76237504805fb86e61b"
+  },
+  "contentSha256": "bf0efe03a93afef12d107707b08eb9943b1758598cd3fbb8c4449a6d7c506e6a"
+}

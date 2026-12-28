@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-klinkener-see",
+  "name": "Klinkener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.68455,
+    53.50816,
+    11.68852,
+    53.51096
+  ],
+  "waterLevelM": 41.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-klinkener-see-r1.pmtiles",
+    "size": 613591,
+    "sha256": "7e8db2c23ed0748c796edaf941d57e27e8d0f2d5db014c9385d29336bfcab0c4"
+  },
+  "contentSha256": "89e9d93e7d8419e72efe2e2bb69324f2ba7e70102f35be9e6dab5189ce27bab8"
+}

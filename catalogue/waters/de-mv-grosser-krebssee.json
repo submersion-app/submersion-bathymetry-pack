@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-krebssee",
+  "name": "Großer Krebssee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.10988,
+    53.95923,
+    14.11995,
+    53.96694
+  ],
+  "waterLevelM": 1.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-krebssee-r1.pmtiles",
+    "size": 1060850,
+    "sha256": "c1d8c106c33e3a0ecd60dcb6f8676c616d36710ac312851e85e6a187a3c110ba"
+  },
+  "contentSha256": "6d1522857c9875c54b68222d30b0c5d1660daf422699fc6a8e2ae432c0177c48"
+}

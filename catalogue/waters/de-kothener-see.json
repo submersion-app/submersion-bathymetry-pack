@@ -1,0 +1,28 @@
+{
+  "id": "de-kothener-see",
+  "name": "Köthener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.78757,
+    52.07241,
+    13.83236,
+    52.08409
+  ],
+  "waterLevelM": 43.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-12-13T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kothener-see-r1.pmtiles",
+    "size": 1924792,
+    "sha256": "278500ac15847091e8fa3b73fa9de02a17a12d563f02d7665d7975051ab78e71"
+  },
+  "contentSha256": "bb64ed4bcacacc7ab03b2962ab9cfce1de7400e1a39157c3b47bbad4fb56b29d"
+}

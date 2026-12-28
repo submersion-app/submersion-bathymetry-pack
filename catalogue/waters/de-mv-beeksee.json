@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-beeksee",
+  "name": "Beeksee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.81353,
+    53.92033,
+    13.81664,
+    53.92261
+  ],
+  "waterLevelM": 6.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-beeksee-r1.pmtiles",
+    "size": 723533,
+    "sha256": "febae09301ad2119f21501fee3ff7d21efb42b615650d51fea316f66d80c5189"
+  },
+  "contentSha256": "4ef85c0cb450a0f907b3156fbe18698cc74008761c71617ef4ef3014136c49b8"
+}

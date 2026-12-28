@@ -1,0 +1,28 @@
+{
+  "id": "no-brusdalsvatnet-1982",
+  "name": "Brusdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.38324,
+    62.46308,
+    6.57172,
+    62.4895
+  ],
+  "waterLevelM": 25.3,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-brusdalsvatnet-1982-r1.pmtiles",
+    "size": 4679955,
+    "sha256": "6a06c5bf82d0d867ed8ee578402b1fe4359f2b287f80dd7cb8e5a5719a3aeda4"
+  },
+  "contentSha256": "621f3602b0e8c75e74b82630558873cb2e963438ef2e76d6699d54fa3733d903"
+}

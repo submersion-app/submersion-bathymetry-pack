@@ -1,0 +1,28 @@
+{
+  "id": "gb-mathry-rd-sandpit-39890",
+  "name": "Mathry Rd Sandpit",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -5.025,
+    51.93823,
+    -5.01901,
+    51.94107
+  ],
+  "waterLevelM": 56.28,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-mathry-rd-sandpit-39890-r1.pmtiles",
+    "size": 766231,
+    "sha256": "36f3fd5d2c998f47a3605c11f2cc56894dce502f7a3a0d83c87f62beaa650a44"
+  },
+  "contentSha256": "a59a0c5ef94233b084d9af520087241b3582ca05ea19e7ae2c661d3b6b6e9862"
+}

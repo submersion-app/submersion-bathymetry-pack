@@ -1,0 +1,28 @@
+{
+  "id": "gb-eiddwen-38422",
+  "name": "Eiddwen",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.04779,
+    52.2802,
+    -4.04095,
+    52.2857
+  ],
+  "waterLevelM": 299.92,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-eiddwen-38422-r1.pmtiles",
+    "size": 1050006,
+    "sha256": "fe7eab937c9286186d43602ff4eb8482bee8302af5a8baa6c2ddeb0c259bd034"
+  },
+  "contentSha256": "0bc4b6b71bc62492f4c962d86c21f17070e50535461510989d13e00e6ac4e2f4"
+}

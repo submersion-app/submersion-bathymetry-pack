@@ -1,0 +1,27 @@
+{
+  "id": "fi-lopenselka-357221035000",
+  "name": "Lopenselkä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.64846,
+    61.70759,
+    24.68506,
+    61.72971
+  ],
+  "waterLevelM": 84.96,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-lopenselka-357221035000-r1.pmtiles",
+    "size": 466841,
+    "sha256": "6b07b66a07555e75deeeaa093c5a3284293f06a049e4f1a00de926e6af0c9d4d"
+  },
+  "contentSha256": "d2bfbc4a3acb586d5b1d628e4ee63992d4ba13ccfb09bbbcefd91bf5a8e9f222"
+}

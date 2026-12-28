@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-monchsee-25131",
+  "name": "Mönchsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.92168,
+    53.48428,
+    12.9271,
+    53.48751
+  ],
+  "waterLevelM": 70.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-monchsee-25131-r1.pmtiles",
+    "size": 719265,
+    "sha256": "a5fe1c8259bfc1156aefeb338a2a8188876adba34f4d7d323482a89721b3e867"
+  },
+  "contentSha256": "c6673023808da3f8b4965779e8bc16a29b4e8c81eb116c4a1fbbd1b526c85201"
+}

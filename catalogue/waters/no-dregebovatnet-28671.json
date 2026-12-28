@@ -1,0 +1,28 @@
+{
+  "id": "no-dregebovatnet-28671",
+  "name": "Dregebøvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.82641,
+    61.24976,
+    5.83689,
+    61.26394
+  ],
+  "waterLevelM": 120.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-dregebovatnet-28671-r1.pmtiles",
+    "size": 1036752,
+    "sha256": "5ecc17c66fe905240644c5fbf1d842313f12ea4f35a87c9f2c039962b6ebd036"
+  },
+  "contentSha256": "1dcdf52b5a14de77bc07b5c547b9fe78c158d9b7fecb6de3bb31b6828256f322"
+}

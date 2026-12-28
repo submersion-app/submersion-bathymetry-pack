@@ -1,0 +1,27 @@
+{
+  "id": "fi-kirkkojarvi-357291004000",
+  "name": "Kirkkojärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.31177,
+    61.43402,
+    24.37467,
+    61.46971
+  ],
+  "waterLevelM": 85.44,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kirkkojarvi-357291004000-r1.pmtiles",
+    "size": 463155,
+    "sha256": "9b500902a1620c83add52dbbcaed2ca9487ccd1706263539654fd582bd78023f"
+  },
+  "contentSha256": "f3836e70d99c95756293926bfd2202b407af052ffeb212b073594bbf4d738e37"
+}

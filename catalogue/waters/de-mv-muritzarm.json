@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-muritzarm",
+  "name": "Müritzarm",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.64412,
+    53.27227,
+    12.70162,
+    53.32454
+  ],
+  "waterLevelM": 61.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-muritzarm-r1.pmtiles",
+    "size": 3058577,
+    "sha256": "5960d19a62a30b15b013e805111772fc2b58f376d951f31b151a39d84b2ffc15"
+  },
+  "contentSha256": "c6977385e379814efbbab448b92e3d8697be2dbfc74201eec8c845d96a1e00ab"
+}

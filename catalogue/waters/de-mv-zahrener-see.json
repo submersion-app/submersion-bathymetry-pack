@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zahrener-see",
+  "name": "Zahrener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.11559,
+    53.51641,
+    12.13706,
+    53.5335
+  ],
+  "waterLevelM": 51.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zahrener-see-r1.pmtiles",
+    "size": 1315511,
+    "sha256": "dfcd602f02bc20b3642d036aeebba3f13eafbb7e1b3d45c092149b822f6e635a"
+  },
+  "contentSha256": "21268cffd90c5334662a7dadf0b9596c1e4a2e75cf732b14c5b7acec2a5152ce"
+}

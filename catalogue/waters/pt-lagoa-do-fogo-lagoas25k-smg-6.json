@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-do-fogo-lagoas25k-smg-6",
+  "name": "Lagoa do Fogo",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -25.48841,
+    37.75605,
+    -25.46376,
+    37.76853
+  ],
+  "waterLevelM": 574.0,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-do-fogo-lagoas25k-smg-6-r1.pmtiles",
+    "size": 69187,
+    "sha256": "9f846168142a4e91a5b9aa58c9ed3b4ab94d0fe0f3278047c2cbbe953689e373"
+  },
+  "contentSha256": "80e59b8a370b5f181982c60caab2aec459e3042e23bf468d446af59b70929642"
+}

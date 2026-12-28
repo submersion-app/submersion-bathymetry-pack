@@ -1,0 +1,28 @@
+{
+  "id": "de-aalkasten",
+  "name": "Aalkasten",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.4439,
+    52.43424,
+    14.46531,
+    52.44153
+  ],
+  "waterLevelM": 43.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-aalkasten-r1.pmtiles",
+    "size": 1035708,
+    "sha256": "732ce8a099d834cf1a23d100889ece8ee3ee072c23b1b82577381f6419f7a3f6"
+  },
+  "contentSha256": "26d4a9d8c9acb098c640e5ab5d86a33d6470ee1d536477855f1115825110a72a"
+}

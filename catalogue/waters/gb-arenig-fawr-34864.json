@@ -1,0 +1,28 @@
+{
+  "id": "gb-arenig-fawr-34864",
+  "name": "Arenig Fawr",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.72188,
+    52.92391,
+    -3.71195,
+    52.93078
+  ],
+  "waterLevelM": 404.55,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-arenig-fawr-34864-r1.pmtiles",
+    "size": 1612187,
+    "sha256": "8cf134429b2d5b0066cc80f77ca993bdccb88b921e02aced3e92511705ccd08d"
+  },
+  "contentSha256": "44031725e5ce0898ee660aca8eb24bb08485b040a3bf1264a685a9624683b499"
+}

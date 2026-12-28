@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-flacher-ziest",
+  "name": "Flacher Ziest",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.34081,
+    53.74932,
+    12.35055,
+    53.75985
+  ],
+  "waterLevelM": 32.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-flacher-ziest-r1.pmtiles",
+    "size": 1216516,
+    "sha256": "961d11859c33f74e27eadf1881a1b2e297200ce16f44de0414c53f4922d2c2b3"
+  },
+  "contentSha256": "1bdbe270cf34a03d627bb14f29d7c39db363c82dedca5eeb4675e9a94d9e85c7"
+}

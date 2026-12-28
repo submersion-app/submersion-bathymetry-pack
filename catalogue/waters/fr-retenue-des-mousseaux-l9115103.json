@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-des-mousseaux-l9115103",
+  "name": "Retenue de Pincemaille",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.18625,
+    47.45282,
+    0.23947,
+    47.4824
+  ],
+  "waterLevelM": 74.5,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 170,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-des-mousseaux-l9115103-r1.pmtiles",
+    "size": 196754,
+    "sha256": "17eedeb661f3a6109c0c69de66c00428bd4c3d5db8122dde9c4a7f1fba8fd874"
+  },
+  "contentSha256": "596437f5e8acbb679e9f03d14187239ef760200b8c0a0b8e4becf5104f85f50e"
+}

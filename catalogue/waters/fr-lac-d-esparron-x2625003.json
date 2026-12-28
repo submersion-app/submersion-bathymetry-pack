@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-d-esparron-x2625003",
+  "name": "Lac d'Esparron",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    5.92438,
+    43.72156,
+    5.97633,
+    43.75619
+  ],
+  "waterLevelM": 357.99,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "2010-09-30T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-d-esparron-x2625003-r1.pmtiles",
+    "size": 574406,
+    "sha256": "890715aa0ed8dc3f732131bc6883086dc00371cc552698ada760fcb0332dcbf2"
+  },
+  "contentSha256": "4da93c133913e2ad42afd784e12fff1fcac4b228bc990547cfbca9f6407c764a"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-oinasjarvi-230731001000",
+  "name": "Oinasjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.77071,
+    60.52949,
+    23.79719,
+    60.54935
+  ],
+  "waterLevelM": 70.56,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-oinasjarvi-230731001000-r1.pmtiles",
+    "size": 221572,
+    "sha256": "f861e9d92e325f0bdc9aad6cdc5ef7928e95c3768c013de60f61198c19fb0ccf"
+  },
+  "contentSha256": "225f8066a3b8a5bb8e8d44bac2430767c79045b17167940a4f370368402d9f13"
+}

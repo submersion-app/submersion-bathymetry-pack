@@ -1,0 +1,28 @@
+{
+  "id": "no-nordvatnet-28322",
+  "name": "Nordvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.11868,
+    61.56985,
+    6.12702,
+    61.57344
+  ],
+  "waterLevelM": 889.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nordvatnet-28322-r1.pmtiles",
+    "size": 743571,
+    "sha256": "6caf33b56ad8bc54197e3adb58c89757dd6df5274716e8a7c70a0cacd605c376"
+  },
+  "contentSha256": "f762fac515d72ec193b9fcf7bebe374c6ff8ee848c50311cd86d133f3b5f402e"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grundlowsee",
+  "name": "Gründlowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.79632,
+    53.27581,
+    12.80093,
+    53.27813
+  ],
+  "waterLevelM": 60.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grundlowsee-r1.pmtiles",
+    "size": 580620,
+    "sha256": "80262d10597b0077d74d42d4c6d37e253584217a974e367a12c9c906f24f5415"
+  },
+  "contentSha256": "c9962a165060ca5c5475da9d49455fee3be72c7d39a0e8387629c38b7a43617f"
+}

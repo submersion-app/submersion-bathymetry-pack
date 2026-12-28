@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-malliner-see",
+  "name": "Malliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.10414,
+    53.518,
+    13.11484,
+    53.53837
+  ],
+  "waterLevelM": 39.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-malliner-see-r1.pmtiles",
+    "size": 1377755,
+    "sha256": "e142f0dcf3d8f23a79a74c0bbbad964b3092fc5558af0ebc92d2cc6393f05e29"
+  },
+  "contentSha256": "bbbe5e1264dfec0c23e7173a43726a3c6325ce446b10b3463b234c0589ec5a7d"
+}

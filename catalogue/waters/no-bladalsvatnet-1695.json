@@ -1,0 +1,28 @@
+{
+  "id": "no-bladalsvatnet-1695",
+  "name": "Blådalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.41951,
+    60.12202,
+    6.44076,
+    60.14304
+  ],
+  "waterLevelM": 1072.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bladalsvatnet-1695-r1.pmtiles",
+    "size": 1437719,
+    "sha256": "ca18bba578986231532c3844e172c8a2d80809efb4b6cd7fd05e47b64131edc6"
+  },
+  "contentSha256": "7b0aa64283dc08a6f3776d52e02955ed178ea34b345ccd694fc301808b834c20"
+}

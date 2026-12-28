@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-de-naguilhes-o1025023",
+  "name": "Étang de Naguille",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.90897,
+    42.6445,
+    1.92269,
+    42.66172
+  ],
+  "waterLevelM": 1840.88,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 110,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-de-naguilhes-o1025023-r1.pmtiles",
+    "size": 172727,
+    "sha256": "9c21021ad16332f819c2b1d7c00834c5a726a17d1c3553bcf32278330fb52f4c"
+  },
+  "contentSha256": "0c9d6352d545573e7790bc0df4c220b66497c69dabd3f653534f57993e0d8abd"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-espedalsvatnet-267",
+  "name": "Espedalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.48964,
+    61.36083,
+    9.65899,
+    61.44569
+  ],
+  "waterLevelM": 721.81,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-espedalsvatnet-267-r1.pmtiles",
+    "size": 4872417,
+    "sha256": "5245ef9db457542f7acc11bddfd48ef5dad26b77e8b13fd6fed2fb8ae54e8c21"
+  },
+  "contentSha256": "1cbee9c29a8c5c7b017bca259df02e71f87c0d1c3c056ccbd82b33a89e99104d"
+}

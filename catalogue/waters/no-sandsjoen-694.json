@@ -1,0 +1,28 @@
+{
+  "id": "no-sandsjoen-694",
+  "name": "Sandsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.63345,
+    64.41969,
+    13.81851,
+    64.44955
+  ],
+  "waterLevelM": 409.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1973; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1973-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sandsjoen-694-r1.pmtiles",
+    "size": 5353837,
+    "sha256": "2fc1f99ad8a50c2f4f7e47eb035860bebc88437208bfbb74f1a28d32678c30f4"
+  },
+  "contentSha256": "a0b8181e0b24f60739742214626755dd6a50ed5576962aa3406ad5a1e94c775d"
+}

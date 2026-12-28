@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-barschmoor",
+  "name": "Barschmoor",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.69173,
+    53.59101,
+    12.702,
+    53.59973
+  ],
+  "waterLevelM": 80.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-barschmoor-r1.pmtiles",
+    "size": 1154205,
+    "sha256": "6fb1ca35a9badab953b755d851fcddf02be1149a39522c875ce5343653bff203"
+  },
+  "contentSha256": "83f39de57596f80632ccc73b59a4991c03fd542dcf37563efb07660ad81cf5bb"
+}

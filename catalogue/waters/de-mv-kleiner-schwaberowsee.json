@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-schwaberowsee",
+  "name": "Kleiner Schwaberowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.10579,
+    53.23808,
+    13.11192,
+    53.24132
+  ],
+  "waterLevelM": 54.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-schwaberowsee-r1.pmtiles",
+    "size": 794796,
+    "sha256": "1b2c69656abbc867d16972d822482dadc02c3d81d2297d01c89d935c620ec7e7"
+  },
+  "contentSha256": "3e2476f05e7b2a5c0e6b94d48462198ceda6b043b713d7f38e4a962ba2c9ca33"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-hietajarvi-594131019000",
+  "name": "Hietajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.82611,
+    64.57743,
+    27.83994,
+    64.58603
+  ],
+  "waterLevelM": 217.19,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-hietajarvi-594131019000-r1.pmtiles",
+    "size": 103371,
+    "sha256": "19c88ca6cc1c33d60fe133603ac2734149b7cd094333bceabb79e3072b955669"
+  },
+  "contentSha256": "f6f5337e2a4cea48d4f98553a6b2373c4594b3ea0962f1b5a0f82ecc14300c6d"
+}

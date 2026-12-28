@@ -1,0 +1,28 @@
+{
+  "id": "no-selura-1390",
+  "name": "Selura",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.66608,
+    58.27853,
+    6.73723,
+    58.33349
+  ],
+  "waterLevelM": 30.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-selura-1390-r1.pmtiles",
+    "size": 3839328,
+    "sha256": "af936890824abb8a1f7f80f596bc9b79268c64a3e3188c81f1b9c7bd50fdbdb1"
+  },
+  "contentSha256": "a045fcbcdc779071fbca5f62aa23aabe5c5875b2dbf485048a24baf79dc8dea3"
+}

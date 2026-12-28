@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-brooksee",
+  "name": "Brooksee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.07708,
+    53.97008,
+    12.08371,
+    53.97786
+  ],
+  "waterLevelM": 22.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-brooksee-r1.pmtiles",
+    "size": 885129,
+    "sha256": "71139b869f0c2aa12a776c67e2b0b7b5e5e12eb5efe6b151960daf310b61b2be"
+  },
+  "contentSha256": "a347704c3eee49742725507652161a56d82ce2dc1de4579a0b66a443c9f94e33"
+}

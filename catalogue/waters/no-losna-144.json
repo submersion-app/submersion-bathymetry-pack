@@ -1,0 +1,28 @@
+{
+  "id": "no-losna-144",
+  "name": "Losna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.20187,
+    61.31871,
+    10.29445,
+    61.41539
+  ],
+  "waterLevelM": 180.72,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-losna-144-r1.pmtiles",
+    "size": 4885842,
+    "sha256": "11c7d5cdf43f032d5cb37f8f5d7b0f7df35d1447431435a0d0b0f528a1806293"
+  },
+  "contentSha256": "ea9b0ba988bb54ae167dc3ed5bcb241e45a7615550b55c99379c7fb332d74d91"
+}

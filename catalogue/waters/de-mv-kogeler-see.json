@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kogeler-see",
+  "name": "Kogeler See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.39849,
+    53.40546,
+    12.41879,
+    53.41846
+  ],
+  "waterLevelM": 89.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kogeler-see-r1.pmtiles",
+    "size": 1269169,
+    "sha256": "8259db1a10a99fcf2f580f6b90360f18d9616fa7e7ec2907caddf95d0932b4a2"
+  },
+  "contentSha256": "f9180d2e70e7ec51c5da9309d7b92d39ccd21d0a9819ef2655600bd44811120e"
+}

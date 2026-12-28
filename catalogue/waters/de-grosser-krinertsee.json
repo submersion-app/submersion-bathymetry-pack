@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-krinertsee",
+  "name": "Großer Krinertsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.72735,
+    53.07608,
+    13.75389,
+    53.09073
+  ],
+  "waterLevelM": 67.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1996-07-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-krinertsee-r1.pmtiles",
+    "size": 1553546,
+    "sha256": "56795ddec57e707bc768b793247d666989080a279ef8077c137a59f5647e9b78"
+  },
+  "contentSha256": "1ef320bc98103a36aca8a85f7042a9a59603f8a646bdf98da5bbaf49b64298bd"
+}

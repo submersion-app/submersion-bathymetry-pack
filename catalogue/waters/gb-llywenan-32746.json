@@ -1,0 +1,28 @@
+{
+  "id": "gb-llywenan-32746",
+  "name": "Llywenan",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.48476,
+    53.30141,
+    -4.47749,
+    53.31053
+  ],
+  "waterLevelM": 33.91,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-llywenan-32746-r1.pmtiles",
+    "size": 1015401,
+    "sha256": "86421651c80bfbd5ff271db3146e04e8f2dce42138b42a600cee6b7df599a090"
+  },
+  "contentSha256": "87754c4a68068e5170c206e960dd40f27df6466dd1097b8684d0cb71ff651bf3"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-valkeajarvi-357221026000",
+  "name": "Valkeajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.852,
+    61.75886,
+    24.88858,
+    61.78183
+  ],
+  "waterLevelM": 116.2,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-valkeajarvi-357221026000-r1.pmtiles",
+    "size": 320907,
+    "sha256": "47fd3413adad47af55d3875d83084ced6dac94409a1ead9b32ae8bb5b41c5f22"
+  },
+  "contentSha256": "8a70271222ffb849a664bf64acb5f8aa0d86ce29142d99695c882079fc524ecc"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-mokeren-359",
+  "name": "Møkeren",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    12.31029,
+    60.11951,
+    12.40452,
+    60.19662
+  ],
+  "waterLevelM": 174.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1980; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-mokeren-359-r1.pmtiles",
+    "size": 4797893,
+    "sha256": "c95ad6476198853b44d921b82d275c7f4f670f253543b72ee7dd24017959264c"
+  },
+  "contentSha256": "e297c8f12ec3b2cad24bda60a65638227a0ed39a6529be7748f971e6218957c8"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-bleu-q0035033",
+  "name": "Lac Bleu",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.07545,
+    42.92954,
+    0.08578,
+    42.94059
+  ],
+  "waterLevelM": 1948.28,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 200,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-06-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-bleu-q0035033-r1.pmtiles",
+    "size": 102117,
+    "sha256": "1efad203cc52b57edb060d869249c033a3f3474427b401e09de4451266c6dbed"
+  },
+  "contentSha256": "952caae3702fc53b1ebba6209dc5f8d7fe8af996001e07a482ba0ae7e7c0b436"
+}

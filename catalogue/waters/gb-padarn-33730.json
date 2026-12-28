@@ -1,0 +1,28 @@
+{
+  "id": "gb-padarn-33730",
+  "name": "Padarn",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.15433,
+    53.11963,
+    -4.11681,
+    53.13915
+  ],
+  "waterLevelM": 102.87,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-padarn-33730-r1.pmtiles",
+    "size": 3365252,
+    "sha256": "a0b08b261fe8e5574b1025088e28d42dedc4300590f00464fe850c89ccc4fbf5"
+  },
+  "contentSha256": "5b87756ebb51dfdcb6e3c0fee64fd6bd59aaa15fbc9ac384891e040b74b7fbd5"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ruckwitzsee",
+  "name": "Ruckwitzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.98512,
+    53.70723,
+    11.99209,
+    53.70965
+  ],
+  "waterLevelM": 45.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ruckwitzsee-r1.pmtiles",
+    "size": 736812,
+    "sha256": "7b872777f9bcf49a23e0d095e60c4972413a0936935ed5434a69bf8a66125f18"
+  },
+  "contentSha256": "bd87e3b5f812cbf02074f4a34ef4ffd9cf1022768d25cbaf51120eb2e845dd55"
+}

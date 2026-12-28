@@ -1,0 +1,28 @@
+{
+  "id": "no-totak-9",
+  "name": "Totak",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.7117,
+    59.63009,
+    8.06503,
+    59.79507
+  ],
+  "waterLevelM": 686.26,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1957; NVE depth contours every 20 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 20.0
+  },
+  "sourceDatetime": "1957-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-totak-9-r1.pmtiles",
+    "size": 12669545,
+    "sha256": "29166acdb67bc84f4b3f6bdab21dc7a497def1515cdb94e171eba31f97c028e1"
+  },
+  "contentSha256": "c1fc98b374a334c5821f1665b2e278a60622e5c501f3ddc76120ae39746d9120"
+}

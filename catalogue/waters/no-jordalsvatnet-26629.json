@@ -1,0 +1,28 @@
+{
+  "id": "no-jordalsvatnet-26629",
+  "name": "Jordalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.31969,
+    60.42599,
+    5.36025,
+    60.44151
+  ],
+  "waterLevelM": 15.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-jordalsvatnet-26629-r1.pmtiles",
+    "size": 1396171,
+    "sha256": "817e8daf6a1753b0f6f9368e237a47743f25e9292d73e6530c3131949216a3e0"
+  },
+  "contentSha256": "14a010766e5a0a7d8a23b9b4214ab12b78162012fa7a9b38c62901c43a9aa9e6"
+}

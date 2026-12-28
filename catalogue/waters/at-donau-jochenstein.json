@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-jochenstein",
+  "name": "Donau, Stauraum Jochenstein",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    13.49933,
+    48.51913,
+    13.70866,
+    48.59163
+  ],
+  "waterLevelM": 290.51,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2025-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-jochenstein-r5.pmtiles",
+    "size": 25545236,
+    "sha256": "f81a4c319cd56a07f05bb034bfb3e59cee944387edfa39baab5f7c7e7db380e9"
+  },
+  "contentSha256": "01eed4b1ec39b6e0df54c9e3bfe38769f389b9efdafe62d31870f2117b3faa7f"
+}

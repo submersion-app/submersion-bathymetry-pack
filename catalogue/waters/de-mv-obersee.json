@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-obersee",
+  "name": "Obersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.30269,
+    53.49647,
+    14.30952,
+    53.49921
+  ],
+  "waterLevelM": 21.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-obersee-r1.pmtiles",
+    "size": 799991,
+    "sha256": "d5a7e6792c1405920ff5cca6c92818bfb9b3787a9e4a6492899a127e13f06f8f"
+  },
+  "contentSha256": "1d5eef5a76a0cc4fe079c97d1d65cb51bcfc504044ad0ea3b2ccb30d5c8d6b55"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-du-causse-p4015003",
+  "name": "Lac du Causse",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.43081,
+    45.09046,
+    1.46666,
+    45.10041
+  ],
+  "waterLevelM": 121.94,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-05-28T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-du-causse-p4015003-r1.pmtiles",
+    "size": 110086,
+    "sha256": "b9da8231684501e3831967e103986eeba8cf3aa5cea81ed34f4a826a8f25cd55"
+  },
+  "contentSha256": "ed1b8136f1d6f26eead918488fcb7a9e3c1b6df9292df3b0ec26a8b367068969"
+}

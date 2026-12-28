@@ -1,0 +1,27 @@
+{
+  "id": "fr-graviere-de-travecy-h0085603",
+  "name": "Graviere de Travecy",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    3.36374,
+    49.67451,
+    3.38601,
+    49.68985
+  ],
+  "waterLevelM": 48.66,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 330,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-graviere-de-travecy-h0085603-r1.pmtiles",
+    "size": 106433,
+    "sha256": "ced94e1cc57fcd01729a6aa0b2af0b4dc36971b21d2b6416ae77d251ec94ba90"
+  },
+  "contentSha256": "7f6deda3921260c70252fbc0cb3fd4711774e2ee8dd220ff478be0ccb989acf6"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-torfstich-bei-malchin",
+  "name": "Torfstich bei Malchin",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.75641,
+    53.75685,
+    12.76195,
+    53.76144
+  ],
+  "waterLevelM": 0.58,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-torfstich-bei-malchin-r1.pmtiles",
+    "size": 576372,
+    "sha256": "0524bccc35bcb12c13bbe5795df8f0ccb8ecc6fe78eac1a4360f8e0ea243a238"
+  },
+  "contentSha256": "39fd473eb9a815ba7a7d1f0f8c6787d0eef39b049ef0a4f37a66ad861a69677b"
+}

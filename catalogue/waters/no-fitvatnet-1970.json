@@ -1,0 +1,28 @@
+{
+  "id": "no-fitvatnet-1970",
+  "name": "Fitvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.45455,
+    62.12399,
+    7.47941,
+    62.1372
+  ],
+  "waterLevelM": 1052.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1920; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1920-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fitvatnet-1970-r1.pmtiles",
+    "size": 1313028,
+    "sha256": "040cbdbe5f801b186946edd64f21b0d6df238ff50cada430cc1baad1cb16aa89"
+  },
+  "contentSha256": "0031f3c4177de7b2d5bc74d8014a30c371f33d4f3da621fd84aab2ac8d74d8c2"
+}

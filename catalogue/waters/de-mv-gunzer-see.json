@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gunzer-see",
+  "name": "Günzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.89697,
+    54.35704,
+    12.9034,
+    54.36253
+  ],
+  "waterLevelM": -0.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gunzer-see-r1.pmtiles",
+    "size": 679370,
+    "sha256": "a67d8a51d5267cd86547903751d58b884c0ada3ce48cba538f7eda2b38529037"
+  },
+  "contentSha256": "6a0fae8f7bcc3786b287ffaaa3fbb03722dcbeb168dac8cb6873ee08e48074fe"
+}

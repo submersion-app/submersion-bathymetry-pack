@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-plagesee",
+  "name": "Großer Plagesee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.93169,
+    52.88384,
+    13.94396,
+    52.89967
+  ],
+  "waterLevelM": 48.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-06-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-plagesee-r1.pmtiles",
+    "size": 1570748,
+    "sha256": "3b818289b65e83a97c247d31f183113029885a95a63c3b685277a7ecde291267"
+  },
+  "contentSha256": "83e8ee39d9d4d303acf8d57245024d9d9c422529bb10e9321b629c8b7e14a556"
+}

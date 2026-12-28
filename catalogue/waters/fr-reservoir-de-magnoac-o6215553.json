@@ -1,0 +1,27 @@
+{
+  "id": "fr-reservoir-de-magnoac-o6215553",
+  "name": "Réservoir de Magnoac",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.49636,
+    43.29639,
+    0.51037,
+    43.3075
+  ],
+  "waterLevelM": 300.9,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-reservoir-de-magnoac-o6215553-r1.pmtiles",
+    "size": 86731,
+    "sha256": "ad05c6e228465e0f995957c797f5ebe540b8310c5fd01c98246bc1653c672745"
+  },
+  "contentSha256": "c7c1b5bcf59dffb00c33aa3fffa28a7fd8ca755ce7786ce0318201eede6985d2"
+}

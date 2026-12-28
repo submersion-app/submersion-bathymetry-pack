@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-babker-see",
+  "name": "Babker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.98533,
+    53.41223,
+    12.99673,
+    53.41512
+  ],
+  "waterLevelM": 66.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-babker-see-r1.pmtiles",
+    "size": 877222,
+    "sha256": "1e9ecd6290708c15074da87abc2b41cd2ac3b167686c921cb86212deb1b15d65"
+  },
+  "contentSha256": "c0d21c1c11abcba3c2d264b08b4f5c0a1743cc8616d941d1bd3c8fbc37e5a1b6"
+}

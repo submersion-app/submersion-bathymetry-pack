@@ -1,0 +1,28 @@
+{
+  "id": "de-senftenberger-see",
+  "name": "Senftenberger See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.97126,
+    51.47705,
+    14.0642,
+    51.51333
+  ],
+  "waterLevelM": 98.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-senftenberger-see-r1.pmtiles",
+    "size": 5242194,
+    "sha256": "82f342ccd391f8a21f12e463fa35a5198a03b9d1a89f18bf36a07bc8a6abdf51"
+  },
+  "contentSha256": "b00427adc3996166db72dcc52e21b133844d661944901c6787052b397c503cad"
+}

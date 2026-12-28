@@ -1,0 +1,27 @@
+{
+  "id": "fi-hiidenlampi-042591022000",
+  "name": "Hiidenlampi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.42909,
+    62.37855,
+    27.44856,
+    62.38803
+  ],
+  "waterLevelM": 102.94,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-hiidenlampi-042591022000-r1.pmtiles",
+    "size": 89106,
+    "sha256": "c87d0663f7cf23038bbdb4a83e1c9217aa9abe08876ff9ca330487cb933c5c5e"
+  },
+  "contentSha256": "031b989c37d3099aa780a7b29dfec23e1d34b2fc9351ff18cef45dce6985d239"
+}

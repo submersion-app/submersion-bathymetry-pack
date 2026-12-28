@@ -1,0 +1,28 @@
+{
+  "id": "no-okslandsvatnet-28623",
+  "name": "Økslandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.82405,
+    61.26411,
+    5.84674,
+    61.28607
+  ],
+  "waterLevelM": 121.63,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 4 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 4.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-okslandsvatnet-28623-r1.pmtiles",
+    "size": 1534914,
+    "sha256": "e8adb2ea6bb83f590502540ea672ba5d9a00e36777f5286bea9a42849a009fd4"
+  },
+  "contentSha256": "d35d393e3f34cecfe4d752de454d80c82b8416399fc0603aaaa1e2beddf39c92"
+}

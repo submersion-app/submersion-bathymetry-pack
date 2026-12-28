@@ -1,0 +1,28 @@
+{
+  "id": "gb-eiddew-mawr-35056",
+  "name": "Eiddew-Mawr",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.01674,
+    52.88119,
+    -4.01051,
+    52.88758
+  ],
+  "waterLevelM": 350.75,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-eiddew-mawr-35056-r1.pmtiles",
+    "size": 1514804,
+    "sha256": "3eb3fd4efc05e9ff60321a58392a39f9839ce2ddbad1ac375680f4e984c16038"
+  },
+  "contentSha256": "aa2a0c3c61f032bb90b39ba9acef9b4404c028d756607d8bc10bc6939d225e44"
+}

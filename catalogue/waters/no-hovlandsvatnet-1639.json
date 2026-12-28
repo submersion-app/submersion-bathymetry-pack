@@ -1,0 +1,28 @@
+{
+  "id": "no-hovlandsvatnet-1639",
+  "name": "Hovlandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.34341,
+    61.26023,
+    5.38344,
+    61.28214
+  ],
+  "waterLevelM": 12.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hovlandsvatnet-1639-r1.pmtiles",
+    "size": 1607790,
+    "sha256": "660a4d492ea5cd6281614eccf70b55307a35e7b1ac6eda01d2f3bf16c8d69bf3"
+  },
+  "contentSha256": "4455fe072f7d0e0e3b71324b159df11a45225c1d28cd3dc565e31675663cd4a5"
+}

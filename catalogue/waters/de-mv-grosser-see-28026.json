@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-see-28026",
+  "name": "Großer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.13467,
+    53.49812,
+    14.14151,
+    53.50131
+  ],
+  "waterLevelM": 6.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-see-28026-r1.pmtiles",
+    "size": 509224,
+    "sha256": "482cf3e28f8a44d7e90e69ae49ac4109d1a3051917d1992c532e574eb7912719"
+  },
+  "contentSha256": "e182f08f932328cbea96d13ddfc2eb03db590ca0380c8a2d1dbb89e01395084a"
+}

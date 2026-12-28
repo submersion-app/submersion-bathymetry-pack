@@ -1,0 +1,28 @@
+{
+  "id": "no-vestre-viskisvatnet-44284",
+  "name": "Vestre Viskisvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    15.53045,
+    66.73505,
+    15.55903,
+    66.74501
+  ],
+  "waterLevelM": 502.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1952; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1952-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vestre-viskisvatnet-44284-r1.pmtiles",
+    "size": 1308216,
+    "sha256": "4e841b3077d7cd03144968f52cab3c2ee8e2277f6c63be18ac64bacdbc8cb0cd"
+  },
+  "contentSha256": "d24c290e7f7e97af6bd01b1b6cb4683cb4064a01ecf3fb7c4e1521ec7d00044c"
+}

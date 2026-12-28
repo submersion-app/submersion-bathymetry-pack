@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-scharbower-see",
+  "name": "Scharbower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.95804,
+    53.71148,
+    11.96454,
+    53.71792
+  ],
+  "waterLevelM": 24.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-scharbower-see-r1.pmtiles",
+    "size": 873684,
+    "sha256": "53da5371cb6d94fc1caf5ac17ba31d6b0cce92aee5f011dff1a0f33513ed8d97"
+  },
+  "contentSha256": "0d771a3aff089581f3c6dc152280f584593b9ecdffd37db91e11e17e9f02d072"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-kravatnet-26601",
+  "name": "Kråvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.37001,
+    60.45246,
+    5.38633,
+    60.46015
+  ],
+  "waterLevelM": 107.41,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1985; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kravatnet-26601-r1.pmtiles",
+    "size": 857392,
+    "sha256": "7f4a8fc1fd42f7fd76cf294b8f431ef7d6c47d3a71de43e1eb0f762c5c05cdca"
+  },
+  "contentSha256": "15ad04398addf1283915109e7cb4b5bfd2ecf745220f1f6b686e64f2721c0e28"
+}

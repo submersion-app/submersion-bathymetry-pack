@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-deipsee",
+  "name": "Deipsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.95847,
+    53.95037,
+    10.96566,
+    53.95418
+  ],
+  "waterLevelM": 0.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-deipsee-r1.pmtiles",
+    "size": 754427,
+    "sha256": "5859329bd54a550228106d078072d51755d8ef0cf074db3c7ab40b6b558d98c1"
+  },
+  "contentSha256": "a620d9270098f1af22502acaceef22ba99d9ee97aeacd3a09b9cc5bb38dacd2f"
+}

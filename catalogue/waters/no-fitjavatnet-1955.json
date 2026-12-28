@@ -1,0 +1,28 @@
+{
+  "id": "no-fitjavatnet-1955",
+  "name": "Fitjavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.58537,
+    62.30819,
+    6.61788,
+    62.33373
+  ],
+  "waterLevelM": 1.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fitjavatnet-1955-r1.pmtiles",
+    "size": 1572880,
+    "sha256": "92daf450cb4123437df4e996f7919bd6e42f4df17cd03ef9e796db3fc925d3b2"
+  },
+  "contentSha256": "c17feffb534996d938a1920fc4e6d184d5e11a1dc957cfc24436819c6852d15d"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-muhlensee-24156",
+  "name": "Mühlensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.91479,
+    53.7228,
+    11.91798,
+    53.72512
+  ],
+  "waterLevelM": 22.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-muhlensee-24156-r1.pmtiles",
+    "size": 698769,
+    "sha256": "df781ac1ca5c8467322e56da79eac83d1d074432e1205119da2dd75ea53bc563"
+  },
+  "contentSha256": "a4a5dd187f11fdc3da143bd9d82494c1759c32f8b1d85db3419fb6d839b92450"
+}

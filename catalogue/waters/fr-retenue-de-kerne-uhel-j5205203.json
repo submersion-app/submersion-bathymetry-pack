@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-kerne-uhel-j5205203",
+  "name": "Étang de Kerné Uhel",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -3.26503,
+    48.34567,
+    -3.247,
+    48.37916
+  ],
+  "waterLevelM": 220.4,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-kerne-uhel-j5205203-r1.pmtiles",
+    "size": 131216,
+    "sha256": "3227d17e5ceb47d0bd65e6066200f35615bdb7922aea01a2fed21d26a361e31c"
+  },
+  "contentSha256": "a6a34cc7cd9fffd52b9bc2266dd47f1412372627e409c5edbb3ad1ba72d78d12"
+}

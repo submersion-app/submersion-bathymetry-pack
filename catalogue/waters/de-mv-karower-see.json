@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-karower-see",
+  "name": "Karower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.24967,
+    53.6615,
+    12.26284,
+    53.66674
+  ],
+  "waterLevelM": 49.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-karower-see-r1.pmtiles",
+    "size": 920605,
+    "sha256": "53bde703c030a82a23e6b3ecad03296e0755669dd9c5b22dce478c95e30e78aa"
+  },
+  "contentSha256": "37171d4dd7560771cacf65d980e0a24e9718c4acac11738a6e6c31924889b1b8"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-cramoner-see",
+  "name": "Cramoner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.26049,
+    53.69466,
+    11.28046,
+    53.71586
+  ],
+  "waterLevelM": 43.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-cramoner-see-r1.pmtiles",
+    "size": 1447220,
+    "sha256": "575408b27b408886325f38a56369524653651b66c0cb9d61bd2d498cfab25023"
+  },
+  "contentSha256": "e84de3a98aacf168fc2ba801815216616c7047d5461f0f3785b29abc00d2f0e2"
+}

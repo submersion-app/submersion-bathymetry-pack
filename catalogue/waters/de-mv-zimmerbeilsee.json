@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zimmerbeilsee",
+  "name": "Zimmerbeilsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.30604,
+    53.37887,
+    13.31438,
+    53.38078
+  ],
+  "waterLevelM": 82.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zimmerbeilsee-r1.pmtiles",
+    "size": 731419,
+    "sha256": "775828088fcbb3e02d0d9f4e96886e04037b3d07c0bd8770cab2ff10a1acbe7d"
+  },
+  "contentSha256": "13a835ac38e3cad8da8374941d139911e1bf1db61df47d91acc54bab65fc0585"
+}

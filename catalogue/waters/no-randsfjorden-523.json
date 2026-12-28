@@ -1,0 +1,28 @@
+{
+  "id": "no-randsfjorden-523",
+  "name": "Randsfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.11769,
+    60.23142,
+    10.50695,
+    60.82335
+  ],
+  "waterLevelM": 134.31,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1978; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1978-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-randsfjorden-523-r1.pmtiles",
+    "size": 31589439,
+    "sha256": "81e977b2b03fb80fe29089bd8bb24c3c88fba2e27f9244281b09167f0e3a710b"
+  },
+  "contentSha256": "190851ebeb1fed6c981a2428a33be9db37bb6ac9854f2f441814f81f4eca11d1"
+}

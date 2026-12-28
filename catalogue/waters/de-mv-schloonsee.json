@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schloonsee",
+  "name": "Schloonsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.14136,
+    53.96364,
+    14.14988,
+    53.97044
+  ],
+  "waterLevelM": 0.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schloonsee-r1.pmtiles",
+    "size": 832320,
+    "sha256": "a46e28a9e8162f48870cfa58207f6ebb6805603c2d4b1171ede9c643c0aa41b0"
+  },
+  "contentSha256": "e5bf994b5adb5ec79af272fa8a4df22429089b8173f17c07dbb4618b74735a0c"
+}

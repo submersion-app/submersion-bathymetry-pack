@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-gerardmer-a4305683",
+  "name": "Lac de Gérardmer",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    6.83883,
+    48.06438,
+    6.86825,
+    48.07342
+  ],
+  "waterLevelM": 663.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "2010-03-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-gerardmer-a4305683-r1.pmtiles",
+    "size": 168425,
+    "sha256": "5e3989e0532798952799d9173e8c0b8ff0cf59163b2fb46770c61a6b3d51a61a"
+  },
+  "contentSha256": "5623fced6c48b7db250210133204cb97ee6026f51c752b8999227b14951a7533"
+}

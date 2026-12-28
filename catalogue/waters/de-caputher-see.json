@@ -1,0 +1,28 @@
+{
+  "id": "de-caputher-see",
+  "name": "Caputher See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.98919,
+    52.33335,
+    13.00141,
+    52.34433
+  ],
+  "waterLevelM": 30.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-12-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-caputher-see-r1.pmtiles",
+    "size": 1287417,
+    "sha256": "dc5ae694d4474038c4237e31783924a48b176d8a659ce87832c451d396117148"
+  },
+  "contentSha256": "d2264005cafb5f03d3ad685fcf3f84c6d1621177228b588b7c5523f805df4f3d"
+}

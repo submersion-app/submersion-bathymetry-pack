@@ -1,0 +1,28 @@
+{
+  "id": "no-semsvannet-5427",
+  "name": "Semsvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.40644,
+    59.85356,
+    10.43639,
+    59.86529
+  ],
+  "waterLevelM": 144.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-semsvannet-5427-r1.pmtiles",
+    "size": 1068097,
+    "sha256": "de499bd68f395b0a460c4995a22d4eca5beb5972a759010a007f842556b12e78"
+  },
+  "contentSha256": "ddb372d2229efecc8811ca60b382ca8fc02f2f495de291569a9901b79b647af6"
+}

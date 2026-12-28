@@ -1,0 +1,28 @@
+{
+  "id": "no-stuorajavri-1039",
+  "name": "Stuorajávri",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.41107,
+    68.35092,
+    17.48583,
+    68.36991
+  ],
+  "waterLevelM": 256.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1949; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1949-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-stuorajavri-1039-r1.pmtiles",
+    "size": 2882215,
+    "sha256": "0dbeb2192c902369968eeab9926abeb48c97751cfc23fbfdebfd9327f39ec724"
+  },
+  "contentSha256": "bba66b601d7b4630665ff7a7e99454336453049e237af0f1c3fcf2dff8becdf5"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-vehkalahti-046121002000",
+  "name": "Iso Vehkalahti",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.34382,
+    63.03131,
+    28.40224,
+    63.05519
+  ],
+  "waterLevelM": 87.11,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-vehkalahti-046121002000-r1.pmtiles",
+    "size": 757836,
+    "sha256": "e36d8b9c831b1c94700654582ed343ef813cbbf0a257a4cd25e4c7f5249e2a1e"
+  },
+  "contentSha256": "6224827f06a02dd08ffa16f04bc438b1fabfeca7b0d9f6387d4c3821f10f803c"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-geitsjoen-394",
+  "name": "Geitsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.95665,
+    60.30194,
+    8.02647,
+    60.32106
+  ],
+  "waterLevelM": 1111.7,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1965; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-geitsjoen-394-r1.pmtiles",
+    "size": 1535692,
+    "sha256": "0b70c0b141c812bd8e879aff4a4393ac6fac3e97d1340904d43ad1184be97563"
+  },
+  "contentSha256": "0c23801e0119b7fa89b925e4307fb48e7db5c9191a0b978a7b0278020ccadefb"
+}

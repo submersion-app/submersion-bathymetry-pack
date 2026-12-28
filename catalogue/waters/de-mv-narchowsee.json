@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-narchowsee",
+  "name": "Narchowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.89808,
+    53.189,
+    12.90444,
+    53.19674
+  ],
+  "waterLevelM": 56.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-narchowsee-r1.pmtiles",
+    "size": 787706,
+    "sha256": "af6fe99fd2a486e3cf8a71ba75c9e15e55e6573c5da740fbf0a27d29939f0077"
+  },
+  "contentSha256": "dc89cb6f7a206d4a1636327dcb53080c1838afe256c26780ff70509ee606aef3"
+}

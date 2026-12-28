@@ -1,0 +1,28 @@
+{
+  "id": "de-ziestsee",
+  "name": "Ziestsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.7464,
+    52.25828,
+    13.76134,
+    52.26877
+  ],
+  "waterLevelM": 33.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-17T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-ziestsee-r1.pmtiles",
+    "size": 1017527,
+    "sha256": "7d21b41ebdd9394547ad5bf9e8596b26446d580a27a17737d91951f1fab5e095"
+  },
+  "contentSha256": "7cf20a1c59448865d7b72ddb4c0621e33fa5fd0f5e5802b31d54f0d6dcffb85f"
+}

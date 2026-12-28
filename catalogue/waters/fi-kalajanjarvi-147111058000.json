@@ -1,0 +1,27 @@
+{
+  "id": "fi-kalajanjarvi-147111058000",
+  "name": "Kalajanjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.67408,
+    62.55958,
+    26.71024,
+    62.57626
+  ],
+  "waterLevelM": 95.82,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kalajanjarvi-147111058000-r1.pmtiles",
+    "size": 417647,
+    "sha256": "091f0fb397697211f7ed031da851da5e4486f82360e67745623f707c75103ad0"
+  },
+  "contentSha256": "9009ffb288d91df07d22d9739a92fc69a6e1bf09c59f69e1648a2dc624fb9808"
+}

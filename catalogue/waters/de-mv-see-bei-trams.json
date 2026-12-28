@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-trams",
+  "name": "See bei Trams",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.60078,
+    53.81452,
+    11.60479,
+    53.81732
+  ],
+  "waterLevelM": 34.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-trams-r1.pmtiles",
+    "size": 716897,
+    "sha256": "49ba03fdc76cd11f697618bece59ce81c660d086ad24e5992dfe96278a258afc"
+  },
+  "contentSha256": "7545367a1adf3ba8a7e7fe97ea592143a629a7767103b11b5034264a1aede168"
+}

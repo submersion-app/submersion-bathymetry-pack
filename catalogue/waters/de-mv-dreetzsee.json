@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dreetzsee",
+  "name": "Dreetzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.42828,
+    53.28231,
+    13.44317,
+    53.30002
+  ],
+  "waterLevelM": 83.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dreetzsee-r1.pmtiles",
+    "size": 1381674,
+    "sha256": "1da58ccd55cc702cec277348b2e48fa6aae83cd0704d62cb29591d5f3d16954f"
+  },
+  "contentSha256": "1e72fed4f45c122e822ed2bec5d17b35d29ab5ee20739915c91bb5aa49b08cfb"
+}

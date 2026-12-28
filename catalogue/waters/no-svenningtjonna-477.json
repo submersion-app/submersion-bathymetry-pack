@@ -1,0 +1,28 @@
+{
+  "id": "no-svenningtjonna-477",
+  "name": "Svenningtjønna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.34789,
+    65.33728,
+    13.38079,
+    65.36587
+  ],
+  "waterLevelM": 181.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1976; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1976-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-svenningtjonna-477-r1.pmtiles",
+    "size": 1683693,
+    "sha256": "586ef497d42a3cc5a1004b4c011d810c6a972ba513de8ba182da780930cb40e2"
+  },
+  "contentSha256": "4fc8460e4e9bbc56a0b60a980ff35426dacdff647a559dc6b6a58aa255e871f6"
+}

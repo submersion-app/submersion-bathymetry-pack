@@ -1,0 +1,27 @@
+{
+  "id": "fi-sevettijarvi-690621001000",
+  "name": "Sevettijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.55359,
+    69.48913,
+    28.87351,
+    69.59885
+  ],
+  "waterLevelM": 95.31,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-sevettijarvi-690621001000-r1.pmtiles",
+    "size": 6067070,
+    "sha256": "1f5c36e44bf8e0f45067eb7ead6e761ec922cb3bb864a96022ff78a6d0a4e91e"
+  },
+  "contentSha256": "4bd1eb877e574d040064ef1940b8ca3253b40e5977366ce77c392da6485e2471"
+}

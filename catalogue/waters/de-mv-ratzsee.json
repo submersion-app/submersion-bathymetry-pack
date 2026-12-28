@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ratzsee",
+  "name": "Rätzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.86468,
+    53.22141,
+    12.91525,
+    53.2609
+  ],
+  "waterLevelM": 57.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ratzsee-r1.pmtiles",
+    "size": 3040009,
+    "sha256": "3c941ad94021c29e0d7fc1db5c14b4beb1f8d68309145d0dc6d5531e3281ff74"
+  },
+  "contentSha256": "be592cd1f5a038c4d2fe0ebc274cde84a312e67e778b773d71a0e39dd3ff2b02"
+}

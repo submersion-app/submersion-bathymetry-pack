@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-castelnau-lassouts-o72-5023",
+  "name": "Barrage de Castelnau-Lassouts",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.86906,
+    44.46817,
+    2.94396,
+    44.51235
+  ],
+  "waterLevelM": 407.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 140,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-castelnau-lassouts-o72-5023-r1.pmtiles",
+    "size": 450132,
+    "sha256": "fd9eefc5170533fe540df805848fa56e99040000d8b5a52e08ab239467d7bd0c"
+  },
+  "contentSha256": "c7b0374d2119d7aad530f12d8563be51b49fbf4d560fd4561e6152814b65f608"
+}

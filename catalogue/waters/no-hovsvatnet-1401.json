@@ -1,0 +1,28 @@
+{
+  "id": "no-hovsvatnet-1401",
+  "name": "Hovsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.43824,
+    58.46922,
+    6.52959,
+    58.50853
+  ],
+  "waterLevelM": 62.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hovsvatnet-1401-r1.pmtiles",
+    "size": 3078483,
+    "sha256": "1b40c97bf03f6179ae4e19a7ee6bd53dfe8ca3e21c08d81aaab92ecfdd2c662d"
+  },
+  "contentSha256": "73dfd398c25c3b7c74785ac2355e6c4ec06c9792e37e45dbbb92aae7a3721253"
+}

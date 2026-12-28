@@ -1,0 +1,28 @@
+{
+  "id": "de-grosse-lanke",
+  "name": "Große Lanke",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.85338,
+    53.14786,
+    13.86284,
+    53.16637
+  ],
+  "waterLevelM": 17.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-12-03T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosse-lanke-r1.pmtiles",
+    "size": 1341895,
+    "sha256": "3b17385092a8a2c91082fc3ca9ffe2ba700d11be14c738720521ba6cb7384ca9"
+  },
+  "contentSha256": "850430633d484aa55495acbde4085bd35d110337c3b7878747a3171cb362b5ad"
+}

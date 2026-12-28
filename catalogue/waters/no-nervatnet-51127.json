@@ -1,0 +1,28 @@
+{
+  "id": "no-nervatnet-51127",
+  "name": "Nervatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    19.82719,
+    70.10356,
+    19.84523,
+    70.11381
+  ],
+  "waterLevelM": 73.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nervatnet-51127-r1.pmtiles",
+    "size": 1403189,
+    "sha256": "e5b4b4b3eaed653ef87aaed565dca7028da716e80ad76c94f88a69b60d4008a9"
+  },
+  "contentSha256": "b8d451d29b50e43076921e1ad0ad844a73f8c753cfd6a79a8fd13cd54080404a"
+}

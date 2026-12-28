@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-medeweger-see",
+  "name": "Medeweger See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.38266,
+    53.64528,
+    11.40243,
+    53.66511
+  ],
+  "waterLevelM": 39.55,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-medeweger-see-r1.pmtiles",
+    "size": 1796430,
+    "sha256": "5d9c8d473d544090326a565e0f6dca7f38e2b377f09ff0822c1aa55be24aee88"
+  },
+  "contentSha256": "2d6134e76db0eec181aec5dc40176e368ef8c07c249d04b1aeac90b3cf588767"
+}

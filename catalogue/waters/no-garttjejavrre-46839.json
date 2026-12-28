@@ -1,0 +1,28 @@
+{
+  "id": "no-garttjejavrre-46839",
+  "name": "Gårttjejávrre",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    16.20044,
+    67.59028,
+    16.36348,
+    67.64759
+  ],
+  "waterLevelM": 615.99,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1977; NVE depth contours every 25 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 25.0
+  },
+  "sourceDatetime": "1977-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-garttjejavrre-46839-r1.pmtiles",
+    "size": 8616679,
+    "sha256": "ec7ce91903fbd5c0d8b00f6ca4b7009c06412c9281a374db8ecb68f1e78ee061"
+  },
+  "contentSha256": "2d063ed815d0578832f9f6ba13e7914df3949e7f0a23e0126c55738f6cf7a5b5"
+}

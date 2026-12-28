@@ -1,0 +1,28 @@
+{
+  "id": "de-schwielowsee",
+  "name": "Schwielowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.92606,
+    52.31338,
+    12.98313,
+    52.35925
+  ],
+  "waterLevelM": 29.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schwielowsee-r1.pmtiles",
+    "size": 3898134,
+    "sha256": "1cddf15fb46d1dc10bd07bc3633addeec77a02a80a4c08d81969620ac19c7f8f"
+  },
+  "contentSha256": "39b7e6c4fea50d3fff36c82c09d29495ae6065fe6bca26741bfc1a540b32c8ca"
+}

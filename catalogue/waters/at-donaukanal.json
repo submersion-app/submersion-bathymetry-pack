@@ -1,0 +1,24 @@
+{
+  "id": "at-donaukanal",
+  "name": "Donaukanal",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    16.36114,
+    48.16403,
+    16.49891,
+    48.25847
+  ],
+  "waterLevelM": 154.98,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2024-10-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donaukanal-r5.pmtiles",
+    "size": 14262887,
+    "sha256": "5dd91dd85d7ca0c24c9c79a434d8513e54e56452a93b052d262bcd081944e14d"
+  },
+  "contentSha256": "3229f1db0422453dd7bc66f0b92bcb7d1f1c63c155e5947c2e846629489a520b"
+}

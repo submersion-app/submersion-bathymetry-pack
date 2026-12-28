@@ -1,0 +1,28 @@
+{
+  "id": "no-nipevatnet-28417",
+  "name": "Nipevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.33766,
+    61.4071,
+    5.35187,
+    61.41504
+  ],
+  "waterLevelM": 486.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nipevatnet-28417-r1.pmtiles",
+    "size": 887110,
+    "sha256": "ada4fd32248fdd15ae28d1a8cd38f86ef79dce212887b22e0ef32a33e72e8da4"
+  },
+  "contentSha256": "63608cca8e63c04cdca925385cdc0ef0e4b2f0632c9f660202dd81e5d9c4b184"
+}

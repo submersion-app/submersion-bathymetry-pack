@@ -1,0 +1,28 @@
+{
+  "id": "no-kupvatnet-831",
+  "name": "Kupvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.38007,
+    61.81205,
+    7.4306,
+    61.84733
+  ],
+  "waterLevelM": 1263.3,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1972; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1972-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kupvatnet-831-r1.pmtiles",
+    "size": 2587766,
+    "sha256": "cc4c00cfc5bfe5a482e4139a4007ef37e355a6bfedb6c3091748bbd25b346882"
+  },
+  "contentSha256": "14490a784e38c9e6d17828cf40c7cbda2403c83408a10ee9fff0e7181d0db989"
+}

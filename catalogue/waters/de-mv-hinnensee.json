@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hinnensee",
+  "name": "Hinnensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.18093,
+    53.31999,
+    13.19497,
+    53.33278
+  ],
+  "waterLevelM": 63.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hinnensee-r1.pmtiles",
+    "size": 1348230,
+    "sha256": "1fe3bf6ddab1ed08da4b3ada7343190dd3bfb35ad3327852fd981daa222f7707"
+  },
+  "contentSha256": "4e1c8f71ac7b26fe2fe97fa74b3075e099a8b33642dfd73dd917d13e3f370130"
+}

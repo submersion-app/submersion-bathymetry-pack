@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gortowsee",
+  "name": "Görtowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.9374,
+    53.34869,
+    12.94702,
+    53.36142
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gortowsee-r1.pmtiles",
+    "size": 1273062,
+    "sha256": "c92fbed03aca76b66f8140a1aaeb6f678cfca3a00832caeea39b04d403c62c70"
+  },
+  "contentSha256": "8b849a9bd9dfaa9bdda63a9b0381dd05921581174df30ff444c2df6b07c4041a"
+}

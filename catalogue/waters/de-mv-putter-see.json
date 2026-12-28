@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-putter-see",
+  "name": "Pütter See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.98546,
+    54.29088,
+    12.99746,
+    54.30096
+  ],
+  "waterLevelM": 12.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-putter-see-r1.pmtiles",
+    "size": 1082104,
+    "sha256": "27cbb35582a3278f491c006c6d89742ab04c00157d6af216f25956eeabe2e5e5"
+  },
+  "contentSha256": "bc15197610d9b504c8decb2835c6a83b5e33a68f8d4ae4795e1b20d4dd40c5c3"
+}

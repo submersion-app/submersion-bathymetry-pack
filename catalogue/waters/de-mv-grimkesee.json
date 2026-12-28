@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grimkesee",
+  "name": "Grimkesee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.39215,
+    53.61998,
+    11.39535,
+    53.62231
+  ],
+  "waterLevelM": 39.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grimkesee-r1.pmtiles",
+    "size": 656408,
+    "sha256": "83bd2e82b2dce3d9a0ee229f77cc62b56eba7096bdb7c421bbefc2a6208d60d8"
+  },
+  "contentSha256": "56a48ce7e7f744d49795c9e4bd59832867836b1bf176603dba1c650653e60934"
+}

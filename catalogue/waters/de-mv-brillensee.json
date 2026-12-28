@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-brillensee",
+  "name": "Brillensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.91525,
+    53.36821,
+    12.91989,
+    53.37099
+  ],
+  "waterLevelM": 60.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-brillensee-r1.pmtiles",
+    "size": 708920,
+    "sha256": "29962ca6903ab2df6242e1bf58951e84778c1f200b9eb7647eeede60ebbd7bb1"
+  },
+  "contentSha256": "106f3e6e50873b28caf0e7e7de3d82deedf2f15523661e3ef5b9dffc2782990d"
+}

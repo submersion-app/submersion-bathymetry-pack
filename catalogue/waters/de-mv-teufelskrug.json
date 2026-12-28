@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-teufelskrug",
+  "name": "Teufelskrug",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.92841,
+    53.37941,
+    12.93227,
+    53.38172
+  ],
+  "waterLevelM": 61.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-teufelskrug-r1.pmtiles",
+    "size": 670701,
+    "sha256": "6a11d8dd6f5a01ec33ed0fa9501fc85a07db661271fc4d5098092bf0f69bcf56"
+  },
+  "contentSha256": "eef6ba09ef3740dd948972566c48e44b97fd4e9b175d806d2b4967bccd55bbcf"
+}

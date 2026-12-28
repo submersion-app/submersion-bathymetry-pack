@@ -1,0 +1,27 @@
+{
+  "id": "fi-gennarbyviken-921111001000",
+  "name": "Gennarbyviken",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.17381,
+    59.91818,
+    23.34365,
+    60.04893
+  ],
+  "waterLevelM": 0.52,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-gennarbyviken-921111001000-r1.pmtiles",
+    "size": 1848636,
+    "sha256": "150e159d1bb27c45a2ef07efa110a5fe861fdb8d74e4eb5769acd3efb241cb2b"
+  },
+  "contentSha256": "f91c5e445bcf233678e7a630738a3e5aa91f702e25cf836ccee03791554b77a7"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-l-arret-darre-q0555003",
+  "name": "Lac de l'Arrêt darré",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.18798,
+    43.21086,
+    0.20511,
+    43.23509
+  ],
+  "waterLevelM": 267.6,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2013-04-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-l-arret-darre-q0555003-r1.pmtiles",
+    "size": 175602,
+    "sha256": "74c3c08a3d9a85696e7e851f4bb59b96402093adc8e345593efc9354d583841a"
+  },
+  "contentSha256": "339be845759ec11fdf18a44359b49f46baac92852fe28cd54ddb91c0b1ac3832"
+}

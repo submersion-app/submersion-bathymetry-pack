@@ -1,0 +1,28 @@
+{
+  "id": "de-klein-koriser-see",
+  "name": "Klein Köriser See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.67356,
+    52.16811,
+    13.7055,
+    52.18554
+  ],
+  "waterLevelM": 33.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-klein-koriser-see-r1.pmtiles",
+    "size": 1688150,
+    "sha256": "709f087286322f11af429fb15c0c9ce49318e7c76c65d457d51b2c61813b7489"
+  },
+  "contentSha256": "25f4e0891ee41e7d92ee825cc09d4f741b508c0b977100f80d2d5cbab766ad52"
+}

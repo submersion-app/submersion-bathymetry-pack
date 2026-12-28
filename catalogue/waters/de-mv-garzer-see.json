@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-garzer-see",
+  "name": "Garzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.34351,
+    54.30312,
+    13.34926,
+    54.31262
+  ],
+  "waterLevelM": 4.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-garzer-see-r1.pmtiles",
+    "size": 945956,
+    "sha256": "70ae02643ba0a56cfb261f5f906da6175df5a2cf2acad60f07d858ba4d4e6286"
+  },
+  "contentSha256": "caae423e7cdba659509387178451acc800342803b5c7a7c9ade0bbfcd8ad59ea"
+}

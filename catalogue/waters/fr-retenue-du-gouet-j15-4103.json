@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-du-gouet-j15-4103",
+  "name": "Barrage de St Barthélémy",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -2.85263,
+    48.45931,
+    -2.82209,
+    48.50453
+  ],
+  "waterLevelM": 84.8,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-du-gouet-j15-4103-r1.pmtiles",
+    "size": 212385,
+    "sha256": "8cdf94ea16068bf0e5dcf840c88b0b66877809d5f456a5d77146bd732bc0f1a9"
+  },
+  "contentSha256": "b3259ca7b272cdad47779201b542ee75cc4bb929867eb0627d6c6545e355c411"
+}

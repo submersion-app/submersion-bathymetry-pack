@@ -1,0 +1,28 @@
+{
+  "id": "no-liavatnet-asane-26581",
+  "name": "Liavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.33618,
+    60.46918,
+    5.34494,
+    60.47502
+  ],
+  "waterLevelM": 86.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-liavatnet-asane-26581-r1.pmtiles",
+    "size": 559887,
+    "sha256": "b51a64c3439359b323e9cc2448d56b4c2ea9684c5cbfb2ba033d2266cd26ebaa"
+  },
+  "contentSha256": "c0c54e2b528c6cc386c086fda5aa213f4b8c0c42b318c9c87264cb418f2596a1"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-flacher-zinow",
+  "name": "Flacher Zinow",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.1684,
+    53.36333,
+    13.17608,
+    53.36749
+  ],
+  "waterLevelM": 75.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-flacher-zinow-r1.pmtiles",
+    "size": 913170,
+    "sha256": "19101430ddac422d014e7d75152661466f5995803f27c94c2ccae55f3f3f63a9"
+  },
+  "contentSha256": "d0cf4ee78fef4b14f1987c00be6eea63e987f27b7f7706c3cd367a7562cfbe04"
+}

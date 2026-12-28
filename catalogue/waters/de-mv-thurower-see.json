@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-thurower-see",
+  "name": "Thurower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.18252,
+    53.3698,
+    13.19399,
+    53.37491
+  ],
+  "waterLevelM": 67.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-thurower-see-r1.pmtiles",
+    "size": 1064324,
+    "sha256": "d2341af8aab2a44df26a8e1aa94e79da8daa222e5bf10f0a050b7720e8a9dd22"
+  },
+  "contentSha256": "b2555e151f8362b6eea2da4d70f12cf9ac942911fef15dcb8a50654a24ed67fe"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-utsjoen-4049",
+  "name": "Utsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.3969,
+    60.32424,
+    11.4206,
+    60.35123
+  ],
+  "waterLevelM": 269.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1997; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1997-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-utsjoen-4049-r1.pmtiles",
+    "size": 1341584,
+    "sha256": "8dde29785182cd789e64aade551b3236471aada0a77ba2ba89c14ce2fd705ad3"
+  },
+  "contentSha256": "05358547f8d3859a41b485e7ebdb44712fba633e49e430ac5fd80307c959b552"
+}

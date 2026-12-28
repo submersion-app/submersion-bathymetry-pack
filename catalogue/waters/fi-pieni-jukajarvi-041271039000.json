@@ -1,0 +1,27 @@
+{
+  "id": "fi-pieni-jukajarvi-041271039000",
+  "name": "Pieni Jukajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.83441,
+    61.52768,
+    28.87254,
+    61.53716
+  ],
+  "waterLevelM": 81.68,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-pieni-jukajarvi-041271039000-r1.pmtiles",
+    "size": 232135,
+    "sha256": "a20d9b13a8e5a37c94450c134d7a7dbe3f3612831edae40b5629b435727b7821"
+  },
+  "contentSha256": "7bbf1ce2ce7422505a69fb4a10e03c1740bcdfd82c2bb476e2c17223ca8063e4"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-demminer-see",
+  "name": "Demminer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.51654,
+    53.30263,
+    12.52278,
+    53.3068
+  ],
+  "waterLevelM": 66.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-demminer-see-r1.pmtiles",
+    "size": 714666,
+    "sha256": "25fabc3e11e7672c3e4b5f3c9ba4b67d964eb6a1e89aaf619d2b8c0b3b1ae674"
+  },
+  "contentSha256": "c7fb1379b92d7070752eb286c46dd55b1b190ab423a3c2d538f2cdcf98225b16"
+}

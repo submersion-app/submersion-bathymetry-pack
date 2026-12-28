@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-moorsee-bei-kammerich",
+  "name": "Moorsee bei Kämmerich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.76005,
+    53.8691,
+    12.76558,
+    53.87324
+  ],
+  "waterLevelM": 25.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-moorsee-bei-kammerich-r1.pmtiles",
+    "size": 709604,
+    "sha256": "a8c4d0e9c8bd71aedd0e2c54c1dcf2bddf97113bdef73667250574374125a202"
+  },
+  "contentSha256": "eeb110c963752da6de243a6d2c76342eee0ae0bf97042014b0044a31d5aa6df1"
+}

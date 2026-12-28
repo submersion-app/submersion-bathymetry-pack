@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schmidtsee",
+  "name": "Schmidtsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.85942,
+    53.19685,
+    12.87163,
+    53.202
+  ],
+  "waterLevelM": 57.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schmidtsee-r1.pmtiles",
+    "size": 850509,
+    "sha256": "5e435c65097dbeb5cd5925a5a19b0663cb79076a3e7e37a01aa6e3cb9e9c201e"
+  },
+  "contentSha256": "cd2ba7017a7ba4ff4a4d812ddc462a25a108e4aa83f71787bbc9142c56da5d27"
+}

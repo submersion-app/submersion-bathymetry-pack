@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tiefer-ziest",
+  "name": "Tiefer Ziest",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.34697,
+    53.74415,
+    12.3619,
+    53.753
+  ],
+  "waterLevelM": 32.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tiefer-ziest-r1.pmtiles",
+    "size": 1183695,
+    "sha256": "bcc30fe1b9758fdfe95510922dda672350460f831020ea6551ff2f5c842f3df4"
+  },
+  "contentSha256": "a782eed15e931b952d986c25269b387a1f3294eaf0e04eed4143ea1817f212e3"
+}

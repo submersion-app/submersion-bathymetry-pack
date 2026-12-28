@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-eixener-see",
+  "name": "Eixener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.71954,
+    54.16874,
+    12.72816,
+    54.17249
+  ],
+  "waterLevelM": 18.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-eixener-see-r1.pmtiles",
+    "size": 737829,
+    "sha256": "37a82d20dd801760a20dc94754db164efea2d21a71434c2e4a1bfd04a1900c74"
+  },
+  "contentSha256": "bbd2075c82caba0840abb527541fc4bfe745064c89926566b6666624c9dc4cda"
+}

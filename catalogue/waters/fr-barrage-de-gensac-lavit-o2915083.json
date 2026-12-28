@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-gensac-lavit-o2915083",
+  "name": "Barrage de Gensac-Lavit",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.94798,
+    43.95786,
+    0.96595,
+    43.97303
+  ],
+  "waterLevelM": 128.3,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-06-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-gensac-lavit-o2915083-r1.pmtiles",
+    "size": 66007,
+    "sha256": "cee7d56bc6db6137a23b49555f61ff625510a83d2cf9aacf2e6fb1cbab039ca0"
+  },
+  "contentSha256": "f45093533858a5578dce7cc3df4a2f625cb53e28b718cf05a418a4995541ebb6"
+}

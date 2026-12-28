@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-krebssee",
+  "name": "Kleiner Krebssee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.10772,
+    53.95047,
+    14.11552,
+    53.95907
+  ],
+  "waterLevelM": 2.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-krebssee-r1.pmtiles",
+    "size": 1001299,
+    "sha256": "64ef89ea6fde70ab534886486f4a18607fadc969daa8ac60d3e6cbb98770b98b"
+  },
+  "contentSha256": "74eefd608f24d20f0b8b7e058388a798dc2c3213f814c480d9876cb8dd8226e7"
+}

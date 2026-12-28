@@ -1,0 +1,28 @@
+{
+  "id": "de-krempsee",
+  "name": "Krempsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.45307,
+    53.05008,
+    13.47654,
+    53.06026
+  ],
+  "waterLevelM": 46.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-krempsee-r1.pmtiles",
+    "size": 1405839,
+    "sha256": "cdb65be4b02f0f8e91a0310ceedc6181c53ea8045cde967151674df269254bd6"
+  },
+  "contentSha256": "3ee9e2a04b565172d298fc1be0343e85262d63c63b2b95aef306d0585751ddbd"
+}

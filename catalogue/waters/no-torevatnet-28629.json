@@ -1,0 +1,28 @@
+{
+  "id": "no-torevatnet-28629",
+  "name": "Torevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.59948,
+    61.27203,
+    5.61383,
+    61.2778
+  ],
+  "waterLevelM": 545.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-torevatnet-28629-r1.pmtiles",
+    "size": 799558,
+    "sha256": "0503f41d2cd438205c11664b928762ff8d94f3a969f29d888c7010c261167c23"
+  },
+  "contentSha256": "69c0441b4ac22374fb0ba2d0aeb40e3514b787578b2e806eaed89722ae7a6f9f"
+}

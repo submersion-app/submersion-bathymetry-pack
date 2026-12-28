@@ -1,0 +1,27 @@
+{
+  "id": "fi-tammijarvi-hauha-142271003000",
+  "name": "Tammijärvi-Hauha",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.80178,
+    61.83081,
+    25.8619,
+    61.8883
+  ],
+  "waterLevelM": 93.25,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-tammijarvi-hauha-142271003000-r1.pmtiles",
+    "size": 1361496,
+    "sha256": "cb38305609dcad4e59683eef2eb385dfbd8a2fde56d89a96f01f8ebbba644bf3"
+  },
+  "contentSha256": "94f63c0092aefdbae3be1ed4eafacd315680d3979c0bf0fac160dc5f43a0986f"
+}

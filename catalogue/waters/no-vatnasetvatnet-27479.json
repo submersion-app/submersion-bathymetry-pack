@@ -1,0 +1,28 @@
+{
+  "id": "no-vatnasetvatnet-27479",
+  "name": "Vatnasetvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.41114,
+    60.31453,
+    6.42687,
+    60.32078
+  ],
+  "waterLevelM": 541.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vatnasetvatnet-27479-r1.pmtiles",
+    "size": 813437,
+    "sha256": "a622fa84de6d2dfd59f72616caea4fc7dc429c7fe6f567e4017f44b075ca9be7"
+  },
+  "contentSha256": "90091b96b3cc68fb9b1b52de9feef84214f72a91d0e3c49ceeb6f5b1fd24ecba"
+}

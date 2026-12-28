@@ -1,0 +1,28 @@
+{
+  "id": "no-holen-5034",
+  "name": "Hølen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.60398,
+    59.14396,
+    11.63068,
+    59.15002
+  ],
+  "waterLevelM": 105.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "unknown method, 1985; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-holen-5034-r1.pmtiles",
+    "size": 852252,
+    "sha256": "878c862ca267736928619e03d7d5d5ae07822225df840e340ac7da5123374b01"
+  },
+  "contentSha256": "b8d955e4134c92c647e9608532a83fcfd31e910507d29f8911788ab211aac2cf"
+}

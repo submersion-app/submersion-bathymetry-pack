@@ -1,0 +1,28 @@
+{
+  "id": "no-trollebottsvatnet-1752",
+  "name": "Trollebottsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.1896,
+    61.60175,
+    6.23087,
+    61.61183
+  ],
+  "waterLevelM": 861.93,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1973; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1973-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-trollebottsvatnet-1752-r1.pmtiles",
+    "size": 1362671,
+    "sha256": "9d879e08e1cb077b9a22eeb34cf39aab88cbe46bf482c7e89c86c620cbfe8eda"
+  },
+  "contentSha256": "6746cfcebf06c1cef2680e22c096e3861016a08b3965ccce65a6a140ace09a5b"
+}

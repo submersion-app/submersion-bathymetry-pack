@@ -1,0 +1,28 @@
+{
+  "id": "no-grimseidvatnet-26876",
+  "name": "Grimseidvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.28368,
+    60.27372,
+    5.29778,
+    60.28298
+  ],
+  "waterLevelM": 6.08,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1992; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1992-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-grimseidvatnet-26876-r1.pmtiles",
+    "size": 761575,
+    "sha256": "89921a738fbed3ca626510f1ab60ba35dc1585598464b166c3d4813c7f6c8c49"
+  },
+  "contentSha256": "a5fc0137436d59cc8d4ccc811c8f427b3c9b6d205c702a7d244517e03ccb9faf"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-piese",
+  "name": "Piese",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.77874,
+    54.12079,
+    13.78653,
+    54.12581
+  ],
+  "waterLevelM": -1.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-piese-r1.pmtiles",
+    "size": 562502,
+    "sha256": "a543a0e8d6430172123963a57c6a4bf46d191d7d07581f4732133a15f0080a97"
+  },
+  "contentSha256": "beda5ff971a8cfe92219dea6f04c782098634e5029492c54b9504bc4d98e4ec1"
+}

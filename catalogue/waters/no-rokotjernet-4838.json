@@ -1,0 +1,28 @@
+{
+  "id": "no-rokotjernet-4838",
+  "name": "Rokotjernet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.50865,
+    60.32349,
+    10.52757,
+    60.33037
+  ],
+  "waterLevelM": 407.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-rokotjernet-4838-r1.pmtiles",
+    "size": 636737,
+    "sha256": "d1eb17fa2067971985f759b8a46adcacc8c081d77de872626c695a31e0612926"
+  },
+  "contentSha256": "dba338e166fb8c5e2ce10af2af1efe37729959448ea4de270a0b55b42a65240f"
+}

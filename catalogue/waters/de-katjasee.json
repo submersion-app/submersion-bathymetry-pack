@@ -1,0 +1,28 @@
+{
+  "id": "de-katjasee",
+  "name": "Katjasee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.52232,
+    52.25592,
+    14.53709,
+    52.26676
+  ],
+  "waterLevelM": 38.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-katjasee-r1.pmtiles",
+    "size": 1317120,
+    "sha256": "66811b5ed60ac09a7e264a74a722b97e0d56946475c04c0822b9959ad855968b"
+  },
+  "contentSha256": "7128a2d239bd91b1143e20f083a177881b1844629b23418e2a00fbe98495a1a6"
+}

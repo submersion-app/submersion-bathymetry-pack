@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-warnker-see",
+  "name": "Warnker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.70585,
+    53.46368,
+    12.72064,
+    53.47294
+  ],
+  "waterLevelM": 62.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-warnker-see-r1.pmtiles",
+    "size": 911803,
+    "sha256": "b705e20ec6ac4561cdff6db9a879c9426eea065bcc19d1a211c07878195010cf"
+  },
+  "contentSha256": "3f2c16a8a3462028eca3e9bc91ebd81a5881c8cb8da7269ba66b5e81d028f62f"
+}

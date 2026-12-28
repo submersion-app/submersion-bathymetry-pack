@@ -1,0 +1,28 @@
+{
+  "id": "no-skjellbreia-groa-186",
+  "name": "Grøa",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.70897,
+    60.32089,
+    10.72801,
+    60.33577
+  ],
+  "waterLevelM": 423.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1953; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1953-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skjellbreia-groa-186-r1.pmtiles",
+    "size": 754043,
+    "sha256": "7c2394189385596662b94686b26b1802ec4b2f820286a8484e63f2ff87466b23"
+  },
+  "contentSha256": "a481801cc9cfd7bef1ccf7598438d006abf553eaa0878c7e5cf55b1fdb2f75a0"
+}

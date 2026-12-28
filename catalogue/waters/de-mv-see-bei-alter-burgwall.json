@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-alter-burgwall",
+  "name": "See bei Alter Burgwall",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.60999,
+    54.43894,
+    12.6141,
+    54.44351
+  ],
+  "waterLevelM": -0.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-alter-burgwall-r1.pmtiles",
+    "size": 628362,
+    "sha256": "865bd3fa55cdffe0442af8dcf3eff72cebdb4a0bc2ca6c2c069fe7e49dbfee1b"
+  },
+  "contentSha256": "926fe4574391452384baa878192501c0a749a138f3c8e0b99b3f212930bc6b2d"
+}

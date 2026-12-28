@@ -1,0 +1,28 @@
+{
+  "id": "gb-cau-36267",
+  "name": "Cau",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.90674,
+    52.69146,
+    -3.89772,
+    52.69519
+  ],
+  "waterLevelM": 469.85,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-cau-36267-r1.pmtiles",
+    "size": 1813369,
+    "sha256": "0b47276381ffddea776abeab61bf17f6ab69ff2fa3af9a72057c6b5d9307afc3"
+  },
+  "contentSha256": "cf3b1d29300e8f6b5b118f60e9f4cb1b3376c8ae5aff8f5c2a0edb2ef8a48012"
+}

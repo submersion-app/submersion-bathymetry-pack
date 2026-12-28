@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-pinet-o34-5003",
+  "name": "Barrage de Pinet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.80912,
+    44.04647,
+    2.90467,
+    44.0736
+  ],
+  "waterLevelM": 319.31,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2012-06-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-pinet-o34-5003-r1.pmtiles",
+    "size": 235784,
+    "sha256": "ede70c02c04ea1f3a424d45cb302f8944658b74100e3fe4ccfc3e1b2c1251c1a"
+  },
+  "contentSha256": "ce8191a11465d42f7139ba45b0aed8f2e717537a766b8911af5ac9e73027c7fd"
+}

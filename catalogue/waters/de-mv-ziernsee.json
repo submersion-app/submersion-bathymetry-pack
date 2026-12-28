@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ziernsee",
+  "name": "Ziernsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.05704,
+    53.19932,
+    13.08684,
+    53.21372
+  ],
+  "waterLevelM": 54.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ziernsee-r1.pmtiles",
+    "size": 1654410,
+    "sha256": "b28cace17f273765d013bdad1ad29a88eca5f8f3807bb7afb5284d287ec310f7"
+  },
+  "contentSha256": "4f7acd93d4fd1183509f0a64ae74881b173f0b831c987e2cc256fab167b69d4e"
+}

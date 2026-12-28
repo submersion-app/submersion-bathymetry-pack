@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rugensee",
+  "name": "Rugensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.36879,
+    53.72036,
+    11.39161,
+    53.73134
+  ],
+  "waterLevelM": 47.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rugensee-r1.pmtiles",
+    "size": 1490327,
+    "sha256": "d3de6802a5c63a43b8333c1461cc41581f73a99ed5d3c94f889e7cc04bb878dc"
+  },
+  "contentSha256": "c622b546cfc8e5f958d36e40705e22814d27287dd026c3491b798c013cb93556"
+}

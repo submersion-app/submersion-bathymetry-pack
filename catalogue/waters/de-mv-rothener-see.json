@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rothener-see",
+  "name": "Rothener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.94632,
+    53.67852,
+    11.96587,
+    53.68798
+  ],
+  "waterLevelM": 31.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rothener-see-r1.pmtiles",
+    "size": 1161806,
+    "sha256": "06febe71c1423e0844fdfaaa094605d08bf8077f12510ae1cce448d2608ac242"
+  },
+  "contentSha256": "4ff416c31b8017f306b0e2f69526c0c6ad09aaea42d88e05747860c25bd8e437"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-helenesee",
+  "name": "Helenesee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.47938,
+    52.2636,
+    14.52349,
+    52.27682
+  ],
+  "waterLevelM": 38.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1999-09-17T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-helenesee-r1.pmtiles",
+    "size": 2151624,
+    "sha256": "4bae3482d54b39a43140ea2d2bbe095296efea3e64d25b3de2e07dfb1a9c83fe"
+  },
+  "contentSha256": "37edfd46cda7f49c6e92d100781deb6b8539e7303af86b8f0a0dd99b2a8588bc"
+}

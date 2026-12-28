@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-riedensee",
+  "name": "Riedensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.67406,
+    54.14713,
+    11.68669,
+    54.1524
+  ],
+  "waterLevelM": 0.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-riedensee-r1.pmtiles",
+    "size": 455372,
+    "sha256": "8d7d118218952fffcbb1d4a9b6685d765b438964471dc6f95cbbeac928251a2d"
+  },
+  "contentSha256": "0b3dd72666056d8e70d0858e55376925cb3a0d6a6fd360e1b34171e945156e23"
+}

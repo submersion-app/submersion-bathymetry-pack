@@ -1,0 +1,27 @@
+{
+  "id": "fi-kaidanjarvi-041291004000",
+  "name": "Kaidanjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.58207,
+    61.43517,
+    28.61999,
+    61.44414
+  ],
+  "waterLevelM": 89.55,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kaidanjarvi-041291004000-r1.pmtiles",
+    "size": 147755,
+    "sha256": "f691447c953aa51615c7b3146b2426f59318c8da9b44452d2ca2b8f3686d7a42"
+  },
+  "contentSha256": "7a39b5afaef61ab0615fb0d63d2ced73665f146a87d30cef91954d3ae191e610"
+}

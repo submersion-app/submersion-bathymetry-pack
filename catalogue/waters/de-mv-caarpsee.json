@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-caarpsee",
+  "name": "Caarpsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.78775,
+    53.36226,
+    12.80035,
+    53.37371
+  ],
+  "waterLevelM": 58.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-caarpsee-r1.pmtiles",
+    "size": 895004,
+    "sha256": "9a1bad6dd02bc39ccca52fea7824b6d782ba355422d103b99f91908565057e99"
+  },
+  "contentSha256": "02970edaf8421ee4a058ab68911e485528a62e6a08dd450c39001ff3776d0557"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-niendorfer-see",
+  "name": "Niendorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.89973,
+    53.80827,
+    10.90374,
+    53.81064
+  ],
+  "waterLevelM": 11.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-niendorfer-see-r1.pmtiles",
+    "size": 753648,
+    "sha256": "926cc95c7f815d64702eb73b0e05dfb2e87c39037373fbeba1583bf800e213b5"
+  },
+  "contentSha256": "b861172e78232637e977ae9b0dea09de2fe296c12ca8b3042a10b825a21d5fb4"
+}

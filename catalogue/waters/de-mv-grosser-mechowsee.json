@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-mechowsee",
+  "name": "Großer Mechowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.3983,
+    53.25411,
+    13.40987,
+    53.26324
+  ],
+  "waterLevelM": 71.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-mechowsee-r1.pmtiles",
+    "size": 972605,
+    "sha256": "cb28bebe399d4f89adaba6aed01318b0774b14f451934a06fc3101fe82443e69"
+  },
+  "contentSha256": "76bda50d81c13d985e21c906d31c10ac1b1a977f3aa07802f345218781d984e8"
+}

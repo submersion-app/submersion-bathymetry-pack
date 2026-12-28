@@ -1,0 +1,27 @@
+{
+  "id": "fi-suuri-jukajarvi-041271048000",
+  "name": "Suuri Jukajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.86966,
+    61.50269,
+    28.94469,
+    61.53243
+  ],
+  "waterLevelM": 81.69,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-suuri-jukajarvi-041271048000-r1.pmtiles",
+    "size": 866630,
+    "sha256": "d937a30af60d61d43f17f9bdcd7dbccec97734282f3885452fbe6e2cc771639f"
+  },
+  "contentSha256": "827533f3770ca9e7da983b3d2f24684f4f06ed53f5c3a9f42d7d07930fc02e3a"
+}

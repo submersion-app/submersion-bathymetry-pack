@@ -1,0 +1,28 @@
+{
+  "id": "no-kalvsjotjernet-4891",
+  "name": "Kalvsjøtjernet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.55072,
+    60.28562,
+    10.57159,
+    60.29389
+  ],
+  "waterLevelM": 359.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kalvsjotjernet-4891-r1.pmtiles",
+    "size": 725586,
+    "sha256": "0dfb0b8f6cc6e1a8afd9c1f2ee484077a6381ee54b3944d6e8688c7c1e78f77a"
+  },
+  "contentSha256": "77405aa83e87b165d5ac67c837c561c15d05958c4d4a9a3968d7f4f5aafbedbe"
+}

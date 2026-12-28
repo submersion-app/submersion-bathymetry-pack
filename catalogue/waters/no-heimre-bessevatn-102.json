@@ -1,0 +1,28 @@
+{
+  "id": "no-heimre-bessevatn-102",
+  "name": "Heimre Bessevatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.86153,
+    59.48896,
+    7.88117,
+    59.50809
+  ],
+  "waterLevelM": 625.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1959; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1959-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heimre-bessevatn-102-r1.pmtiles",
+    "size": 1146803,
+    "sha256": "5dbba1723531091a4d217cd3cfc964590f3ceab5c5623e6ccd14f7e8a24a9950"
+  },
+  "contentSha256": "88e3562d309aab66faaf19e99d4a51a8cd340cfd9a0c6f8ffba0c20e9e9f1e19"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-fahrsee-zaarsee-800025814599",
+  "name": "Fährsee_Zaarsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.58493,
+    53.11764,
+    13.59561,
+    53.1245
+  ],
+  "waterLevelM": 51.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2001-06-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-fahrsee-zaarsee-800025814599-r1.pmtiles",
+    "size": 925546,
+    "sha256": "1499d22c9fd28e60b94ca835b2a40df0758abffe9c9e69446c7378c2a0aebed8"
+  },
+  "contentSha256": "72be1674d799221f731f27d479baceb78b00fc74e9b0b576c21dc328fbd6b2ff"
+}

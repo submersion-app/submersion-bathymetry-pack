@@ -1,0 +1,28 @@
+{
+  "id": "de-kleiner-krienertsee",
+  "name": "Kleiner Krienertsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.72058,
+    53.08122,
+    13.73277,
+    53.08988
+  ],
+  "waterLevelM": 67.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kleiner-krienertsee-r1.pmtiles",
+    "size": 1161967,
+    "sha256": "2c19c1a14ca32176b3cefa61f24007351de796edfb02a0ebf7cef11141c29b0e"
+  },
+  "contentSha256": "890f2a77fa9f3c508f9119c0cacf9c1407dfbec03e3a6577e4b870d4ee30e9b0"
+}

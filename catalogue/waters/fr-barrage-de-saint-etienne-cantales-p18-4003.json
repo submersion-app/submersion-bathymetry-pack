@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-saint-etienne-cantales-p18-4003",
+  "name": "Lac du Barrage de Saint-Étienne-Cantalès",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.21267,
+    44.8974,
+    2.30205,
+    44.94841
+  ],
+  "waterLevelM": 512.92,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 140,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-saint-etienne-cantales-p18-4003-r1.pmtiles",
+    "size": 1053961,
+    "sha256": "37a83db5b8276bf35f71ff60fb83bfab2497c7d3d5e5596e523b66ea773f1a71"
+  },
+  "contentSha256": "65c152a10674eeda2cda068ed0f76a35909d9de24f937b10bb3e93187150b228"
+}

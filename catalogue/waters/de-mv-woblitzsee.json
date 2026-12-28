@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-woblitzsee",
+  "name": "Woblitzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.96971,
+    53.27977,
+    13.02979,
+    53.31488
+  ],
+  "waterLevelM": 56.78,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-woblitzsee-r1.pmtiles",
+    "size": 3382067,
+    "sha256": "c3258e0a98ad233ed21a2d6f8ac41c68ff978121617b8d3285309f5f6323ab67"
+  },
+  "contentSha256": "2fe0ae11874a82efa381ce09d0fa2c7c9ef0b39feafc4307ed048671b1038513"
+}

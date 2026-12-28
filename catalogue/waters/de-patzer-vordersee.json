@@ -1,0 +1,28 @@
+{
+  "id": "de-patzer-vordersee",
+  "name": "Pätzer Vordersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.64309,
+    52.22205,
+    13.66704,
+    52.23984
+  ],
+  "waterLevelM": 34.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-patzer-vordersee-r1.pmtiles",
+    "size": 1604520,
+    "sha256": "36c77a19ca3f8e6fe3ddb98557b203e062fa87a963fbba9c4dfa95f118cb7762"
+  },
+  "contentSha256": "2917685bbbec7143f096cb2c916152604bd6f0ba387c92de954638719167eada"
+}

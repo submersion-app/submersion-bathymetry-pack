@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wendelstorfer-see",
+  "name": "Wendelstorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.26432,
+    53.73226,
+    11.27368,
+    53.74418
+  ],
+  "waterLevelM": 43.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wendelstorfer-see-r1.pmtiles",
+    "size": 1005719,
+    "sha256": "06e9c084114857fe33a7693db09b94d523e48b9cbeefb6b17906d9f496a740f2"
+  },
+  "contentSha256": "85bd427a64e3189bcf155748f05980e39a8c712deda8c4e2627b9a5cb701f8b3"
+}

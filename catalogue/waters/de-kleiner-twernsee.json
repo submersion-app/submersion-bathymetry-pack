@@ -1,0 +1,28 @@
+{
+  "id": "de-kleiner-twernsee",
+  "name": "Kleiner Twernsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.82212,
+    53.19426,
+    12.83048,
+    53.19711
+  ],
+  "waterLevelM": 59.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1995-09-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-kleiner-twernsee-r1.pmtiles",
+    "size": 596882,
+    "sha256": "24b6dd907d343f6c0a7e20447eae910da07de5b30463e37b34c7a7d3f974ecbc"
+  },
+  "contentSha256": "23a0c00bc36a7a56f3b3d35932d0de69515f47544b769fd40c7c5b67091ca1c4"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-lahnavesi-149131043000",
+  "name": "Lahnavesi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.63583,
+    61.4146,
+    26.71375,
+    61.50994
+  ],
+  "waterLevelM": 80.31,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-lahnavesi-149131043000-r1.pmtiles",
+    "size": 2465206,
+    "sha256": "7f62ee9d41240eddaa878332e313d103c71cf6cc16912e112b94b637b830479c"
+  },
+  "contentSha256": "563d392e90206eda5af1a38dc7b86ccf7d38b3aa1735bad81ff4fc0a584b8d34"
+}

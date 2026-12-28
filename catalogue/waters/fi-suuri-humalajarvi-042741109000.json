@@ -1,0 +1,27 @@
+{
+  "id": "fi-suuri-humalajarvi-042741109000",
+  "name": "Suuri Humalajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.67607,
+    62.504,
+    28.74601,
+    62.52279
+  ],
+  "waterLevelM": 93.16,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-suuri-humalajarvi-042741109000-r1.pmtiles",
+    "size": 587215,
+    "sha256": "ef1c855b01f41fed9dd9168be47fa329812be14ddc05e5e9ccc4e8258fda600e"
+  },
+  "contentSha256": "67683ea17e78ecfc38ac4251485f16423cff4bae5544a4c9180d1d8dabb8f52f"
+}

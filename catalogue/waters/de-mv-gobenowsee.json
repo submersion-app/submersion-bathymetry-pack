@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gobenowsee",
+  "name": "Gobenowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.90211,
+    53.21874,
+    12.94688,
+    53.23209
+  ],
+  "waterLevelM": 57.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gobenowsee-r1.pmtiles",
+    "size": 1961570,
+    "sha256": "eb3e1d7acc77fd459577c8ec0fc8b4d87e1b1bf97ae61e475b1889877b935942"
+  },
+  "contentSha256": "90216dba587af7a9a2042e4134a61ec08b16452fba5790d0423a28c4f9c915c4"
+}

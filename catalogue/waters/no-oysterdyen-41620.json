@@ -1,0 +1,28 @@
+{
+  "id": "no-oysterdyen-41620",
+  "name": "Øysterdyen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.68323,
+    64.08639,
+    11.71033,
+    64.09102
+  ],
+  "waterLevelM": 27.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1982; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1982-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-oysterdyen-41620-r1.pmtiles",
+    "size": 817437,
+    "sha256": "e013679752e475312fcd12520b6eb86d61bccfbdb33e52e3748acbd78e7f0fc7"
+  },
+  "contentSha256": "15778f1254ca22862703313b69da63a1d623b42b0c53767bc557d0e6a5e3c78d"
+}

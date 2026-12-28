@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-de-sao-bras-lagoas25k-smg-10",
+  "name": "Lagoa de São Brás",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -25.41195,
+    37.79123,
+    -25.4079,
+    37.79488
+  ],
+  "waterLevelM": 610.0,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-de-sao-bras-lagoas25k-smg-10-r1.pmtiles",
+    "size": 3766,
+    "sha256": "071c7e88993c5225b6f98016c71485944231f096cd34bf51149cd36f297760b5"
+  },
+  "contentSha256": "ca3efb3d836105388cb8b1ee8a5cc9df16cfd7524f8637273d1f10061f38a6a4"
+}

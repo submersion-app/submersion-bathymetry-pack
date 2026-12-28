@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wotielsee",
+  "name": "Wötielsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.11242,
+    53.41921,
+    13.11857,
+    53.42245
+  ],
+  "waterLevelM": 36.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wotielsee-r1.pmtiles",
+    "size": 809637,
+    "sha256": "ea591330e22393cc025e13ee5ad6872ccfdd0c9cfd5e7b3504f35cc0b7359a54"
+  },
+  "contentSha256": "675e15d9579e8c0cebbc43c4e5d3f7063c9f4ba7e6969716d42c9f3a7c09cdea"
+}

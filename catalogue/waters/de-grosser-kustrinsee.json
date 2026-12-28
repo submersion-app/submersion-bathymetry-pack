@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-kustrinsee",
+  "name": "Großer Küstrinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.37174,
+    53.22116,
+    13.45378,
+    53.23393
+  ],
+  "waterLevelM": 64.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-11-26T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-kustrinsee-r1.pmtiles",
+    "size": 3212746,
+    "sha256": "ecc5a6d27259cc1e720c6090da1d5b85ab559a55805ddf1ce87f626d26808b89"
+  },
+  "contentSha256": "712a3d6566f3ca9085862b6722c68dbb3e4f6b8621e5df62e374607df6f62620"
+}

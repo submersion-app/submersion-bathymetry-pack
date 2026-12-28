@@ -1,0 +1,23 @@
+{
+  "id": "ch-silvaplanersee",
+  "name": "Silvaplanersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    9.77625,
+    46.43613,
+    9.81254,
+    46.47324
+  ],
+  "waterLevelM": 1790.7,
+  "sourceDatetime": "2022-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-silvaplanersee-r3.pmtiles",
+    "size": 13655280,
+    "sha256": "3f885cfb56645ddb34c417353969ba9f96346e2155c1f3beac666585dc9145b9"
+  },
+  "contentSha256": "d3f173674edf7fe6f2b4d94c6a31cb4c18d316c70400e37656eab4a696d23fe2"
+}

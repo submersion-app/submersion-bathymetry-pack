@@ -1,0 +1,28 @@
+{
+  "id": "no-markhusvatnet-1640",
+  "name": "Markhusvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.32274,
+    61.19868,
+    5.36436,
+    61.21725
+  ],
+  "waterLevelM": 214.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-markhusvatnet-1640-r1.pmtiles",
+    "size": 1668337,
+    "sha256": "38eecd9f0011d941adfd6d6ed110bbbf8c13198643be53167ca3d1e72927beb2"
+  },
+  "contentSha256": "bf83c8d61e37cc4e52645899b295d86604c1048d811e1e998f34cbb71f9a93cc"
+}

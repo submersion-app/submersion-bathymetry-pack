@@ -1,0 +1,28 @@
+{
+  "id": "no-lauvavatnet-1653",
+  "name": "Lauvavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.12883,
+    61.34863,
+    6.1791,
+    61.36281
+  ],
+  "waterLevelM": 177.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 3 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 3.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lauvavatnet-1653-r1.pmtiles",
+    "size": 1694933,
+    "sha256": "f17d788568ee076006b431bb3f51b8ad4d4b399a75b2e1dc82fb295bf3fda70f"
+  },
+  "contentSha256": "fcadf2123006088049857c2af3ed6712123b60b8474dd65af53ab372ba88dae8"
+}

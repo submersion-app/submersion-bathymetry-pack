@@ -1,0 +1,28 @@
+{
+  "id": "no-saltejavri-2362",
+  "name": "Sáltejávri",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.20739,
+    68.63019,
+    17.26522,
+    68.65602
+  ],
+  "waterLevelM": 21.44,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-saltejavri-2362-r1.pmtiles",
+    "size": 3118856,
+    "sha256": "613b68e4c6397ecc7e503bb6e902f2d7565a024c2d1ef02d3ab9292a8670deeb"
+  },
+  "contentSha256": "62aefc19e3ac5d75cd2fc9d7c83f1eae9b658942333cb9a2ac903bfa0ee6c925"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-torsa-pieni-torsa-030511001000",
+  "name": "Torsa - Pieni-Torsa",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    29.033,
+    61.39674,
+    29.27188,
+    61.46907
+  ],
+  "waterLevelM": 78.68,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-torsa-pieni-torsa-030511001000-r1.pmtiles",
+    "size": 3108584,
+    "sha256": "86fb789ef5f6273ff4bd0b10d94253058a378d7c5099423c9e8635d3a99ce909"
+  },
+  "contentSha256": "9c62460eccf50e8bf753230bf3f8e9e57416289abf041e3f54193d739963c889"
+}

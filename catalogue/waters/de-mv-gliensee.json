@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gliensee",
+  "name": "Gliensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.53881,
+    53.38069,
+    12.54505,
+    53.38485
+  ],
+  "waterLevelM": 69.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gliensee-r1.pmtiles",
+    "size": 798575,
+    "sha256": "caf7688e664f88e6eb0978324b8310f31a54b9efe57449c8cdbb109d764c5ee1"
+  },
+  "contentSha256": "633bb88efffada0be4d2d4283879fddd3ebf671c90d848e721142b4ff4b61ac4"
+}

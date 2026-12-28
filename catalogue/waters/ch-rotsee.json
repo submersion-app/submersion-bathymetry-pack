@@ -1,0 +1,23 @@
+{
+  "id": "ch-rotsee",
+  "name": "Rotsee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.30015,
+    47.06307,
+    8.32589,
+    47.0756
+  ],
+  "waterLevelM": 419.4,
+  "sourceDatetime": "2026-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-rotsee-r3.pmtiles",
+    "size": 5166942,
+    "sha256": "c84e5daf95b843494628d6c516f334c9676836a660f1875f703fa5bf45be0760"
+  },
+  "contentSha256": "65a075c81bb2ed560a3e7e461a4a308a5f359d6b6ebee8442a8d01815445414f"
+}

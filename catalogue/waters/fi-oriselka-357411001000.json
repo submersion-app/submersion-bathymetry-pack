@@ -1,0 +1,27 @@
+{
+  "id": "fi-oriselka-357411001000",
+  "name": "Oriselkä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.3727,
+    61.65682,
+    24.42432,
+    61.67705
+  ],
+  "waterLevelM": 85.08,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-oriselka-357411001000-r1.pmtiles",
+    "size": 567545,
+    "sha256": "a8bf67afee5e3277a7c793b8850e4ac93084347669afc1667f484801cf564d33"
+  },
+  "contentSha256": "b76fffc36868280415f839e88a1cd8eec2605fbdc865838c38a339734fd75cc1"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-ringsjoen-197",
+  "name": "Ringsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.34373,
+    60.86498,
+    10.40192,
+    60.88836
+  ],
+  "waterLevelM": 379.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ringsjoen-197-r1.pmtiles",
+    "size": 1553447,
+    "sha256": "5d2b6428ffef296541f0f6c7fa28f831b943eef7774ec80d6a42b1a94c8787a0"
+  },
+  "contentSha256": "60bbace77b737c07dba1b395f7f89eb4539d975d59e43d97f162fa343fd1a8e5"
+}

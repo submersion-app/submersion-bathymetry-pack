@@ -1,0 +1,28 @@
+{
+  "id": "no-tunnsjoen-336",
+  "name": "Tunnsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.35494,
+    59.83966,
+    11.38919,
+    59.86875
+  ],
+  "waterLevelM": 198.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1997; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1997-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tunnsjoen-336-r1.pmtiles",
+    "size": 1557599,
+    "sha256": "f57974b12bfa2184468cb094318e68e0fd47121847c3d7ac8a22ee11b36beac9"
+  },
+  "contentSha256": "90005f2309411fd9d9586b1b93f0bd61c994f8886c49bdc37758c85aeb800cec"
+}

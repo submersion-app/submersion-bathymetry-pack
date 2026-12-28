@@ -1,0 +1,28 @@
+{
+  "id": "no-drevvatnet-497",
+  "name": "Drevvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.34654,
+    66.04086,
+    13.42988,
+    66.06817
+  ],
+  "waterLevelM": 45.8,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 3 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 3.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-drevvatnet-497-r1.pmtiles",
+    "size": 2775567,
+    "sha256": "b27c8e13f35a66dff7aa9b45cfc924bc9bdb8bad7ef2a8864a638d3f00267aea"
+  },
+  "contentSha256": "d5fcb3d87c88f8272246833367f68a9b99bf9829b4f0e1ec77798413ee2aaaf5"
+}

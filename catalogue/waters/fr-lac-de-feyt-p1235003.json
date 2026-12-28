@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-feyt-p1235003",
+  "name": "Lac de Feyt",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.02616,
+    45.14045,
+    2.04608,
+    45.15233
+  ],
+  "waterLevelM": 484.72,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 60,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-feyt-p1235003-r1.pmtiles",
+    "size": 87375,
+    "sha256": "ce8da4af8df68cca8ffb0ef2aca4bfc298b27b3ddd9de3a137a09363ff6b821f"
+  },
+  "contentSha256": "a50dc27b56c041afe6eafbb03665461c63ed818105f46aea561f5f45ebd60094"
+}

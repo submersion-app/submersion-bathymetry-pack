@@ -1,0 +1,28 @@
+{
+  "id": "no-katnosa-299",
+  "name": "Katnosa",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.54946,
+    60.14542,
+    10.59715,
+    60.1742
+  ],
+  "waterLevelM": 463.54,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1965; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-katnosa-299-r1.pmtiles",
+    "size": 1765933,
+    "sha256": "6bedd8464c4a7b949e6fa789018d1a02c7b2211c03abcd08dc35ad8beeb81cf6"
+  },
+  "contentSha256": "64059673b0cfc69c5b9d383401509ac4fd62416abe91f3fd72324f9cfd3de487"
+}

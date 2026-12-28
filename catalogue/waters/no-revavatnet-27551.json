@@ -1,0 +1,28 @@
+{
+  "id": "no-revavatnet-27551",
+  "name": "Revavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.48457,
+    60.24822,
+    6.50612,
+    60.26008
+  ],
+  "waterLevelM": 1167.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-revavatnet-27551-r1.pmtiles",
+    "size": 1093886,
+    "sha256": "d47958228d2e6b3570a47162ce1153967250c4c973edec1dd9115e15b916ceed"
+  },
+  "contentSha256": "931c0b20b23777227bd9e2d774deb8b0cae1c3a3c41ea00c4eb3b506cd86efcc"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-de-vassiviere-l0115203",
+  "name": "Lac de Vassivière",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.84223,
+    45.77636,
+    1.92097,
+    45.81945
+  ],
+  "waterLevelM": 648.8,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 250,
+    "interpolated": true
+  },
+  "sourceDatetime": "2009-04-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-de-vassiviere-l0115203-r1.pmtiles",
+    "size": 1220984,
+    "sha256": "aea15088772b915c72b41aef3564704d6473869f9c09a1c4381bb608301130b2"
+  },
+  "contentSha256": "608ae01d5d6d9330a07f3dfbe64a1e89486230b38a715b81aec4d405f88b17ec"
+}

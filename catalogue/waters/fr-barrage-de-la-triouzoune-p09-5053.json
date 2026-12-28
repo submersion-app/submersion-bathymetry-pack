@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-la-triouzoune-p09-5053",
+  "name": "Lac de la Triouzoune",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.26678,
+    45.37579,
+    2.30762,
+    45.42107
+  ],
+  "waterLevelM": 598.21,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 110,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-05-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-la-triouzoune-p09-5053-r1.pmtiles",
+    "size": 383582,
+    "sha256": "e1441f48b29a3b66cff6b3a342db4369fa75590877217513336a399b0cb750df"
+  },
+  "contentSha256": "965e8e8567cc5e7ab6f9a116f377a6b88c032b3d9db888caabc8c80001bf34ab"
+}

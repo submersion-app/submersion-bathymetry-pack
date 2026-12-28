@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-saint-agnan-f3137253",
+  "name": "Lac de Saint-Agnan",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.07328,
+    47.31746,
+    4.10544,
+    47.33667
+  ],
+  "waterLevelM": 519.29,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 110,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-saint-agnan-f3137253-r1.pmtiles",
+    "size": 154878,
+    "sha256": "63189d0757bf2f9fe0c615b526eb6265ffe2a288a9fa9e7aff0175ac1003c6da"
+  },
+  "contentSha256": "c950e7dfbaf83ecf370ee607713343943a48f4ab397cbc4a320ef174cb88b0df"
+}

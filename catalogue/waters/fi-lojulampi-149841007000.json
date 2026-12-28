@@ -1,0 +1,27 @@
+{
+  "id": "fi-lojulampi-149841007000",
+  "name": "Lojulampi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.89628,
+    61.17685,
+    26.90746,
+    61.18224
+  ],
+  "waterLevelM": 79.2,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-lojulampi-149841007000-r1.pmtiles",
+    "size": 48054,
+    "sha256": "e313fe054e9cf31324df4f87d35f8d71b905bbe396087bbb8abbde4cd521b948"
+  },
+  "contentSha256": "ffcc7bd02ceb1b3dbf8af7d292015fc1260c894c8782d8325548d2055ed80cea"
+}

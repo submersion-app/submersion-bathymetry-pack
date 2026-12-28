@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-vietlubber-see",
+  "name": "Vietlübber See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.21432,
+    53.70772,
+    11.22472,
+    53.7228
+  ],
+  "waterLevelM": 53.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-vietlubber-see-r1.pmtiles",
+    "size": 1148335,
+    "sha256": "0c468fbb0bcfc2dc36342309761cdcf99f373be4d012c2e51efc96e2a8026b00"
+  },
+  "contentSha256": "781aa2e62b7b2602a11394a5fa7b4765cf7b666e2760e7ee4ebf8b03d1130b4f"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-gross-leuthener-see",
+  "name": "Groß Leuthener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.03741,
+    52.03434,
+    14.06687,
+    52.04896
+  ],
+  "waterLevelM": 45.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-gross-leuthener-see-r1.pmtiles",
+    "size": 1502220,
+    "sha256": "d91b700e3cf942eb2b852d119548d8317daf66c5cc9cfebb9927ded40a9491a3"
+  },
+  "contentSha256": "e3b769a351218c1918c0a7cd26e395508cb13bd30b44c1700351848b84c3b0c6"
+}

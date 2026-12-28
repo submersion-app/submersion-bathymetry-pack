@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schlesersee",
+  "name": "Schlesersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.23074,
+    53.35434,
+    13.24089,
+    53.36392
+  ],
+  "waterLevelM": 64.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schlesersee-r1.pmtiles",
+    "size": 1126993,
+    "sha256": "506148258c6aa06eee4a3fafb2dbd2a1c2288ca864e3b1d26720a58120dbfed4"
+  },
+  "contentSha256": "74c762b58c5099c7d0d3a80fb0b848c5db9e3e3c07be5a66deff512501dda61b"
+}

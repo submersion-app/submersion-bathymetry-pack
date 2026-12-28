@@ -1,0 +1,27 @@
+{
+  "id": "fr-reservoir-de-pont-de-salars-o53-4013",
+  "name": "Lac de Pont-de-Salars",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.72445,
+    44.28027,
+    2.78098,
+    44.31145
+  ],
+  "waterLevelM": 713.54,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "2012-06-21T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-reservoir-de-pont-de-salars-o53-4013-r1.pmtiles",
+    "size": 346946,
+    "sha256": "f02ff54a6cc48f933f4f0d33c3642746decc80af57221b3df24d7213bbe1de1e"
+  },
+  "contentSha256": "cbd049565e36a22759a9ae8122929af5437b3de64bb2f92f66d973faf523f06a"
+}

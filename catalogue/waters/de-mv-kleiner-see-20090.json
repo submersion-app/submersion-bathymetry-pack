@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-see-20090",
+  "name": "Kleiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.82552,
+    53.68688,
+    12.82871,
+    53.69007
+  ],
+  "waterLevelM": 43.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-see-20090-r1.pmtiles",
+    "size": 648714,
+    "sha256": "d1c1cb313607b938b817a2bee7dbb5b162033b47baaf8f342e58006a06f5e5b2"
+  },
+  "contentSha256": "a5a4cbc2cb19c7d9ab1c643d0b81b6b0682e1a52d1c40034f93967fd5f888460"
+}

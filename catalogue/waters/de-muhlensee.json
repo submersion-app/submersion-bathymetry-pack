@@ -1,0 +1,28 @@
+{
+  "id": "de-muhlensee",
+  "name": "Mühlensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.07753,
+    52.71435,
+    13.09212,
+    52.7267
+  ],
+  "waterLevelM": 40.3,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-muhlensee-r1.pmtiles",
+    "size": 1271855,
+    "sha256": "d8a288adaba2d1861749caa5f37a58cb7b8ed0aaf3b3ec6137b2efb74ca9068f"
+  },
+  "contentSha256": "00a3b0ce312d61dd08942f4b7f7f1aedecd234f1b80b9256535081141368a2f9"
+}

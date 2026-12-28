@@ -1,0 +1,27 @@
+{
+  "id": "no-atnsjoen-126",
+  "name": "Atnsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.10665,
+    61.8457,
+    10.22722,
+    61.89931
+  ],
+  "waterLevelM": 701.6,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1981; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1981-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-atnsjoen-126-r1.pmtiles",
+    "size": 3333092,
+    "sha256": "1ddde876f2a267c2425bfa67df0a714e4cec70f80d456815783ed3f7b4ccf767"
+  },
+  "contentSha256": "3575372cad65d31dbd1da30a5510c8a89b9403812d8d170c5ea96b517360368c"
+}

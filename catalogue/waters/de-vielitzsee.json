@@ -1,0 +1,28 @@
+{
+  "id": "de-vielitzsee",
+  "name": "Vielitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.98684,
+    52.93291,
+    13.02978,
+    52.96191
+  ],
+  "waterLevelM": 38.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-11-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-vielitzsee-r1.pmtiles",
+    "size": 2017350,
+    "sha256": "21f9c82b10b1431c4d6a775f5e1ebbacb69410ebe94679244bb445d3e6887569"
+  },
+  "contentSha256": "fe9539c701a7914ab7952ea6e8f8f72d6918b20ffeab3c35adc6ebd8e14ca413"
+}

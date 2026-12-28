@@ -1,0 +1,28 @@
+{
+  "id": "no-fotlandsvatnet-21063",
+  "name": "Fotlandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.99359,
+    58.47791,
+    6.03772,
+    58.52327
+  ],
+  "waterLevelM": 24.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fotlandsvatnet-21063-r1.pmtiles",
+    "size": 2003095,
+    "sha256": "55aa1431592bf400496c233418812b58f07554c76d79704a46450137dfdfb353"
+  },
+  "contentSha256": "5b100199981abad2c4b65093ceb67acbdd9d13c8db82aa39d50e140141a7aca4"
+}

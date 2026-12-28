@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-jagerpohl",
+  "name": "Jägerpohl",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.14148,
+    53.34051,
+    13.14608,
+    53.34282
+  ],
+  "waterLevelM": 64.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-jagerpohl-r1.pmtiles",
+    "size": 731768,
+    "sha256": "437221be5a4e7c1075d0a6437725cfdc22773017c81d816d197dbadc74dd3c14"
+  },
+  "contentSha256": "b7786af53b50340f67c5d2c85839be221cfbb8825d3df6d4c9862c41884e69a4"
+}

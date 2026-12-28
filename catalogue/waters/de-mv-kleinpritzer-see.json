@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleinpritzer-see",
+  "name": "Kleinpritzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.92094,
+    53.63274,
+    11.94913,
+    53.65765
+  ],
+  "waterLevelM": 37.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleinpritzer-see-r1.pmtiles",
+    "size": 2075205,
+    "sha256": "30be826fff4856dc94057fd029b3e32fd1c87f1a4a097c1ff7443b62a630fbbe"
+  },
+  "contentSha256": "0002774b7de73fe2338dd475f849fc352461082f862d8059fdc3465d478ba6d8"
+}

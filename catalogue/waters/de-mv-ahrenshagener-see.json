@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ahrenshagener-see",
+  "name": "Ahrenshagener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.29014,
+    53.67285,
+    12.2949,
+    53.67655
+  ],
+  "waterLevelM": 48.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ahrenshagener-see-r1.pmtiles",
+    "size": 744075,
+    "sha256": "185d17d01538309cc584fa24b54f9654d1a8227c2fecfb82eab839b7e5fadfff"
+  },
+  "contentSha256": "f1154b25f98d8dd0693702f5cabafc18a34e44c7b682c0edbcb5de6cdf77ad93"
+}

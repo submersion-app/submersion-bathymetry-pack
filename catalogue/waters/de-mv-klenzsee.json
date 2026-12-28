@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-klenzsee",
+  "name": "Klenzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.94352,
+    53.21778,
+    12.96365,
+    53.23204
+  ],
+  "waterLevelM": 57.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-klenzsee-r1.pmtiles",
+    "size": 1387807,
+    "sha256": "044631ba7d74d33b496a2454bd00463848b8012666c068ae335cb65bdcde0977"
+  },
+  "contentSha256": "d560f4fb28d432568e647bae60ece972ec5a27fcba4ae258d7f6ed22fedc895c"
+}

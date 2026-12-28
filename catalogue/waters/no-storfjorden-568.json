@@ -1,0 +1,27 @@
+{
+  "id": "no-storfjorden-568",
+  "name": "Storfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.70683,
+    60.90073,
+    8.88078,
+    60.97687
+  ],
+  "waterLevelM": 859.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1979; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1979-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-storfjorden-568-r1.pmtiles",
+    "size": 4800835,
+    "sha256": "f922fa2539884b121444e2d9c0df3cda297595048aa52b15df13aef971869e5a"
+  },
+  "contentSha256": "41b61efdbd178e97ea48adbfec410833011df607186b5b05793432f4fbe9b812"
+}

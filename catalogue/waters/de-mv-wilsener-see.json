@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wilsener-see",
+  "name": "Wilsener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.37484,
+    53.68072,
+    12.37876,
+    53.68305
+  ],
+  "waterLevelM": 46.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wilsener-see-r1.pmtiles",
+    "size": 677813,
+    "sha256": "2e0e6d9788689d331bfb6bdb453b1aa0fdf0af508c886838efa0a7c78cc26a13"
+  },
+  "contentSha256": "384eb2c108056ea120594dc626603425f01c4b7fda22abc71fa45ad5da69c01a"
+}

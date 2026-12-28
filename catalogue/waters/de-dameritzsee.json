@@ -1,0 +1,28 @@
+{
+  "id": "de-dameritzsee",
+  "name": "Dämeritzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.72438,
+    52.41646,
+    13.75187,
+    52.42709
+  ],
+  "waterLevelM": 32.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-dameritzsee-r1.pmtiles",
+    "size": 1552104,
+    "sha256": "74984fd7732007b8cf73b015672a34c6c92757f094574afe15deb430d6d19636"
+  },
+  "contentSha256": "d0aa8cbfb33dd5fdbc0ba5165b2b9b9c3411b34501ff89d1305ee51d314215b4"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-retenue-du-cebron-l8135103",
+  "name": "Barrage du Cébron",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.22646,
+    46.73339,
+    -0.18467,
+    46.77722
+  ],
+  "waterLevelM": 116.46,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 160,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-05-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-retenue-du-cebron-l8135103-r1.pmtiles",
+    "size": 297525,
+    "sha256": "4dc3b1c0edfb42a568500abf982e532959e461c4c430619a8d5a39e5c3356e06"
+  },
+  "contentSha256": "742857466a601d6810e6c176438c4f33d7e083d62300fb39aba4d23a5efc5483"
+}

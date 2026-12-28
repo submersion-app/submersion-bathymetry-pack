@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-mirower-see",
+  "name": "Mirower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.79563,
+    53.27148,
+    12.81479,
+    53.29471
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-mirower-see-r1.pmtiles",
+    "size": 1640982,
+    "sha256": "847be093c1d1901790fb3dabf466c56fd4cde97965466e9737ea6540a78454bd"
+  },
+  "contentSha256": "57d21cf5bdd223a027db9f482caad85214fbb69b1fb3faee16b6275809f33249"
+}

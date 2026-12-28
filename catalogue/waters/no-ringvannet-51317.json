@@ -1,0 +1,28 @@
+{
+  "id": "no-ringvannet-51317",
+  "name": "Ringvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    19.21858,
+    69.80597,
+    19.26447,
+    69.82265
+  ],
+  "waterLevelM": 10.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1994; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1994-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ringvannet-51317-r1.pmtiles",
+    "size": 2157739,
+    "sha256": "e72f60e5fc313def9960e5c8e550365dcf90a90f0e6051af68bb7efe5bf89d1d"
+  },
+  "contentSha256": "e24a6d6375e17a45d94125308c45bff57f82e57c7ada65ed61a8cde5d0458b9d"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-store-lauarvannet-6296",
+  "name": "Store Lauarvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.6503,
+    59.55362,
+    9.68343,
+    59.56386
+  ],
+  "waterLevelM": 332.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-store-lauarvannet-6296-r1.pmtiles",
+    "size": 882393,
+    "sha256": "192531e6507388d25677e269a8d24a225379e53148ecbc0c969e51ce9831d8e9"
+  },
+  "contentSha256": "2479616f8a3da5b4453adfcf7d11fdacfbc6dd3db9c9e9f7b6b8ca82fcb03ca1"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-sarrans-o76-4013",
+  "name": "Lac du Barrage de Sarrans",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.73709,
+    44.82964,
+    2.92463,
+    44.8907
+  ],
+  "waterLevelM": 635.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 120,
+    "interpolated": true
+  },
+  "sourceDatetime": "2011-05-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-sarrans-o76-4013-r1.pmtiles",
+    "size": 1340805,
+    "sha256": "53441cbfc4b73d6411a96282554eed39533608af8e84b3dff25be5862f1c3972"
+  },
+  "contentSha256": "e93f7db95b38ac8a652ee98c008fee6a097bf8884b6304cccf5f17ffb30a34f5"
+}

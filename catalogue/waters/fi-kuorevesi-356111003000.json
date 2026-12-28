@@ -1,0 +1,27 @@
+{
+  "id": "fi-kuorevesi-356111003000",
+  "name": "Kuorevesi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.5453,
+    61.88653,
+    24.79348,
+    62.0345
+  ],
+  "waterLevelM": 99.95,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kuorevesi-356111003000-r1.pmtiles",
+    "size": 5322466,
+    "sha256": "4db9849ac7949aec687949d1ef62ea5da589e95e3d1229aaa46373e6458608e2"
+  },
+  "contentSha256": "235a576f897b092494e89e5e6de3da950de86aaa8b95609c0555d429652f654f"
+}

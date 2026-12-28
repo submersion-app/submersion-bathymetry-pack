@@ -1,0 +1,27 @@
+{
+  "id": "fi-nerosjarvi-357831001000",
+  "name": "Nerosjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.88404,
+    61.25577,
+    24.9975,
+    61.29648
+  ],
+  "waterLevelM": 94.17,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-nerosjarvi-357831001000-r1.pmtiles",
+    "size": 1617906,
+    "sha256": "b7bb70f11f3d2184fe432841361929a12485dee684d4df237488205a770079e9"
+  },
+  "contentSha256": "2103d6af122cb4cfc8954a4d62062a133c9fecf2efdf933ccc58bdde8a15a8e6"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-holvannet-10885",
+  "name": "Holvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.48248,
+    58.39503,
+    8.49793,
+    58.41483
+  ],
+  "waterLevelM": 73.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-holvannet-10885-r1.pmtiles",
+    "size": 1082401,
+    "sha256": "91df60ee26843d04b9932b137760fd4b5770ae5566a1d74fe797582abda60c8e"
+  },
+  "contentSha256": "f4135eaf3f6625835f45c9bc8907f104417a7bfcbaa4697feec44c94b55333dd"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-glower-see",
+  "name": "Glower See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.18654,
+    52.08604,
+    14.20145,
+    52.10367
+  ],
+  "waterLevelM": 41.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-glower-see-r1.pmtiles",
+    "size": 1167086,
+    "sha256": "5da63afa2f743952de1cc1d5a643b6296a35fdea85c8dea74cd71ea73afcaad7"
+  },
+  "contentSha256": "14cdfe662efbf686ef72fc8035be02dde8579398bad61a426cdb978668e94382"
+}

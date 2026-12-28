@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schmaler-luzin",
+  "name": "Schmaler Luzin",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.42104,
+    53.29996,
+    13.4639,
+    53.34408
+  ],
+  "waterLevelM": 84.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schmaler-luzin-r1.pmtiles",
+    "size": 2982431,
+    "sha256": "a8c1c45baa837c6e08e3d3b82aa98189e7e48eea316d7619a839a54b34aef6b6"
+  },
+  "contentSha256": "8c2b4c111292e06fdcc5da9da2884219f3c6d8ceafa8b95ad7f84a519d81265b"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-jabelscher-see",
+  "name": "Jabelscher See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.51425,
+    53.51474,
+    12.5603,
+    53.54304
+  ],
+  "waterLevelM": 61.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-jabelscher-see-r1.pmtiles",
+    "size": 2400005,
+    "sha256": "d198f8ff52c99f1cedfd186e08e9a143cda60c7d1788d43337616ee0f0d59160"
+  },
+  "contentSha256": "c4fb9f2c72ffde8bbc27ba40d8d487f7e3a3dad7ce9546b0eae79b631ea5584f"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-stovivannet-5354",
+  "name": "Stovivannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.44653,
+    59.90114,
+    10.45894,
+    59.91404
+  ],
+  "waterLevelM": 110.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-stovivannet-5354-r1.pmtiles",
+    "size": 740571,
+    "sha256": "58d3cfcdf5837eac342411a02e6a61aa9af16949583605640fe3af92896cc86a"
+  },
+  "contentSha256": "b149478bf0f03aa0298baa519e0b73bd89ea74674ca9d1a10339957cbc70b6cf"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-neddersee",
+  "name": "Neddersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.09316,
+    53.71348,
+    11.10306,
+    53.72274
+  ],
+  "waterLevelM": 28.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-neddersee-r1.pmtiles",
+    "size": 1063013,
+    "sha256": "0fed02674d0035babdab8397bf901d1d7c39ed597ce36790516fea329dfa6338"
+  },
+  "contentSha256": "cd6a75ded115c3dc789f68678cb32a638d7c94f8d6ee9dfb284bd8be049c3173"
+}

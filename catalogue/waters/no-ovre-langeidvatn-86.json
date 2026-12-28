@@ -1,0 +1,27 @@
+{
+  "id": "no-ovre-langeidvatn-86",
+  "name": "Øvre Langeidvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.5364,
+    59.65888,
+    7.60044,
+    59.71219
+  ],
+  "waterLevelM": 885.37,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1957; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1957-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ovre-langeidvatn-86-r1.pmtiles",
+    "size": 2799525,
+    "sha256": "12ffd66267ea9c0bf6b52f8289df25ccc8882c6923c2996709627737e12c42fc"
+  },
+  "contentSha256": "cc86eedb7c16efd8c39f474c6e406b68666394e77fcf46a56b316c2e4d4e3216"
+}

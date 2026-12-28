@@ -1,0 +1,28 @@
+{
+  "id": "de-stossdorfer-see",
+  "name": "Stoßdorfer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.8153,
+    51.82716,
+    13.8302,
+    51.84213
+  ],
+  "waterLevelM": 56.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-11-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-stossdorfer-see-r1.pmtiles",
+    "size": 1100836,
+    "sha256": "57fe808faabc64f047c6e7f189dbc748fb0521593407675a5feb22fdaf9b2469"
+  },
+  "contentSha256": "76a7c171955515ddaa291f1dbed1a47827fcebfb2c083332daf140cbc454fa6c"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-nedre-sjodalsvatnet-219",
+  "name": "Nedre Sjodalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.91588,
+    61.54299,
+    8.9653,
+    61.56333
+  ],
+  "waterLevelM": 940.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1970; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1970-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nedre-sjodalsvatnet-219-r1.pmtiles",
+    "size": 1524511,
+    "sha256": "6d79a6b0aa31bbc26ffedd704540c9513829fec8693fc415d4c753aa6ee3c0a8"
+  },
+  "contentSha256": "5ca9aac0122a2f81ac2763825f73cf88a76f7684f8b613d446b1b7080ce64fda"
+}

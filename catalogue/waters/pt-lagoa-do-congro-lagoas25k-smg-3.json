@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-do-congro-lagoas25k-smg-3",
+  "name": "Lagoa do Congro",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -25.40955,
+    37.75505,
+    -25.40552,
+    37.75781
+  ],
+  "waterLevelM": 420.0,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-do-congro-lagoas25k-smg-3-r1.pmtiles",
+    "size": 4546,
+    "sha256": "c3c8cbc4c62bb289f26bfdbe2ce8cafa2695cf55166e959c0c757811715cc510"
+  },
+  "contentSha256": "06db72c886bae29727b252b1d83edbd74c4fd53a386901a4630ec738a6d455e2"
+}

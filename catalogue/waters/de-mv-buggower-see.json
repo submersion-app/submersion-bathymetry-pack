@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-buggower-see",
+  "name": "Buggower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.71287,
+    53.95838,
+    13.71828,
+    53.96113
+  ],
+  "waterLevelM": 21.15,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-buggower-see-r1.pmtiles",
+    "size": 714326,
+    "sha256": "304396db9f76d34cab2041c805a6f16de5bbf2e148897ef425e6c3ba4379a63f"
+  },
+  "contentSha256": "2546822442bde0023c2313851e1d4382a299d786f26ec53626895f8f2691dbaf"
+}

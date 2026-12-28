@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-carpiner-see",
+  "name": "Carpiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.23945,
+    53.3568,
+    13.24339,
+    53.36135
+  ],
+  "waterLevelM": 66.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-carpiner-see-r1.pmtiles",
+    "size": 713599,
+    "sha256": "4b2d7beb1718741cc1e4112ec37c84970c2bc6be531a5eec8b47a953b0846ef6"
+  },
+  "contentSha256": "d16a3e79d56007934cc3477a4eb8d86e5da2d6bc3d823d70bc3365e850ac364e"
+}

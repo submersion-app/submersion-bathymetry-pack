@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-du-bois-joli-j1005203",
+  "name": "Complexe du Bois Joli",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -2.1,
+    48.55731,
+    -2.07408,
+    48.57451
+  ],
+  "waterLevelM": 27.5,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-du-bois-joli-j1005203-r1.pmtiles",
+    "size": 121857,
+    "sha256": "2bc99aa922bd55acc6054e67af23f22e1372cebe8e160c39aaa539e15bd7954e"
+  },
+  "contentSha256": "143938ae831d2660112ada3b64cfa4c397d15e224c7bb899c0bbb31428f3b401"
+}

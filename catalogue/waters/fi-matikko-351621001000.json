@@ -1,0 +1,27 @@
+{
+  "id": "fi-matikko-351621001000",
+  "name": "Mätikkö",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    22.98347,
+    61.5035,
+    23.02176,
+    61.51801
+  ],
+  "waterLevelM": 59.31,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-matikko-351621001000-r1.pmtiles",
+    "size": 215997,
+    "sha256": "a9c019a3d4e671e9e3e80b8150664263237a53b99f88052419c5d7f11e39738a"
+  },
+  "contentSha256": "bd4821ba1dbcdef3cbef76c1755d8ec3279913e3b02815c600f064a14dc366e5"
+}

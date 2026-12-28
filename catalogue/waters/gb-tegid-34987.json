@@ -1,0 +1,28 @@
+{
+  "id": "gb-tegid-34987",
+  "name": "Tegid",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.65065,
+    52.86861,
+    -3.59884,
+    52.90389
+  ],
+  "waterLevelM": 160.05,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-tegid-34987-r1.pmtiles",
+    "size": 3846714,
+    "sha256": "1d62691a8609da548f0e79645ce35a259307b8437f2530a29dce99b6ed5d9bf5"
+  },
+  "contentSha256": "9d39cebf43f9c9bad5f55d27c270b4edd3f500247cab75a30e9e0d0a38415964"
+}

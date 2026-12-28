@@ -1,0 +1,28 @@
+{
+  "id": "de-der-grosse-felchowsee",
+  "name": "Der große Felchowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.11725,
+    53.04902,
+    14.1436,
+    53.06134
+  ],
+  "waterLevelM": 41.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-12-12T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-der-grosse-felchowsee-r1.pmtiles",
+    "size": 1516589,
+    "sha256": "e33ae1e05003b58cd39ea8835417a85f27c10dacd7ece49880dbd004ebc1ff7a"
+  },
+  "contentSha256": "c2c417faa6725905de2bc31fee513c936dac1989e7ea1167b3fbeb41f61ea0f7"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-brattlandsvatnet-41945",
+  "name": "Brattlandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.44691,
+    64.48322,
+    13.49411,
+    64.49088
+  ],
+  "waterLevelM": 358.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1980; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-brattlandsvatnet-41945-r1.pmtiles",
+    "size": 1250783,
+    "sha256": "0d0158b4349b9c093f95df6b44dff9b3ef4bc5b1daa12956a9560510670f23ce"
+  },
+  "contentSha256": "a18643fe37604c134318b7068d2cab3466d751f7f90e0c04858b082e17f16327"
+}

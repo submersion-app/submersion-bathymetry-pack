@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-tietzensee",
+  "name": "Großer Tietzensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.95981,
+    53.08873,
+    12.97822,
+    53.09981
+  ],
+  "waterLevelM": 58.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-09-04T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-tietzensee-r1.pmtiles",
+    "size": 1358001,
+    "sha256": "e98ab5d25b6626b61abaad6bbe7e0a33231afa7469f58b57a5dffc466d31030b"
+  },
+  "contentSha256": "b3c978749979d848dff68609bbbd52685403922166bd5f9959710a6d5b556be1"
+}

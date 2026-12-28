@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-medower-see",
+  "name": "Großer Medower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.08968,
+    53.57533,
+    12.10589,
+    53.5811
+  ],
+  "waterLevelM": 47.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-medower-see-r1.pmtiles",
+    "size": 785965,
+    "sha256": "b55bfc36dafdd02297f31d7b118404856ad52347dcb671f185b44103f44c541e"
+  },
+  "contentSha256": "5ef011e3c0e4e00d321bb2247dccf46b23b1c8d6128892af664a172819b98dbe"
+}

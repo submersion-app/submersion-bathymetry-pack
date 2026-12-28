@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-rethwisch",
+  "name": "See bei Rethwisch",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.90438,
+    53.50971,
+    12.91062,
+    53.51431
+  ],
+  "waterLevelM": 84.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-rethwisch-r1.pmtiles",
+    "size": 932185,
+    "sha256": "0908fcb7c1f9fac95c2b1e2829bb0324296ba482f6eee32bd51f47aa873aec37"
+  },
+  "contentSha256": "157d7e1a998bc9d98e19a0bbd1c09978ae087210d7ec25dd776f6f9718c9e2ce"
+}

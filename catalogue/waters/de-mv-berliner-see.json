@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-berliner-see",
+  "name": "Berliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.84274,
+    53.92105,
+    13.84894,
+    53.92515
+  ],
+  "waterLevelM": 6.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-berliner-see-r1.pmtiles",
+    "size": 741198,
+    "sha256": "16cd46b46614c379af4c2b272f12629346ffd9a99f5be71a6258a821cfac269f"
+  },
+  "contentSha256": "afaa1fa51cf6c1f365e261d5d4ca6a7ca37dc5f812c36931199b8b25f6f224c4"
+}

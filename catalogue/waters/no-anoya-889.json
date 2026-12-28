@@ -1,0 +1,28 @@
+{
+  "id": "no-anoya-889",
+  "name": "Ånøya",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.11977,
+    63.17507,
+    10.18185,
+    63.24565
+  ],
+  "waterLevelM": 149.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-anoya-889-r1.pmtiles",
+    "size": 4720431,
+    "sha256": "3a305c5e3240561c562596f579317e0a0289c304f5646d6aa3be8e3ef9a3c73b"
+  },
+  "contentSha256": "3aa6c517866c7c52c3166db652b168d93e97cc4f36b6c7602bcbc6161a5118b1"
+}

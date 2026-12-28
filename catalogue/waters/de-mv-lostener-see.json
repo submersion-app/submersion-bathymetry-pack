@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lostener-see",
+  "name": "Lostener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.48475,
+    53.78869,
+    11.49243,
+    53.7992
+  ],
+  "waterLevelM": 36.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lostener-see-r1.pmtiles",
+    "size": 1093032,
+    "sha256": "8e161419e8f64a7bdc864f4e70f07f43be4a3bc8cb94813286590250ecb8fa89"
+  },
+  "contentSha256": "64fb49d181c11fc314caf635f1ba22605afe7706919c1393c6e9b1bd5a013d92"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-wunsdorfer-see",
+  "name": "Großer Wünsdorfer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.44831,
+    52.14264,
+    13.47592,
+    52.15962
+  ],
+  "waterLevelM": 38.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-09-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-wunsdorfer-see-r1.pmtiles",
+    "size": 1604773,
+    "sha256": "29f22bcc3a54e33762c506b96aa3d6f8dc14aa9cbcda9efa59e983365fb7e387"
+  },
+  "contentSha256": "da4a05bdee6b946806bfcbeb695e3386596e3001d71bec9d3d6aacb29fcd1b1f"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-nykksvatnet-1637",
+  "name": "Nykksvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.72122,
+    61.2472,
+    5.78692,
+    61.27124
+  ],
+  "waterLevelM": 640.32,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nykksvatnet-1637-r1.pmtiles",
+    "size": 2114958,
+    "sha256": "f7e15320b335a64254a5a79f755396404af7b0bef3a05349282de3c558043fff"
+  },
+  "contentSha256": "e8e78b4f6324a0178fff6c28abd17f4eb4136ae6d7e96ba3af195d1588e2b9f6"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-kukkia-357811002000",
+  "name": "Kukkia",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.59568,
+    61.27811,
+    24.83559,
+    61.39682
+  ],
+  "waterLevelM": 87.18,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kukkia-357811002000-r1.pmtiles",
+    "size": 8170234,
+    "sha256": "41530bd3fbb6ca861965198a51fa9d9cd90552d2b8eb8fdabf790a92b617084a"
+  },
+  "contentSha256": "659fb36f8b356475e3f20a1b9041dfffe60c2c3c1bf353034268ec9ea26f9247"
+}

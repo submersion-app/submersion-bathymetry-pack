@@ -1,0 +1,23 @@
+{
+  "id": "ch-brienzersee",
+  "name": "Brienzersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    7.86834,
+    46.6867,
+    8.05214,
+    46.76014
+  ],
+  "waterLevelM": 563.7,
+  "sourceDatetime": "2019-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-brienzersee-r3.pmtiles",
+    "size": 55212588,
+    "sha256": "5968f0edd12bfce23a731715355f100111c2d78d1b158840c6894e824d38085f"
+  },
+  "contentSha256": "e2d4c38db878ae342e342a61e7cedb64440904f25d353249b91bafd7eb01a09a"
+}

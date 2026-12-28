@@ -1,0 +1,27 @@
+{
+  "id": "no-roysjo-5706",
+  "name": "Røysjø",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.29418,
+    59.65399,
+    10.3162,
+    59.67304
+  ],
+  "waterLevelM": 210.91,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "unknown method, 2021; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "2021-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-roysjo-5706-r1.pmtiles",
+    "size": 1286838,
+    "sha256": "bb9f247061e8286b49d174ad733fa3f9acf17748a70585281f71c67daed667a5"
+  },
+  "contentSha256": "bce78af7d76929ae3984eb372446adb4c2fb903ee392a137b7e7c238147037c9"
+}

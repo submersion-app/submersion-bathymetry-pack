@@ -1,0 +1,28 @@
+{
+  "id": "no-rolandsjoen-5517",
+  "name": "Rolandsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.91185,
+    59.80739,
+    10.92111,
+    59.81793
+  ],
+  "waterLevelM": 139.3,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "opploddet, 1989; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1989-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-rolandsjoen-5517-r1.pmtiles",
+    "size": 780451,
+    "sha256": "a5ab0980444e15b3ef68d157623cd324976eaf4cedcef3be16c9c437f73537cd"
+  },
+  "contentSha256": "0e0d0e7f95ca1b5da0a48a44ce85393cf480adc1dd657e58e78ff6e733b8bae4"
+}

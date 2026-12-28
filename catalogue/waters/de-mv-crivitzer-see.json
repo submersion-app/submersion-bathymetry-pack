@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-crivitzer-see",
+  "name": "Crivitzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.63521,
+    53.57364,
+    11.64931,
+    53.58075
+  ],
+  "waterLevelM": 39.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-crivitzer-see-r1.pmtiles",
+    "size": 1071545,
+    "sha256": "815e14970f96561145eb0f34a8dbee9f470fb70c9f60dbcdbc0bb0afd3150a82"
+  },
+  "contentSha256": "b8509eb1c2a77a4b86ad9f70cd1ca9468e3617a03b4c5e36b2b3d352a7797d03"
+}

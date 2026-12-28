@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-pomelsee",
+  "name": "Pomelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.95425,
+    53.25887,
+    12.96343,
+    53.26306
+  ],
+  "waterLevelM": 56.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-pomelsee-r1.pmtiles",
+    "size": 818579,
+    "sha256": "7d8be5fd0b08124fede3b1cc1b45d4039c837ed68e6d83a707f043f78cebf49c"
+  },
+  "contentSha256": "720cf70120f2fd96337c92094c0e4d647ae2bec2ab594c74087e46983b23db51"
+}

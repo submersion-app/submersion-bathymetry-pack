@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-mutzelburger-see",
+  "name": "Großer Mützelburger See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.27746,
+    53.64369,
+    14.2921,
+    53.65951
+  ],
+  "waterLevelM": 4.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-mutzelburger-see-r1.pmtiles",
+    "size": 1346571,
+    "sha256": "8d1366d8cf8e169501108160b063565c98466da6a069a0af709faaf68a0d3570"
+  },
+  "contentSha256": "513db69d2b7f37e801e2c93bdd49564d491a08ec3d6a86abfa7d687d80268572"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-kressiner-see",
+  "name": "Großer Kressiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.49751,
+    53.40479,
+    12.51991,
+    53.41557
+  ],
+  "waterLevelM": 71.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-kressiner-see-r1.pmtiles",
+    "size": 1262549,
+    "sha256": "af59bb7912ab202936b44fe0d52c945ef43798104ef137f1b653a922b6f673a7"
+  },
+  "contentSha256": "12c37846660a9fbdc530ed786e258e89d68989e0c6f5796b9689c94cd649ecf3"
+}

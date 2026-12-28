@@ -1,0 +1,28 @@
+{
+  "id": "no-lykkjebovatnet-1755",
+  "name": "Lykkjebøvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.55884,
+    61.60972,
+    5.62981,
+    61.63631
+  ],
+  "waterLevelM": 58.54,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lykkjebovatnet-1755-r1.pmtiles",
+    "size": 2237704,
+    "sha256": "6f6aa97f1663d36d362c08fc28e285e60a1bb82e56a67a2670e3e9284f15d2b1"
+  },
+  "contentSha256": "3b87dcd1a2dd6d1e10fca851dfa177974efd1bfc696bacff33c7661c6b4007bb"
+}

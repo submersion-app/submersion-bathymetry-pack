@@ -1,0 +1,28 @@
+{
+  "id": "de-havel-bei-ketzin-80001585311",
+  "name": "Havel bei Ketzin",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.87688,
+    52.45257,
+    12.88391,
+    52.46122
+  ],
+  "waterLevelM": 29.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2014-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-havel-bei-ketzin-80001585311-r1.pmtiles",
+    "size": 663417,
+    "sha256": "83497edba5489e87689debf540cba245f314021cd148179e1a34e41da42d32de"
+  },
+  "contentSha256": "f3989b58fdd9d92e6fd6817faf288f3189b583260bf3845a6cf52331d1d86272"
+}

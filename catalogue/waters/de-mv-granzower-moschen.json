@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-granzower-moschen",
+  "name": "Granzower Möschen",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.7975,
+    53.29802,
+    12.81089,
+    53.31083
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-granzower-moschen-r1.pmtiles",
+    "size": 1110458,
+    "sha256": "5ae04c29b8928ec4ea2bc82383e3aade34b286b8a72311e4f90b6f790f03e899"
+  },
+  "contentSha256": "7ffb4beded34358ffe2f26f51c6a5148e59a43791b5215042ee8833c3554f7d6"
+}

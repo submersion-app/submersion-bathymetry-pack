@@ -1,0 +1,27 @@
+{
+  "id": "fi-kullaanjarvi-kullasjon-820061008000",
+  "name": "Kullaanjärvi Kullasjön",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.33708,
+    60.10514,
+    23.41855,
+    60.12971
+  ],
+  "waterLevelM": 31.42,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kullaanjarvi-kullasjon-820061008000-r1.pmtiles",
+    "size": 483380,
+    "sha256": "1e1be2b9e30f1bba136a0cc9ac8d92c0acd77e088e5eaac2f9a5e2f1bebfea22"
+  },
+  "contentSha256": "9fb39b160b9a2171db18beb8482c7d4d4f3276fd977839c15b8a8f2a6a9af254"
+}

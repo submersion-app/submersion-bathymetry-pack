@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-klein-siemzer-see",
+  "name": "Klein Siemzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.91715,
+    53.82511,
+    10.92057,
+    53.82925
+  ],
+  "waterLevelM": 6.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-klein-siemzer-see-r1.pmtiles",
+    "size": 781133,
+    "sha256": "61bbe4ae872a0b4af9023453d91db33ab67f42d586dd43363df2f31c3a1b2f2c"
+  },
+  "contentSha256": "6b4dc50cb9f1bbe6f2d452dc8455c75d7d18f1bc5eca34f1302af0a7d2ed0aad"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-greifenstein",
+  "name": "Donau, Stauraum Greifenstein",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    15.85703,
+    48.33164,
+    16.2393,
+    48.38014
+  ],
+  "waterLevelM": 177.11,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2023-02-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-greifenstein-r5.pmtiles",
+    "size": 33498114,
+    "sha256": "491c9607091ebb313af554964c5290380d189025578c127233ea265336a585d9"
+  },
+  "contentSha256": "d3ae526731239e14c7dda83a969463991d2dd2d882b9eff86bd33d003ee1bd4d"
+}

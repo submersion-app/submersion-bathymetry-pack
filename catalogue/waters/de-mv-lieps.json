@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lieps",
+  "name": "Lieps",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.13574,
+    53.44337,
+    13.17971,
+    53.46874
+  ],
+  "waterLevelM": 14.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lieps-r1.pmtiles",
+    "size": 2381522,
+    "sha256": "5d5d106d37a8771f71572aa592b65f0159ea60d97a8cc5b712b6edcfb500536d"
+  },
+  "contentSha256": "db258a66c78d6bcaf297ee366e8a55dba4f24518b4c0152b810b3d9bb5ff42cd"
+}

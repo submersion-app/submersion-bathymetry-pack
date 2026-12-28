@@ -1,0 +1,27 @@
+{
+  "id": "fi-kotaselka-356111001000",
+  "name": "Kotaselkä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.5049,
+    62.00913,
+    24.56566,
+    62.01827
+  ],
+  "waterLevelM": 99.03,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kotaselka-356111001000-r1.pmtiles",
+    "size": 285283,
+    "sha256": "cc66e154ac62d7ddb44e1e22f9f44e9a596689e8eb287b7075665d1e0a809cf0"
+  },
+  "contentSha256": "7f9af3d0027c6de742332fc0919a336f4976e287d082ae0e617596b7983fb8ed"
+}

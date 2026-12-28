@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-granziner-see",
+  "name": "Granziner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.90239,
+    53.4083,
+    12.91375,
+    53.42555
+  ],
+  "waterLevelM": 62.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-granziner-see-r1.pmtiles",
+    "size": 1429869,
+    "sha256": "be207dadac331b6b7f9921637f5f64986eeb3064ebc203ab747baa39dfc93e99"
+  },
+  "contentSha256": "909d9cf67df01e4c6adfd72e587abd5d1b03d08b2ea94f37e7ab8ad6c323c984"
+}

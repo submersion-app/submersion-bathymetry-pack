@@ -1,0 +1,28 @@
+{
+  "id": "no-ertevannet-134",
+  "name": "Ertevannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.3705,
+    59.30541,
+    11.40263,
+    59.33623
+  ],
+  "waterLevelM": 102.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ertevannet-134-r1.pmtiles",
+    "size": 1271525,
+    "sha256": "3d2a3e606cce1a7f00ebe0ca0d7862da4b4b8847efffd56917c1fa2d147f04ab"
+  },
+  "contentSha256": "23357b85463c7801827681d14b28ad24d0719f993d3d8de02664610f95a0e91c"
+}

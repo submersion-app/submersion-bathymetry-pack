@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lubziner-see",
+  "name": "Lübziner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.9294,
+    53.74512,
+    11.93421,
+    53.74882
+  ],
+  "waterLevelM": 32.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lubziner-see-r1.pmtiles",
+    "size": 751906,
+    "sha256": "cb3a218c6fbb99f9082161ccced86b850f3cc548ed8938b9426892e38a138de2"
+  },
+  "contentSha256": "6991ba32ff7aba02fc8d0c188a9502a260d9b515979ec6a3655c0d2da43f0ee1"
+}

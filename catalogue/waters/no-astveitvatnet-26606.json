@@ -1,0 +1,28 @@
+{
+  "id": "no-astveitvatnet-26606",
+  "name": "Åstveitvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.29846,
+    60.45046,
+    5.30849,
+    60.45466
+  ],
+  "waterLevelM": 29.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1985; NVE depth contours every 3 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 3.0
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-astveitvatnet-26606-r1.pmtiles",
+    "size": 528963,
+    "sha256": "8fb0bfae0a1c3dec6fb573034b934b72d4f64d1bf2ae82b759e1b192db93c1da"
+  },
+  "contentSha256": "007b4e8af3882197a764306aff51250da248494c6e91535b7ba43e6c7e58071f"
+}

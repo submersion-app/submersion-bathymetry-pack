@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-cercey-f3306663",
+  "name": "Réservoir de Cercey",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    4.49816,
+    47.24819,
+    4.5117,
+    47.25961
+  ],
+  "waterLevelM": 382.34,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-cercey-f3306663-r1.pmtiles",
+    "size": 63174,
+    "sha256": "61349e1567471c9cd36e6f0c3e03dbeebce48f38772bc1aa7638c8bbd077bfa2"
+  },
+  "contentSha256": "ef4620279b0b0b09d1625e719b93ac1e538d322539979be9b47d9ac6e8773e68"
+}

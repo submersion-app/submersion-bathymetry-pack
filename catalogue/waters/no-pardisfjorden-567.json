@@ -1,0 +1,27 @@
+{
+  "id": "no-pardisfjorden-567",
+  "name": "Pardisfjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.25021,
+    60.84451,
+    9.29843,
+    60.89533
+  ],
+  "waterLevelM": 748.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1967; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1967-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-pardisfjorden-567-r1.pmtiles",
+    "size": 2079737,
+    "sha256": "af2c3292387fb9f6ec8a66dd24c0de7ff4c8f74762c9f94be6824a36e68f556c"
+  },
+  "contentSha256": "8620ccea66fbc8d42b6f3e064abac9716fe671b11bc790a68fc4843179d8547c"
+}

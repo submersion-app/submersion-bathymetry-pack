@@ -1,0 +1,28 @@
+{
+  "id": "de-molchowsee",
+  "name": "Molchowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.8242,
+    52.95841,
+    12.83702,
+    52.97704
+  ],
+  "waterLevelM": 38.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-12-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-molchowsee-r1.pmtiles",
+    "size": 1558735,
+    "sha256": "6ec04e9159899249a004629893a3b045ce09b5c8f92b20f6fd84367af5009c24"
+  },
+  "contentSha256": "715c2176b1d7458d6de2df5557d79a45ac8b23cfd924524c82b268a877c3c5cc"
+}

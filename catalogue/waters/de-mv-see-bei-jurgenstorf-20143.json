@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-jurgenstorf-20143",
+  "name": "See bei Jürgenstorf",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.90516,
+    53.65299,
+    12.90831,
+    53.65573
+  ],
+  "waterLevelM": 58.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-jurgenstorf-20143-r1.pmtiles",
+    "size": 630031,
+    "sha256": "ef6eaeee8e6d72d21cb5577101b867a43161fcf6562ed27491688fdaeed1606b"
+  },
+  "contentSha256": "6af7c602a43f7e786ab643e4673e64808b57d5de38ee83f1305d7b87de0106af"
+}

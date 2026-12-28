@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wulwenowsee",
+  "name": "Wülwenowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.40483,
+    53.80382,
+    12.41213,
+    53.8116
+  ],
+  "waterLevelM": 24.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wulwenowsee-r1.pmtiles",
+    "size": 883966,
+    "sha256": "00c20f2fd09293493d626cfe369a972486609088e1cdc0411c21a98db5f6ea6d"
+  },
+  "contentSha256": "b64a20958344259383d6165dc4a96cb1d0bed65b17070409ef3eb1feca3ab024"
+}

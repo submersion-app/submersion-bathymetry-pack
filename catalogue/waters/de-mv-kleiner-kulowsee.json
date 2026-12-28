@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleiner-kulowsee",
+  "name": "Kleiner Kulowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.15466,
+    53.29387,
+    13.15853,
+    53.29662
+  ],
+  "waterLevelM": 62.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleiner-kulowsee-r1.pmtiles",
+    "size": 660018,
+    "sha256": "16638450bb48c848008519e059ee5ef69b1a455e8e8197ab3c2591df22a62680"
+  },
+  "contentSha256": "7dd1339a7231f322316a6db016af7c0678cc68683e27defc80b2c2f437f9aac5"
+}

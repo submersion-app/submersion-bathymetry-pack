@@ -1,0 +1,28 @@
+{
+  "id": "de-jungfernsee",
+  "name": "Jungfernsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.05402,
+    52.41258,
+    13.10441,
+    52.43989
+  ],
+  "waterLevelM": 29.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-08-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-jungfernsee-r1.pmtiles",
+    "size": 2585107,
+    "sha256": "84246b8ff87d52615ca678967fd61d103d59a5dab799b4fb3b6ee5bb0af64615"
+  },
+  "contentSha256": "243191dea5c63c720c11e9a660dabab2c362a6db12a6c48926a9307ff33e9b37"
+}

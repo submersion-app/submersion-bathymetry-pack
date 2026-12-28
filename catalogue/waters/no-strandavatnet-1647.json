@@ -1,0 +1,28 @@
+{
+  "id": "no-strandavatnet-1647",
+  "name": "Strandavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.42056,
+    61.31165,
+    5.46823,
+    61.33192
+  ],
+  "waterLevelM": 130.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-strandavatnet-1647-r1.pmtiles",
+    "size": 1734145,
+    "sha256": "718fe21a0f743f9517c6c59e4d67fbabdf6634c27d358b17aa7bb387a34081cc"
+  },
+  "contentSha256": "88de604a287d778ef9b6999a8454738979437460a64204498aeca2fb01bca478"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schunsee",
+  "name": "Schünsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.5697,
+    53.63638,
+    11.57365,
+    53.63873
+  ],
+  "waterLevelM": 24.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schunsee-r1.pmtiles",
+    "size": 718362,
+    "sha256": "34ce872263b1910540ccb9f9e4542e386108408bd795034c6feef6f2a5fdaee1"
+  },
+  "contentSha256": "9357fbd73b3dd378a76f3d309d1003b843b04293c594ca02a1e88189ede4d154"
+}

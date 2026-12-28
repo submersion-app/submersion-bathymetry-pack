@@ -1,0 +1,27 @@
+{
+  "id": "fi-vanajajarvi-143761001000",
+  "name": "Vanajajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.67786,
+    62.34973,
+    26.78759,
+    62.40649
+  ],
+  "waterLevelM": 122.56,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-vanajajarvi-143761001000-r1.pmtiles",
+    "size": 1339907,
+    "sha256": "1543b3779c14bb77bad805ff7025943d003d8243cbb3c60fd07d75abf0726980"
+  },
+  "contentSha256": "4cddcc67b48b6849c3e1f478c9120eef68a07ea2cc9e0e546f5c55d5e65ae4e7"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-mysevatnet-1692",
+  "name": "Mysevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.35025,
+    60.1107,
+    6.38317,
+    60.12944
+  ],
+  "waterLevelM": 842.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1963; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1963-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-mysevatnet-1692-r1.pmtiles",
+    "size": 1704178,
+    "sha256": "0d003d571dd31edce8d8edecec07957e177568bed61daf79e3537d1e0849a471"
+  },
+  "contentSha256": "f5b168afcef9f57473a6c021f562f965c3ae626a01039ee1bd94bc00bb4d0564"
+}

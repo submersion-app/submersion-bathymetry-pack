@@ -1,0 +1,28 @@
+{
+  "id": "gb-y-garn-34895",
+  "name": "y Garn",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.84863,
+    52.91971,
+    -3.83878,
+    52.92435
+  ],
+  "waterLevelM": 441.75,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-y-garn-34895-r1.pmtiles",
+    "size": 1407413,
+    "sha256": "8d36ae4d666aad3dd4c18fe5a1b3c6fec90aaf20dc8165b545dee9e8e90bff25"
+  },
+  "contentSha256": "6feafd06c7cfb89d43dd324edad29c7fd499925e6bc4e0daea389bf6417f9839"
+}

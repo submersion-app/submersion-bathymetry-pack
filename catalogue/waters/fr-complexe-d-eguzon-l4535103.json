@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-d-eguzon-l4535103",
+  "name": "Lac d'Éguzon",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    1.60055,
+    46.38892,
+    1.6328,
+    46.45502
+  ],
+  "waterLevelM": 200.41,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 150,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-04-17T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-d-eguzon-l4535103-r1.pmtiles",
+    "size": 526041,
+    "sha256": "4dd3833bfec1032582244c87e031e76cc208df529d46ed69e9f176c0deda7a47"
+  },
+  "contentSha256": "f12834acec9c408f178892fafcb9c16778d2c46f15db9768da7271882528aa82"
+}

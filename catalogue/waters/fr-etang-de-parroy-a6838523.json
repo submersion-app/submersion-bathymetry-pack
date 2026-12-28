@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-de-parroy-a6838523",
+  "name": "Étang de Parroy",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    6.57309,
+    48.67894,
+    6.59033,
+    48.69336
+  ],
+  "waterLevelM": 230.6,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 70,
+    "interpolated": true
+  },
+  "sourceDatetime": "2010-03-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-de-parroy-a6838523-r1.pmtiles",
+    "size": 53098,
+    "sha256": "0ad2e02a928d1be0e423e0a85e491b7fc6dbdead6fda66e1eae3fa0d97276134"
+  },
+  "contentSha256": "e3a644aa1ddfb11643fda68c1bbc5b199facada75b5a1ee99b065ee1e488231f"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-parsteinersee-80002696268459",
+  "name": "Parsteinersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.99373,
+    52.91022,
+    13.99975,
+    52.91342
+  ],
+  "waterLevelM": 43.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-06-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-parsteinersee-80002696268459-r1.pmtiles",
+    "size": 657738,
+    "sha256": "009a96afc416f062751901cc58daed61afe516912e752601dbdefe8afc40fbee"
+  },
+  "contentSha256": "8498d26322f662176c22a750fc960e3564e2b99163ae31c6d3165f2b56f4f18c"
+}

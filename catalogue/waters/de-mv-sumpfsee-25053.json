@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sumpfsee-25053",
+  "name": "Sumpfsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.71668,
+    53.30583,
+    12.72782,
+    53.31816
+  ],
+  "waterLevelM": 61.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sumpfsee-25053-r1.pmtiles",
+    "size": 985583,
+    "sha256": "55b8d4b21a6daf5b34208b1ff4eb9b35b1fc252fb841ca95f4a7634a126f7aef"
+  },
+  "contentSha256": "e15b5575f644252905ddf78002f498523ccb83d9cbcc74da06a9770d6bd0c3f5"
+}

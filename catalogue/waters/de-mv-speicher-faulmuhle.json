@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-speicher-faulmuhle",
+  "name": "Speicher Faulmühle",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.25185,
+    53.67963,
+    11.27061,
+    53.68737
+  ],
+  "waterLevelM": 45.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-speicher-faulmuhle-r1.pmtiles",
+    "size": 1063324,
+    "sha256": "0ddba1955c29d1a8ced6b04d4921a84ca7666b7bea1109588fdffc73dbb223ff"
+  },
+  "contentSha256": "cf1b75e148113ad5162f85e18256f6c23c8dad9a133bbca710dcd168a08b43c9"
+}

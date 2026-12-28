@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-streitsee",
+  "name": "Streitsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.814,
+    53.96216,
+    13.81789,
+    53.96534
+  ],
+  "waterLevelM": 7.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-streitsee-r1.pmtiles",
+    "size": 660612,
+    "sha256": "96481aa48ad292097b56de348395ac9f76a63ad93e00213e70b7957e9b4db217"
+  },
+  "contentSha256": "b50984d266511a148c0335f12472d715dcee018a3dc4aebdf0892e90232126bd"
+}

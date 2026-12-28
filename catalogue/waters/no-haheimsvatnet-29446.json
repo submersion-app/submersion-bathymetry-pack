@@ -1,0 +1,28 @@
+{
+  "id": "no-haheimsvatnet-29446",
+  "name": "Håheimsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.50102,
+    61.58804,
+    6.51509,
+    61.5959
+  ],
+  "waterLevelM": 198.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-haheimsvatnet-29446-r1.pmtiles",
+    "size": 821780,
+    "sha256": "407db9b6d4413bfaa055dd18acafddc9d818f1162d6861b7f2e1c910d12d63b3"
+  },
+  "contentSha256": "46ddd0f2c828f3c1e20c4d555addb9bc5fa703236545df478364e8fb69f93739"
+}

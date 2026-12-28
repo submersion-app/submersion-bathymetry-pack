@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bolzer-see",
+  "name": "Bolzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.98073,
+    53.67537,
+    12.0055,
+    53.68406
+  ],
+  "waterLevelM": 32.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bolzer-see-r1.pmtiles",
+    "size": 1346676,
+    "sha256": "5f4e7969092ec390c07ab8964040f36d9c645dda7875ee8a744f4336f5bdc76a"
+  },
+  "contentSha256": "9f3e65e40c177c66c40e48588156c104a912409700d5c8ed062cdba2c071a56b"
+}

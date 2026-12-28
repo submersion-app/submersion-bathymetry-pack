@@ -1,0 +1,27 @@
+{
+  "id": "pt-lagoa-das-furnas-lagoas25k-smg-1",
+  "name": "Lagoa das Furnas",
+  "country": "PT",
+  "sourceId": "sraac-lagoas",
+  "bbox": [
+    -25.3424,
+    37.75001,
+    -25.32439,
+    37.76918
+  ],
+  "waterLevelM": 280.0,
+  "bedSurvey": {
+    "method": "Azores lake survey by contractors for the regional government (about 2001); depth contours interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2001-09-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/pt-lagoa-das-furnas-lagoas25k-smg-1-r1.pmtiles",
+    "size": 61555,
+    "sha256": "2113540463a3a15a8f954b4e0e004bb6737c61dcc16e6bea27be306c21c44eab"
+  },
+  "contentSha256": "9c2969f71e3348bd003902124556dd54c6695275f70cffbdfc8ca63fd7b6d435"
+}

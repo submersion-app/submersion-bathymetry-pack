@@ -1,0 +1,23 @@
+{
+  "id": "ch-lungernsee",
+  "name": "Lungerersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.15055,
+    46.78309,
+    8.17557,
+    46.81347
+  ],
+  "waterLevelM": 688.0,
+  "sourceDatetime": "2025-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-lungernsee-r3.pmtiles",
+    "size": 10847018,
+    "sha256": "3272537fa84e4a2a00f1e6de471a5fd975aa786660ad6da7f71a3c215b860a58"
+  },
+  "contentSha256": "f2579fa98120a0d92b66e7cd403a45ca91715edf8a2c1f2fdce99d2a0939862e"
+}

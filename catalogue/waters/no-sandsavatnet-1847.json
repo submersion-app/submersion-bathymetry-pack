@@ -1,0 +1,28 @@
+{
+  "id": "no-sandsavatnet-1847",
+  "name": "Sandsavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.53383,
+    59.39277,
+    6.62366,
+    59.43662
+  ],
+  "waterLevelM": 603.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1966; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1966-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-sandsavatnet-1847-r1.pmtiles",
+    "size": 3399893,
+    "sha256": "bf0cd9c9975397e479fd1baf0b24862dd7bb003bc0f20db4743574a87f59114f"
+  },
+  "contentSha256": "7b84a7e9898943123f093f93f763c12096993a500ee23d70cb272919788f4201"
+}

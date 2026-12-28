@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schwennenzer-see",
+  "name": "Schwennenzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.3404,
+    53.37801,
+    14.34879,
+    53.38614
+  ],
+  "waterLevelM": 23.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schwennenzer-see-r1.pmtiles",
+    "size": 893750,
+    "sha256": "17260156f2cb5b52c3f0bd5d7fb93300986329331b4959ba37d84a0381239dcd"
+  },
+  "contentSha256": "09395e7b7e12102e0bb0bd5e0fd740c08690ac47222c92c436cf86da437ca668"
+}

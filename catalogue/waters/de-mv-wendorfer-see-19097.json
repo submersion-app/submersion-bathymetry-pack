@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wendorfer-see-19097",
+  "name": "Wendorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.35709,
+    53.81439,
+    12.36263,
+    53.8181
+  ],
+  "waterLevelM": 48.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wendorfer-see-19097-r1.pmtiles",
+    "size": 818862,
+    "sha256": "b5352f29f3008069b79e7cdc3ce08e53c154f8313a349f81cab52110ad0e9551"
+  },
+  "contentSha256": "3e2c4be7175b54fe34879898b95def043d5d5dfa4bc35e5d8df68baebe3bf507"
+}

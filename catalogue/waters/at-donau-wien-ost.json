@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-wien-ost",
+  "name": "Donau, freie Strecke östlich von Wien",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    16.47955,
+    48.11319,
+    17.05747,
+    48.17605
+  ],
+  "waterLevelM": 143.15,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2025-10-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-wien-ost-r5.pmtiles",
+    "size": 47587088,
+    "sha256": "f6573fd01605bcad9f3861853aeaa9dcd28815936c9848b4f54272c59fdd8ba6"
+  },
+  "contentSha256": "1b1c2219db349b2834023295e578d3cf06a992db5eb12fea5e45b3dd86471d2c"
+}

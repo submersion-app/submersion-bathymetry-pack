@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-leppinsee",
+  "name": "Leppinsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.80888,
+    53.33476,
+    12.83393,
+    53.35541
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-leppinsee-r1.pmtiles",
+    "size": 1734191,
+    "sha256": "74dda79a1232e3034b9212126776912d17381c3cf424e75ceea62238a99bdb0f"
+  },
+  "contentSha256": "7f96f512c99c0a046f2bddc3ec2dcd1a88103a62d704dcf56ff376f96f089ba0"
+}

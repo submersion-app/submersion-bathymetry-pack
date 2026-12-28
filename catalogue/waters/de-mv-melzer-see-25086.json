@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-melzer-see-25086",
+  "name": "Melzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.69929,
+    53.52471,
+    12.70782,
+    53.52936
+  ],
+  "waterLevelM": 62.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-melzer-see-25086-r1.pmtiles",
+    "size": 743719,
+    "sha256": "9eb23ee8657aa3e791d5ad9092189f53ab813456410d41bb8410a8fed9f6a5c7"
+  },
+  "contentSha256": "6efac78ae9b2fbe2b3764fd21a6cd7de0d71003ad2686b4e8ee252a332661222"
+}

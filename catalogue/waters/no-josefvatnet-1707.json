@@ -1,0 +1,28 @@
+{
+  "id": "no-josefvatnet-1707",
+  "name": "Josefvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    19.12717,
+    69.25204,
+    19.21795,
+    69.27337
+  ],
+  "waterLevelM": 88.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-josefvatnet-1707-r1.pmtiles",
+    "size": 2889439,
+    "sha256": "a1282a17c37d75d0dc3cc4c5ae7e94ea32ae8ff1a0e79ec2898f83b68b01b86d"
+  },
+  "contentSha256": "0146def4687915551c9607ca9b79b46dfb6303e26d250e12d3cd8f3240a32ad5"
+}

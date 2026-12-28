@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-jala-046111007000",
+  "name": "Iso-Jälä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.72727,
+    62.9899,
+    27.7866,
+    63.0315
+  ],
+  "waterLevelM": 82.23,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-jala-046111007000-r1.pmtiles",
+    "size": 1480215,
+    "sha256": "c8aa6003010dc4f327dd86fed80daf8391b6dd2c992de0d90277df1a668c9e84"
+  },
+  "contentSha256": "597622d52ab1d27a00515fec0b19ea79ad6c33c8706b98a59bb446051e73b53a"
+}

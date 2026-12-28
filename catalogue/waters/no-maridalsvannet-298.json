@@ -1,0 +1,28 @@
+{
+  "id": "no-maridalsvannet-298",
+  "name": "Maridalsvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.75178,
+    59.96788,
+    10.79917,
+    59.99749
+  ],
+  "waterLevelM": 148.47,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1948; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1948-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-maridalsvannet-298-r1.pmtiles",
+    "size": 1832188,
+    "sha256": "524463ec66a917255cf993ed88a5863c7eb13d94bb7a875ae53a48377af7e2de"
+  },
+  "contentSha256": "bd422e3bc8cd18b81cbb3e4e698aff5cbf6e4ccb537f12a72389bb53bcaae6ff"
+}

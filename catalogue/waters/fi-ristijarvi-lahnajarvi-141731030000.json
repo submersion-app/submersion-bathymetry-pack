@@ -1,0 +1,27 @@
+{
+  "id": "fi-ristijarvi-lahnajarvi-141731030000",
+  "name": "Ristijärvi-Lahnajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.98293,
+    61.26376,
+    26.0528,
+    61.29208
+  ],
+  "waterLevelM": 81.72,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ristijarvi-lahnajarvi-141731030000-r1.pmtiles",
+    "size": 683053,
+    "sha256": "9fe080dcbaf3ea2e75f57abc615883843c3e625dc0bcd618883f96c601c6d79a"
+  },
+  "contentSha256": "68b7bff0b22a1d108aee7fe8d98d4f72f63754f5c74cd6ec9fac766f27d9397a"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-selchower-see",
+  "name": "Großer Selchower See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.88634,
+    52.20064,
+    13.91585,
+    52.24045
+  ],
+  "waterLevelM": 36.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-11-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-selchower-see-r1.pmtiles",
+    "size": 2092097,
+    "sha256": "f418d3bdaab796a0f559f34a56a0fbac4c4c47440132098432020577fe2fc742"
+  },
+  "contentSha256": "40d626d75357b4982233932906f8402ce9eb56315a1b5368252ad0e44eb92b2d"
+}

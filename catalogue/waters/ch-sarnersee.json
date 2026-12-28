@@ -1,0 +1,23 @@
+{
+  "id": "ch-sarnersee",
+  "name": "Sarnersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.18877,
+    46.84519,
+    8.24392,
+    46.89025
+  ],
+  "waterLevelM": 469.2,
+  "sourceDatetime": "2025-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-sarnersee-r3.pmtiles",
+    "size": 14142666,
+    "sha256": "1b4f61a34f00d52a3cce85bc97a37ae5a78fd591d5a2e1f2a7cc8682cde4d541"
+  },
+  "contentSha256": "379453ee82544a13084d88527489505979e5cf8948e6c0144816acb9bd0aed91"
+}

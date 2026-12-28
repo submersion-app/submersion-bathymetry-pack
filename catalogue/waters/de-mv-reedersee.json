@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-reedersee",
+  "name": "Reedersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.58667,
+    53.78867,
+    11.59309,
+    53.79333
+  ],
+  "waterLevelM": 41.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-reedersee-r1.pmtiles",
+    "size": 915185,
+    "sha256": "df93907cf0e3f21d1435f06d3ba7de0cae95e50d1d867c38f956789db746b102"
+  },
+  "contentSha256": "521c7e062951b49704bf443d17be9a4a248e6da414df737c386f10efe410f430"
+}

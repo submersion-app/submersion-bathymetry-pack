@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lubowsee",
+  "name": "Lübowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.38497,
+    53.54989,
+    12.38893,
+    53.55312
+  ],
+  "waterLevelM": 62.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lubowsee-r1.pmtiles",
+    "size": 746127,
+    "sha256": "ff7eb08844d3c47071b92d8dfebb949ec87a1e714220e553e1f84877cc9f66d4"
+  },
+  "contentSha256": "4bdeaf5971c2c4e1c763360a51aa8238675ab76783883fb19eca47b243e5545e"
+}

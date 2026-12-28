@@ -1,0 +1,27 @@
+{
+  "id": "fr-complexe-du-marillet-n3305103",
+  "name": "Barrage du Marillet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.27206,
+    46.55551,
+    -1.2295,
+    46.58444
+  ],
+  "waterLevelM": 23.2,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-04-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-complexe-du-marillet-n3305103-r1.pmtiles",
+    "size": 188578,
+    "sha256": "6bd5c5de19c3a68875127fb7f35bf803a12d0f094f73306f637334748a2c718b"
+  },
+  "contentSha256": "4fe2272368ce9b08544dfb4ee93e4d4e6f1b49e825406e18d68bc8e620609c35"
+}

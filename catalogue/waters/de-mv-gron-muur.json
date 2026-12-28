@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gron-muur",
+  "name": "Grön Muur",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.36985,
+    53.63212,
+    12.37455,
+    53.63492
+  ],
+  "waterLevelM": 56.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gron-muur-r1.pmtiles",
+    "size": 629406,
+    "sha256": "415c9b6b4fc1fee4eb6de407cffb52130fa3c0231bbee0be717c381bd7013ee1"
+  },
+  "contentSha256": "6cdb0485cbbb98e54457d5b61e194ad7474c030300573e01aa3148a2b9b226c6"
+}

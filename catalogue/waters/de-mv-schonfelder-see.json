@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schonfelder-see",
+  "name": "Schönfelder See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.79232,
+    53.66615,
+    11.80124,
+    53.67445
+  ],
+  "waterLevelM": 31.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schonfelder-see-r1.pmtiles",
+    "size": 914965,
+    "sha256": "137c8845dd464afdb0af687c1d39f0e04285749bd2fd62fff373cfd200bd5a29"
+  },
+  "contentSha256": "22bb6e37bee062bbee306d3da90a50354e52acdc9d8ae19aa1ffa215fe5650a9"
+}

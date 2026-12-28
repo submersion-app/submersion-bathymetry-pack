@@ -1,0 +1,28 @@
+{
+  "id": "no-fyresvatnet-1274",
+  "name": "Fyresvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.03101,
+    58.99832,
+    8.28679,
+    59.20948
+  ],
+  "waterLevelM": 279.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1985; NVE depth contours every 20 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 20.0
+  },
+  "sourceDatetime": "1985-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fyresvatnet-1274-r1.pmtiles",
+    "size": 13489490,
+    "sha256": "5d87a3bfe88c370b58f62dd65524c01b4cdf02c331e0ced8502d419b526fdf91"
+  },
+  "contentSha256": "3f394d343a47e9b630d12c1bac801423abbd61e5585a45b290c58c6efedd7b17"
+}

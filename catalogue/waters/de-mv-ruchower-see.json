@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ruchower-see",
+  "name": "Ruchower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.97928,
+    53.70911,
+    11.98635,
+    53.71288
+  ],
+  "waterLevelM": 39.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ruchower-see-r1.pmtiles",
+    "size": 772527,
+    "sha256": "700a084d111bda89a4e4414ec11d39586ffa6b70bd9985541c2f20c7fb59fa64"
+  },
+  "contentSha256": "4b38ca642e39082c6b301ecd9aa8fc3ff0fa853cb61e3de25e069c90f3e38acf"
+}

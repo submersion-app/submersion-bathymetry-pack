@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kleestensee",
+  "name": "Kleestensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.11604,
+    53.63203,
+    12.12381,
+    53.63535
+  ],
+  "waterLevelM": 45.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kleestensee-r1.pmtiles",
+    "size": 696187,
+    "sha256": "8ee35eaa63ab178ae414ee12f68e60788a13edd723817b8c80ad15ab5315e44b"
+  },
+  "contentSha256": "4861c6f6d6e4cb3d39f78a2f819e44450e5252e11a78c390424854cf69078b2d"
+}

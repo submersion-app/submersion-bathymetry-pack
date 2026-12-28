@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schafereienpohle",
+  "name": "Schäfereienpöhle",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.15042,
+    53.32858,
+    13.1612,
+    53.33503
+  ],
+  "waterLevelM": 63.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schafereienpohle-r1.pmtiles",
+    "size": 942427,
+    "sha256": "a6df0e01db44c9892076858035122048a5c9ab1768be8fed40df3c3d20763f48"
+  },
+  "contentSha256": "e2d08e26fec3d2bad231153da0e4a99cc0ba1fb39d58d1f85aef5203f563782c"
+}

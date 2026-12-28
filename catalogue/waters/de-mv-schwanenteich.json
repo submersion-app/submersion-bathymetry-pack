@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schwanenteich",
+  "name": "Schwanenteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.46731,
+    54.34695,
+    13.47206,
+    54.3506
+  ],
+  "waterLevelM": 28.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schwanenteich-r1.pmtiles",
+    "size": 883962,
+    "sha256": "e6b5f953248ca351b79bc41e97e7724a7c5b64502bae9b718c85057d399e36f7"
+  },
+  "contentSha256": "4f3fd7256c28bda6aefb61888268e7a127df37fd8cffdea233b9e1f6f23fad49"
+}

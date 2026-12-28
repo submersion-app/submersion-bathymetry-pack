@@ -1,0 +1,28 @@
+{
+  "id": "de-mellensee-80001968241939",
+  "name": "Mellensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.49971,
+    53.28898,
+    13.53451,
+    53.2984
+  ],
+  "waterLevelM": 77.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-08-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-mellensee-80001968241939-r1.pmtiles",
+    "size": 1650431,
+    "sha256": "f6dc168228a41f20d387d8263832c56645a0fef9109a73413afebcba7508e446"
+  },
+  "contentSha256": "e736110494f6e9e53d0911bb2559ddfa454182d7266ee677f872f7048de119c3"
+}

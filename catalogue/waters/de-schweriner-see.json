@@ -1,0 +1,28 @@
+{
+  "id": "de-schweriner-see",
+  "name": "Schweriner See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.86405,
+    52.19354,
+    13.9075,
+    52.20563
+  ],
+  "waterLevelM": 36.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schweriner-see-r1.pmtiles",
+    "size": 1355154,
+    "sha256": "a5555e632439d4355e84b5d929502e8e64e8a95fa775c24db3b17b58587fbef8"
+  },
+  "contentSha256": "355e92e775489a01ae430277beb6406a32819c773addce24fb0a15e27cfec8ec"
+}

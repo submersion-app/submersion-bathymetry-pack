@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schmiedegrundsee",
+  "name": "Schmiedegrundsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.79981,
+    53.58523,
+    13.80748,
+    53.58935
+  ],
+  "waterLevelM": 15.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schmiedegrundsee-r1.pmtiles",
+    "size": 850580,
+    "sha256": "f31a4aeedca645dbfe2b2a8815b9ab57ede2a762de7e4d8596af5c5275327b26"
+  },
+  "contentSha256": "c0a78846f5ef05fad36c49c83fedc5ca40989423ea4380c2710646194987f0e3"
+}

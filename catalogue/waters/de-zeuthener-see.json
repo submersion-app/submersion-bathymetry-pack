@@ -1,0 +1,28 @@
+{
+  "id": "de-zeuthener-see",
+  "name": "Zeuthener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.63161,
+    52.33598,
+    13.65562,
+    52.37713
+  ],
+  "waterLevelM": 32.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-zeuthener-see-r1.pmtiles",
+    "size": 2464560,
+    "sha256": "0728f5e9ea8759359d7ba65972c35e751fb64303ad44c871ef4108501c7b05af"
+  },
+  "contentSha256": "c0f5f6573d2b6f3cf4eec0479fc3a2f0876110710c9ca532abf3c04b4c45ba08"
+}

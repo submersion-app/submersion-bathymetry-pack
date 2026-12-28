@@ -1,0 +1,28 @@
+{
+  "id": "no-austre-viskisvatnet-44283",
+  "name": "Austre Viskisvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    15.59379,
+    66.73195,
+    15.63042,
+    66.7451
+  ],
+  "waterLevelM": 580.1,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1952; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1952-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-austre-viskisvatnet-44283-r1.pmtiles",
+    "size": 1429097,
+    "sha256": "a8f4b1f15cb62a159119fca5cf5ececa3312d88b71286fe5e91c0c9f7007393e"
+  },
+  "contentSha256": "a7e7724fba1c60f3d1cfa2147005c5bb4b4721c377236c61af1e714737ec1537"
+}

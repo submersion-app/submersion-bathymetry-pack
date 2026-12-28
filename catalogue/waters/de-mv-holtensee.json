@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-holtensee",
+  "name": "Höltensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.97804,
+    53.68517,
+    11.98628,
+    53.69479
+  ],
+  "waterLevelM": 36.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-holtensee-r1.pmtiles",
+    "size": 897388,
+    "sha256": "e1a94bda3137934b8f6dd0ed3dd3976581858f67c0e828cccfb072d20a974da1"
+  },
+  "contentSha256": "22d80aea90b7f20a127a5d3f9c0710db4e9c5c40b0163b5a9580458026e8a44c"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "no-hjartsjavatnet-30",
+  "name": "Hjartsjåvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.71726,
+    59.59837,
+    8.76496,
+    59.61083
+  ],
+  "waterLevelM": 157.63,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1961; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1961-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hjartsjavatnet-30-r1.pmtiles",
+    "size": 1487287,
+    "sha256": "8886aa24bcea8c35335aca7de7ae778d89f48279c0aae3af52112a581632de58"
+  },
+  "contentSha256": "ce167b292eb8b6e4d135a11dd5dd1e2f4708897d34745d0590d17a759c94f007"
+}

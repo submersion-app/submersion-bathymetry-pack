@@ -1,0 +1,28 @@
+{
+  "id": "de-wutzsee-80001588233",
+  "name": "Wutzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.98984,
+    52.96465,
+    13.03352,
+    52.9766
+  ],
+  "waterLevelM": 41.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-11-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-wutzsee-80001588233-r1.pmtiles",
+    "size": 1743324,
+    "sha256": "31f8b7efc7091a5258dac107ba4ee9c033617ab16b95bc21d24e2b09bf7aafad"
+  },
+  "contentSha256": "aef60678cb4b5be9ad121277df66e6a437b0c0aa0e44aad7c7b66387a1bb93e6"
+}

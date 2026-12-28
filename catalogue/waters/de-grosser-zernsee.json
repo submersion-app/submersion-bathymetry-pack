@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-zernsee",
+  "name": "Großer Zernsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.9196,
+    52.39206,
+    12.95091,
+    52.41819
+  ],
+  "waterLevelM": 29.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-11-24T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-zernsee-r1.pmtiles",
+    "size": 1971696,
+    "sha256": "c332d63a940f3ab984692de30ac66d204ac2cdd0f81c41072047390733872248"
+  },
+  "contentSha256": "c6727907d7c3dc3f00893e6e38658cc059ea07433e58873d53dce0f56f99740c"
+}

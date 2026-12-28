@@ -1,0 +1,27 @@
+{
+  "id": "fi-keplakko-042931004000",
+  "name": "Keplakko",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.9938,
+    61.91893,
+    29.05498,
+    61.93821
+  ],
+  "waterLevelM": 83.94,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-keplakko-042931004000-r1.pmtiles",
+    "size": 473608,
+    "sha256": "5034b6d1c3991e01c426f669df7bf5822ec464832f1d4ff14ad35c86c8d0e429"
+  },
+  "contentSha256": "9472d4db7f9a79c3db3216f7a2af75d3fc00ee688a661fc89115a25e2b51a9c0"
+}

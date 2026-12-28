@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-vietower-see",
+  "name": "Vietower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.38543,
+    54.03554,
+    12.39187,
+    54.04106
+  ],
+  "waterLevelM": 37.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-vietower-see-r1.pmtiles",
+    "size": 909813,
+    "sha256": "0b833df88967c36dbd9e594404aacbdb8ba4991c23f174b2996ff56f50fc2445"
+  },
+  "contentSha256": "5175d233e681e22d2406e4e0bad9e26986816639f4021c7b3c8eeae40cec8616"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-poseriner-see",
+  "name": "Poseriner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.18403,
+    53.54224,
+    12.19451,
+    53.55279
+  ],
+  "waterLevelM": 48.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-poseriner-see-r1.pmtiles",
+    "size": 1077059,
+    "sha256": "cf2b81d41d1eb6cb0531f83e819ade7ec30ec4eb2d386d876b39a91de11832f5"
+  },
+  "contentSha256": "55673dd5e617b0409d05fea652d4f93a9b8da72c00741d60d59935f78eb99e9a"
+}

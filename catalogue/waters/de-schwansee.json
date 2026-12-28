@@ -1,0 +1,28 @@
+{
+  "id": "de-schwansee",
+  "name": "Schwansee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.36371,
+    52.00711,
+    14.39091,
+    52.02478
+  ],
+  "waterLevelM": 59.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-11-25T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schwansee-r1.pmtiles",
+    "size": 1859263,
+    "sha256": "3e780ae7e28d3365fb0abf3c36824e54751f20ec7a90bfc0dc092f00bcc55dcc"
+  },
+  "contentSha256": "64e9522718e652e012139a2d7a6efe3a7b1f04a68401bdd8bef66263db6f762e"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-skuoddojavri-2376",
+  "name": "Skuođđojávri",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    17.82562,
+    69.01079,
+    17.93624,
+    69.04572
+  ],
+  "waterLevelM": 179.65,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-skuoddojavri-2376-r1.pmtiles",
+    "size": 4846211,
+    "sha256": "a0017a17b45b874d2f9db0ef10bf59373dfbf0695e41e58a387b4b6af5c7202e"
+  },
+  "contentSha256": "372cbae6722dac4a2accb93a6ca3b529677ad5dfdfcaa18f2bedbe341bd50e45"
+}

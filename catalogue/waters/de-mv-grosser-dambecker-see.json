@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-dambecker-see",
+  "name": "Großer Dambecker See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.38443,
+    53.76901,
+    11.40478,
+    53.78618
+  ],
+  "waterLevelM": 52.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-dambecker-see-r1.pmtiles",
+    "size": 1438045,
+    "sha256": "41e79043d3eea8e4fdf9956dab654584924db752743a320bb92dcceb05fc9a49"
+  },
+  "contentSha256": "286fece41d2d8c752550ef4c29f5c709ff7f82495b93bdd8dafd974b05546efa"
+}

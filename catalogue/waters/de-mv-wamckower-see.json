@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wamckower-see",
+  "name": "Wamckower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.8498,
+    53.60902,
+    11.85377,
+    53.61181
+  ],
+  "waterLevelM": 50.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wamckower-see-r1.pmtiles",
+    "size": 584758,
+    "sha256": "af57aa3d4f1a7e35fcbfcdad3f67023cc36f96c6f7599052c555a2f5fa2db394"
+  },
+  "contentSha256": "cd1b0a76d2e73c90a472c21bf7e2558248fb7fa42406d19d12c45eac656aac0f"
+}

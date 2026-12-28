@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-frauensee",
+  "name": "Frauensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.62985,
+    53.65351,
+    11.63459,
+    53.65633
+  ],
+  "waterLevelM": 27.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-frauensee-r1.pmtiles",
+    "size": 825891,
+    "sha256": "bd8d8766d4666b27ace59bc13bb105e887c66cbb8ee38106fdaacb9f42b0ceef"
+  },
+  "contentSha256": "41c52ea93ee08df9e152991eca4b774194308424fa68d48f42bf3ce1ee20f354"
+}

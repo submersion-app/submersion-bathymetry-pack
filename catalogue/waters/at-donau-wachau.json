@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-wachau",
+  "name": "Donau, Wachau",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    15.30006,
+    48.22303,
+    15.51584,
+    48.41054
+  ],
+  "waterLevelM": 200.22,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2025-10-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-wachau-r5.pmtiles",
+    "size": 46405283,
+    "sha256": "8548396bfa9b11f89ce46072e2a1105ce0975248b34799f9585e40284733b050"
+  },
+  "contentSha256": "0a07f6e2b23365ab8baabd7b1c39f4b80304c6f4999a45777605808ec03d1944"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-heggetjenn-4796",
+  "name": "Heggetjenn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.96528,
+    60.36117,
+    10.97515,
+    60.36816
+  ],
+  "waterLevelM": 397.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heggetjenn-4796-r1.pmtiles",
+    "size": 696277,
+    "sha256": "2851bcb63eac2c7efc5eeac40e04c0b6adccf6bae9dfe66b0e9eafdd213a4f04"
+  },
+  "contentSha256": "51a8dd00d19a854df804dfdf1f437b7e69e3aaa6df7047913c6af5431f7fd709"
+}

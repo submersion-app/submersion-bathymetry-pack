@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bauersee",
+  "name": "Bauersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.13911,
+    53.84809,
+    12.14227,
+    53.84996
+  ],
+  "waterLevelM": 18.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bauersee-r1.pmtiles",
+    "size": 651229,
+    "sha256": "33ac6306ac3b20db17bfba82780957b029dec2e8939c8e15305e5745d600e7e3"
+  },
+  "contentSha256": "478de1bf51aa4b08c5a5d1c4ea1dcdc1f00064f82e3fcdbf877ea0b71f6946e2"
+}

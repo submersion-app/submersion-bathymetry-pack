@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-boberowsee",
+  "name": "Großer Boberowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.01832,
+    53.18438,
+    13.02975,
+    53.18906
+  ],
+  "waterLevelM": 57.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-boberowsee-r1.pmtiles",
+    "size": 1002833,
+    "sha256": "47093880af78f4a4a0c8883597854b4f58dbb03b9a216df2f4abd12d722dbae7"
+  },
+  "contentSha256": "19211e6b0d6a7e4cdca4c250d08f16c59adf0ec096ee52f85bf7b77592c2c03e"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-atlevatnet-28458",
+  "name": "Atlevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.30823,
+    61.39171,
+    5.32793,
+    61.39702
+  ],
+  "waterLevelM": 410.45,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-atlevatnet-28458-r1.pmtiles",
+    "size": 879395,
+    "sha256": "18ffc3fbccad4c0d4bc65f8920309014fbe574efedd476f5110e10b683afd289"
+  },
+  "contentSha256": "efbb139fce730a731f1a0f847e14118352e47b8e7332a51f8c5157c6d54e3739"
+}

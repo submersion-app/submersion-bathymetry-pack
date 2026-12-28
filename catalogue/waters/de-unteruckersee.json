@@ -1,0 +1,28 @@
+{
+  "id": "de-unteruckersee",
+  "name": "Unteruckersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.84497,
+    53.24708,
+    13.88265,
+    53.31123
+  ],
+  "waterLevelM": 17.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-12-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-unteruckersee-r1.pmtiles",
+    "size": 3824425,
+    "sha256": "63c21c66e666d6276477c6ce24883a83e2758bb97e25585d54d9a0473237f110"
+  },
+  "contentSha256": "f9e420a251974bd1fe5f0677c6eddf3b0c0685e47232e5aae53c604c198d2c04"
+}

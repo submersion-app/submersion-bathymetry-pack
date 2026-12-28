@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-zillmannsee",
+  "name": "Großer Zillmannsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.86052,
+    53.42578,
+    12.86549,
+    53.43484
+  ],
+  "waterLevelM": 65.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-zillmannsee-r1.pmtiles",
+    "size": 1037182,
+    "sha256": "7b60c598cd7647fb8f8a7b1168c66580dbd3842e3b949d3e0f7991ec05ed4d66"
+  },
+  "contentSha256": "1172bfdb31b1ee62b731ff4066ac50819b3b99a2d1a84ac3bff5bc5d50627af8"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-uurainen-143561001000",
+  "name": "Uurainen",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.06357,
+    62.471,
+    26.15829,
+    62.55505
+  ],
+  "waterLevelM": 100.77,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-uurainen-143561001000-r1.pmtiles",
+    "size": 2675351,
+    "sha256": "6a83d13b89dca10163e1e4b1f41f34dcb17cf65780a69cfcfb6517c38ee4bbbd"
+  },
+  "contentSha256": "a8b428a42cb40be89db9013f8c948930cefc46328e1a458312ffd9b9c1b4883d"
+}

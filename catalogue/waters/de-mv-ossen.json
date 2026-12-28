@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ossen",
+  "name": "Ossen",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.45858,
+    54.44037,
+    13.47116,
+    54.44726
+  ],
+  "waterLevelM": 0.37,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ossen-r1.pmtiles",
+    "size": 933537,
+    "sha256": "f04646d06f1e7837beabba2decc6b9013736ff4bfd1b77b87e12faf617125e84"
+  },
+  "contentSha256": "162a2c32d8c37b801fd5739a8bf186c0e2434d557e6fa69f7f68224003c55203"
+}

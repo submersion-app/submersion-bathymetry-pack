@@ -1,0 +1,28 @@
+{
+  "id": "no-rullestadvatnet-23299",
+  "name": "Rullestadvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.40725,
+    59.86632,
+    6.43504,
+    59.87643
+  ],
+  "waterLevelM": 95.67,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1964; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1964-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-rullestadvatnet-23299-r1.pmtiles",
+    "size": 1274591,
+    "sha256": "6bb615f44baa08ac91a5cd3612d1ea159ce39fa2f7799133d1e46ee4039cfe8b"
+  },
+  "contentSha256": "ca18be01fabc322f0b8b8ffaac4bbefd73ba4453af39cbc52c1417bb3f534742"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ch-silsersee",
+  "name": "Silsersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    9.70617,
+    46.40636,
+    9.75374,
+    46.43416
+  ],
+  "waterLevelM": 1796.6,
+  "sourceDatetime": "2022-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-silsersee-r3.pmtiles",
+    "size": 14002823,
+    "sha256": "33c1c71676fc6084190b600ea31dce1ed050caa2e897ff12a425e29330ac743f"
+  },
+  "contentSha256": "89996baff1a777f393cddefe9531925b31efe4e3c8a93527163720154a9941a3"
+}

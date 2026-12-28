@@ -1,0 +1,28 @@
+{
+  "id": "no-tveitevannet-26747",
+  "name": "Tveitevannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.34854,
+    60.35089,
+    5.36021,
+    60.35781
+  ],
+  "waterLevelM": 48.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1992; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1992-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tveitevannet-26747-r1.pmtiles",
+    "size": 667068,
+    "sha256": "c9eb24b75ff13ba44b888d4dfb3c6d7933354fb35ddbf4c77ef858eb63b1773a"
+  },
+  "contentSha256": "12251ae0ecd62c75445b4d5da000b02767f68c5853f24200cf2c112040b4a4cd"
+}

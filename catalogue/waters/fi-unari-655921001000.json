@@ -1,0 +1,27 @@
+{
+  "id": "fi-unari-655921001000",
+  "name": "Unari",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.5737,
+    67.12952,
+    25.8256,
+    67.22031
+  ],
+  "waterLevelM": 180.55,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-unari-655921001000-r1.pmtiles",
+    "size": 5145295,
+    "sha256": "0d5b9de0491fc69cef015a78f563a1936fe95a262311646dff60b9bbec57ca3e"
+  },
+  "contentSha256": "1b0bafb6d22f6aa649049d3c1e33e4a3a2e7246963bc176e1994e327200dc748"
+}

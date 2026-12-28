@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dusterer-see",
+  "name": "Düsterer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.28057,
+    53.32721,
+    14.28436,
+    53.32948
+  ],
+  "waterLevelM": 26.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dusterer-see-r1.pmtiles",
+    "size": 625282,
+    "sha256": "566a6dba76b32ee5bedd1f700335662b4d1c3da9ca2274251a6c0268ac633957"
+  },
+  "contentSha256": "2f22a2a2d4a017e72e2cdd40ce2be3cfb544bfb1a17ec05e9497a67b50841dc0"
+}

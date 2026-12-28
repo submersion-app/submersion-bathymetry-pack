@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-kronsee",
+  "name": "Großer Kronsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.30371,
+    53.24385,
+    13.33013,
+    53.24961
+  ],
+  "waterLevelM": 71.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-12-03T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-kronsee-r1.pmtiles",
+    "size": 1204084,
+    "sha256": "51f9fdb1ba18a27688b04cf64b538018d02f4359f370b1c8994e8f34f6eb3d65"
+  },
+  "contentSha256": "cc6e8b066ebd490467c28d0f03da04a27efba801167b5185c2db81691230b127"
+}

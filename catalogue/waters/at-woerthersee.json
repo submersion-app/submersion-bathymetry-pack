@@ -1,0 +1,23 @@
+{
+  "id": "at-woerthersee",
+  "name": "Wörthersee",
+  "country": "AT",
+  "sourceId": "ktn-woerthersee",
+  "bbox": [
+    14.04331,
+    46.60566,
+    14.25475,
+    46.63734
+  ],
+  "waterLevelM": 440.2,
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2017-10-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-woerthersee-r5.pmtiles",
+    "size": 32972772,
+    "sha256": "3752a42a0db9db888d63d4791aba02f036f9aa093a95afc0daf1229e61343f39"
+  },
+  "contentSha256": "2437725c150d97b94633f0c5ab77344f7794c96a6d69d34959f99849286b2c02"
+}

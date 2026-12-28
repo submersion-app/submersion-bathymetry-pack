@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gultzsee",
+  "name": "Gültzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.30782,
+    53.58615,
+    12.3294,
+    53.59381
+  ],
+  "waterLevelM": 56.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gultzsee-r1.pmtiles",
+    "size": 1237620,
+    "sha256": "d7b38a5dd4b04c16551c4636d4daa3876b5f3d82e7c7c2cdf58d626041b296d2"
+  },
+  "contentSha256": "d5b536e7c7fe276cdc2866759f2ad5c1ed6973f5466550ea2d9f07269f46b2bd"
+}

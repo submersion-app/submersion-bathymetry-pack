@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-wilhelmslust",
+  "name": "See bei Wilhelmslust",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.75527,
+    53.53236,
+    13.7591,
+    53.5342
+  ],
+  "waterLevelM": 63.71,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-wilhelmslust-r1.pmtiles",
+    "size": 660670,
+    "sha256": "0bc0178203eb9b818ef2426c90f84c6a8ad83f2815645a91994718aa28660190"
+  },
+  "contentSha256": "65cc24d6927eda9b1e01b4aca39661fd0726eb8c59b470c4e0db266541f365b7"
+}

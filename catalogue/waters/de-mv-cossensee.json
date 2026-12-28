@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-cossensee",
+  "name": "Cossensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.2353,
+    53.66434,
+    12.24559,
+    53.67175
+  ],
+  "waterLevelM": 49.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-cossensee-r1.pmtiles",
+    "size": 1015821,
+    "sha256": "7931941d75291dd8485903f173f0168c6ad43fea956b31e30b596d6b8d072859"
+  },
+  "contentSha256": "d39d3f5104afabf9833612278dc979cdb46911f4e312fb12c8fc082eb8f67049"
+}

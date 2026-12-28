@@ -1,0 +1,27 @@
+{
+  "id": "fi-syvansi-042591013000",
+  "name": "Syvänsi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.40737,
+    62.30154,
+    27.60754,
+    62.37991
+  ],
+  "waterLevelM": 102.85,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-syvansi-042591013000-r1.pmtiles",
+    "size": 3200114,
+    "sha256": "395c4c6f4730aa6ec2fac97ed3f00c82cb90e168101bf9c210b3136d48daa052"
+  },
+  "contentSha256": "518345da1aa26637ff145b6623560a36ed8740ffeabd14ac3f121c1a23db485d"
+}

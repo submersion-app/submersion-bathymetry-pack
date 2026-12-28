@@ -1,0 +1,27 @@
+{
+  "id": "fi-pitkavesi-357611002000",
+  "name": "Pitkävesi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.7614,
+    61.5541,
+    24.87123,
+    61.64456
+  ],
+  "waterLevelM": 106.9,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-pitkavesi-357611002000-r1.pmtiles",
+    "size": 1405290,
+    "sha256": "ce80ccec9276e8e369892dd5fe623094b0e171b89b30896324232aa0fcf7e786"
+  },
+  "contentSha256": "068e308a645a3f8476512d6f588f0b7968d94dc0551e377a4c4decc360ced7f2"
+}

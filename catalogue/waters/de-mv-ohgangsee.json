@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-ohgangsee",
+  "name": "Ohgangsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.47154,
+    53.67804,
+    12.47478,
+    53.68169
+  ],
+  "waterLevelM": 83.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-ohgangsee-r1.pmtiles",
+    "size": 852388,
+    "sha256": "23763a96eaf162d230074d8fde972ba88bd3b693a97f24861e5b913da68691c1"
+  },
+  "contentSha256": "6e0227e64f1a3dd01013e29601b2ef58a23e8e18ad63dab3180f2677e8b558d8"
+}

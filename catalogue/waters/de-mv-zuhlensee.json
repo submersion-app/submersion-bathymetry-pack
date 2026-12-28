@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zuhlensee",
+  "name": "Zühlensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.96639,
+    53.28845,
+    12.97024,
+    53.29076
+  ],
+  "waterLevelM": 57.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zuhlensee-r1.pmtiles",
+    "size": 586967,
+    "sha256": "f53674791ab9003472cc87da290e81f2c788e2c9db30fc9d85e223d6d9c3ac5a"
+  },
+  "contentSha256": "285c0bbfd43a400be7f2676187dffac31c984d5a8657b966881ef28d8533fca5"
+}

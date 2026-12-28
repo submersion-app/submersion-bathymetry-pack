@@ -1,0 +1,28 @@
+{
+  "id": "no-fagerbotnvatnet-1972",
+  "name": "Fagerbotnvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.41583,
+    62.11647,
+    7.43818,
+    62.13086
+  ],
+  "waterLevelM": 1146.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "håndlodd, 1920; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1920-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fagerbotnvatnet-1972-r1.pmtiles",
+    "size": 1307538,
+    "sha256": "4ae88d43f757b93757f3da5181e1cf437e421630b71081a5edaa66d4fab94c27"
+  },
+  "contentSha256": "c0d0c321ae152fed015d56452232c8badcefac4364d4bc33913f4af71c43bf57"
+}

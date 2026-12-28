@@ -1,0 +1,28 @@
+{
+  "id": "no-vinjevatn-24",
+  "name": "Vinjevatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.82231,
+    59.56273,
+    7.95773,
+    59.62781
+  ],
+  "waterLevelM": 464.51,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vinjevatn-24-r1.pmtiles",
+    "size": 3769976,
+    "sha256": "7c0a8a8b96bcfe0237f0c021b343ba8328172720b1c133e8206af461527021db"
+  },
+  "contentSha256": "e7d10167a8c4b901d3a8961be136e1afdb7b369c126b1d347af42ae3a8d21406"
+}

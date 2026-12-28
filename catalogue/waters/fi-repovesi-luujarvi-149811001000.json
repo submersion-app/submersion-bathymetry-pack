@@ -1,0 +1,27 @@
+{
+  "id": "fi-repovesi-luujarvi-149811001000",
+  "name": "Repovesi-Luujärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.77997,
+    61.10895,
+    26.96364,
+    61.24154
+  ],
+  "waterLevelM": 76.86,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-repovesi-luujarvi-149811001000-r1.pmtiles",
+    "size": 4667382,
+    "sha256": "8b7aaff0fe787de285ed512589e2b97f53b661a2d57c283c8b4f522d9cd8af38"
+  },
+  "contentSha256": "2dd2645ec5097a1662f197e2b9a6000a83e311576e262a918eec7183c5a648ae"
+}

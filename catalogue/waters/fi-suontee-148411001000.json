@@ -1,0 +1,27 @@
+{
+  "id": "fi-suontee-148411001000",
+  "name": "Suontee (N60 94.10)",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.17915,
+    61.67541,
+    26.34935,
+    61.86121
+  ],
+  "waterLevelM": 94.56,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-suontee-148411001000-r1.pmtiles",
+    "size": 7080557,
+    "sha256": "fbd35d5ec550f03bd0b73d70b5fc658f82a8155027f2eed559a0166ed609435b"
+  },
+  "contentSha256": "bfaa69294ecbe0f8a34526ac1a387f85feb506982fb8e9c6f62ee91dce8dbf1f"
+}

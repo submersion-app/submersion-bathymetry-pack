@@ -1,0 +1,28 @@
+{
+  "id": "no-svardalsvatnet-25912",
+  "name": "Svardalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.0683,
+    60.89765,
+    5.09674,
+    60.92611
+  ],
+  "waterLevelM": 29.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-svardalsvatnet-25912-r1.pmtiles",
+    "size": 1736841,
+    "sha256": "021db55f8cb965bdbb2628c3b3c247c7370c98a357f6722d410f73202267bcb1"
+  },
+  "contentSha256": "23db4fa051d16a122f7a60a437c0aed9e6e340993684c620f5f6819c49b34449"
+}

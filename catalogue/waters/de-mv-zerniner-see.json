@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-zerniner-see",
+  "name": "Zerniner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.91095,
+    53.79014,
+    11.9149,
+    53.79248
+  ],
+  "waterLevelM": 2.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-zerniner-see-r1.pmtiles",
+    "size": 710234,
+    "sha256": "79d0704754b1d9023232b216615699b304d50b3f8dce3c5192196b5b623e1dc4"
+  },
+  "contentSha256": "d7f97adde212c4ef768d5036f134693eb40cb8079b984ce238c112cebc87be98"
+}

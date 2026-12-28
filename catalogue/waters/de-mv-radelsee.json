@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-radelsee",
+  "name": "Radelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.14157,
+    54.18371,
+    12.15792,
+    54.18813
+  ],
+  "waterLevelM": 0.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-radelsee-r1.pmtiles",
+    "size": 1017817,
+    "sha256": "cdb1aac32ebf2f3e0059f0c0a1aba9c37801bf86f558c38306f622de59495e11"
+  },
+  "contentSha256": "447e297276582f9371b9742ee1d429d9641718c2e266759c0581269bde02b68f"
+}

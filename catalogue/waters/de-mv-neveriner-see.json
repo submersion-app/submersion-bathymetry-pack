@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-neveriner-see",
+  "name": "Neveriner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.33397,
+    53.61165,
+    13.34703,
+    53.61722
+  ],
+  "waterLevelM": 51.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-neveriner-see-r1.pmtiles",
+    "size": 871885,
+    "sha256": "610e189354da70e444eb82412b0fd5e76f6e96f17cdc946063fc5b6f9ab473c1"
+  },
+  "contentSha256": "4334a691364582b1bf00d5bca96e8bc7fdea60ec2e96a70de6525953d07d4255"
+}

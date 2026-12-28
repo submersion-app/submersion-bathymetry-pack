@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-walower-see",
+  "name": "Walower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.4573,
+    53.41611,
+    12.46272,
+    53.41892
+  ],
+  "waterLevelM": 70.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-walower-see-r1.pmtiles",
+    "size": 711091,
+    "sha256": "5b7a63f97bde746b0c17062a35b3b31f18667e99de313abc3bc3efef561b45de"
+  },
+  "contentSha256": "68add87a409a8879a7b9eb5ae4af54c07dd4463f21777682975eed6ee0b01b48"
+}

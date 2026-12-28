@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-neuheindener-see",
+  "name": "Großer Neuheindener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.44646,
+    53.89325,
+    12.45686,
+    53.90199
+  ],
+  "waterLevelM": 36.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-neuheindener-see-r1.pmtiles",
+    "size": 995494,
+    "sha256": "ab6e9bcced8ad696ad63352b3867a44901e3e35938a6dce9bc829a13407ca306"
+  },
+  "contentSha256": "ec057aaa3b6401a40570aa64235d51bd83fba47988eb07b092e5f9ff87e276dc"
+}

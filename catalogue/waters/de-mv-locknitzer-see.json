@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-locknitzer-see",
+  "name": "Löcknitzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.21519,
+    53.44348,
+    14.23935,
+    53.44768
+  ],
+  "waterLevelM": 7.31,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-locknitzer-see-r1.pmtiles",
+    "size": 1122097,
+    "sha256": "16588571e911ca91dd2a9a79b3bb4dd1a856f92af43c92a9d1beff8fa4943b62"
+  },
+  "contentSha256": "d6e6e4af9c7c96ea781bf191cc3293dbc8faee1cdf7d31722ab6b338d0ea18d9"
+}

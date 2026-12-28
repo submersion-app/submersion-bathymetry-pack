@@ -1,0 +1,24 @@
+{
+  "id": "at-donau-aschach",
+  "name": "Donau, Stauraum Aschach",
+  "country": "AT",
+  "sourceId": "viadonau-sga",
+  "bbox": [
+    13.71043,
+    48.38671,
+    14.02363,
+    48.5181
+  ],
+  "waterLevelM": 280.16,
+  "elevationReference": "mean-water-flattened",
+  "shoreSourceId": "bev-als-dtm",
+  "sourceDatetime": "2023-12-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/at-donau-aschach-r5.pmtiles",
+    "size": 62155559,
+    "sha256": "a14e6d7d831f8366065938f41ea59ccf54db98c10d57bcc785466d0c17812d47"
+  },
+  "contentSha256": "73c9a9e5962b22d072d267957b7a801ec1801c9312a1bb5aa5ca79921352c5ee"
+}

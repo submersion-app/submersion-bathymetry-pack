@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sydowsee",
+  "name": "Sydowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.67675,
+    53.6736,
+    11.68149,
+    53.67642
+  ],
+  "waterLevelM": 23.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sydowsee-r1.pmtiles",
+    "size": 790915,
+    "sha256": "169d2e5d7687d26fcf6faed9281703d26d62eb31a43efa97026e1a790013df89"
+  },
+  "contentSha256": "f9cfe3f3773a21f1c7f668135f27cc390eb9d112bf68e9ebc115401449afd13a"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-sonnanjarvi-149111001000",
+  "name": "Sonnanjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.57349,
+    61.05104,
+    26.61633,
+    61.07002
+  ],
+  "waterLevelM": 71.25,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-sonnanjarvi-149111001000-r1.pmtiles",
+    "size": 355132,
+    "sha256": "93cb3db4461ae0b1a3ccf4f406828e42f72ecdd60559616bd6c505bc152e24be"
+  },
+  "contentSha256": "cc7df48f38eeb46e614d06228176d8220a917f0a07ff5b9857fb68f9ec6074f3"
+}

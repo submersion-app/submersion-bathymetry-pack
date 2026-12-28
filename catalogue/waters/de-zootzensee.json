@@ -1,0 +1,28 @@
+{
+  "id": "de-zootzensee",
+  "name": "Zootzensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.83156,
+    53.15284,
+    12.86527,
+    53.17005
+  ],
+  "waterLevelM": 55.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-10-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-zootzensee-r1.pmtiles",
+    "size": 1918017,
+    "sha256": "14a4bf3cd676b68fa2774eda7744a91bec5ef96cf71dbb2ece22d5ad8f779c52"
+  },
+  "contentSha256": "d452655f2beac07c4d95576c407d4fade88ddec48e7d5eba7466af15969ca7ea"
+}

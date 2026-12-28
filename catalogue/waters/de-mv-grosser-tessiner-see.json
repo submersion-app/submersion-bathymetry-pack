@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-tessiner-see",
+  "name": "Großer Tessiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.78745,
+    53.8883,
+    11.80972,
+    53.90188
+  ],
+  "waterLevelM": 53.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-tessiner-see-r1.pmtiles",
+    "size": 1456231,
+    "sha256": "9f30bc777394cc1145007ed881af23e8c5205606894ea9f2887c0f75ebd3387d"
+  },
+  "contentSha256": "4f7e6acd4851503129a418493e04471fade4f035f1cc152afb29e693beb4313a"
+}

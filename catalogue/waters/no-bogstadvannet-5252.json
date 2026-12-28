@@ -1,0 +1,28 @@
+{
+  "id": "no-bogstadvannet-5252",
+  "name": "Bogstadvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.60302,
+    59.96402,
+    10.63802,
+    59.97989
+  ],
+  "waterLevelM": 144.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1979; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1979-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-bogstadvannet-5252-r1.pmtiles",
+    "size": 1151494,
+    "sha256": "c144f35d22030fe50a38dfe973c77a420421bf0b73d1dddf10c66f141d02da94"
+  },
+  "contentSha256": "7dafb8fd084176bc7ffa8da3d2866c7320162e2cd33cd6e1e472fa14d3587d7b"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fi-vatianjarvi-143311001000",
+  "name": "Vatianjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.83248,
+    62.45663,
+    25.94012,
+    62.5342
+  ],
+  "waterLevelM": 89.47,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-vatianjarvi-143311001000-r1.pmtiles",
+    "size": 1117500,
+    "sha256": "2b6da3292e915f23a04af0af8e16e36070ca18a4667213059fd7049a9d567f16"
+  },
+  "contentSha256": "538fa4cf5ea0c01c412796f8dc188dfa1f9b575c9f5e328c1ebc4b873f95886b"
+}

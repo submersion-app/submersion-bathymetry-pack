@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-stadtsee-27064",
+  "name": "Stadtsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.59083,
+    53.45501,
+    13.60461,
+    53.46191
+  ],
+  "waterLevelM": 106.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-stadtsee-27064-r1.pmtiles",
+    "size": 1005228,
+    "sha256": "ebca569d9d5975bf95da9609f2de7b9d3fbf9e8857322011a5b859544c5b6b51"
+  },
+  "contentSha256": "6ae65c7de19277c7b7af0dc7e93638421f7e6559aa71f857e0b45f5f914c8ed6"
+}

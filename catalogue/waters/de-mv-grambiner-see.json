@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grambiner-see",
+  "name": "Grambiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.00479,
+    53.75639,
+    14.01017,
+    53.75958
+  ],
+  "waterLevelM": -0.15,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grambiner-see-r1.pmtiles",
+    "size": 577090,
+    "sha256": "e7f777d20cd35728e4809cce4d5c9feb0822bfd302feac7ebd9ed193c0c5e93b"
+  },
+  "contentSha256": "e5920c5b0e8627d3d5067c908455e47bfcf75b97bc19a75182d1775a85d18b4b"
+}

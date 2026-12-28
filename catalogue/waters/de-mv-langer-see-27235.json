@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-langer-see-27235",
+  "name": "Langer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.20929,
+    53.38998,
+    13.21318,
+    53.39318
+  ],
+  "waterLevelM": 66.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-langer-see-27235-r1.pmtiles",
+    "size": 748143,
+    "sha256": "f24f325af2f0ecb353ad62754293f73c79998b5fc94944ca292326b587a87269"
+  },
+  "contentSha256": "9442271eb9a219eec2fd365c586aebf72170ef9159c9c3c8c30b65bbd6b287f2"
+}

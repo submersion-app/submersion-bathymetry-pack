@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-charpal-o7105003",
+  "name": "Lac de Charpal",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    3.56057,
+    44.61868,
+    3.59915,
+    44.63238
+  ],
+  "waterLevelM": 1325.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 110,
+    "interpolated": true
+  },
+  "sourceDatetime": "2013-06-13T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-charpal-o7105003-r1.pmtiles",
+    "size": 152251,
+    "sha256": "d3c8537c129598221917fd81713ac25ed4f3867a7777f6c05f639afb407eb8ca"
+  },
+  "contentSha256": "0abd6eac14fa79c6e79a6304b3c0c2a70b7d5c1527036168cbf2ab2ebce79aa4"
+}

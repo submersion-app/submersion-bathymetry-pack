@@ -1,0 +1,23 @@
+{
+  "id": "ch-vierwaldstaettersee",
+  "name": "Vierwaldstättersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.27739,
+    46.88795,
+    8.62929,
+    47.08369
+  ],
+  "waterLevelM": 433.6,
+  "sourceDatetime": "2024-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-vierwaldstaettersee-r3.pmtiles",
+    "size": 165643013,
+    "sha256": "397386bd79a6af84dba6fa786d799406f5ac91a7b37cc376e6ae67eb23ce975d"
+  },
+  "contentSha256": "a1214189ed67df85073a64401aae15335cb253b83aba547f07234c073be38a4e"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-beetzsee-bei-radewege",
+  "name": "Beetzsee bei Radewege",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.55586,
+    52.42201,
+    12.59731,
+    52.48163
+  ],
+  "waterLevelM": 28.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-beetzsee-bei-radewege-r1.pmtiles",
+    "size": 3230505,
+    "sha256": "ea5ac30b030d72e1253f1660538b57be6386e4a11e55191e72f35b91f539eb5d"
+  },
+  "contentSha256": "fadcf09b9725e1f117d543c10aa45affbea1968c83e8b354bffc0383c76aed9a"
+}

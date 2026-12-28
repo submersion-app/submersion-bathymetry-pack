@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-mahlgastsee",
+  "name": "Großer Mahlgastsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.40515,
+    53.08917,
+    13.43484,
+    53.10528
+  ],
+  "waterLevelM": 47.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-mahlgastsee-r1.pmtiles",
+    "size": 1821854,
+    "sha256": "07d3264af624f0cd6c09cd4552072bb0c819dd774ad3bdc9decbb89aa0f2af22"
+  },
+  "contentSha256": "63dd12f10b997016d4db96d20cb3ced10b7f747dba93774ff06e75fa81cdfbf0"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-sacrower-see",
+  "name": "Sacrower See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.08539,
+    52.42856,
+    13.10845,
+    52.45227
+  ],
+  "waterLevelM": 29.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1993-08-31T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-sacrower-see-r1.pmtiles",
+    "size": 1921424,
+    "sha256": "77bc549e534fbd957d80c4f13d2b9fc3e4547b6816278b03a155cdf5127812b9"
+  },
+  "contentSha256": "652f3f5f9565fdc915fc28c1bc5ac8f619b48f7ce7e21b5de20b0cd4a08d00c0"
+}

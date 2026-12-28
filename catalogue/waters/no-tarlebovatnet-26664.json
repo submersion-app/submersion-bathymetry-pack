@@ -1,0 +1,28 @@
+{
+  "id": "no-tarlebovatnet-26664",
+  "name": "Tarlebøvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.38279,
+    60.40893,
+    5.39561,
+    60.41376
+  ],
+  "waterLevelM": 379.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-tarlebovatnet-26664-r1.pmtiles",
+    "size": 762412,
+    "sha256": "d0d0f135fbb2f9960783e51a9b5bc7312d5f0ee81d43478f3470c36a072dda23"
+  },
+  "contentSha256": "b448ae24215f6b4418ea04a4fcf58577cbd325adb21d62c6c43846db21185b1a"
+}

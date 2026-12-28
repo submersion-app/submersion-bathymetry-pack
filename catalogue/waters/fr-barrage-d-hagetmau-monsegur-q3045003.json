@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-d-hagetmau-monsegur-q3045003",
+  "name": "Lac d'Agès",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.57788,
+    43.62596,
+    -0.55845,
+    43.6405
+  ],
+  "waterLevelM": 107.72,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-d-hagetmau-monsegur-q3045003-r1.pmtiles",
+    "size": 74061,
+    "sha256": "798d2fab88a94f3ff5ae207535021e011f8a362b24a3a57c4720625a65824c8b"
+  },
+  "contentSha256": "adff1465eacadf45e7855486425824b7eb40f60bcd510cfeb376bd54ad31f6c1"
+}

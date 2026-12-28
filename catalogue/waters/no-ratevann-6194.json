@@ -1,0 +1,28 @@
+{
+  "id": "no-ratevann-6194",
+  "name": "Råtevann",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.81664,
+    59.64509,
+    9.83664,
+    59.65521
+  ],
+  "waterLevelM": 303.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-ratevann-6194-r1.pmtiles",
+    "size": 874233,
+    "sha256": "979385611f18d3eb367690033ae8286446bc9a60f24296cf4defb2b6d6facd5e"
+  },
+  "contentSha256": "8d6eaf98c3495e56907d3e999233a75896fb2a7588538674855d867ab207caac"
+}

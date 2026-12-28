@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-reetzsee",
+  "name": "Reetzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.78397,
+    53.33769,
+    12.78877,
+    53.34361
+  ],
+  "waterLevelM": 59.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-reetzsee-r1.pmtiles",
+    "size": 856192,
+    "sha256": "609ab7168edbfa764fe97fa9c3c5d97bf308bc65d467d52244e14b0079a24cc2"
+  },
+  "contentSha256": "6d112192edea0efe00726716c345cda154c27341130a441ddb02124b93f622cf"
+}

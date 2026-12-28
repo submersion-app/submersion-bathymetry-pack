@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-spendiner-see",
+  "name": "Spendiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.09581,
+    53.63966,
+    12.10599,
+    53.64528
+  ],
+  "waterLevelM": 46.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-spendiner-see-r1.pmtiles",
+    "size": 821548,
+    "sha256": "149b9e3a82f2d1560f554b0ea799d02ecbd02d9c4c6723e2a2a6d24497bd94e2"
+  },
+  "contentSha256": "ded0624b59fb54892ceae9861ce7b9cb3c0c82e4e6083044a7fc46d40a9d6bf6"
+}

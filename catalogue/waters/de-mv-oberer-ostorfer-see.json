@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-oberer-ostorfer-see",
+  "name": "Oberer Ostorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.37937,
+    53.61442,
+    11.39304,
+    53.62467
+  ],
+  "waterLevelM": 39.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-oberer-ostorfer-see-r1.pmtiles",
+    "size": 1192629,
+    "sha256": "f7844d557ef41a91025af7f616b285bae668723351acc960c71ab620ad455e0d"
+  },
+  "contentSha256": "d731d05505204c1f4fca6dd1f42b343fdf5486f284915c3067b573ae4cde974e"
+}

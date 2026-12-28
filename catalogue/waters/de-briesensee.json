@@ -1,0 +1,28 @@
+{
+  "id": "de-briesensee",
+  "name": "Briesensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.80839,
+    53.05828,
+    13.81984,
+    53.06783
+  ],
+  "waterLevelM": 55.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-06T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-briesensee-r1.pmtiles",
+    "size": 1239016,
+    "sha256": "a454c030fb53131f9f3371f1d9cc559000bdfacea642b50bc910b57f69b4f615"
+  },
+  "contentSha256": "9980678b904f99fcaba1745aa4b4e81bb5fc8349ef4259d7cd262aaa67e7aad0"
+}

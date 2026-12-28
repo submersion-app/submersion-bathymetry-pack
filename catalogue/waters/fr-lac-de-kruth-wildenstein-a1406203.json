@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-kruth-wildenstein-a1406203",
+  "name": "Lac de Kruth-Wildenstein",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    6.94974,
+    47.94556,
+    6.96323,
+    47.96529
+  ],
+  "waterLevelM": 543.49,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "2012-05-24T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-kruth-wildenstein-a1406203-r1.pmtiles",
+    "size": 151765,
+    "sha256": "0c758ad81ddf41b34035228d11bc9a71495e1b56737f967519cfe6d9d63aadff"
+  },
+  "contentSha256": "d66127eb09519ff8247c5869fec785d10fa2013b13f23f7df20feeeb3ac6cfee"
+}

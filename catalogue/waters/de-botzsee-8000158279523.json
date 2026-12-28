@@ -1,0 +1,28 @@
+{
+  "id": "de-botzsee-8000158279523",
+  "name": "Bötzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.82545,
+    52.55305,
+    13.84163,
+    52.57927
+  ],
+  "waterLevelM": 59.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1999-04-15T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-botzsee-8000158279523-r1.pmtiles",
+    "size": 1933456,
+    "sha256": "70c41597242b84f8cdfe1b51fd7de30814b5a5f3b4e02fcc37abe48e7e8caeb7"
+  },
+  "contentSha256": "7dd5eaef7e96cfe9f2430af927543fd7ca26669c02208f95f3c5dc9f21e54165"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schweingartensee",
+  "name": "Schweingartensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.21424,
+    53.32884,
+    13.22936,
+    53.34972
+  ],
+  "waterLevelM": 73.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schweingartensee-r1.pmtiles",
+    "size": 1926525,
+    "sha256": "e0c0e7f32326cbefdf7030da77c6262b7aa808dfc91a2c5c97862e9d6dbbda68"
+  },
+  "contentSha256": "83444926c54f8a9d6c45d07a101cf4699ff45fcd5bac95bb9cd46ab2fcbe2eff"
+}

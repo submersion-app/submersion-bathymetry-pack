@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-gadowsee",
+  "name": "Großer Gadowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.18182,
+    53.26307,
+    13.19542,
+    53.26597
+  ],
+  "waterLevelM": 60.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-gadowsee-r1.pmtiles",
+    "size": 952685,
+    "sha256": "165046f15f1737691a424a7970df33d113ae5da286ebc1f3dc6f23f6eab1dda9"
+  },
+  "contentSha256": "43fde0a84aabe022ae8eae284a8ca60b1b0a43002b685a3d65dd48704916dbd2"
+}

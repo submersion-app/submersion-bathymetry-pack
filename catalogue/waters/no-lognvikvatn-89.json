@@ -1,0 +1,28 @@
+{
+  "id": "no-lognvikvatn-89",
+  "name": "Lognvikvatn",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.09799,
+    59.66084,
+    8.19399,
+    59.69102
+  ],
+  "waterLevelM": 697.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lognvikvatn-89-r1.pmtiles",
+    "size": 2551897,
+    "sha256": "95efc26fe2f89f7c5f2d595f7e0d359fbadeef13cc49d442455e9e373386e521"
+  },
+  "contentSha256": "8c30ebd36aad8683015e6a95c3441df0983ab72f56e70f518fc6f365dbf6156a"
+}

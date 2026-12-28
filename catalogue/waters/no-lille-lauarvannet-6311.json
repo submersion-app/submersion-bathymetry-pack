@@ -1,0 +1,28 @@
+{
+  "id": "no-lille-lauarvannet-6311",
+  "name": "Lille Lauarvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.6381,
+    59.54599,
+    9.65399,
+    59.55242
+  ],
+  "waterLevelM": 334.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lille-lauarvannet-6311-r1.pmtiles",
+    "size": 652942,
+    "sha256": "3fb8002d0c3b046bfe34a2c8c29346a4d092c53ee7c1039da9f9b9962592a488"
+  },
+  "contentSha256": "a73dbe8bb1b1f562257a4aef312e26908caded22154a902e469848793c5eaf11"
+}

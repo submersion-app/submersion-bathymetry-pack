@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-zug",
+  "name": "Großer Zug",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.64743,
+    52.33555,
+    13.66792,
+    52.35824
+  ],
+  "waterLevelM": 32.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-16T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-zug-r1.pmtiles",
+    "size": 1393075,
+    "sha256": "edf6ff74aba8c666ce55490f6bc2fe7f04e2b87599c89bd94cc90eda14e29b07"
+  },
+  "contentSha256": "a947714b87c3063a7575a5f83564b725dff14c343af803e86db9f8216a2f79fd"
+}

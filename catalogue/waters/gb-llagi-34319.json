@@ -1,0 +1,28 @@
+{
+  "id": "gb-llagi-34319",
+  "name": "Llagi",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -4.01701,
+    53.01288,
+    -4.01241,
+    53.01565
+  ],
+  "waterLevelM": 378.04,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-llagi-34319-r1.pmtiles",
+    "size": 1376045,
+    "sha256": "86b1c7ba25f1801d5301845743c0cac06123e7a0b4c6755f55c5c58133c83fc1"
+  },
+  "contentSha256": "e4c551db17cac7297193769b0a7e7415a6b46e98d08b87c4029f14e3facf795e"
+}

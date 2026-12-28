@@ -1,0 +1,28 @@
+{
+  "id": "de-gottinsee",
+  "name": "Göttinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.87862,
+    52.44694,
+    12.8962,
+    52.46117
+  ],
+  "waterLevelM": 29.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-gottinsee-r1.pmtiles",
+    "size": 1083866,
+    "sha256": "d6407574bf891ec8a4b5ef62a8c951ce382dc55848902ea7ae0a2f6cae6e2905"
+  },
+  "contentSha256": "2aae70990ec71ef55ab49069d7b0da1a2663421db454b4f880668e5b18ef4647"
+}

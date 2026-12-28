@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-stadtsee",
+  "name": "Großer Stadtsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.08008,
+    53.47854,
+    13.09778,
+    53.50396
+  ],
+  "waterLevelM": 43.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-stadtsee-r1.pmtiles",
+    "size": 1863875,
+    "sha256": "2cc3c86118a4f1e1eb18c22f300fd96cfc251c95f692d089c8f3f1dc9a09ac86"
+  },
+  "contentSha256": "8595b17674d726d464e96627627667cd7603d144e035b766641ae52e74829b6a"
+}

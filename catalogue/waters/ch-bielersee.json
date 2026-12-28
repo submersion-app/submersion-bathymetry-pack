@@ -1,0 +1,23 @@
+{
+  "id": "ch-bielersee",
+  "name": "Bielersee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    7.0704,
+    47.03638,
+    7.23763,
+    47.13531
+  ],
+  "waterLevelM": 429.2,
+  "sourceDatetime": "2016-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-bielersee-r3.pmtiles",
+    "size": 39807863,
+    "sha256": "bcbf0215509c986efd9291008b7b910497b9375a27f31b4b8662cba58a4d9a91"
+  },
+  "contentSha256": "c69b90575d18c432821aa4e29dc35be57dd1988178003b742af228d56747a27d"
+}

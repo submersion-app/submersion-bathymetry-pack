@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-domjuchsee",
+  "name": "Domjüchsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.12805,
+    53.32452,
+    13.13836,
+    53.33726
+  ],
+  "waterLevelM": 63.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-domjuchsee-r1.pmtiles",
+    "size": 1250748,
+    "sha256": "a251f1ce8a65b305537fdcadf7b7f57b2270381cc0b3c360cc11d8a59229a1f6"
+  },
+  "contentSha256": "7aaaed7f81e02de1a054fa9d11d52759ab192a8fc86926827e544fbfdf55ba04"
+}

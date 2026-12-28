@@ -1,0 +1,28 @@
+{
+  "id": "de-wendsee",
+  "name": "Wendsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.38932,
+    52.38401,
+    12.41334,
+    52.40607
+  ],
+  "waterLevelM": 28.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-21T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-wendsee-r1.pmtiles",
+    "size": 1641885,
+    "sha256": "1ea1f9ce28482073befd70d4755929d9ded83b7992965cebe35163ddfc5c85eb"
+  },
+  "contentSha256": "00037391292d912694551fe94fc0852953c621f781405c95a0250f5a6682800d"
+}

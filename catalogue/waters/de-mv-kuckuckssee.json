@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kuckuckssee",
+  "name": "Kuckuckssee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.51915,
+    53.5414,
+    13.53283,
+    53.54472
+  ],
+  "waterLevelM": 71.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kuckuckssee-r1.pmtiles",
+    "size": 843845,
+    "sha256": "35ea4f972ecfb3a827e678a288225cf3bd6dd0aafa19918fa9055341391f84c5"
+  },
+  "contentSha256": "22808bdfe78011ca3f1042b7d0bb52a2a8b252c722d35b9d4f0f24721fe0abc6"
+}

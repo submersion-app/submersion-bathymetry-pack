@@ -1,0 +1,28 @@
+{
+  "id": "no-heimste-veltdalsvatnet-1968",
+  "name": "Heimste Veltdalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    7.70285,
+    62.14208,
+    7.74891,
+    62.16165
+  ],
+  "waterLevelM": 1169.03,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1965; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1965-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-heimste-veltdalsvatnet-1968-r1.pmtiles",
+    "size": 1781268,
+    "sha256": "ba693a26a74093ff5f8928598ce7251e9861238ce0e00ca675183714ca19fb56"
+  },
+  "contentSha256": "6387a953cabc9197b84169ab5c61fe153349b1202260b75570e3ad9d0e4681c0"
+}

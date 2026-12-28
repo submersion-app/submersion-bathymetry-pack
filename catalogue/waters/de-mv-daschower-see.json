@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-daschower-see",
+  "name": "Daschower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.16431,
+    53.50278,
+    12.17144,
+    53.50833
+  ],
+  "waterLevelM": 56.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-daschower-see-r1.pmtiles",
+    "size": 753790,
+    "sha256": "eec77d3f311510921cbeb3c1bbede87e67a3750c41acda4cd44b9705594ddcb3"
+  },
+  "contentSha256": "7ed344417011ea2d34bbf5842ae8e4207c5beef4ee415166329da31d72296d9f"
+}

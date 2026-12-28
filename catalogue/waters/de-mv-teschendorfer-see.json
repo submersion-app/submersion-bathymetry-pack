@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-teschendorfer-see",
+  "name": "Teschendorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.32375,
+    53.45215,
+    13.33926,
+    53.46404
+  ],
+  "waterLevelM": 60.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-teschendorfer-see-r1.pmtiles",
+    "size": 1097728,
+    "sha256": "da8b9563e7199bff834c8477c099d92ec010042dd4da96eed5b4fd7eb2a3f105"
+  },
+  "contentSha256": "029e95825a4743fd21bfe2c3cd7d7cb2992f4d38936a15864a4fed45fd24d4f9"
+}

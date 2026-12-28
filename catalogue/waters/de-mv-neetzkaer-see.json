@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-neetzkaer-see",
+  "name": "Neetzkaer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.48129,
+    53.52003,
+    13.50355,
+    53.53154
+  ],
+  "waterLevelM": 82.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-neetzkaer-see-r1.pmtiles",
+    "size": 1254393,
+    "sha256": "58e7754824eb6391c2949d91716584ff6953e9138eb686d54869a8a6dbabfaed"
+  },
+  "contentSha256": "f9b0553370a3c5eabd123e58aa5bae14598c18d886aff01329e064b45f0bbe24"
+}

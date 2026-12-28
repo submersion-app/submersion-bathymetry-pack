@@ -1,0 +1,28 @@
+{
+  "id": "no-engabrevatnet-2539",
+  "name": "Engabrevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.72788,
+    66.69063,
+    13.76701,
+    66.70349
+  ],
+  "waterLevelM": 8.5,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1970; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1970-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-engabrevatnet-2539-r1.pmtiles",
+    "size": 1974997,
+    "sha256": "391acd13319cc923a21c3e9caceeccd5314d16f1c115584dfda2a2667f8b6d82"
+  },
+  "contentSha256": "62ffab45e7b809a9a6e6d8bbf52f32ef78938765993718276be89c519e705788"
+}

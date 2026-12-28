@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-laouzas-o40-4003",
+  "name": "Lac du Laouzas",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.7536,
+    43.63119,
+    2.80452,
+    43.66233
+  ],
+  "waterLevelM": 779.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-laouzas-o40-4003-r1.pmtiles",
+    "size": 409006,
+    "sha256": "ff8dc4695674a83b94184f4bcbee21aa0005de92939cb9dc0e57cc37243dc330"
+  },
+  "contentSha256": "30628f82f4186d1b64063f663ea4643bfb11dee0382eca5dbe873c5c49c58206"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-duckwitzer-see",
+  "name": "Duckwitzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.57852,
+    53.99014,
+    12.58656,
+    53.99747
+  ],
+  "waterLevelM": 20.25,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-duckwitzer-see-r1.pmtiles",
+    "size": 793586,
+    "sha256": "9d46f3f2b465c150cefc92fdb301ca77718ea487e2f7e4f9910e4e443df41972"
+  },
+  "contentSha256": "3cf0f46cf03ac7ed34c0d987c83298a6c4edbddd0778126d7ae5ef9e55f438b3"
+}

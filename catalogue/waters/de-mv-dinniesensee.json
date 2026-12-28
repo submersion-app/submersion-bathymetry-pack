@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dinniesensee",
+  "name": "Dinniesensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.95622,
+    53.63153,
+    11.96016,
+    53.63387
+  ],
+  "waterLevelM": 44.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dinniesensee-r1.pmtiles",
+    "size": 645039,
+    "sha256": "2b44dc6f95b8b16dd6c50037c9545a8db467d19f552bf4dfd756b5bac59ebe9f"
+  },
+  "contentSha256": "107e431448c843868b917f4d023aca67f2ed51be7493de7312039edc6c779ccd"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-nesttunvatnet-66172",
+  "name": "Nesttunvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.34567,
+    60.32019,
+    5.35786,
+    60.32888
+  ],
+  "waterLevelM": 12.14,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1989; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1989-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nesttunvatnet-66172-r1.pmtiles",
+    "size": 741179,
+    "sha256": "e4cb45f2b82420e41072fa4bdf4a07659b7670a5f5c4715a8308396e3bd67d87"
+  },
+  "contentSha256": "f03f58bce76b86bc4997b1ad643675489f66111fce4e6820f52882a2f22a7780"
+}

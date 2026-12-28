@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-cap-de-long-o0115193",
+  "name": "Lac de Cap de Long",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.11589,
+    42.81766,
+    0.1445,
+    42.8292
+  ],
+  "waterLevelM": 2128.48,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 140,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-07-02T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-cap-de-long-o0115193-r1.pmtiles",
+    "size": 260221,
+    "sha256": "35ded9225830682219ebb851b49ad5a8d269efa44c116664aded3be3ddd8dfab"
+  },
+  "contentSha256": "09d706425df3d0043876b58c43c1faa22fe360030d56498d84cb09a72b69ebe6"
+}

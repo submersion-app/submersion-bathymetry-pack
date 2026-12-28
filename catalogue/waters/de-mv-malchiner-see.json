@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-malchiner-see",
+  "name": "Malchiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.56695,
+    53.66187,
+    12.67084,
+    53.7218
+  ],
+  "waterLevelM": 0.58,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-malchiner-see-r1.pmtiles",
+    "size": 4696974,
+    "sha256": "99144a92d5c6d6c823728ae20bc17b5c8aff1568a03ae215371f1cc0d9b35ca3"
+  },
+  "contentSha256": "408ac488e2ef9aa05506c824e4ba0dffe36fbc59089afeb723102f6891c375ed"
+}

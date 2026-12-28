@@ -1,0 +1,28 @@
+{
+  "id": "gb-hir-38394",
+  "name": "Hir",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.77924,
+    52.28974,
+    -3.77386,
+    52.29611
+  ],
+  "waterLevelM": 432.85,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-hir-38394-r1.pmtiles",
+    "size": 1148340,
+    "sha256": "76d8531439445fccae5556485b7171c0e431ca3340eabae9759f860006525bad"
+  },
+  "contentSha256": "7726a5f8610572919a50996eb17557bea7afde504158780c08486bd31973c2f8"
+}

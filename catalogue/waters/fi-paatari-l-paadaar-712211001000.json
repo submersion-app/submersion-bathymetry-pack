@@ -1,0 +1,27 @@
+{
+  "id": "fi-paatari-l-paadaar-712211001000",
+  "name": "Paatari l. Paadaar",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.41598,
+    68.83457,
+    26.67339,
+    68.90386
+  ],
+  "waterLevelM": 145.68,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-paatari-l-paadaar-712211001000-r1.pmtiles",
+    "size": 4167111,
+    "sha256": "6e40011ddc22ee3ced8a451314e66ec4bd056ae9b2a7b3f1937adb26980bdf47"
+  },
+  "contentSha256": "dc2aae544d74a5d100ef5f66a24c5cd747a0dd194c3aa271592c5b07847dade1"
+}

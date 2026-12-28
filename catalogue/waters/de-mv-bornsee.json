@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bornsee",
+  "name": "Bornsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.91253,
+    53.46911,
+    12.92132,
+    53.47959
+  ],
+  "waterLevelM": 65.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bornsee-r1.pmtiles",
+    "size": 869168,
+    "sha256": "6c9b0f1f691c8f5f71994f5126cdf043760ab28194ad98729b0d36d2aad1fe90"
+  },
+  "contentSha256": "b0f7e6767fc519f021596770f7a475823ffb6d19bb2850144ec477e0ef84a588"
+}

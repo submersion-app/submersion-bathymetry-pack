@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sandsee",
+  "name": "Sandsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.98573,
+    53.63262,
+    11.99124,
+    53.63589
+  ],
+  "waterLevelM": 45.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sandsee-r1.pmtiles",
+    "size": 708284,
+    "sha256": "20b418577134d715665ba802ccb16ed1b8789eab374291a8a0103eda5826ffd9"
+  },
+  "contentSha256": "c10dd6e76bb1df41f21b6adef8189803107a8d82be3a365cecfcecff1cd11afa"
+}

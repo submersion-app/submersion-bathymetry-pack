@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-haussee-19039",
+  "name": "Haussee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.55297,
+    53.67939,
+    12.56533,
+    53.68413
+  ],
+  "waterLevelM": 1.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-haussee-19039-r1.pmtiles",
+    "size": 909511,
+    "sha256": "e76c6b1acb074558c774efe88504bff09b28041a56a04677a57607e7a8c0579f"
+  },
+  "contentSha256": "00b50c5f9226184e99bd3b05256a84b90176c7055841e0be01214a5681b4aa9c"
+}

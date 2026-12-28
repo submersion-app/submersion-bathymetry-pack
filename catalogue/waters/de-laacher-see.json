@@ -1,0 +1,23 @@
+{
+  "id": "de-laacher-see",
+  "name": "Laacher See",
+  "country": "DE",
+  "sourceId": "pangaea-laacher-see",
+  "bbox": [
+    7.25372,
+    50.40252,
+    7.28717,
+    50.4234
+  ],
+  "waterLevelM": 275.55,
+  "shoreSourceId": "geobasis-rp-dgm1",
+  "sourceDatetime": "2021-09-13T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-laacher-see-r2.pmtiles",
+    "size": 8445888,
+    "sha256": "1104000c6ead21911684fd40049b14337932718ed368ac0d0490e0630ea5aa4b"
+  },
+  "contentSha256": "101b81d5a42ef15f1d4b828e7b54fced8db7fc1c265235ec822474ac58ea5dc4"
+}

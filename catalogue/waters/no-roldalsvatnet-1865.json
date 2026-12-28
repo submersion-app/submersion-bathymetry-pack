@@ -1,0 +1,28 @@
+{
+  "id": "no-roldalsvatnet-1865",
+  "name": "Røldalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.75913,
+    59.75217,
+    6.83269,
+    59.82853
+  ],
+  "waterLevelM": 378.84,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1956; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1956-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-roldalsvatnet-1865-r1.pmtiles",
+    "size": 4491220,
+    "sha256": "0c2a2d3391c4061243a3a9eac6679319257a11a1c773b83026714de198251e7e"
+  },
+  "contentSha256": "de333cdf62d4b551c612cb53bdaed5cb3a9449c1b5f9fc6d7dffa5e3b83dcdc0"
+}

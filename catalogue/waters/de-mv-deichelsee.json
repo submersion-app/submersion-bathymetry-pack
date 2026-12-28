@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-deichelsee",
+  "name": "Deichelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.69467,
+    53.71126,
+    11.70493,
+    53.71692
+  ],
+  "waterLevelM": 21.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-deichelsee-r1.pmtiles",
+    "size": 1023375,
+    "sha256": "100eeb92880216ef20c6984c08da9bf5d5de313b8a3076b842c598e2058dc878"
+  },
+  "contentSha256": "1916ddd2412bc8df3730c110f8ddabfd1bcbabf8586011dbe254e6429196cbf5"
+}

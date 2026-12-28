@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-wusterwitzer-see",
+  "name": "Großer Wusterwitzer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.38477,
+    52.36176,
+    12.41515,
+    52.37992
+  ],
+  "waterLevelM": 28.15,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-wusterwitzer-see-r1.pmtiles",
+    "size": 1668738,
+    "sha256": "8d7e070576cc77c9c07246aa1710c7585aed9de7f1495b4e6798d9259e718e72"
+  },
+  "contentSha256": "b9c7dd964f1df03902507f7455eb67626e1dc4c0f011f7704e432d0a6eff2dad"
+}

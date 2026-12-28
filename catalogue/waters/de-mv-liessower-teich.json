@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-liessower-teich",
+  "name": "Liessower Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.324,
+    53.88666,
+    12.33019,
+    53.88859
+  ],
+  "waterLevelM": 15.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-liessower-teich-r1.pmtiles",
+    "size": 705839,
+    "sha256": "c6f59704c8273fc91d2513f3750d04e20397a1b5dcab46ba5b32b2d78e676db3"
+  },
+  "contentSha256": "c93f28f50fd8a8fe741e3af336af8075a29131cee5a3b3160c7c30de21109ca1"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-kluger-see",
+  "name": "Kluger See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.07402,
+    53.29257,
+    13.08097,
+    53.29718
+  ],
+  "waterLevelM": 58.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-kluger-see-r1.pmtiles",
+    "size": 850500,
+    "sha256": "8f64cf632a8d1d0a9e5f554d938df77d7d11da0e48194c73796c256abc8a86b0"
+  },
+  "contentSha256": "408b8399dacc5173db96f3c90fe9ea9ef08c0048ca4bf91d3eeaf4037faeec8e"
+}

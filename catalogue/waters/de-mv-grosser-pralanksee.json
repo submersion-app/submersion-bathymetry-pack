@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-pralanksee",
+  "name": "Großer Prälanksee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.00105,
+    53.36182,
+    13.00737,
+    53.36865
+  ],
+  "waterLevelM": 59.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-pralanksee-r1.pmtiles",
+    "size": 992547,
+    "sha256": "b0385fd01c0afdfeb4108c11990c057fd38afa014e802fc6b1845a15b20e0638"
+  },
+  "contentSha256": "9b8fcd787aa1487136197e9ff8935d0e6643c4069e5ca13528d0db7f466c5e3b"
+}

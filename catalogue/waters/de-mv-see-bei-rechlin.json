@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-rechlin",
+  "name": "See bei Rechlin",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.71852,
+    53.34643,
+    12.72244,
+    53.34964
+  ],
+  "waterLevelM": 62.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-rechlin-r1.pmtiles",
+    "size": 518425,
+    "sha256": "6458c16477065e8f1f0dd971fbd26c1fd29fd725d341d7b2ced0f6b73b39ccb0"
+  },
+  "contentSha256": "b93b199e8b80afeac67dd233d5b5780f139cf055602a1a9357aa1d100af04445"
+}

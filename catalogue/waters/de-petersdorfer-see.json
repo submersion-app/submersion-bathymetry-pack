@@ -1,0 +1,28 @@
+{
+  "id": "de-petersdorfer-see",
+  "name": "Petersdorfer See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.28519,
+    52.3576,
+    14.30681,
+    52.37795
+  ],
+  "waterLevelM": 43.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-petersdorfer-see-r1.pmtiles",
+    "size": 1529672,
+    "sha256": "bb88e3433f1dd1c7ea815af6d078a29d8986dc3522a82734f57595102ce9d0b1"
+  },
+  "contentSha256": "ceabe3ff4feb86ef858fd7d992b9a900f07b81e9b8a32a02d959537a756da5a5"
+}

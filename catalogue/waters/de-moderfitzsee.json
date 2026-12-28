@@ -1,0 +1,28 @@
+{
+  "id": "de-moderfitzsee",
+  "name": "Moderfitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.22496,
+    53.18171,
+    13.24321,
+    53.18916
+  ],
+  "waterLevelM": 52.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-03T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-moderfitzsee-r1.pmtiles",
+    "size": 1042884,
+    "sha256": "0a7d2cccf7c605f3089bc9c3c171cfd1f71e3d35c6ff6dd07960d85f55015cae"
+  },
+  "contentSha256": "5a2eec73660e34e85d759d8e170c5f6a2c46d8e72a5c98150ef7685620ad9626"
+}

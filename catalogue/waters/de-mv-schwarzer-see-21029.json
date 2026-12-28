@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schwarzer-see-21029",
+  "name": "Schwarzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.60984,
+    54.02073,
+    13.61531,
+    54.02484
+  ],
+  "waterLevelM": 27.85,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schwarzer-see-21029-r1.pmtiles",
+    "size": 769334,
+    "sha256": "7c472d433a2f0c510fcb039bf4bcbe4a7101615713f7bad19b8a7881caabdf15"
+  },
+  "contentSha256": "be2113fb6b4930e69fb7432c0e01605891d0e830fc74e2484208c561f289f6ca"
+}

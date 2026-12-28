@@ -1,0 +1,28 @@
+{
+  "id": "de-udersee",
+  "name": "Üdersee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.65491,
+    52.85709,
+    13.69355,
+    52.88268
+  ],
+  "waterLevelM": 31.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-07T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-udersee-r1.pmtiles",
+    "size": 2333214,
+    "sha256": "03659a969ee23bbc0b15b94534df34adb890415bc391d1f55050dbbeff12e8a1"
+  },
+  "contentSha256": "9ad38cb50dee42c2219acc5347d82473bbb0ac587c912aeaae64e718396c00aa"
+}

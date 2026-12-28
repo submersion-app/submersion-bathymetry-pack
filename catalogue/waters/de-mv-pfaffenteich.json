@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-pfaffenteich",
+  "name": "Pfaffenteich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.41047,
+    53.63079,
+    11.41478,
+    53.63719
+  ],
+  "waterLevelM": 39.65,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-pfaffenteich-r1.pmtiles",
+    "size": 838074,
+    "sha256": "a45b93049accb3e388e16c33d14c5c002758e5ef407a3dd0db5df3e4161fd150"
+  },
+  "contentSha256": "1f22b3a9ad444dc23564859f869a298badfa2b54b15af1026cdca49df64af998"
+}

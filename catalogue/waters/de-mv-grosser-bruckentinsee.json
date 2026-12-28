@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-bruckentinsee",
+  "name": "Großer Brückentinsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.22734,
+    53.24893,
+    13.25499,
+    53.26595
+  ],
+  "waterLevelM": 60.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-bruckentinsee-r1.pmtiles",
+    "size": 1807572,
+    "sha256": "16845fe6f12a3187e87e4590fba556034f6744c8ac23db6180af2a50a6b10096"
+  },
+  "contentSha256": "e286c1df7dfdf2600bc6b75ba3ffd93a2eb9573c3ea4abf7555b9c244ef9f154"
+}

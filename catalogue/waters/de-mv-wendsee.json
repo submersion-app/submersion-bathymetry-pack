@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wendsee",
+  "name": "Wendsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.11765,
+    53.82692,
+    12.12308,
+    53.82884
+  ],
+  "waterLevelM": 5.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wendsee-r1.pmtiles",
+    "size": 705277,
+    "sha256": "94207f44f80c6c11a488f7c8139bda105ecb69c2766a3adc1e0b30dad3ccca62"
+  },
+  "contentSha256": "e2bb0747c0ef51a2f5d814c8ef63d8579e141b6b11ac2e4849076b21d3d21017"
+}

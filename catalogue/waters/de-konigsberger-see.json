@@ -1,0 +1,28 @@
+{
+  "id": "de-konigsberger-see",
+  "name": "Königsberger See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.42536,
+    53.04718,
+    12.43856,
+    53.05644
+  ],
+  "waterLevelM": 50.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-12-05T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-konigsberger-see-r1.pmtiles",
+    "size": 935165,
+    "sha256": "9b154f587a989c94a81653bbca4798e9b0861a57b0ac896288196b801dcdb4b9"
+  },
+  "contentSha256": "06cb184756980654c5cd7843aee550947335eeb3fad1d84fcdc32237645df6b1"
+}

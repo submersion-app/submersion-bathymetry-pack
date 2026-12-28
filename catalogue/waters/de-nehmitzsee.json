@@ -1,0 +1,28 @@
+{
+  "id": "de-nehmitzsee",
+  "name": "Nehmitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.97411,
+    53.11344,
+    12.99873,
+    53.14528
+  ],
+  "waterLevelM": 59.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-nehmitzsee-r1.pmtiles",
+    "size": 2598782,
+    "sha256": "40f54e7acf2800a7d095cb14e332665812e0f01e2d283963b6254bc4a7690d14"
+  },
+  "contentSha256": "94bec61efd88a84e587e8b6ab61c5bc433ad36cb95652a51cf3e23ff511fff9d"
+}

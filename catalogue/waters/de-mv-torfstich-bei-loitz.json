@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-torfstich-bei-loitz",
+  "name": "Torfstich bei Loitz",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.15841,
+    53.96491,
+    13.16169,
+    53.97035
+  ],
+  "waterLevelM": 0.39,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-torfstich-bei-loitz-r1.pmtiles",
+    "size": 596785,
+    "sha256": "ec88af49b5280e0bb92010453b8b86ed4a56aba9f2fee09c2cf069316c07ad19"
+  },
+  "contentSha256": "3ee407d8ceb245fca949d902763a3fcbd71cc62660cbc1a1961e08b8b0633222"
+}

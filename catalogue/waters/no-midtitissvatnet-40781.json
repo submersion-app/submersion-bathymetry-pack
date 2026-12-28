@@ -1,0 +1,28 @@
+{
+  "id": "no-midtitissvatnet-40781",
+  "name": "Midtitissvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.52004,
+    64.37811,
+    13.54021,
+    64.38728
+  ],
+  "waterLevelM": 506.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1980; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-midtitissvatnet-40781-r1.pmtiles",
+    "size": 846316,
+    "sha256": "72b46d5f0497dde5cc32eba52d7034f4a6849590d3373864034e44a5345fa474"
+  },
+  "contentSha256": "9cfe2a0b5a81929c5dbd0253f5b0cbcb203360d877f42c7377f812db08eabcca"
+}

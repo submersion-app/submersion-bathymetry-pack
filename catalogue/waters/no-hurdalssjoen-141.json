@@ -1,0 +1,28 @@
+{
+  "id": "no-hurdalssjoen-141",
+  "name": "Hurdalssjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.00369,
+    60.27215,
+    11.16383,
+    60.42817
+  ],
+  "waterLevelM": 176.21,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1949; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1949-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hurdalssjoen-141-r1.pmtiles",
+    "size": 7542902,
+    "sha256": "230da70b556946208ce32d968b647d67fda89dd22a0bc0b8c96225182d77cbf3"
+  },
+  "contentSha256": "bc769e59b3de54bc4e16eec00adf3924a307bbc81cd173841b07eacda534119f"
+}

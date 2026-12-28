@@ -1,0 +1,28 @@
+{
+  "id": "no-myrketjorna-28754",
+  "name": "Myrketjørna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.5265,
+    61.2015,
+    5.53621,
+    61.20391
+  ],
+  "waterLevelM": 524.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-myrketjorna-28754-r1.pmtiles",
+    "size": 546641,
+    "sha256": "ee7035d1471ca9df0f08654c8e228b99fcfbfcebf9a8b44c69767b00b91ae011"
+  },
+  "contentSha256": "819c415b6bcfa65a86887696d0183d34e511473cfcf6501d8ce41f8d68961f1d"
+}

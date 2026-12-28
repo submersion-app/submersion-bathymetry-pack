@@ -1,0 +1,27 @@
+{
+  "id": "fi-juolasvesi-sarkavesi-149131001000",
+  "name": "Juolasvesi-Sarkavesi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.61373,
+    61.2542,
+    26.82279,
+    61.43193
+  ],
+  "waterLevelM": 79.97,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-juolasvesi-sarkavesi-149131001000-r1.pmtiles",
+    "size": 5740841,
+    "sha256": "b0903a5f6f93023444d28b6c90464b42b51e7ccd9743d1964dd23b4e011dfd65"
+  },
+  "contentSha256": "b4dbdd3ffbf28baa8ca3c9f44f8bfc014a4f328575666295e987dcd35320c5ce"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-massower-see",
+  "name": "Massower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.43317,
+    53.3154,
+    12.4498,
+    53.33056
+  ],
+  "waterLevelM": 69.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-massower-see-r1.pmtiles",
+    "size": 1304531,
+    "sha256": "f7dc50d70c375a25fc361edc50612c03a630026caa941ccf54a8ac96ceaee074"
+  },
+  "contentSha256": "dbb235d34f3ee78fea3966deee1aa0ca7b168bed63d081cc4f70523b436d15a0"
+}

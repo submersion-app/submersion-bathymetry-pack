@@ -1,0 +1,23 @@
+{
+  "id": "ch-walensee",
+  "name": "Walensee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    9.09914,
+    47.11047,
+    9.30196,
+    47.13974
+  ],
+  "waterLevelM": 418.7,
+  "sourceDatetime": "2022-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-walensee-r3.pmtiles",
+    "size": 44803679,
+    "sha256": "a08ecf19398a0aa02d4f4f9ad802a0a5daa6636a6fa365aa8f7490075a62b16a"
+  },
+  "contentSha256": "af9ca3a3c2cd6312110a4f93b98f82e9fc9cb33c9c10af95ea999a53757070cc"
+}

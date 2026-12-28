@@ -1,0 +1,27 @@
+{
+  "id": "fi-palojarvi-049121001000",
+  "name": "Palojärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    30.42566,
+    62.79669,
+    30.58675,
+    62.82973
+  ],
+  "waterLevelM": 143.21,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-palojarvi-049121001000-r1.pmtiles",
+    "size": 1795429,
+    "sha256": "026789f76d30a5ef7123087104eef18919395887b076b5a7d8c359ccaa667b99"
+  },
+  "contentSha256": "6dde55dd54bb2213c9f4d8a6bd125e411a267c33010de98bce6154b2a986b916"
+}

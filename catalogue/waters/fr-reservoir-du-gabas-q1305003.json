@@ -1,0 +1,27 @@
+{
+  "id": "fr-reservoir-du-gabas-q1305003",
+  "name": "Lac du Gabas",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.14552,
+    43.2667,
+    -0.11217,
+    43.29279
+  ],
+  "waterLevelM": 349.91,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-reservoir-du-gabas-q1305003-r1.pmtiles",
+    "size": 256139,
+    "sha256": "4d046ee6fce6848e467f29eda683844e1ecd3ccd6a12659628eb4f1e92c1c900"
+  },
+  "contentSha256": "35dd9e26e5944ce27009bcef853b7d5ac2581d55bc7b3c226627c31534c75f00"
+}

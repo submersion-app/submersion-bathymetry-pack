@@ -1,0 +1,28 @@
+{
+  "id": "gb-talley-lower-39796",
+  "name": "Talley Lower",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.9968,
+    51.98225,
+    -3.99227,
+    51.98592
+  ],
+  "waterLevelM": 104.8,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-talley-lower-39796-r1.pmtiles",
+    "size": 982487,
+    "sha256": "3cffbde54d147b7a14c1b65dc9a540edee370bc55a76e73d09789503f3c6f18a"
+  },
+  "contentSha256": "5cd596183350bafe6a87ddc8c39d4b17f4114d2987da7e6173f7f7553cc5e761"
+}

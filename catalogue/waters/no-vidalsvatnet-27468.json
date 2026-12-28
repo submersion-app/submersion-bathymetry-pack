@@ -1,0 +1,28 @@
+{
+  "id": "no-vidalsvatnet-27468",
+  "name": "Vidalsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.45652,
+    60.32051,
+    6.48302,
+    60.33095
+  ],
+  "waterLevelM": 692.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1964; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1964-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vidalsvatnet-27468-r1.pmtiles",
+    "size": 1208590,
+    "sha256": "b924c48c89c9374c32cd900337b6da606b8ca1b1253afcc611edf41d913be3b8"
+  },
+  "contentSha256": "74a8a8c07276e864d20ad7a5f8aad95bcd7a479db1971ff296c7b1da7f8a7030"
+}

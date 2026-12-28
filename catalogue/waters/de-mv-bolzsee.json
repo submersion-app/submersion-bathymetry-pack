@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-bolzsee",
+  "name": "Bolzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.1007,
+    53.64803,
+    12.10853,
+    53.65225
+  ],
+  "waterLevelM": 49.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-bolzsee-r1.pmtiles",
+    "size": 672488,
+    "sha256": "3b603e9cef1b8082816cbd85eea99f72c6928d6d321c210ebb14f40177365a16"
+  },
+  "contentSha256": "6a0950f7b3e1c7096ec3ded02488183ea30514bbc544eb9be631ab79a228b5df"
+}

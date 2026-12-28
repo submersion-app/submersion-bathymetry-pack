@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-d-arjuzanx-q2615113",
+  "name": "Lac d'Arjuzanx",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.86882,
+    44.01357,
+    -0.8435,
+    44.02971
+  ],
+  "waterLevelM": 61.21,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 120,
+    "interpolated": true
+  },
+  "sourceDatetime": "2008-10-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-d-arjuzanx-q2615113-r1.pmtiles",
+    "size": 224615,
+    "sha256": "41252a0fa07007995933e7535f82afcf519152fd76dd06a9a473ae195ed61582"
+  },
+  "contentSha256": "709533027e06dddfda3002d3d5846fdc6f9bf097a999be391231a308c336db94"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "no-mellomvatnet-41946",
+  "name": "Mellomvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.40907,
+    64.48201,
+    13.44289,
+    64.49178
+  ],
+  "waterLevelM": 352.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1980; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1980-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-mellomvatnet-41946-r1.pmtiles",
+    "size": 1061977,
+    "sha256": "02db98436cc03bac050528748226ee1ada63d4f4b57f7b0907e363c376a5891e"
+  },
+  "contentSha256": "73b39ae84dcfb51fd2afa8846237ec6bf3931e89c9a493d149081f82e217dde9"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-trebbower-see",
+  "name": "Trebbower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.36141,
+    53.70662,
+    11.37035,
+    53.71405
+  ],
+  "waterLevelM": 41.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-trebbower-see-r1.pmtiles",
+    "size": 965225,
+    "sha256": "a20d0749a3a00be2471bc75045915fea12a7f2b7d3be660a8674d29675481fa0"
+  },
+  "contentSha256": "0f4704f71e90d71d257ff23cfd5fd786d301950d2d8731df910b437c5152e7be"
+}

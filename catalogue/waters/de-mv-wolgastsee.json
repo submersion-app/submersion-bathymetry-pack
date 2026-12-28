@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wolgastsee",
+  "name": "Wolgastsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.16568,
+    53.9131,
+    14.18258,
+    53.92085
+  ],
+  "waterLevelM": 0.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wolgastsee-r1.pmtiles",
+    "size": 1437315,
+    "sha256": "69eef9806924575b2c203c2297f2e6a61228ed9a19191376a0e91c2d7d6edf91"
+  },
+  "contentSha256": "8f9c69eaabd1e0749101287d7e19dc9336ab10a323d0bb9bc2db34e10f0a861e"
+}

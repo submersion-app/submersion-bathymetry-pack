@@ -1,0 +1,28 @@
+{
+  "id": "no-gjerdingen-140",
+  "name": "Gjerdingen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.56295,
+    60.18475,
+    10.61451,
+    60.20875
+  ],
+  "waterLevelM": 448.55,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gjerdingen-140-r1.pmtiles",
+    "size": 1952680,
+    "sha256": "5c8259e626addcdd582734f5a7001084d1865a281c51ef1780e975ca21886565"
+  },
+  "contentSha256": "176569e9fcdd63985b6515c25d260f0049db3b0ff2fae8eb8b799329d632bb2e"
+}

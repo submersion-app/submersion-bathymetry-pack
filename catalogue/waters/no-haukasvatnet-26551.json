@@ -1,0 +1,28 @@
+{
+  "id": "no-haukasvatnet-26551",
+  "name": "Haukåsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.3523,
+    60.48104,
+    5.36442,
+    60.48928
+  ],
+  "waterLevelM": 66.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1989; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1989-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-haukasvatnet-26551-r1.pmtiles",
+    "size": 731449,
+    "sha256": "fbb11edebe87be26948c3733b76460b0a71d70a3dc2ea2558709df287310c030"
+  },
+  "contentSha256": "d1a43117a368c0a15fdbdde7f4855172607a8bdc9b8d327c4172d9412f7acbd8"
+}

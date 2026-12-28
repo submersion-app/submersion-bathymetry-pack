@@ -1,0 +1,27 @@
+{
+  "id": "fi-pukala-353931001000",
+  "name": "Pukala",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.11546,
+    61.66431,
+    24.22786,
+    61.68856
+  ],
+  "waterLevelM": 134.5,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-pukala-353931001000-r1.pmtiles",
+    "size": 1283533,
+    "sha256": "b4158baa55067a39aaaa12e7808068dd28b3f9f68b3d8b0e041047595260d78d"
+  },
+  "contentSha256": "52130c12887408c48398a803d9cdbdef0dbf9b32b6e416533ce6569040bdf2b1"
+}

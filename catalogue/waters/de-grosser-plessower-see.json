@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-plessower-see",
+  "name": "Großer Plessower See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.86108,
+    52.36999,
+    12.90847,
+    52.40989
+  ],
+  "waterLevelM": 29.95,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1996-05-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-plessower-see-r1.pmtiles",
+    "size": 3207590,
+    "sha256": "f560ae859c2c5a63b2d30c7351217f07321ef85f956dd6964bcde582015b4193"
+  },
+  "contentSha256": "f059aeb83550115617a4d4b3ee6a9b8cc7dddd9f9d491a2a05655046c6fb8bf1"
+}

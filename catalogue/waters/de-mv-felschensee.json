@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-felschensee",
+  "name": "Felschensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.927,
+    53.31304,
+    12.93169,
+    53.31716
+  ],
+  "waterLevelM": 59.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-felschensee-r1.pmtiles",
+    "size": 749279,
+    "sha256": "b1795230f5ee0be706113ad3e743576f8b4bc56a80d47142a66848e61f4fbd0e"
+  },
+  "contentSha256": "d414ae5c07890e6615ba5d28b8819484ba64058e2df7866ac4d150aaaaa0182c"
+}

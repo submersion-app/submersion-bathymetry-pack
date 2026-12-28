@@ -1,0 +1,28 @@
+{
+  "id": "no-gjonavatnet-2044",
+  "name": "Gjønavatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.8323,
+    60.23076,
+    5.87171,
+    60.28999
+  ],
+  "waterLevelM": 39.96,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 10 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 10.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gjonavatnet-2044-r1.pmtiles",
+    "size": 3074588,
+    "sha256": "4d3eafc19b675b3e83204c17e0ab26b119ca22363e7995a7eb1c31838b72fd59"
+  },
+  "contentSha256": "09f0936fba97493bd2a2cf18b0689a0f167b3254f6b6b412921dd6fd2d1d3507"
+}

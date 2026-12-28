@@ -1,0 +1,28 @@
+{
+  "id": "de-witzker-see",
+  "name": "Witzker See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.42153,
+    52.68,
+    12.44367,
+    52.69259
+  ],
+  "waterLevelM": 25.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-10-08T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-witzker-see-r1.pmtiles",
+    "size": 1177197,
+    "sha256": "db1063afd514b2b71a7d1989a1cd5175f6c06fe54048b50d65b9512f63300cc8"
+  },
+  "contentSha256": "8fc1dc0df6c08b6d4f5bb800e8ba450990599a9a4a19e8c3f7c630aa51328652"
+}

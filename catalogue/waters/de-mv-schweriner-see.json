@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schweriner-see",
+  "name": "Schweriner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.40369,
+    53.59358,
+    11.54342,
+    53.78608
+  ],
+  "waterLevelM": 37.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schweriner-see-r1.pmtiles",
+    "size": 19218032,
+    "sha256": "eaf8d8fce934f5d853396d3cba3be14517694fff0d0ce4bd7f3c1f9f5dff4efb"
+  },
+  "contentSha256": "658c46531663c73b11498b43af6fc91a857d5b9134cc1c700ef4d7f71519c078"
+}

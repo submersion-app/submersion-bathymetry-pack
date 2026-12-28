@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-rodliner-see",
+  "name": "Rödliner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.22422,
+    53.36383,
+    13.25923,
+    53.39353
+  ],
+  "waterLevelM": 62.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-rodliner-see-r1.pmtiles",
+    "size": 2545241,
+    "sha256": "b3543b3f214435f6c459a88a5e038a81cbad4f596ef52d2f5ebc8711b9aa3a3b"
+  },
+  "contentSha256": "dc57a1cc92b0add1d76ffb86d149333caf7c15a353a0b327a7778aea1de2ef94"
+}

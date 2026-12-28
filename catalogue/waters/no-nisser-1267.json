@@ -1,0 +1,27 @@
+{
+  "id": "no-nisser-1267",
+  "name": "Nisser",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.40811,
+    59.00345,
+    8.58786,
+    59.32796
+  ],
+  "waterLevelM": 245.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1983; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1983-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-nisser-1267-r1.pmtiles",
+    "size": 20941711,
+    "sha256": "60a07c6d5a8b65234983f2951e090083cadbb9eb63da98e840b6964563bcbbf4"
+  },
+  "contentSha256": "78e41b8ffae9db1da3e73d74d57a147765319de771efbc190bb1d3285ed9b4ba"
+}

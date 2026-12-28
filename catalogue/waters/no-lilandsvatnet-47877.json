@@ -1,0 +1,28 @@
+{
+  "id": "no-lilandsvatnet-47877",
+  "name": "Lilandsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    13.74632,
+    68.22691,
+    13.79518,
+    68.23758
+  ],
+  "waterLevelM": 9.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-lilandsvatnet-47877-r1.pmtiles",
+    "size": 1643739,
+    "sha256": "743c2094e9a03bbff7c60c569871a319f71e869cd9943972f32f39be5f8b7489"
+  },
+  "contentSha256": "bfc1116372d808c86b66abe9d4b92cbdfcfe5eece5b4285d368eec90aa6dec5a"
+}

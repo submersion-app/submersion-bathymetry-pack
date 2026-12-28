@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-sabelsee",
+  "name": "Sabelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.95285,
+    53.3646,
+    11.96146,
+    53.36975
+  ],
+  "waterLevelM": 51.78,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-sabelsee-r1.pmtiles",
+    "size": 679038,
+    "sha256": "3d2be0d92f72c0a23a79ddc34546b358f0075119cb7877691ee9778fc56ee840"
+  },
+  "contentSha256": "79a7c8d794b00334d728b66b41c3dcaddec0d8e5e02f9a1afe8f82de432cdb49"
+}

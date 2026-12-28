@@ -1,0 +1,28 @@
+{
+  "id": "no-inste-langevatnet-1749",
+  "name": "Inste Langevatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.19689,
+    61.6165,
+    6.24551,
+    61.62661
+  ],
+  "waterLevelM": 772.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1973; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1973-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-inste-langevatnet-1749-r1.pmtiles",
+    "size": 1496696,
+    "sha256": "959b44b38efe5076faf71debc77f258471199cf1426f1f32f22d567d14a119f2"
+  },
+  "contentSha256": "f8721cd4b869b08929405e28dc573d484119a2c4e6cfea2d6ddc1c5d098019b4"
+}

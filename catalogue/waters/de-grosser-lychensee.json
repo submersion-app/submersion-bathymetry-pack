@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-lychensee",
+  "name": "Großer Lychensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.27033,
+    53.18794,
+    13.30491,
+    53.21133
+  ],
+  "waterLevelM": 52.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-11-24T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-lychensee-r1.pmtiles",
+    "size": 2560722,
+    "sha256": "533f2f127b76cfc02b3dfffc2bea6e77aa93309eb27e651f7b8ca921a2c09581"
+  },
+  "contentSha256": "cc775f23191d740657b70653461ae3b8574347ade98f94dea459f289d6b741fe"
+}

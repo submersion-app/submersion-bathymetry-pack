@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-priestersee-28056",
+  "name": "Priestersee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    14.34813,
+    53.32776,
+    14.35192,
+    53.33003
+  ],
+  "waterLevelM": 22.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-priestersee-28056-r1.pmtiles",
+    "size": 650246,
+    "sha256": "b50872b208a9992a941e00f1368b15853dd417c131f5ad92036ceb64833da45e"
+  },
+  "contentSha256": "984e634feb4c8e968f98abfabdd30df91c99f19bcc38a1f16657c64125f49074"
+}

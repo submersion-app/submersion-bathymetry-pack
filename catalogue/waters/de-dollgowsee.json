@@ -1,0 +1,28 @@
+{
+  "id": "de-dollgowsee",
+  "name": "Dollgowsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.83304,
+    53.13556,
+    12.85918,
+    53.15084
+  ],
+  "waterLevelM": 55.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-12-09T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-dollgowsee-r1.pmtiles",
+    "size": 1389407,
+    "sha256": "d52f7d001038168e3f81baf5a04cbb56c43be75d64a63297dddbb319cc5f6227"
+  },
+  "contentSha256": "c5f6c5d3c73474e183acd157a96d318790b84eb69951edfa6c8529318bc07c90"
+}

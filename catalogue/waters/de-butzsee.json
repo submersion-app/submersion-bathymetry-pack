@@ -1,0 +1,28 @@
+{
+  "id": "de-butzsee",
+  "name": "Bützsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.88225,
+    52.82039,
+    12.91752,
+    52.8448
+  ],
+  "waterLevelM": 35.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2005-10-10T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-butzsee-r1.pmtiles",
+    "size": 1860976,
+    "sha256": "2a0f0780c55506bbf6027cc56f99e87cfdf1d3c718dd8ce70a87e286ec0c0668"
+  },
+  "contentSha256": "33446f577a0ef438586cf7949286396a78d6576eef8b91dc7c14dbcb466f450c"
+}

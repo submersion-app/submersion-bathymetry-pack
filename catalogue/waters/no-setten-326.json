@@ -1,0 +1,28 @@
+{
+  "id": "no-setten-326",
+  "name": "Setten",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.61315,
+    59.77575,
+    11.72869,
+    59.84842
+  ],
+  "waterLevelM": 166.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1986; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1986-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-setten-326-r1.pmtiles",
+    "size": 5696541,
+    "sha256": "2f447ff64ab87f0637815ad8e20f806426cbc9fd09e3adb3ed685f5f7a6fcf2d"
+  },
+  "contentSha256": "838d15a12f9ae784b5e67f6a0d8332f6fbd2d9ff535d11601bfc018809823c64"
+}

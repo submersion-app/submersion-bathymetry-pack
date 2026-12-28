@@ -1,0 +1,28 @@
+{
+  "id": "no-gaupasvatnet-2074",
+  "name": "Gaupåsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.40365,
+    60.45383,
+    5.42331,
+    60.46392
+  ],
+  "waterLevelM": 64.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1982; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1982-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gaupasvatnet-2074-r1.pmtiles",
+    "size": 881200,
+    "sha256": "5844acb2034f58472881f29c235c5667668dd54a09c7dd9a7bcee343c7182708"
+  },
+  "contentSha256": "77f0745fa20bfa0443ec6d13cc930e490ada13806f42ef9ebfb07aa777028494"
+}

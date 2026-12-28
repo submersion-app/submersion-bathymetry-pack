@@ -1,0 +1,28 @@
+{
+  "id": "de-borker-see",
+  "name": "Borker See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.42805,
+    53.00857,
+    12.44576,
+    53.03137
+  ],
+  "waterLevelM": 38.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2003-12-08T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-borker-see-r1.pmtiles",
+    "size": 1542806,
+    "sha256": "b215d7d1fc6ca2bfde9e235c144bb02f0809e586d70438026b2c94e2919a589a"
+  },
+  "contentSha256": "5fe7ead0c06f1fe9eda64796301333e57f80fef3c5d2fac6ef606a1ecc4cd806"
+}

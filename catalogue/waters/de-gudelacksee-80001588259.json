@@ -1,0 +1,28 @@
+{
+  "id": "de-gudelacksee-80001588259",
+  "name": "Gudelacksee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.9318,
+    52.96701,
+    12.9837,
+    52.99528
+  ],
+  "waterLevelM": 38.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2002-11-27T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-gudelacksee-80001588259-r1.pmtiles",
+    "size": 2922066,
+    "sha256": "4a99abe39225d6587e731b035c69d9b611caa330cf42ee9b9ccf98c97449cea4"
+  },
+  "contentSha256": "e7772b6bac241012103d2e31a3edf05843cd4760dd113572b7f66c421478732d"
+}

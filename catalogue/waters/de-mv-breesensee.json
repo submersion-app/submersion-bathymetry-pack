@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-breesensee",
+  "name": "Breesensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.11953,
+    53.67713,
+    12.13148,
+    53.68638
+  ],
+  "waterLevelM": 40.45,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-breesensee-r1.pmtiles",
+    "size": 878264,
+    "sha256": "4a04d14b493151d77c463f34a438d7c9bdff5fddabdd72446a980e12a147a335"
+  },
+  "contentSha256": "00504cca328f2bf3c162dba1c85fc7148c5e003cad0fddaa3a43c80ed55f8082"
+}

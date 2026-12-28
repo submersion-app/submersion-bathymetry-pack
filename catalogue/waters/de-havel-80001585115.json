@@ -1,0 +1,28 @@
+{
+  "id": "de-havel-80001585115",
+  "name": "Havel",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.02692,
+    52.38169,
+    13.07161,
+    52.39679
+  ],
+  "waterLevelM": 29.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-havel-80001585115-r1.pmtiles",
+    "size": 2059217,
+    "sha256": "b946ee188287ca45adeba6da822e6ea0c12ba352ab8f87d6221c8bb69827fd76"
+  },
+  "contentSha256": "6b40cbcac5dd83cc2f661cababb0456dc89af028f95033c32c4888ad3291838e"
+}

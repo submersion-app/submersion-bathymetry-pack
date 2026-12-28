@@ -1,0 +1,28 @@
+{
+  "id": "de-wolziger-see-8000158286171",
+  "name": "Wolziger See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.48082,
+    52.13175,
+    13.49145,
+    52.14402
+  ],
+  "waterLevelM": 38.65,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-10-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-wolziger-see-8000158286171-r1.pmtiles",
+    "size": 1164699,
+    "sha256": "4528509fde81c901bc1a0c02ecccb4c75a64dfcc80a8adacf99298a8918f2cc0"
+  },
+  "contentSha256": "0b72ec4b00913811aed6fd3bf76d94c6e9e34b07554713f04bd1174dcff07990"
+}

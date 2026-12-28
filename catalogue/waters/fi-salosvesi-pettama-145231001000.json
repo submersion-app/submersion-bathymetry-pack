@@ -1,0 +1,27 @@
+{
+  "id": "fi-salosvesi-pettama-145231001000",
+  "name": "Salosvesi-Pettämä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    25.13935,
+    62.03705,
+    25.21961,
+    62.16317
+  ],
+  "waterLevelM": 103.26,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-salosvesi-pettama-145231001000-r1.pmtiles",
+    "size": 2268631,
+    "sha256": "9680943cfedb12dd927ad9961ab442bdbb96182ca6bc15ca8edffcc2b7e5d120"
+  },
+  "contentSha256": "88b2024c9bd45e7730566fc50c068fd488c07941aa8af90027cbad00fa59b36f"
+}

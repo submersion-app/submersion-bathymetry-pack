@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-loofsee",
+  "name": "Loofsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.77257,
+    53.77076,
+    11.77732,
+    53.77357
+  ],
+  "waterLevelM": 32.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-loofsee-r1.pmtiles",
+    "size": 689391,
+    "sha256": "539a226902ae24b86b47228f3c29d9d2c8f3395f6372a4ff95ff081427878d84"
+  },
+  "contentSha256": "dfac34606ed312759403c86dad3a4cc69353e83f8c34f8a82eee3b2102413b26"
+}

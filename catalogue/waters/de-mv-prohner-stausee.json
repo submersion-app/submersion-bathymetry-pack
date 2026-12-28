@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-prohner-stausee",
+  "name": "Prohner Stausee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.02814,
+    54.37361,
+    13.04701,
+    54.38245
+  ],
+  "waterLevelM": 1.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-prohner-stausee-r1.pmtiles",
+    "size": 894240,
+    "sha256": "4e07eecc5f966116459bd6edbffe4c23b8f5a82ebfce8a7549eed8952afb8cb4"
+  },
+  "contentSha256": "c901f89a33d12adbf091460b5cf34bf02ed81050bf9eb90b2b487bc61e09cdf8"
+}

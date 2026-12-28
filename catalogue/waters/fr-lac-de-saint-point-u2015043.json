@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-saint-point-u2015043",
+  "name": "Lac de Saint-Point",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    6.27978,
+    46.78472,
+    6.34098,
+    46.8444
+  ],
+  "waterLevelM": 850.59,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings",
+    "lineSpacingM": 120,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-saint-point-u2015043-r1.pmtiles",
+    "size": 630229,
+    "sha256": "ab768fd2eb75b11c9a203a2546dc5a451bfb9d0001b28bfad60cecc61d970e06"
+  },
+  "contentSha256": "114482ac6768e7b655d6a779d86718597cce921ef774a05a5809e37d912a43fa"
+}

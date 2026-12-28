@@ -1,0 +1,28 @@
+{
+  "id": "no-gangasvatnet-963",
+  "name": "Gangåsvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.61431,
+    63.25795,
+    9.70155,
+    63.28741
+  ],
+  "waterLevelM": 153.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1998; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1998-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gangasvatnet-963-r1.pmtiles",
+    "size": 3275892,
+    "sha256": "041f70efd39aa6ddd0df602d4dbbbc6799163d20bec28f43ad8d682883d8361e"
+  },
+  "contentSha256": "00aa9078e013dbaf5f61c54e1a7f66eeea583a97ac2e474cf4c0b1849849d30d"
+}

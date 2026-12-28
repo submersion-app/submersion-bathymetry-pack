@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-bage-o5325023",
+  "name": "Lac de Bages",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.71999,
+    44.25429,
+    2.73259,
+    44.26827
+  ],
+  "waterLevelM": 704.43,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-bage-o5325023-r1.pmtiles",
+    "size": 91155,
+    "sha256": "27c3be44b2ab1c655ca1e66dd4d185833cebb1c2d7fc0206c79b45c470fee7e7"
+  },
+  "contentSha256": "8f98490f794d2ea3820f75831971237a4b763389be19785b16c0548ebbf6f3e0"
+}

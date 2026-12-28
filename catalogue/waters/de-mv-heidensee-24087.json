@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-heidensee-24087",
+  "name": "Heidensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.26143,
+    53.50682,
+    12.26699,
+    53.51143
+  ],
+  "waterLevelM": 62.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-heidensee-24087-r1.pmtiles",
+    "size": 687785,
+    "sha256": "981328bd2306755f87b9f20e946608b156526f8d522c2a6b37128a67a417d775"
+  },
+  "contentSha256": "8e5dfeea0818ed598f8317a88a92736b6f55d1ed756c8b24635b0e5461f726ef"
+}

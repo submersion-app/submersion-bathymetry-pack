@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-burgsee-23027",
+  "name": "Burgsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.84899,
+    53.33177,
+    10.86212,
+    53.33624
+  ],
+  "waterLevelM": 6.61,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-burgsee-23027-r1.pmtiles",
+    "size": 812079,
+    "sha256": "bee3810d16e473da1a902cea112ee22efd3a8c6c3d68e36ffcceebb80642eeb2"
+  },
+  "contentSha256": "8e6088bcd9d38c585e7c90af7db33a8742741e5c33f50603209fe877e7f4e281"
+}

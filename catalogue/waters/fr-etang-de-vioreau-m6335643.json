@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-de-vioreau-m6335643",
+  "name": "Grand Réservoir de Vioreau",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -1.44784,
+    47.51604,
+    -1.39487,
+    47.53283
+  ],
+  "waterLevelM": 30.8,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 290,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-05-30T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-de-vioreau-m6335643-r1.pmtiles",
+    "size": 127743,
+    "sha256": "0c6d7054b8a64a1f864d1d29befcf52adaf68a2610c8fafcbc343058baa992c3"
+  },
+  "contentSha256": "2b5f95a5667aa1e963987b2cdfc6734a15a06a1d3e0bc677e4dfc5e26d7c5f49"
+}

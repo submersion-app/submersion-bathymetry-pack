@@ -1,0 +1,28 @@
+{
+  "id": "no-isvatnet-28320",
+  "name": "Isvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.14875,
+    61.56896,
+    6.17696,
+    61.5782
+  ],
+  "waterLevelM": 907.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1999; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "1999-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-isvatnet-28320-r1.pmtiles",
+    "size": 1243119,
+    "sha256": "51be06809369f647c9ae84c3b9a1d69d20817535e8e70cf96a83cdf880491ebe"
+  },
+  "contentSha256": "30edf5ec3da1bf87d8e8e2762e0244e42317b09dbcfc63694e62cdc51869eb3c"
+}

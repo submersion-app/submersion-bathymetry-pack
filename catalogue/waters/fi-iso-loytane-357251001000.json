@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-loytane-357251001000",
+  "name": "Iso-Löytäne",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    24.7017,
+    61.57171,
+    24.79596,
+    61.62657
+  ],
+  "waterLevelM": 107.65,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-loytane-357251001000-r1.pmtiles",
+    "size": 1957724,
+    "sha256": "085d1d7480c3181766c65c8c7651f22acb9df4782174eded671eb5b5f2e7cfee"
+  },
+  "contentSha256": "4d575bc35985fb7d100e36e993e997124063d4ecf3e3916de28ba3af23323a39"
+}

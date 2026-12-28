@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-teterower-see",
+  "name": "Teterower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.5786,
+    53.78043,
+    12.62695,
+    53.80472
+  ],
+  "waterLevelM": 2.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-teterower-see-r1.pmtiles",
+    "size": 2443934,
+    "sha256": "b0db9023e39295375d933749c2dd6f0adbac09a794b2ccd5d39d2dc7a281fa52"
+  },
+  "contentSha256": "e60c43645ab439ddbbbb40ecc70cc110b5e800a7d655579d86390a91b845c77e"
+}

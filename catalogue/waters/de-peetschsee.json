@@ -1,0 +1,28 @@
+{
+  "id": "de-peetschsee",
+  "name": "Peetschsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.05821,
+    53.16293,
+    13.08734,
+    53.17956
+  ],
+  "waterLevelM": 59.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2001-12-12T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-peetschsee-r1.pmtiles",
+    "size": 2039293,
+    "sha256": "cd4398bfd2b1faec58ba9420dc5f68f7f3f289ed05279458c772091bddbb16b6"
+  },
+  "contentSha256": "6add5bdc708e9b14f4f45961a47f6c9e4e53bdcf143d76bae2c3394a1b99f7d9"
+}

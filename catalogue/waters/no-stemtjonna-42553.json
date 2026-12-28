@@ -1,0 +1,28 @@
+{
+  "id": "no-stemtjonna-42553",
+  "name": "Stemtjønna",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    14.08885,
+    65.62239,
+    14.11118,
+    65.64001
+  ],
+  "waterLevelM": 455.05,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1962; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1962-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-stemtjonna-42553-r1.pmtiles",
+    "size": 1266036,
+    "sha256": "10e594003d77bdd5d6ba8a27cb9b87aee6708f6e4c7d49084f0ff8c6c773811c"
+  },
+  "contentSha256": "e46a514a75f7eb71d0bdf7f0776a41a6865059bbd4992b89bd5f134966c20a8b"
+}

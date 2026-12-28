@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-tiefer-zinow",
+  "name": "Tiefer Zinow",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.14759,
+    53.35112,
+    13.15523,
+    53.35438
+  ],
+  "waterLevelM": 66.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-tiefer-zinow-r1.pmtiles",
+    "size": 823571,
+    "sha256": "ac888bd77debef6569c4e0099c19cb2d847e6818fd94ccb0b1a03358670f5426"
+  },
+  "contentSha256": "957f791002a8b9943ddfb28535ec0ed5f01920a7ebb5aa4d669c1cf42c14b838"
+}

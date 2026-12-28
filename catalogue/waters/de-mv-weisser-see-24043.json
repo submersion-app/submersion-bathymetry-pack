@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-weisser-see-24043",
+  "name": "Weißer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.54697,
+    53.6928,
+    11.55811,
+    53.69983
+  ],
+  "waterLevelM": 30.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-weisser-see-24043-r1.pmtiles",
+    "size": 869739,
+    "sha256": "d7fcbc587f4d5cb48b3e2bd033c2e91b7a0c3395bfe4f2528b969b91be323f2d"
+  },
+  "contentSha256": "e16a3ae3f1a7b1bad46ca2fa550fdae769195e5297e5f791ecf7b16f382c560e"
+}

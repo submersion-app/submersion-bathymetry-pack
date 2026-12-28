@@ -1,0 +1,28 @@
+{
+  "id": "no-kloumannsjoen-6235",
+  "name": "Kloumannsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.25908,
+    59.60042,
+    9.28455,
+    59.62149
+  ],
+  "waterLevelM": 116.66,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-kloumannsjoen-6235-r1.pmtiles",
+    "size": 1295949,
+    "sha256": "fc9e68ae045aa60b8a6ad6d193eab74b32a3e9acb36e087c84837aad9f653ece"
+  },
+  "contentSha256": "63514c0e24334c57f2a4b811dbd04c184b16ddc40c15f77f4a2ca2a91b16d805"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-jamelsee",
+  "name": "Jamelsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.91218,
+    53.34418,
+    12.92218,
+    53.34929
+  ],
+  "waterLevelM": 59.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-jamelsee-r1.pmtiles",
+    "size": 765970,
+    "sha256": "b7bfc4313f2c32e0222ebfdc062737fb1213b89c6de6438dadcca6405c5a68e5"
+  },
+  "contentSha256": "72926fb8d86e29d8b2975528ca1c0b3b416c57105497581157ec2ac23b047f4f"
+}

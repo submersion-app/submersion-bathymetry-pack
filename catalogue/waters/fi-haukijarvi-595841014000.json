@@ -1,0 +1,27 @@
+{
+  "id": "fi-haukijarvi-595841014000",
+  "name": "Haukijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.77108,
+    65.35177,
+    28.82694,
+    65.36812
+  ],
+  "waterLevelM": 241.94,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-haukijarvi-595841014000-r1.pmtiles",
+    "size": 502145,
+    "sha256": "4545f3d3c04f427dd9ec718478ecd2dbf515c66553c1a7c0f750f8751ce3e94d"
+  },
+  "contentSha256": "edac532764f6dee4c5347a7e48059b46fb125b58438cfe32bb7ad94af40022f2"
+}

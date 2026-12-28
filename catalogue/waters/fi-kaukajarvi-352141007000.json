@@ -1,0 +1,27 @@
+{
+  "id": "fi-kaukajarvi-352141007000",
+  "name": "Kaukajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    23.88278,
+    61.46647,
+    23.94279,
+    61.47767
+  ],
+  "waterLevelM": 88.88,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kaukajarvi-352141007000-r1.pmtiles",
+    "size": 318107,
+    "sha256": "5e7d10d9920c655e8b24fd8126d838bf2efefdf1796f1cfa4b90c766436a44d3"
+  },
+  "contentSha256": "58bc9ecf5d2b23f19224e66609631c48165bcb8a532b343597303127548e294e"
+}

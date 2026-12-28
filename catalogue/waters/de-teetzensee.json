@@ -1,0 +1,28 @@
+{
+  "id": "de-teetzensee",
+  "name": "Teetzensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.81731,
+    52.97607,
+    12.831,
+    52.99696
+  ],
+  "waterLevelM": 38.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-11-11T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-teetzensee-r1.pmtiles",
+    "size": 1616998,
+    "sha256": "b9d2383c43f198be8953699fbc409a902a1dae7bd1820bdf561cc7f0dae148f8"
+  },
+  "contentSha256": "2906ab365f3d08ddf5c17a0e0c458b1b09fbff4f0edc70c5f2c78d7b8d54f540"
+}

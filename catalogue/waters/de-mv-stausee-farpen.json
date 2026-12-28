@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-stausee-farpen",
+  "name": "Stausee Farpen",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.55048,
+    53.95261,
+    11.57873,
+    53.97311
+  ],
+  "waterLevelM": 14.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-stausee-farpen-r1.pmtiles",
+    "size": 1787815,
+    "sha256": "aa21fbae98f639bf52c6695ff5591f0f5351e4740d94d7c372c71876adb10f68"
+  },
+  "contentSha256": "765ca139e7a9b1c190e402730259f6a8586ec92af722961a54f43efd9d332397"
+}

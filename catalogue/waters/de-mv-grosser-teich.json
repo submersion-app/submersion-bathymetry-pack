@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-teich",
+  "name": "Großer Teich",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    10.84084,
+    53.8792,
+    10.84959,
+    53.88352
+  ],
+  "waterLevelM": 18.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-teich-r1.pmtiles",
+    "size": 901202,
+    "sha256": "74b37c71c85f9ac6249b7eca20d5cbe1a51bae78f594f90c404c9a54303a6078"
+  },
+  "contentSha256": "b703f5fee3da8df1572a5bc0c1923d54e2f7f4eed11318cbc1e0e9ebb0dc618b"
+}

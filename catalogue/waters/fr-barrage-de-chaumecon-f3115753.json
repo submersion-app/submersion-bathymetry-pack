@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-chaumecon-f3115753",
+  "name": "Réservoir de Chaumeçon",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    3.90823,
+    47.26353,
+    3.92611,
+    47.30373
+  ],
+  "waterLevelM": 385.5,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 80,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-chaumecon-f3115753-r1.pmtiles",
+    "size": 285127,
+    "sha256": "6935319d4b53e009e9cd77b9c44242e32d4905d1ea7e445576fb1e44d95cf219"
+  },
+  "contentSha256": "447694ce1f3c173aa86c2ffdc113d973469796bf33268a747c82311e1b66fc51"
+}

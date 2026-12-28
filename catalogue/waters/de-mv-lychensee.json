@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-lychensee",
+  "name": "Lychensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.61911,
+    54.42892,
+    12.62624,
+    54.43264
+  ],
+  "waterLevelM": -0.4,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-lychensee-r1.pmtiles",
+    "size": 615031,
+    "sha256": "4ad630c4e6fbcf76c358b41607479d5672203dd76e384e6c2b66cf8ff9a2eeca"
+  },
+  "contentSha256": "d8d87973c8c246450468cfc7eafd3cce3a3b26fce98c6f7dbca1afbb55e17778"
+}

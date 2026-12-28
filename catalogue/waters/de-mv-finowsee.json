@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-finowsee",
+  "name": "Finowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.02273,
+    53.24314,
+    13.03117,
+    53.24777
+  ],
+  "waterLevelM": 54.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-finowsee-r1.pmtiles",
+    "size": 838882,
+    "sha256": "25b5ecaa04e63bb0108cd443ef8d3898e487e5824e74d9cd71df99698f520a2a"
+  },
+  "contentSha256": "7d121f45fe20e6d4f1e62c0f95c6856042047d2bcfc85fb1d7b4c07f7e3d7f82"
+}

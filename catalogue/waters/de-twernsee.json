@@ -1,0 +1,28 @@
+{
+  "id": "de-twernsee",
+  "name": "Twernsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.81308,
+    53.1828,
+    12.83617,
+    53.19623
+  ],
+  "waterLevelM": 58.93,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1995-09-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-twernsee-r1.pmtiles",
+    "size": 1327090,
+    "sha256": "a5c673b2ea2d98fe12c64f8d11007ccd1ca20b6153de2f0bc8c1fddda3283960"
+  },
+  "contentSha256": "fdfe0e3a32c3a1da65d273c3cd6afe2a6e2b10a711bbf3187cf53fe25d6936bb"
+}

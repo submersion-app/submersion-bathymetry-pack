@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-horstsee",
+  "name": "Horstsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.35122,
+    53.68197,
+    12.35592,
+    53.68477
+  ],
+  "waterLevelM": 39.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-horstsee-r1.pmtiles",
+    "size": 773067,
+    "sha256": "475289ebed32b7bbed9ef703d50eb9abbec92631ebe8649db36413cb043f6acf"
+  },
+  "contentSha256": "5aad69c974e2925de43f56dc03a756c53c7be5d3438d2d3cfaeb3f70592bcebe"
+}

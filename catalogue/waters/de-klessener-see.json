@@ -1,0 +1,28 @@
+{
+  "id": "de-klessener-see",
+  "name": "Kleßener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.45943,
+    52.7278,
+    12.48201,
+    52.73501
+  ],
+  "waterLevelM": 25.35,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-22T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-klessener-see-r1.pmtiles",
+    "size": 1163334,
+    "sha256": "5700b4890f6ebd3db21ab520a7a7e75592fe38be04b4738ad9339d0cb773368e"
+  },
+  "contentSha256": "cdc1869b324c4366aeaad2a48590c224db2f51d42c1442f329d4a2f0eee522b0"
+}

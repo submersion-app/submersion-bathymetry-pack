@@ -1,0 +1,28 @@
+{
+  "id": "no-fjergen-737",
+  "name": "Fjergen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.87567,
+    63.43192,
+    12.06953,
+    63.4794
+  ],
+  "waterLevelM": 508.92,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 1984; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1984-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-fjergen-737-r1.pmtiles",
+    "size": 5569856,
+    "sha256": "c7fab31c77ed543d78a599e2ce5b8b700e47f93e83c265f89b9bddfe37fe57ab"
+  },
+  "contentSha256": "9934030045f9efcb82ce52d0bb63728171bfb56d01ac9e0db721757b15d3ff0c"
+}

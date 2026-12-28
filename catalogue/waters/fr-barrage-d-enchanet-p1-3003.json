@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-d-enchanet-p1-3003",
+  "name": "Lac du Barrage d'Enchanet",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.19358,
+    45.06005,
+    2.2722,
+    45.09435
+  ],
+  "waterLevelM": 422.33,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 130,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-d-enchanet-p1-3003-r1.pmtiles",
+    "size": 729639,
+    "sha256": "2c348f4aa7e7f1b332b13e5dd900bfec15bb6cfdc224d0c95defdf270c314970"
+  },
+  "contentSha256": "769f617b6cdb524ceca0bf4268d49b8aa207e5476f8bc57bbe702bad1f2c8576"
+}

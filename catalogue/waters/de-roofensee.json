@@ -1,0 +1,28 @@
+{
+  "id": "de-roofensee",
+  "name": "Roofensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.02088,
+    53.10504,
+    13.05129,
+    53.11766
+  ],
+  "waterLevelM": 58.85,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1996-07-18T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-roofensee-r1.pmtiles",
+    "size": 1514549,
+    "sha256": "1117f4c147e352de26580cfca2ed3db9731717ad030ce04240290dc3bb76e9dc"
+  },
+  "contentSha256": "4e602e31ef09bbe2507766253b01ee6835426f4a5d9bbd726f8cad3b751f3861"
+}

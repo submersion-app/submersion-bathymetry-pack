@@ -1,0 +1,27 @@
+{
+  "id": "fi-niitty-pollakka-046111087000",
+  "name": "Niitty-Pölläkkä",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.16674,
+    62.92355,
+    28.20649,
+    62.93285
+  ],
+  "waterLevelM": 82.51,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-niitty-pollakka-046111087000-r1.pmtiles",
+    "size": 186541,
+    "sha256": "f8fc1c837bb702a5b20322c87f5335e02162256078322c685cdf3a0bb6840807"
+  },
+  "contentSha256": "aa2a118b7687318d038b0bfc9c0923ef98186838438e98af58f8e1a68707b2a4"
+}

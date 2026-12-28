@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-holzendorfer-see",
+  "name": "Holzendorfer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.86311,
+    53.66884,
+    11.8849,
+    53.67792
+  ],
+  "waterLevelM": 40.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-holzendorfer-see-r1.pmtiles",
+    "size": 1120997,
+    "sha256": "bfae74c4a28cbd40fa9c500b5f5f1eb8c7820f7b72a3fdeaf3755a4dffacde49"
+  },
+  "contentSha256": "ab3737718c34d37803ce5af4f9632ff017c6faf52410e947759678f762243ead"
+}

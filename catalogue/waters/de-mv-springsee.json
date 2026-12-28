@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-springsee",
+  "name": "Springsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.88573,
+    53.45391,
+    12.89186,
+    53.45626
+  ],
+  "waterLevelM": 68.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-springsee-r1.pmtiles",
+    "size": 711358,
+    "sha256": "fc990dfd84e55acab6e4b2e68c3b2268d34766551adcb0b2b04251d387e880b2"
+  },
+  "contentSha256": "c6cc90764ef026ad972c9c0faea98e978ee6e49f0898c753e622c4aa9a64fcd9"
+}

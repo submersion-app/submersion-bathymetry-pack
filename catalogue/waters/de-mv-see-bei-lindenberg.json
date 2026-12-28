@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-see-bei-lindenberg",
+  "name": "See bei Lindenberg",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.01508,
+    53.3525,
+    13.01904,
+    53.35705
+  ],
+  "waterLevelM": 58.7,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-see-bei-lindenberg-r1.pmtiles",
+    "size": 662556,
+    "sha256": "a799c3f6967c0df9dc5dc5d3515d6c838061580c175abb9f85b8df9f9c4754dd"
+  },
+  "contentSha256": "358e646c4fac7c746d3ff61571aa4331afcc135e33f434b8c29804bed4754aad"
+}

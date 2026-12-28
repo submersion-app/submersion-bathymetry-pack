@@ -1,0 +1,28 @@
+{
+  "id": "no-hemnessjoen-327",
+  "name": "Hemnessjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.39302,
+    59.62601,
+    11.51337,
+    59.72801
+  ],
+  "waterLevelM": 132.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1986; NVE depth contours every 2.5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.5
+  },
+  "sourceDatetime": "1986-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-hemnessjoen-327-r1.pmtiles",
+    "size": 4334073,
+    "sha256": "515f4a14a9f3be00eef975dbcd7e646e36cdf4056f430101c09451da308e15fd"
+  },
+  "contentSha256": "9fa88293a22eb4a3f4ab3f022fbbf9f5e292b1bdb750b917013d1e51ed8a907b"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-schulzensee-27050",
+  "name": "Schulzensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.83866,
+    53.24314,
+    12.85184,
+    53.25235
+  ],
+  "waterLevelM": 59.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-schulzensee-27050-r1.pmtiles",
+    "size": 1015998,
+    "sha256": "0b0e32f72042e44159ff6d748faf3c982d489192e1fb07cd7f97c80b8be1882b"
+  },
+  "contentSha256": "635a0d3aed531f21a1421fd2358e8c793f737122db49c79ef6e4d288cb18e8a7"
+}

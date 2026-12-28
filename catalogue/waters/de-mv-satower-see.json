@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-satower-see",
+  "name": "Satower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.88896,
+    53.99001,
+    11.8938,
+    53.99372
+  ],
+  "waterLevelM": 30.3,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-satower-see-r1.pmtiles",
+    "size": 878652,
+    "sha256": "3133dfb4ac1fe8600cd7bccdb5d9c6e80dd33dbefde241f8c603128f04f5f319"
+  },
+  "contentSha256": "9b05100753c2c8fd107a1213f34e580f45ca4ff44ca54d6759096e8f3084546a"
+}

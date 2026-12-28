@@ -1,0 +1,27 @@
+{
+  "id": "fi-ahvenlampi-042591023000",
+  "name": "Ahvenlampi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.4336,
+    62.3764,
+    27.4395,
+    62.38315
+  ],
+  "waterLevelM": 102.94,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ahvenlampi-042591023000-r1.pmtiles",
+    "size": 39446,
+    "sha256": "6df3c515f3efcbfd371d3a543ff0c9af8f9eebb4c1111f439b34cbd60a350384"
+  },
+  "contentSha256": "ced0d5053ad08421df2f782d09cb3139e873f303e7f1f9757d9e64738c970d4b"
+}

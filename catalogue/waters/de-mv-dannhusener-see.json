@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-dannhusener-see",
+  "name": "Dannhusener See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.77643,
+    53.64257,
+    11.79136,
+    53.65058
+  ],
+  "waterLevelM": 39.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-dannhusener-see-r1.pmtiles",
+    "size": 922791,
+    "sha256": "7fbf6df7d01e323b2955eb7463b680680b24a698005cf6f97274cbbf8c1a9ee8"
+  },
+  "contentSha256": "2d437ba5ea0a9c44bc56b74d1592fa90f4741fb4d365accbb9cb38b1375b8b7e"
+}

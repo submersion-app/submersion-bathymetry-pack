@@ -1,0 +1,28 @@
+{
+  "id": "no-vinstre-145",
+  "name": "Vinstre",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.81887,
+    61.28577,
+    9.08075,
+    61.35456
+  ],
+  "waterLevelM": 1031.19,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkoloddet, 2014; NVE depth contours every 1 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2014-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vinstre-145-r1.pmtiles",
+    "size": 7685937,
+    "sha256": "890a437a727efc1d5f1466615d2d6927a479f6d7a74d4baeea642845bfe2d316"
+  },
+  "contentSha256": "12fe3daa16acefa824349ad65c1ceae0d108ab2f87ffc7fe31f7e967caf19623"
+}

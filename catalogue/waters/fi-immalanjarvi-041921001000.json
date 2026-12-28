@@ -1,0 +1,27 @@
+{
+  "id": "fi-immalanjarvi-041921001000",
+  "name": "Immalanjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.84762,
+    61.17743,
+    29.02607,
+    61.2387
+  ],
+  "waterLevelM": 69.96,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-immalanjarvi-041921001000-r1.pmtiles",
+    "size": 2477141,
+    "sha256": "6a68ac985ab3435fa0f42b228db85e56cee2e8bc3036109796f273d16a50fc3e"
+  },
+  "contentSha256": "f0d22daee8eb8cfbbc7086fe666b71a9536b048d24e7cd74c95e020a278ed8bd"
+}

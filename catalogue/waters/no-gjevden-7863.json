@@ -1,0 +1,28 @@
+{
+  "id": "no-gjevden-7863",
+  "name": "Gjevden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    8.13652,
+    58.956,
+    8.17576,
+    58.96867
+  ],
+  "waterLevelM": 437.85,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-gjevden-7863-r1.pmtiles",
+    "size": 1259417,
+    "sha256": "15eac09bc4098f62d33ad5ff0bb73af9ac951056b9e9d13531e3c6dea9e5cecd"
+  },
+  "contentSha256": "d2ec90a1d627d5cfe5eba7018afaa7c5ed153be3e153f2670d54a84d5eddb9db"
+}

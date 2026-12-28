@@ -1,0 +1,28 @@
+{
+  "id": "de-templiner-see-80001585119",
+  "name": "Templiner See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.98272,
+    52.34722,
+    13.04231,
+    52.38413
+  ],
+  "waterLevelM": 29.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-07-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-templiner-see-80001585119-r1.pmtiles",
+    "size": 3315706,
+    "sha256": "435a34e87e36abbf18d88d48e8ab32bc25573fadce9321f9349756a773c2044d"
+  },
+  "contentSha256": "41324eb68b2c5a0ebffc153a40c2e759a3b9983c7f3893350a47da737f8223ac"
+}

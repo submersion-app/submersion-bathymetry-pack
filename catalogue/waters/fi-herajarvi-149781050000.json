@@ -1,0 +1,27 @@
+{
+  "id": "fi-herajarvi-149781050000",
+  "name": "Herajärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.01256,
+    61.32109,
+    27.10422,
+    61.36153
+  ],
+  "waterLevelM": 84.19,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-herajarvi-149781050000-r1.pmtiles",
+    "size": 1495694,
+    "sha256": "57bfa4b9b3fd6ca4b304f091275e4e7aa2fcf9d4fb3191f9badaa8d1485524d0"
+  },
+  "contentSha256": "b5123fcaeec439d146e56531d99b2b4f78b9ef9f2f923037e019cf0b57d1a374"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-hechtsee-19142",
+  "name": "Hechtsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.51605,
+    53.68996,
+    12.51921,
+    53.69227
+  ],
+  "waterLevelM": 57.2,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-hechtsee-19142-r1.pmtiles",
+    "size": 736115,
+    "sha256": "476687c173c754b89cc54c40bb349b7f287029fa0c72a3bbeaefbc1dfb18193a"
+  },
+  "contentSha256": "b0d98317bc46d515c85b62ca124d1805a6b8432dd32631a90af21ad2219236af"
+}

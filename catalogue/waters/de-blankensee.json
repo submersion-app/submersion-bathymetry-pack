@@ -1,0 +1,28 @@
+{
+  "id": "de-blankensee",
+  "name": "Blankensee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    13.09875,
+    52.2178,
+    13.13249,
+    52.23765
+  ],
+  "waterLevelM": 33.75,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1994-06-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-blankensee-r1.pmtiles",
+    "size": 1682536,
+    "sha256": "a0e1c71c5f3673da260281de0e77f9ce3adccf273f458f43a179796b180c2f54"
+  },
+  "contentSha256": "be108cb51f81334bc056618d30e93528f6a7b9d3879c1f2bfefe069f239e1406"
+}

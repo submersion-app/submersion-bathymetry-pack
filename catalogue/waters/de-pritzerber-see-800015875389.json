@@ -1,0 +1,28 @@
+{
+  "id": "de-pritzerber-see-800015875389",
+  "name": "Pritzerber See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.45845,
+    52.4848,
+    12.49495,
+    52.50621
+  ],
+  "waterLevelM": 28.25,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-09-16T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-pritzerber-see-800015875389-r1.pmtiles",
+    "size": 1526923,
+    "sha256": "a5f808405a67f969b8ada026c2f3fa175db8f0fbd6d76b64550a70f1bd60c1cb"
+  },
+  "contentSha256": "032efa378ae9eb8d9d4df7dbce78ea0973b6c9494728ae6fae739823fd058e17"
+}

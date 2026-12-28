@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-keezer-see",
+  "name": "Keezer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.61393,
+    53.73091,
+    11.65998,
+    53.74026
+  ],
+  "waterLevelM": 23.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-keezer-see-r1.pmtiles",
+    "size": 1944841,
+    "sha256": "628f5230423efd4a3395908a3afcb89f466b6c44037e4415c700e0c16b7ae0f2"
+  },
+  "contentSha256": "36352c858765a3093951427240f9b5b80d6a0923bc94fdd6474b5c38727af4e7"
+}

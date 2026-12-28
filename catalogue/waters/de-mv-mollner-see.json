@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-mollner-see",
+  "name": "Möllner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.07964,
+    53.59434,
+    13.08915,
+    53.60436
+  ],
+  "waterLevelM": 43.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-mollner-see-r1.pmtiles",
+    "size": 914897,
+    "sha256": "fbdeb31bb2f67af3be45dd0c300b41c243a9098201025dcb1bc06167192223f5"
+  },
+  "contentSha256": "0676b9a9440b83f65275627fcc86166d4954667a272448b5d1137acd4145058b"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-krebssee-19086",
+  "name": "Krebssee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.33638,
+    53.69866,
+    12.3426,
+    53.70149
+  ],
+  "waterLevelM": 37.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-krebssee-19086-r1.pmtiles",
+    "size": 804278,
+    "sha256": "a1092a8c14850398f64ffa0b77757e3a972ba8de960c21d01528f6c00e05ffe4"
+  },
+  "contentSha256": "bc323d5a0ab68d221316e149f56f8f6602223615b59a7394e578d08d57584e8f"
+}

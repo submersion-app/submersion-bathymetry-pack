@@ -1,0 +1,28 @@
+{
+  "id": "no-rodbyvannet-309",
+  "name": "Rødbyvannet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    10.47582,
+    59.56815,
+    10.49596,
+    59.59379
+  ],
+  "waterLevelM": 117.25,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1995; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1995-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-rodbyvannet-309-r1.pmtiles",
+    "size": 1342295,
+    "sha256": "030a79d0ec92d57580265027940b17f259b55424e081f1e47efd38dcbbd8cdf2"
+  },
+  "contentSha256": "48e33d4896b92c9ce2d335f80327ac0d9837bb254c3b4ad3146cc19d0d3b7190"
+}

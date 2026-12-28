@@ -1,0 +1,28 @@
+{
+  "id": "de-schlanitzsee-8000258519279",
+  "name": "Schlänitzsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.94712,
+    52.43326,
+    12.95258,
+    52.44009
+  ],
+  "waterLevelM": 29.55,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-14T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-schlanitzsee-8000258519279-r1.pmtiles",
+    "size": 747655,
+    "sha256": "9d1fa485a3f1e1f504f008f44cb77ef59d466a7e288024322ed2e9b32d6ef82a"
+  },
+  "contentSha256": "0267ce486bdbf483a5e918bc7365e4ada4f8f55e104709af46456fedd40fb386"
+}

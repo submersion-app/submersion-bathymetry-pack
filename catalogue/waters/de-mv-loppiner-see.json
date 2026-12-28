@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-loppiner-see",
+  "name": "Loppiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.51792,
+    53.53881,
+    12.53397,
+    53.55573
+  ],
+  "waterLevelM": 61.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-loppiner-see-r1.pmtiles",
+    "size": 1409998,
+    "sha256": "1639af9223d26e832f4384361664e9a862f03d4250a43d488da540701c955031"
+  },
+  "contentSha256": "32a47e28f926c11d41c4bed1e8cb2427e7cf6830b81707f6ddd44096cd84d8ad"
+}

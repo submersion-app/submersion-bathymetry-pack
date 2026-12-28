@@ -1,0 +1,28 @@
+{
+  "id": "de-grosser-klobichsee",
+  "name": "Großer Klobichsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.11455,
+    52.54771,
+    14.12803,
+    52.55815
+  ],
+  "waterLevelM": 21.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-11-19T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-grosser-klobichsee-r1.pmtiles",
+    "size": 1355991,
+    "sha256": "e336de8c41db03f771f8ef5dce4fe1c6ebdce38d05a9c2f1a2526dc0d375380a"
+  },
+  "contentSha256": "112e8598136ebc1936d69d470a630aac012440ab2d8c55b9d0f3c6307d7b12e6"
+}

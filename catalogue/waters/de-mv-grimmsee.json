@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grimmsee",
+  "name": "Grimmsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.3376,
+    53.64748,
+    12.34684,
+    53.65038
+  ],
+  "waterLevelM": 54.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grimmsee-r1.pmtiles",
+    "size": 700714,
+    "sha256": "d619b9f331240c5eebd17651e8e4131c4f18ecc80e7216f0605dcf2ef465f976"
+  },
+  "contentSha256": "8481a93b1d6a5725bb108a366c193fcd127891e66eb8443d2b6243f7a93d25eb"
+}

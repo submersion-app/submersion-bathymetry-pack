@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-gramelower-see",
+  "name": "Gramelower See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.32265,
+    53.44026,
+    13.33276,
+    53.44893
+  ],
+  "waterLevelM": 61.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-gramelower-see-r1.pmtiles",
+    "size": 941105,
+    "sha256": "55002eae947ed72b27e7d443e4ba5797db84311210f832fd313280c398956ee6"
+  },
+  "contentSha256": "95617295e725d9b551814b77b6024f0320e4b83e3b36bcd84fe5607a8b66b2dd"
+}

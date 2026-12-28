@@ -1,0 +1,27 @@
+{
+  "id": "no-saebufjorden-576",
+  "name": "Sæbufjorden",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    9.18162,
+    61.00105,
+    9.22157,
+    61.0298
+  ],
+  "waterLevelM": 378.35,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1975; NVE depth contours, interpolated between the contours",
+    "interpolated": true
+  },
+  "sourceDatetime": "1975-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-saebufjorden-576-r1.pmtiles",
+    "size": 1795880,
+    "sha256": "968883e1718459c3e4477e3eb427fe29d302cc8a9d222a672095ee65cc7f2a93"
+  },
+  "contentSha256": "b7a024899a81423934e04162ee7005e62c6a55c875a13a551e2d90da89c40406"
+}

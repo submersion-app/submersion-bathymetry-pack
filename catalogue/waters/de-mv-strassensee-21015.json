@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-strassensee-21015",
+  "name": "Straßensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.81993,
+    53.90777,
+    13.82841,
+    53.91189
+  ],
+  "waterLevelM": 11.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-strassensee-21015-r1.pmtiles",
+    "size": 743643,
+    "sha256": "997f8ef8d02c0c9f1b2d7e7d78867aea9fa77bc18904195892afc8a2223062aa"
+  },
+  "contentSha256": "9d61349dbd31d97035924d1279397863284d96d298773cdf313f89c0eeeb8c0a"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-petzinsee",
+  "name": "Petzinsee",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    12.98176,
+    52.35271,
+    12.99672,
+    52.35925
+  ],
+  "waterLevelM": 29.45,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "1996-05-23T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-petzinsee-r1.pmtiles",
+    "size": 793445,
+    "sha256": "9bb7485d912ee5182f2dc1a3de6cc30943b4e68c7978e153fce669bc39e4f958"
+  },
+  "contentSha256": "295c25870b56e3127bfe660234f6f678a949a40c9e26b8577c7a9a18724f70df"
+}

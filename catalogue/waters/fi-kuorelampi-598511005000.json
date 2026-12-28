@@ -1,0 +1,27 @@
+{
+  "id": "fi-kuorelampi-598511005000",
+  "name": "Kuorelampi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.78596,
+    64.04019,
+    28.81004,
+    64.049
+  ],
+  "waterLevelM": 169.08,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kuorelampi-598511005000-r1.pmtiles",
+    "size": 120029,
+    "sha256": "0e9822c043f25123a227f44d4ecd7d88f0d71b662c026c8aa0f140865fca08da"
+  },
+  "contentSha256": "c056174078072ff94480110764bca0201b72e54f3a7d1b5757106c307d2940ad"
+}

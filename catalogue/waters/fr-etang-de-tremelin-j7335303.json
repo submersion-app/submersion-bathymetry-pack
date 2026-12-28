@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-de-tremelin-j7335303",
+  "name": "Étang de Trémelin",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -2.03483,
+    48.09126,
+    -2.01512,
+    48.10194
+  ],
+  "waterLevelM": 91.0,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 150,
+    "interpolated": true
+  },
+  "sourceDatetime": "2006-05-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-de-tremelin-j7335303-r1.pmtiles",
+    "size": 51171,
+    "sha256": "dda52fad8684894001a9af033a1e39ecc3bba9da0d4e85bf83f5859d0d58e0bb"
+  },
+  "contentSha256": "91ddc8c41c800b28d9b2f86df4bb5a14e71a149acf6b0a7f9d363dec213b562c"
+}

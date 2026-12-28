@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-settiner-see",
+  "name": "Settiner See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.61248,
+    53.53445,
+    11.6307,
+    53.54615
+  ],
+  "waterLevelM": 42.0,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-settiner-see-r1.pmtiles",
+    "size": 1289436,
+    "sha256": "654a6e792ef15f68cbe740e39aa7b6e4cc15ab9863294be40ca4a9ddebbda3f6"
+  },
+  "contentSha256": "588a8e8d23054d6d99368fafdf0b668c3aa287c761becd75e94fa4c96cb46b46"
+}

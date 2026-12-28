@@ -1,0 +1,27 @@
+{
+  "id": "fi-iso-polvijarvi-048101007000",
+  "name": "Iso Polvijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    29.57685,
+    62.67257,
+    29.61306,
+    62.68577
+  ],
+  "waterLevelM": 100.66,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-iso-polvijarvi-048101007000-r1.pmtiles",
+    "size": 364411,
+    "sha256": "85f05e8568844f9568c0e9a03258f2eb357620f95bef35719ed97be0371a8320"
+  },
+  "contentSha256": "210594e54f393013e5e23317d19ac23597ce16f2aa3fe8d024d033e08ff1d96a"
+}

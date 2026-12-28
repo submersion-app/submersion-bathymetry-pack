@@ -1,0 +1,28 @@
+{
+  "id": "de-oelsener-see",
+  "name": "Oelsener See",
+  "country": "DE",
+  "sourceId": "lfu-bb-seenvermessung",
+  "bbox": [
+    14.37971,
+    52.12514,
+    14.41216,
+    52.14822
+  ],
+  "waterLevelM": 50.05,
+  "shoreSourceId": "geobasis-bb-dgm1",
+  "bedSurvey": {
+    "method": "single-beam echo sounding (1995-2014), published as depth bands of 1-2 m; interpolated between the band edges",
+    "lineSpacingM": 50,
+    "interpolated": true
+  },
+  "sourceDatetime": "2004-06-16T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/de-oelsener-see-r1.pmtiles",
+    "size": 2245774,
+    "sha256": "7e31e391e410c03dbccc2394fe6a9ab4eccd4a065ca89b255be5a72634c460f5"
+  },
+  "contentSha256": "16a299329a97c3555c516d2152aa4220f838760be52502e446c62f4224324aed"
+}

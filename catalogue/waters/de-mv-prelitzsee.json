@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-prelitzsee",
+  "name": "Prelitzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.76323,
+    53.36418,
+    12.7679,
+    53.36741
+  ],
+  "waterLevelM": 61.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-prelitzsee-r1.pmtiles",
+    "size": 738920,
+    "sha256": "e59175a49bb87fcfcffbcc7f90e0a14b763bb0180b574497dbc3cb228a7ea92f"
+  },
+  "contentSha256": "4d570b91eafe0d4642d29957397a00a3b4cd8bd3c6bfb2494de52c6b2a7410cf"
+}

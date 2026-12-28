@@ -1,0 +1,27 @@
+{
+  "id": "fi-pieni-varpusenjarvi-149841070000",
+  "name": "Pieni Varpusenjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.86426,
+    61.26024,
+    26.90255,
+    61.27778
+  ],
+  "waterLevelM": 112.84,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-pieni-varpusenjarvi-149841070000-r1.pmtiles",
+    "size": 393048,
+    "sha256": "fdd0c0f2e7dcfc907724fecc4011092a212fa01e4c9d638d2c2f9a76aefc3b07"
+  },
+  "contentSha256": "c22a77720864c077985306a1140a76e0e1a3e331af8064c1224997cfc259acd6"
+}

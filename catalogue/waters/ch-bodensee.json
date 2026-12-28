@@ -1,0 +1,23 @@
+{
+  "id": "ch-bodensee",
+  "name": "Bodensee",
+  "country": "CH",
+  "sourceId": "swissbathy3d",
+  "shoreSourceId": "swissalti3d",
+  "bbox": [
+    8.85255,
+    47.47075,
+    9.76992,
+    47.82237
+  ],
+  "waterLevelM": 395.5,
+  "sourceDatetime": "2014-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 17,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-bodensee-r3.pmtiles",
+    "size": 249595295,
+    "sha256": "4fd16b4b26871e540b3163b94d2be1af60c88a8cb4211933ea995c186c9c4601"
+  },
+  "contentSha256": "b9e19ce5f968bf035219ed1bc1e0174c02b685bd329ff5bde198c71bc0c7ad90"
+}

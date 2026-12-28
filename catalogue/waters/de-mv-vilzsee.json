@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-vilzsee",
+  "name": "Vilzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.80894,
+    53.20444,
+    12.85539,
+    53.22144
+  ],
+  "waterLevelM": 58.8,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-vilzsee-r1.pmtiles",
+    "size": 2145624,
+    "sha256": "756b05fbab6b4c3183aa4674adb732c694e129f76846a0be43840c5bfd31b5f5"
+  },
+  "contentSha256": "6f2c3a1054da96ba793d0d4a8482462b5f55247c6ad082be5c5a5d8869182243"
+}

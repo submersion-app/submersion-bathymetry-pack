@@ -1,0 +1,27 @@
+{
+  "id": "fi-koskijarvi-149851002000",
+  "name": "Koskijärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    26.83598,
+    61.20067,
+    26.86399,
+    61.21955
+  ],
+  "waterLevelM": 93.19,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-koskijarvi-149851002000-r1.pmtiles",
+    "size": 244966,
+    "sha256": "ac3376a91d84251b30ce8a3f309dd54f8765fd53bd8c9b213b88a8647d3d0be4"
+  },
+  "contentSha256": "964d76f1fadc6f3de88ecb2798d7aed5597eaf6f4d6e6a5c47c9cc4cececd062"
+}

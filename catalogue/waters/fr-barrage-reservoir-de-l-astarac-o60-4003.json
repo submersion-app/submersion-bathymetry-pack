@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-reservoir-de-l-astarac-o60-4003",
+  "name": "Barrage-Réservoir de l'Astarac",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.6161,
+    43.37001,
+    0.64221,
+    43.39079
+  ],
+  "waterLevelM": 244.1,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 100,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-reservoir-de-l-astarac-o60-4003-r1.pmtiles",
+    "size": 171932,
+    "sha256": "cda0ce7aee5e69f40155c2c6b4d4e1ad20bdda8d4bb5253dcbe78a6c27dd77c9"
+  },
+  "contentSha256": "7dc661a7ce3286a5017d4a9c6c6c590c42a93ca8b5dff6e0459cb1a2a8a8d974"
+}

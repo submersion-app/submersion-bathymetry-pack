@@ -1,0 +1,28 @@
+{
+  "id": "no-vassendvatnet-27491",
+  "name": "Vassendvatnet",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    6.36401,
+    60.29639,
+    6.38616,
+    60.307
+  ],
+  "waterLevelM": 439.15,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkolodd, 1964; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "1964-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-vassendvatnet-27491-r1.pmtiles",
+    "size": 1009516,
+    "sha256": "52ba1a58ed89caecd2ea90f862a288699c6f39334fbb59d590fb7547af3b509f"
+  },
+  "contentSha256": "ad87e21ed77831a0668422e3e95fefef7bff214be38e7d64685440ad13bdcb38"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fr-barrage-de-miramont-sensacq-q1225023",
+  "name": "Lac de Miramont",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    -0.30402,
+    43.57238,
+    -0.29507,
+    43.58836
+  ],
+  "waterLevelM": 188.62,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 90,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-barrage-de-miramont-sensacq-q1225023-r1.pmtiles",
+    "size": 58645,
+    "sha256": "8fc395f661e2bc8025be3dac68599a78a07fc0750c871445f4460f984da224f7"
+  },
+  "contentSha256": "34f61bb135cd2416eb893b4bbccf36c5fcef8492060bf0d4d9ddddd41224b429"
+}

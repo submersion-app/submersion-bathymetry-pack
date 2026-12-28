@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-heydenholzsee",
+  "name": "Heydenholzsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.1719,
+    53.7218,
+    12.17586,
+    53.72458
+  ],
+  "waterLevelM": 32.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.5
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-heydenholzsee-r1.pmtiles",
+    "size": 730285,
+    "sha256": "aefc083e5a85a6bbe1186de67a575f4d55e43dedbe09c2bcc841607e3c18cdcf"
+  },
+  "contentSha256": "3f5be9544d785aced1fd71d4f87f32ab46f9a81f5c760e544fd94ce3ca396e81"
+}

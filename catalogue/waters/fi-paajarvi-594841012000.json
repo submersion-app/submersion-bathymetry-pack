@@ -1,0 +1,27 @@
+{
+  "id": "fi-paajarvi-594841012000",
+  "name": "Pääjärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.7641,
+    64.3641,
+    28.7811,
+    64.37103
+  ],
+  "waterLevelM": 173.93,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-paajarvi-594841012000-r1.pmtiles",
+    "size": 111483,
+    "sha256": "6b7be24a703dca3a0c3bd508cca65c8ffc9b45e3d29a73188e3a8dc1e894501e"
+  },
+  "contentSha256": "5fe91cd42fc882ec7a225c3e5f3364b34a19ba53aae2f5b8cecc6faab52fc2ea"
+}

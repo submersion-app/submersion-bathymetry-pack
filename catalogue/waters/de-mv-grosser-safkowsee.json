@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-grosser-safkowsee",
+  "name": "Großer Säfkowsee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.91187,
+    53.3729,
+    12.9295,
+    53.38039
+  ],
+  "waterLevelM": 60.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-grosser-safkowsee-r1.pmtiles",
+    "size": 1196458,
+    "sha256": "620413f6d545d327d6ae8c9306aa5a3cee9876efb61b4a3fe5fd358163ed4bf4"
+  },
+  "contentSha256": "92633167502553647f396a340b11b84ccf1831035b25cd527056763e7dcfac12"
+}

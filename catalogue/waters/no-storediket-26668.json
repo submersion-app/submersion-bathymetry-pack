@@ -1,0 +1,28 @@
+{
+  "id": "no-storediket-26668",
+  "name": "Storediket",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    5.35048,
+    60.40379,
+    5.35975,
+    60.41139
+  ],
+  "waterLevelM": 377.95,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ekkograf, 2000; NVE depth contours every 5 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 5.0
+  },
+  "sourceDatetime": "2000-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-storediket-26668-r1.pmtiles",
+    "size": 780356,
+    "sha256": "49a8556d59761a6c70351c5520ad0668c53c8dcc0fd5a972a3dc9f8058135285"
+  },
+  "contentSha256": "04dc564974a2214f6a05cbc16031f3e189ae3d244faaef06ef7a7a5be50b87d9"
+}

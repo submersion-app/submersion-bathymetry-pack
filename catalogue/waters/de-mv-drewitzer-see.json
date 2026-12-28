@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-drewitzer-see",
+  "name": "Drewitzer See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.31979,
+    53.51324,
+    12.37875,
+    53.57732
+  ],
+  "waterLevelM": 61.1,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-drewitzer-see-r1.pmtiles",
+    "size": 4812238,
+    "sha256": "6f900c29ed79aa5b556030f1e5246c596774a24a07088a53309492f43c3b8c75"
+  },
+  "contentSha256": "ba4946dd1a12aba2092d5e7306e1b4d86d6d61b78524e942141d86802b7db02d"
+}

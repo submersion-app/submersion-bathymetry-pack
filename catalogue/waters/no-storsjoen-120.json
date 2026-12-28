@@ -1,0 +1,28 @@
+{
+  "id": "no-storsjoen-120",
+  "name": "Storsjøen",
+  "country": "NO",
+  "sourceId": "nve-dybdekart",
+  "bbox": [
+    11.5342,
+    60.29178,
+    11.73531,
+    60.43052
+  ],
+  "waterLevelM": 131.75,
+  "shoreSourceId": "kartverket-dtm",
+  "bedSurvey": {
+    "method": "ukjent, 1960; NVE depth contours every 2 m, interpolated between the contours",
+    "interpolated": true,
+    "contourIntervalM": 2.0
+  },
+  "sourceDatetime": "1960-01-01T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 15,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/no-storsjoen-120-r1.pmtiles",
+    "size": 7832878,
+    "sha256": "eac78152370a83ef2877c4800c68e27bdd2b4cffb2f9b3afe15557a7f6d69285"
+  },
+  "contentSha256": "1e645deb482165d2f3b343622a2d60c701f7254870aae69a25d1be4b763f4815"
+}

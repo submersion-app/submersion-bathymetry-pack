@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-cambser-see",
+  "name": "Cambser See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.5231,
+    53.66139,
+    11.54709,
+    53.69655
+  ],
+  "waterLevelM": 30.6,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-cambser-see-r1.pmtiles",
+    "size": 2400966,
+    "sha256": "077ce59ec7b13ab83068ed4a4d7ccda40333e2ca0a651483c5318a75a379c3e2"
+  },
+  "contentSha256": "601e205d68cbc196b167af0bd632547d24937dfe182468e758c3b7f4acc9e3ab"
+}

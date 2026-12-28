@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-torfstich-bei-benitz",
+  "name": "Torfstich bei Benitz",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    12.1173,
+    53.95688,
+    12.12202,
+    53.95924
+  ],
+  "waterLevelM": 0.75,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 0.25
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-torfstich-bei-benitz-r1.pmtiles",
+    "size": 613872,
+    "sha256": "9cdccd596c9e0558af16081cec5ec69e7b6f67bb43279b0215b7ed3f89382fea"
+  },
+  "contentSha256": "6f95f7e77b786f94b17683228580dd3b73f58ca3c5bead82b0e8e1e6d7254d5b"
+}

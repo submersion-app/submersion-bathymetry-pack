@@ -1,0 +1,27 @@
+{
+  "id": "fr-etang-du-puits-k6325503",
+  "name": "Étang du Puits",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    2.36737,
+    47.58377,
+    2.39413,
+    47.59696
+  ],
+  "waterLevelM": 163.56,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 170,
+    "interpolated": true
+  },
+  "sourceDatetime": "2007-03-29T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-etang-du-puits-k6325503-r1.pmtiles",
+    "size": 101136,
+    "sha256": "08f3a23d095e832c1fee628815b0ea9924825274beb64114bfe3c56851bbf92a"
+  },
+  "contentSha256": "afbc5924b64b2e191b612c8387fd88b35ef4d3fbef48dd5d4d1a8520cec90781"
+}

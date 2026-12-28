@@ -1,0 +1,27 @@
+{
+  "id": "fr-lac-de-caillauas-o0155023",
+  "name": "Lac de Caillauas",
+  "country": "FR",
+  "sourceId": "ofb-bathy",
+  "bbox": [
+    0.44225,
+    42.71719,
+    0.45477,
+    42.72512
+  ],
+  "waterLevelM": 2137.48,
+  "bedSurvey": {
+    "method": "echo sounding (OFB lake survey); triangulated between the soundings; a reservoir: depths refer to the water level on the survey day, which may differ by metres from the level given here",
+    "lineSpacingM": 40,
+    "interpolated": true
+  },
+  "sourceDatetime": "2013-07-30T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fr-lac-de-caillauas-o0155023-r1.pmtiles",
+    "size": 120148,
+    "sha256": "2808ec30d97fff4a9e77e9b039b2e1bba5740965408f81f7a25b84f0e542520a"
+  },
+  "contentSha256": "2af74fbb4919c63659967bcb21ee8af543ca274d4af912f28b3d5f14b1fd8687"
+}

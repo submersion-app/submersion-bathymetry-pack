@@ -1,0 +1,27 @@
+{
+  "id": "fi-ala-ruokonen-046851018000",
+  "name": "Ala-Ruokonen",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    28.90115,
+    63.29796,
+    28.95393,
+    63.32736
+  ],
+  "waterLevelM": 209.53,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-ala-ruokonen-046851018000-r1.pmtiles",
+    "size": 744219,
+    "sha256": "1e8e2042d909e1e219a5b8741c27a4c05c519099be80fed6f82b067c9b30abed"
+  },
+  "contentSha256": "8cda30f372c178b6e4b1a3dfb08858167a643fce4b8d53818e61f51f8d09a2d7"
+}

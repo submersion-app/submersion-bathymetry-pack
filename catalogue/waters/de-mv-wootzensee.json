@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-wootzensee",
+  "name": "Wootzensee",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    13.4913,
+    53.33365,
+    13.50145,
+    53.345
+  ],
+  "waterLevelM": 83.5,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-wootzensee-r1.pmtiles",
+    "size": 1237851,
+    "sha256": "6f278cd23942c7eda08a4ff2480cf061121428a4dd24c733cb3baf6557dffb34"
+  },
+  "contentSha256": "c82fe7be6715a5e7a3bbf753f3ef6501a1796ca1e517c41dd040d1d3c7e3476c"
+}

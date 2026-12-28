@@ -1,0 +1,28 @@
+{
+  "id": "de-mv-neumuhler-see",
+  "name": "Neumühler See",
+  "country": "DE",
+  "sourceId": "lung-mv-tiefenflaechen",
+  "bbox": [
+    11.29518,
+    53.62235,
+    11.3619,
+    53.66242
+  ],
+  "waterLevelM": 43.9,
+  "shoreSourceId": "geobasis-mv-dgm1",
+  "bedSurvey": {
+    "method": "depth-step areas of the LUNG lake survey (cut from a TIN of the survey data), interpolated between the band edges",
+    "interpolated": true,
+    "contourIntervalM": 1.0
+  },
+  "sourceDatetime": "2025-08-20T00:00:00Z",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-c/de-mv-neumuhler-see-r1.pmtiles",
+    "size": 3319633,
+    "sha256": "9a35eaee2934a915c698ef7b1267d2d24db9de4cc14b4eba970ff30097c2024e"
+  },
+  "contentSha256": "16f58a07188d67f53c219f2493585ed721ff497adbe67d04bea83c69ca48e8d5"
+}

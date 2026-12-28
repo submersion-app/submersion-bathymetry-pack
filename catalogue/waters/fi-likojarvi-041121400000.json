@@ -1,0 +1,27 @@
+{
+  "id": "fi-likojarvi-041121400000",
+  "name": "Likojärvi",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    27.74759,
+    61.53215,
+    27.75827,
+    61.54612
+  ],
+  "waterLevelM": 93.87,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-likojarvi-041121400000-r1.pmtiles",
+    "size": 92552,
+    "sha256": "c7d723187f0b8eda573b4e71bcab7ad8a986075fb1a4f87395d95211c9f02d94"
+  },
+  "contentSha256": "bdb95c5c4b4a33384ff4649a6aa85b6a28e1e1098d5b02163e344060a7c77c6d"
+}

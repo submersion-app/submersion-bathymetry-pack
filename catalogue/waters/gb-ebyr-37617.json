@@ -1,0 +1,28 @@
+{
+  "id": "gb-ebyr-37617",
+  "name": "Ebyr",
+  "country": "GB",
+  "sourceId": "nrw-lakes-bathy",
+  "bbox": [
+    -3.5126,
+    52.47997,
+    -3.50367,
+    52.48323
+  ],
+  "waterLevelM": 172.09,
+  "shoreSourceId": "wg-lidar-dtm",
+  "bedSurvey": {
+    "method": "Welsh lake surveys collated by NRW, UKCEH and UCL from documentary and electronic sources (from 1902 on, quality varies); 0.5 m depth bands interpolated between the band edges",
+    "contourIntervalM": 0.5,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0-b/gb-ebyr-37617-r1.pmtiles",
+    "size": 1052106,
+    "sha256": "85aa69bbd9e403d38c6523f5f05b0edaadd4d67054b162cacb1e58f870de1557"
+  },
+  "contentSha256": "a73b87c040cfa9481ff330d3cffccccbceb2ed435bc93c952baed0d6a5d0f002"
+}

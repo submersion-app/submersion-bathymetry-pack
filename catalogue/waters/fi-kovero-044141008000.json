@@ -1,0 +1,27 @@
+{
+  "id": "fi-kovero-044141008000",
+  "name": "Kovero",
+  "country": "FI",
+  "sourceId": "syke-syvyys",
+  "bbox": [
+    29.38939,
+    63.12344,
+    29.41355,
+    63.14042
+  ],
+  "waterLevelM": 156.28,
+  "bedSurvey": {
+    "method": "echo sounding along survey lines (Syke lake survey); triangulated between the soundings",
+    "lineSpacingM": 75,
+    "interpolated": true
+  },
+  "sourceDatetime": "",
+  "minZoom": 10,
+  "maxZoom": 16,
+  "asset": {
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/fi-kovero-044141008000-r1.pmtiles",
+    "size": 201695,
+    "sha256": "e328e39df51fcdc7bfdf784738d44fbbe7be83b2137c843d8d80569b472033db"
+  },
+  "contentSha256": "64ecdc59e14ee27a7e9ce514b24c1843d0012c956417bf9d8b5342d09754b8d8"
+}

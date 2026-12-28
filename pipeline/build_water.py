@@ -35,6 +35,7 @@ from rasterio.merge import merge
 from rasterio.transform import Affine
 from rasterio.warp import Resampling, reproject
 
+from archive import normalise_gzip_headers
 from prototype import (
     LV95,
     ORIGIN,
@@ -380,6 +381,9 @@ def write(path: Path, entries, per_zoom, top: Level, name: str, attribution: str
                 "attribution": attribution,
             },
         )
+    # The gzip headers name the machine's operating system; a fixed value
+    # makes the same build give the same file everywhere (archive.py).
+    normalise_gzip_headers(tmp)
     os.replace(tmp, path)
 
 

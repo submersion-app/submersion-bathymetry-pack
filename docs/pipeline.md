@@ -815,19 +815,29 @@ before the next lake when `cache/` holds more than `--cache-limit-gb`
 
 ### Reproducible archives
 
-The same build gives the same file on any machine, byte for byte. Two parts
-of `pipeline/archive.py` see to that:
+A build gives the same file, byte for byte, on the machines it has been
+compared on: Windows and Linux with Python 3.12 and the pinned packages. CI
+repeats the comparison on Linux for every pull request. Two parts of
+`pipeline/archive.py` see to that:
 
 - **The gzip byte.** The PMTiles writer wraps the root directory, every leaf
   directory and the metadata in gzip, and a gzip header names the operating
   system it was written on. That byte follows the machine and the Python
-  version (10 in every published archive, 3 or 255 elsewhere), so
-  `build_water.py` sets it to 10 in the finished archive.
+  version: it is 10 in every published archive (all 1,954 were read on
+  2026-12-28) and 3 or 255 elsewhere. `build_water.py` sets it to 10 in the
+  finished archive.
 - **The content checksum** (`contentSha256`). A SHA-256 over what an archive
   holds (its tiles, the header fields that describe them and the metadata)
   and not over how it is wrapped. Two archives with the same content have
   the same content checksum even if their gzip bytes differ. The exact
   definition is at the top of `pipeline/archive.py`.
+
+One thing stays open. The bytes after each gzip header are written by the
+machine's deflate library, and a Python built against another one (zlib-ng,
+for example) can compress the same directory to different bytes. On such a
+machine the file checksum differs although the content checksum is the same.
+That is what the content checksum is for: it says whether the lake itself
+changed.
 
 ```sh
 .venv/Scripts/python pipeline/archive.py build/v0/ch-rotsee.pmtiles
@@ -845,10 +855,13 @@ data and compares the result with the published `ch-rotsee-r3.pmtiles`
     --published https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-rotsee-r3.pmtiles
 ```
 
-When the two differ, it lists the bytes, the part of the archive each lies
-in, and whether the content or only the wrapper changed. The check also
-fails when swisstopo publishes a newer edition of the Rotsee data; then the
-content differs although the pipeline did not change.
+When the two differ, it says where. For files of one size it lists the
+differing bytes and the part of the archive each lies in; for files of
+different sizes, the parts whose sizes differ. Either way it says whether
+the content or only the wrapper changed, and if the content did, which
+header fields, metadata entries and tiles (counted by zoom level). The
+check also fails when swisstopo publishes a newer edition of the Rotsee
+data; then the content differs although the pipeline did not change.
 
 The in-memory prototype below is kept for format experiments.
 

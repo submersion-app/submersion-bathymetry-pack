@@ -29,6 +29,7 @@ jobs:
   tests:
     name: Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -45,6 +46,9 @@ jobs:
   rotsee:
     name: Rotsee rebuild equals the published archive
     runs-on: ubuntu-latest
+    # The build takes under two minutes. Without a limit, a download that
+    # only trickles would hold the runner for six hours.
+    timeout-minutes: 20
     env:
       PUBLISHED_URL: https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-rotsee-r3.pmtiles
       PUBLISHED_SHA256: c84e5daf95b843494628d6c516f334c9676836a660f1875f703fa5bf45be0760

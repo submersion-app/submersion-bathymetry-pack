@@ -382,8 +382,12 @@ def write(path: Path, entries, per_zoom, top: Level, name: str, attribution: str
             },
         )
     # The gzip headers name the machine's operating system; a fixed value
-    # makes the same build give the same file everywhere (archive.py).
-    normalise_gzip_headers(tmp)
+    # takes that difference between machines out of the file (archive.py).
+    try:
+        normalise_gzip_headers(tmp)
+    except BaseException:
+        tmp.unlink(missing_ok=True)  # leave no unfinished archive behind
+        raise
     os.replace(tmp, path)
 
 

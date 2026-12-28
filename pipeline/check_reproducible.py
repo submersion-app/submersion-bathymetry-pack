@@ -18,6 +18,7 @@ import argparse
 import http.client
 import json
 import mmap
+import os
 import re
 import sys
 import tempfile
@@ -59,16 +60,20 @@ def _differing_offsets(one: Path, two: Path, limit: int) -> tuple[int, list[int]
 
 
 def _part_sizes(built: Path, published: Path) -> list[str]:
-    """The parts of the two archives that differ in length."""
+    """The parts of the two archives that differ in length, and bytes that
+    follow the last part."""
     try:
         ours, theirs = archive.sections(built), archive.sections(published)
     except ValueError:
         return []  # the content comparison below says what is wrong with the file
-    return [
-        f"  {name}: built {end - start} bytes, published {their_end - their_start} bytes"
+    sizes = [
+        (name, end - start, their_end - their_start)
         for (start, end, name), (their_start, their_end, _) in zip(ours, theirs)
-        if end - start != their_end - their_start
     ]
+    # Below zero for a file that was cut off; the content comparison says so.
+    rest = [max(0, path.stat().st_size - max(end for _, end, _ in parts)) for path, parts in ((built, ours), (published, theirs))]
+    sizes.append(("after the last part", *rest))
+    return [f"  {name}: built {one} bytes, published {two} bytes" for name, one, two in sizes if one != two]
 
 
 def _json_text(value) -> str:
@@ -79,6 +84,16 @@ def _json_text(value) -> str:
 
 def _short(text: str) -> str:
     return text if len(text) <= 120 else text[:117] + "..."
+
+
+def _short_pair(one: str, two: str) -> tuple[str, str]:
+    """Two different texts, cut to a readable length in which they still
+    differ: where they part only after the cut, their common start is left
+    out up to shortly before that point."""
+    if _short(one) != _short(two):
+        return _short(one), _short(two)
+    start = len(os.path.commonprefix([one, two])) - 40
+    return "..." + _short(one[start:]), "..." + _short(two[start:])
 
 
 def _content_details(built: Path, published: Path) -> list[str]:
@@ -98,9 +113,11 @@ def _content_details(built: Path, published: Path) -> list[str]:
             for key in sorted(set(ours) | set(theirs)):
                 one, two = (_json_text(side[key]) if key in side else "(missing)" for side in (ours, theirs))
                 if one != two:
-                    lines.append(f"    {key}: built {_short(one)}, published {_short(two)}")
+                    one, two = _short_pair(one, two)
+                    lines.append(f"    {key}: built {one}, published {two}")
         else:
-            lines.append(f"    built {_short(_json_text(ours))}, published {_short(_json_text(theirs))}")
+            one, two = _short_pair(_json_text(ours), _json_text(theirs))
+            lines.append(f"    built {one}, published {two}")
 
     # Both archives give their tiles in ascending tile id, so they are read side by side.
     equal = 0
@@ -204,6 +221,13 @@ def _sha256_argument(text: str) -> str:
     return value
 
 
+def _showable(text: str) -> str:
+    """The text with every character escaped that the output cannot hold.
+    Output sent to a file or a pipe on Windows is not UTF-8 by default."""
+    encoding = sys.stdout.encoding or "utf-8"
+    return text.encode(encoding, "backslashreplace").decode(encoding)
+
+
 def run(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("built", type=Path, help="the archive just built")
@@ -224,12 +248,14 @@ def run(argv: list[str] | None = None) -> int:
             try:
                 published = _fetch(args.published, Path(folder))
                 if sha256_of(published) != args.sha256:
-                    print(f"{args.published} does not have the expected checksum either; nothing to compare with")
+                    text = f"{args.published} does not have the expected checksum either; nothing to compare with"
                 else:
-                    print("\n".join(differences(args.built, published)))
+                    text = "\n".join(differences(args.built, published))
             except (OSError, ValueError, http.client.HTTPException) as ex:
                 # A download fails with an OSError or, when the answer is no proper HTTP, an HTTPException.
-                print(f"the published archive {args.published} could not be read, so the difference is not explained: {ex}")
+                text = f"the published archive {args.published} could not be read, so the difference is not explained: {ex}"
+        # Outside the try: a failure to print must not be blamed on the archive.
+        print(_showable(text))
     return 1
 
 

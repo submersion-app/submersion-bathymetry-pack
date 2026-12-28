@@ -813,6 +813,43 @@ exist is skipped, so a stopped run continues where it left off. It stops
 before the next lake when `cache/` holds more than `--cache-limit-gb`
 (default 9 GB).
 
+### Reproducible archives
+
+The same build gives the same file on any machine, byte for byte. Two parts
+of `pipeline/archive.py` see to that:
+
+- **The gzip byte.** The PMTiles writer wraps the root directory, every leaf
+  directory and the metadata in gzip, and a gzip header names the operating
+  system it was written on. That byte follows the machine and the Python
+  version (10 in every published archive, 3 or 255 elsewhere), so
+  `build_water.py` sets it to 10 in the finished archive.
+- **The content checksum** (`contentSha256`). A SHA-256 over what an archive
+  holds (its tiles, the header fields that describe them and the metadata)
+  and not over how it is wrapped. Two archives with the same content have
+  the same content checksum even if their gzip bytes differ. The exact
+  definition is at the top of `pipeline/archive.py`.
+
+```sh
+.venv/Scripts/python pipeline/archive.py build/v0/ch-rotsee.pmtiles
+# {"file": "ch-rotsee.pmtiles", "size": 5166942, "sha256": "...", "contentSha256": "...", "gzipOsBytes": [10]}
+```
+
+CI proves it on every pull request: it builds the Rotsee from the swisstopo
+data and compares the result with the published `ch-rotsee-r3.pmtiles`
+(`pipeline/check_reproducible.py`). To run the same check by hand:
+
+```sh
+.venv/Scripts/python pipeline/build_all.py --release ci rotsee
+.venv/Scripts/python pipeline/check_reproducible.py build/ci/ch-rotsee.pmtiles \
+    --sha256 c84e5daf95b843494628d6c516f334c9676836a660f1875f703fa5bf45be0760 \
+    --published https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-rotsee-r3.pmtiles
+```
+
+When the two differ, it lists the bytes, the part of the archive each lies
+in, and whether the content or only the wrapper changed. The check also
+fails when swisstopo publishes a newer edition of the Rotsee data; then the
+content differs although the pipeline did not change.
+
 The in-memory prototype below is kept for format experiments.
 
 ### Prototype (format experiments)
@@ -1100,9 +1137,14 @@ What a new maintainer needs beyond the steps above.
   needs write access (role Write or Maintain) and the GitHub CLI logged in
   (`gh auth login`); `publish.py` and `gh release` use that login.
 - Changes go through pull requests: branch in a fork, push to the fork, open
-  a PR against `main`. There is no CI in this repository, so run the changed
-  scripts on at least one water before asking for review, and describe what
-  was run in the PR.
+  a PR against `main`. CI (`.github/workflows/ci.yml`) runs the tests and
+  the Rotsee check described under
+  [Reproducible archives](#reproducible-archives). It builds no other
+  water, so run a changed build script on at least one of its waters before
+  asking for review, and describe what was run in the PR.
+- Tests live in `tests/` and need no network. Install them once with
+  `python -m pip install -r requirements-dev.txt`, then run
+  `python -m pytest` from the repository root.
 - Data never goes into git, only code and documentation (`.gitignore`
   excludes `cache/`, `build/`, `*.zip`, `*.pmtiles`, `*.tif`). The one
   exception is a small reference table that a build depends on, kept byte for

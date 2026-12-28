@@ -1,0 +1,74 @@
+name: CI
+
+# Two checks on every pull request and on main.
+#
+# tests: the unit tests. They need no network.
+#
+# rotsee: builds the Rotsee from the original swisstopo data, exactly as
+# docs/pipeline.md describes, and fails unless the result equals the
+# published ch-rotsee-r3.pmtiles byte for byte. It proves that a build on a
+# runner still gives the archive that is published. It can fail for two
+# reasons: a change to the pipeline changed the output, or swisstopo
+# published a newer edition of the Rotsee data. The log says which bytes
+# differ and whether the content or only the wrapper changed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          # The version the published archives were built with.
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install the pinned packages
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run the tests
+        run: python -m pytest
+
+  rotsee:
+    name: Rotsee rebuild equals the published archive
+    runs-on: ubuntu-latest
+    env:
+      PUBLISHED_URL: https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-rotsee-r3.pmtiles
+      PUBLISHED_SHA256: c84e5daf95b843494628d6c516f334c9676836a660f1875f703fa5bf45be0760
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install the pinned packages
+        run: python -m pip install -r requirements.txt
+      # The fetch scripts compare every cached file with the checksum
+      # swisstopo's server sends and download it again when it differs, so a
+      # stale cache cannot hide a new edition of the data.
+      - name: Restore the swisstopo downloads
+        uses: actions/cache@v6
+        with:
+          path: cache
+          key: rotsee-sources-${{ hashFiles('pipeline/fetch_swisstopo.py', 'pipeline/fetch_swissalti3d.py') }}
+          restore-keys: rotsee-sources-
+      - name: Build the Rotsee
+        run: python pipeline/build_all.py --release ci rotsee
+      - name: Compare it with the published archive
+        run: >-
+          python pipeline/check_reproducible.py build/ci/ch-rotsee.pmtiles
+          --sha256 "$PUBLISHED_SHA256" --published "$PUBLISHED_URL"

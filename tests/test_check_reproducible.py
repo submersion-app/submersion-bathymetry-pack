@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import http.client
+
 import pytest
 
 import archive
 import check_reproducible
-from conftest import HEADER, many_tiles, write_archive
+from conftest import HEADER, METADATA, many_tiles, write_archive
 
 
 def built_and_published(tmp_path, tiles):
@@ -96,6 +98,22 @@ class TestWhatDiffers:
         assert "the metadata differs" in text and "someone else" in text
         assert "the tiles are equal" in text
 
+    @pytest.mark.parametrize(
+        "change, expected",
+        [
+            ({"tile_size": 256.0}, "tile_size: built 256.0, published 256"),
+            ({"note": None}, "note: built null, published (missing)"),
+        ],
+        ids=["another number format", "a null entry"],
+    )
+    def test_metadata_is_compared_as_the_checksum_sees_it(self, tmp_path, small_tiles, change, expected):
+        # 256 == 256.0 and a missing key reads as None in Python; the checksum tells them apart.
+        built = write_archive(tmp_path / "built.pmtiles", small_tiles, {**METADATA, **change})
+        published = write_archive(tmp_path / "published.pmtiles", small_tiles)
+        text = "\n".join(check_reproducible.differences(built, published))
+        assert "the content checksums differ" in text
+        assert expected in text
+
     def test_a_changed_header_field_is_named(self, tmp_path, small_tiles):
         header = {**HEADER, "max_lat_e7": HEADER["max_lat_e7"] + 5}
         built = write_archive(tmp_path / "built.pmtiles", small_tiles, header=header)
@@ -110,8 +128,9 @@ class TestWhatDiffers:
 
 
 class FakeResponse:
-    def __init__(self, data: bytes):
+    def __init__(self, data: bytes, length: int | None = None):
         self.data, self.position = data, 0
+        self.headers = {} if length is None else {"Content-Length": str(length)}
 
     def __enter__(self):
         return self
@@ -134,7 +153,7 @@ class TestCommand:
 
         def urlopen(request, timeout):
             asked.append(request.full_url)
-            return FakeResponse(published.read_bytes())
+            return FakeResponse(published.read_bytes(), published.stat().st_size)
 
         monkeypatch.setattr(check_reproducible.urllib.request, "urlopen", urlopen)
         url = "https://example.org/releases/download/v0/ch-test-r3.pmtiles"
@@ -142,17 +161,38 @@ class TestCommand:
         assert asked == [url]
         assert "operating-system" in capsys.readouterr().out
 
-    def test_a_download_that_fails_is_said_in_a_sentence(self, tmp_path, small_tiles, capsys, monkeypatch):
+    @pytest.mark.parametrize(
+        "error", [OSError("connection reset"), http.client.IncompleteRead(b""), http.client.BadStatusLine("nonsense")],
+        ids=["OSError", "IncompleteRead", "BadStatusLine"],
+    )
+    def test_a_download_that_fails_is_said_in_a_sentence(self, tmp_path, small_tiles, capsys, monkeypatch, error):
         built, _ = built_and_published(tmp_path, small_tiles)
 
         def urlopen(request, timeout):
-            raise OSError("connection reset")
+            raise error
 
         monkeypatch.setattr(check_reproducible.urllib.request, "urlopen", urlopen)
         code = check_reproducible.run([str(built), "--sha256", "0" * 64, "--published", "https://example.org/x.pmtiles"])
         out = capsys.readouterr().out
         assert code == 1
-        assert "could not be read" in out and "connection reset" in out
+        assert "could not be read" in out and str(error) in out
+
+    def test_a_download_that_breaks_off_does_not_blame_the_published_file(self, tmp_path, small_tiles, capsys, monkeypatch):
+        # http.client returns an empty block for a connection closed early; it raises nothing.
+        built, published = built_and_published(tmp_path, small_tiles)
+        data = published.read_bytes()
+
+        def urlopen(request, timeout):
+            return FakeResponse(data[:100], len(data))
+
+        monkeypatch.setattr(check_reproducible.urllib.request, "urlopen", urlopen)
+        expected = archive.sha256_of(published)
+        flip(built, built.stat().st_size - 1)
+        code = check_reproducible.run([str(built), "--sha256", expected, "--published", "https://example.org/x.pmtiles"])
+        out = capsys.readouterr().out
+        assert code == 1
+        assert f"ended after 100 of {len(data)} bytes" in out
+        assert "does not have the expected checksum" not in out
 
     def test_a_built_file_that_is_missing_is_said_in_a_sentence(self, tmp_path, capsys):
         code = check_reproducible.run([str(tmp_path / "build" / "ch-rotsee.pmtiles"), "--sha256", "0" * 64])

@@ -356,37 +356,37 @@ def write(path: Path, entries, per_zoom, top: Level, name: str, attribution: str
     # by make_manifest.py keeps the old bytes, and a reader never sees a
     # half-written archive.
     tmp = path.with_name(path.name + ".tmp")
-    with open(tmp, "wb") as f:
-        writer = Writer(f)
-        for tile_id, data in entries:
-            writer.write_tile(tile_id, data)
-        writer.finalize(
-            {
-                "tile_type": TileType.WEBP,
-                "tile_compression": Compression.NONE,
-                "min_zoom": zooms[0],
-                "max_zoom": zooms[-1],
-                "min_lon_e7": int(west * 1e7),
-                "min_lat_e7": int(south * 1e7),
-                "max_lon_e7": int(east * 1e7),
-                "max_lat_e7": int(north * 1e7),
-                "center_zoom": zooms[0],
-                "center_lon_e7": int((west + east) / 2 * 1e7),
-                "center_lat_e7": int((south + north) / 2 * 1e7),
-            },
-            {
-                "name": name,
-                "encoding": "terrarium-webp",
-                "tile_size": 256,
-                "attribution": attribution,
-            },
-        )
-    # The gzip headers name the machine's operating system; a fixed value
-    # takes that difference between machines out of the file (archive.py).
     try:
+        with open(tmp, "wb") as f:
+            writer = Writer(f)
+            for tile_id, data in entries:
+                writer.write_tile(tile_id, data)
+            writer.finalize(
+                {
+                    "tile_type": TileType.WEBP,
+                    "tile_compression": Compression.NONE,
+                    "min_zoom": zooms[0],
+                    "max_zoom": zooms[-1],
+                    "min_lon_e7": int(west * 1e7),
+                    "min_lat_e7": int(south * 1e7),
+                    "max_lon_e7": int(east * 1e7),
+                    "max_lat_e7": int(north * 1e7),
+                    "center_zoom": zooms[0],
+                    "center_lon_e7": int((west + east) / 2 * 1e7),
+                    "center_lat_e7": int((south + north) / 2 * 1e7),
+                },
+                {
+                    "name": name,
+                    "encoding": "terrarium-webp",
+                    "tile_size": 256,
+                    "attribution": attribution,
+                },
+            )
+        # The gzip headers name the machine's operating system; a fixed value
+        # takes that difference between machines out of the file (archive.py).
         normalise_gzip_headers(tmp)
-    except BaseException:
-        tmp.unlink(missing_ok=True)  # leave no unfinished archive behind
+    except BaseException:  # Ctrl-C and a full disk too: leave no unfinished archive behind
+        tmp.unlink(missing_ok=True)
         raise
     os.replace(tmp, path)
 

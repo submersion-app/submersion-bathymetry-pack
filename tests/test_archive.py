@@ -2,12 +2,21 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 
 import pytest
 from pmtiles.reader import MmapSource, Reader, all_tiles
-from pmtiles.tile import Compression, deserialize_directory, deserialize_header, tileid_to_zxy
+from pmtiles.tile import (
+    Compression,
+    Entry,
+    deserialize_directory,
+    deserialize_header,
+    serialize_directory,
+    serialize_header,
+    tileid_to_zxy,
+)
 
 import archive
 from conftest import HEADER, METADATA, many_tiles, write_archive
@@ -41,6 +50,28 @@ def set_os_bytes(path, value: int) -> None:
         for offset in offsets:
             f.seek(offset + 9)
             f.write(bytes([value]))
+
+
+def with_directory(path, directory: bytes, metadata: bytes, compression=Compression.GZIP, **fields):
+    """Rewrites an archive with another root directory and metadata, both
+    given as they are to stand in the file; fields change the header."""
+    raw = path.read_bytes()
+    header = deserialize_header(raw[:127])
+    tile_data = raw[header["tile_data_offset"] :]
+    metadata_offset = 127 + len(directory)
+    data_offset = metadata_offset + len(metadata)
+    header.update(
+        internal_compression=compression,
+        root_length=len(directory),
+        metadata_offset=metadata_offset,
+        metadata_length=len(metadata),
+        leaf_directory_offset=data_offset,
+        leaf_directory_length=0,
+        tile_data_offset=data_offset,
+        **fields,
+    )
+    path.write_bytes(serialize_header(header) + directory + metadata + tile_data)
+    return path
 
 
 def expected_content_sha256(header: dict, metadata: dict, tiles: dict[int, bytes]) -> str:
@@ -276,9 +307,43 @@ class TestCommand:
 
 
 class TestDamagedArchives:
-    def test_a_cut_off_directory_is_a_plain_error(self, tmp_path, small_tiles):
-        import gzip
+    METADATA_BYTES = gzip.compress(json.dumps(METADATA).encode("utf-8"), mtime=0)
 
+    def test_an_archive_without_compression_is_refused_but_not_called_damaged(self, tmp_path, small_tiles):
+        # Valid PMTiles, but the library reads gzip directories only.
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        raw = path.read_bytes()
+        header = deserialize_header(raw[:127])
+        root = gzip.decompress(raw[127 : 127 + header["root_length"]])
+        with_directory(path, root, json.dumps(METADATA).encode("utf-8"), Compression.NONE)
+        for call in (archive.content_sha256, archive.metadata, archive.gzip_stream_offsets):
+            with pytest.raises(ValueError, match="not gzip") as error:
+                call(path)
+            assert "damaged" not in str(error.value)
+
+    def test_more_tiles_than_the_header_states_stop_the_run(self, tmp_path, small_tiles):
+        # Without a limit, this run length would keep the loop going for days.
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        with_directory(path, serialize_directory([Entry(5, 0, 4, 2**40)]), self.METADATA_BYTES)
+        with pytest.raises(ValueError, match="more tiles than the 3 its header states"):
+            archive.content_sha256(path)
+
+    @pytest.mark.parametrize("entry", [Entry(2**64, 0, 4, 1), Entry(5, 0, 4, 2**64)], ids=["tile id", "run length"])
+    def test_a_tile_id_beyond_the_last_zoom_stops_the_run(self, tmp_path, small_tiles, entry):
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        # A header may leave the count at 0, for unknown; then only the ids are a limit.
+        with_directory(path, serialize_directory([entry]), self.METADATA_BYTES, addressed_tiles_count=0)
+        with pytest.raises(ValueError, match="beyond zoom 31"):
+            archive.content_sha256(path)
+
+    def test_a_header_without_a_tile_count_is_accepted(self, tmp_path, small_tiles):
+        path = write_archive(tmp_path / "a.pmtiles", small_tiles)
+        before = archive.content_sha256(path)
+        root = path.read_bytes()[127 : 127 + deserialize_header(path.read_bytes()[:127])["root_length"]]
+        with_directory(path, root, self.METADATA_BYTES, addressed_tiles_count=0)
+        assert archive.content_sha256(path) == before
+
+    def test_a_cut_off_directory_is_a_plain_error(self, tmp_path, small_tiles):
         path = write_archive(tmp_path / "a.pmtiles", small_tiles)
         offset = archive.gzip_stream_offsets(path)[0]
         header, _, _ = read_back(path)
@@ -331,3 +396,23 @@ class TestBuildWriter:
         with pytest.raises(ValueError, match="not gzip"):
             build_water.write(path, [(349525, b"tile")], {10: [1, 4]}, top, "ch-test", "(c) test")
         assert list(tmp_path.iterdir()) == []
+
+    @pytest.mark.parametrize("stop", [OSError("No space left on device"), KeyboardInterrupt()], ids=["disk full", "Ctrl-C"])
+    def test_a_build_that_stops_while_writing_keeps_the_old_archive_only(self, tmp_path, monkeypatch, stop):
+        import numpy as np
+
+        import build_water
+        from prototype import Level
+
+        def fail(self, header, metadata):
+            self.f.write(b"half an archive")
+            raise stop
+
+        monkeypatch.setattr(build_water.Writer, "finalize", fail)
+        top = Level(10, 535, 358, np.zeros((256, 256), dtype="float32"))
+        path = tmp_path / "ch-test.pmtiles"
+        path.write_bytes(b"the archive built before")
+        with pytest.raises(type(stop)):
+            build_water.write(path, [(349525, b"tile")], {10: [1, 4]}, top, "ch-test", "(c) test")
+        assert [p.name for p in tmp_path.iterdir()] == ["ch-test.pmtiles"]
+        assert path.read_bytes() == b"the archive built before"

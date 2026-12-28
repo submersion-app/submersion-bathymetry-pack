@@ -5,7 +5,8 @@ Two things about a PMTiles archive are settled here.
 The gzip byte. The pmtiles writer wraps the root directory, every leaf
 directory and the metadata in gzip. A gzip header names the operating system
 it was written on (byte 9 of the stream), and that byte follows the machine
-and the Python version: 10 in every published archive, 3 or 255 elsewhere.
+and the Python version: 10 in every published archive, elsewhere for example
+3 (Linux), 19 (macOS) or 255 (Python 3.14).
 normalise_gzip_headers() sets it to 10 in a finished archive. With that, a
 build gives the published file byte for byte on the machines compared so
 far (Windows and Linux, Python 3.12, the pinned packages). The compressed
@@ -14,8 +15,9 @@ that is another one, the file differs and the content checksum does not.
 
 The content checksum. content_sha256() is a SHA-256 over what an archive
 holds and not over how it is wrapped, so two archives with the same content
-have the same checksum even when their gzip bytes differ. A lake gets a new
-revision only when this checksum changes. It covers, in this order:
+have the same checksum even when their gzip bytes differ. It is made to
+decide whether a lake needs a new revision. make_manifest.py does not use
+it: it still compares the SHA-256 of the file. It covers, in this order:
 
 1. the line "submersion-bathymetry-pack content 1";
 2. the header fields that describe the content (tile type, tile compression,
@@ -73,6 +75,8 @@ CONTENT_FIELDS = (
     "center_lat_e7",
 )
 MAX_DIRECTORY_DEPTH = 4  # as the PMTiles reader allows
+MAX_ZOOM = 31  # the last zoom level PMTiles has ids for
+TILE_ID_END = (4 ** (MAX_ZOOM + 1) - 1) // 3  # one more than the last tile id
 # What reading a damaged gzip stream or directory raises (BadGzipFile is an OSError).
 DAMAGED = (OSError, EOFError, zlib.error, IndexError)
 
@@ -103,9 +107,16 @@ def _header(mapping: mmap.mmap, path: Path) -> dict:
 def _archive(path: Path) -> Iterator[tuple[mmap.mmap, dict]]:
     """The mapped file and its header. Whatever reading its directories and
     gzip streams raises inside the block becomes one ValueError; a file that
-    cannot be opened stays the OSError it is."""
+    cannot be opened stays the OSError it is. Only archives with gzip
+    directories are read: the pack publishes no other, and the pmtiles
+    library unpacks no other."""
     with _mapped(path) as mapping:
         header = _header(mapping, path)
+        if header["internal_compression"] != Compression.GZIP:
+            raise ValueError(
+                f"{path}: directories and metadata are not gzip ({header['internal_compression'].name}); "
+                "the pack publishes gzip only"
+            )
         try:
             yield mapping, header
         except DAMAGED as ex:
@@ -127,18 +138,9 @@ def _directories(mapping: mmap.mmap, header: dict, offset: int, length: int, dep
 
 def gzip_stream_offsets(path: Path) -> list[int]:
     """File offsets of every gzip stream: root directory, metadata, leaves."""
-    with _mapped(path) as mapping:
-        header = _header(mapping, path)
-        if header["internal_compression"] != Compression.GZIP:
-            raise ValueError(
-                f"{path}: directories and metadata are not gzip ({header['internal_compression'].name}); "
-                "the pack publishes gzip only"
-            )
+    with _archive(path) as (mapping, header):
         offsets = [header["metadata_offset"]]
-        try:
-            offsets += [o for o, _ in _directories(mapping, header, header["root_offset"], header["root_length"])]
-        except DAMAGED as ex:
-            raise ValueError(f"{path}: a directory cannot be read: {ex!r}") from ex
+        offsets += [o for o, _ in _directories(mapping, header, header["root_offset"], header["root_length"])]
         for offset in offsets:
             if mapping[offset : offset + len(GZIP_MAGIC)] != GZIP_MAGIC:
                 raise ValueError(f"{path}: no gzip stream at byte {offset}")
@@ -197,11 +199,7 @@ def _fields(header: dict) -> dict:
 
 
 def _metadata(mapping: mmap.mmap, header: dict, path: Path):
-    raw = mapping[header["metadata_offset"] : header["metadata_offset"] + header["metadata_length"]]
-    if header["internal_compression"] == Compression.GZIP:
-        raw = gzip.decompress(raw)
-    elif header["internal_compression"] != Compression.NONE:
-        raise ValueError(f"{path}: cannot read {header['internal_compression'].name} metadata")
+    raw = gzip.decompress(mapping[header["metadata_offset"] : header["metadata_offset"] + header["metadata_length"]])
     try:
         return json.loads(raw)
     except ValueError as ex:
@@ -212,11 +210,20 @@ def _tiles(mapping: mmap.mmap, header: dict, path: Path) -> Iterator[tuple[int, 
     """Every tile as (tile id, bytes), in ascending tile id. A tile stored
     once for several ids comes once per id."""
     data = header["tile_data_offset"]
+    stated = header["addressed_tiles_count"]  # 0 means the writer did not know
+    seen = 0
     last = -1
     for _, entries in _directories(mapping, header, header["root_offset"], header["root_length"]):
         for entry in entries:
             if entry.run_length == 0:
                 continue
+            # Both limits are checked before counting through the run length,
+            # which in a damaged directory can be any number.
+            if entry.tile_id + entry.run_length > TILE_ID_END:
+                raise ValueError(f"{path}: tile {entry.tile_id} (run length {entry.run_length}) is beyond zoom {MAX_ZOOM}")
+            seen += entry.run_length
+            if stated and seen > stated:
+                raise ValueError(f"{path}: the directory lists more tiles than the {stated} its header states")
             tile = mapping[data + entry.offset : data + entry.offset + entry.length]
             if len(tile) != entry.length:
                 raise ValueError(f"{path}: tile {entry.tile_id} reaches past the end of the file")

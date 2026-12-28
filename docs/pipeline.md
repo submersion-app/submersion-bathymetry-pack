@@ -830,8 +830,8 @@ repeats the comparison on Linux for every pull request. Two parts of
   directory and the metadata in gzip, and a gzip header names the operating
   system it was written on. That byte follows the machine and the Python
   version: it is 10 in every published archive (all 1,954 were read on
-  2026-12-28) and 3 or 255 elsewhere. `build_water.py` sets it to 10 in the
-  finished archive.
+  2026-12-28), and elsewhere for example 3 (Linux), 19 (macOS) or 255
+  (Python 3.14). `build_water.py` sets it to 10 in the finished archive.
 - **The content checksum** (`contentSha256`). A SHA-256 over what an archive
   holds (its tiles, the header fields that describe them and the metadata)
   and not over how it is wrapped. Two archives with the same content have
@@ -843,7 +843,9 @@ machine's deflate library, and a Python built against another one (zlib-ng,
 for example) can compress the same directory to different bytes. On such a
 machine the file checksum differs although the content checksum is the same.
 That is what the content checksum is for: it says whether the lake itself
-changed.
+changed. `make_manifest.py` does not use it yet. It compares file checksums
+(see [Revisions](#revisions)), so on such a machine it would give an
+unchanged lake a new revision.
 
 ```sh
 .venv/Scripts/python pipeline/archive.py build/v0/ch-rotsee.pmtiles
@@ -855,19 +857,38 @@ data and compares the result with the published `ch-rotsee-r3.pmtiles`
 (`pipeline/check_reproducible.py`). To run the same check by hand:
 
 ```sh
+rm -f build/ci/ch-rotsee.pmtiles build/ci/ch-rotsee-level.json   # or nothing is rebuilt
+rm -rf cache/swissalti3d/rotsee                                  # fetched again, 22 MB
 .venv/Scripts/python pipeline/build_all.py --release ci rotsee
 .venv/Scripts/python pipeline/check_reproducible.py build/ci/ch-rotsee.pmtiles \
     --sha256 c84e5daf95b843494628d6c516f334c9676836a660f1875f703fa5bf45be0760 \
     --published https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-rotsee-r3.pmtiles
 ```
 
+The first two lines matter. `build_all.py` skips a lake whose archive and
+level file exist, so without the first a second run compares the old archive
+and reports success whatever was changed. The build merges every terrain
+tile in the lake's folder, so without the second a tile left over from an
+earlier version of the fetch script would go into the result. CI starts from
+an empty folder each time.
+
 When the two differ, it says where. For files of one size it lists the
 differing bytes and the part of the archive each lies in; for files of
 different sizes, the parts whose sizes differ. Either way it says whether
 the content or only the wrapper changed, and if the content did, which
-header fields, metadata entries and tiles (counted by zoom level). The
-check also fails when swisstopo publishes a newer edition of the Rotsee
-data; then the content differs although the pipeline did not change.
+header fields, metadata entries and tiles (counted by zoom level).
+
+The check also fails when swisstopo publishes a newer edition of the Rotsee
+data. Then the content differs although the pipeline did not change, and
+every pull request fails until the check knows the new archive:
+
+1. Make sure it is the data: run the check by hand on `main`. If it fails
+   there too, the pull request is not the cause.
+2. Publish the rebuilt Rotsee as its next revision
+   (`ch-rotsee-r4.pmtiles` after `r3`), as for any
+   [updated water](#revisions).
+3. In one pull request, set `PUBLISHED_URL` and `PUBLISHED_SHA256` in
+   `.github/workflows/ci.yml` to the new file, and change the command above.
 
 The in-memory prototype below is kept for format experiments.
 

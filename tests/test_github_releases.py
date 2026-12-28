@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 
 import pytest
 
@@ -93,6 +94,30 @@ class TestTagNames:
     def test_none(self):
         gh = FakeGh({("api",): (0, "", "")})
         assert GitHub("owner/pack", run=gh).tag_names("2026.12.28") == []
+
+
+class TestRunGh:
+    def test_a_call_that_hangs_is_an_error(self, monkeypatch):
+        def hangs(args, timeout=None, **options):
+            assert timeout, "without a limit the job would be ended without a word"
+            raise subprocess.TimeoutExpired(args, timeout)
+
+        monkeypatch.setattr(github_releases.subprocess, "run", hangs)
+        with pytest.raises(GitHubError, match="gh release upload v0 .*did not finish"):
+            github_releases.run_gh(["release", "upload", "v0", "manifest.json"])
+
+
+class TestIsAncestor:
+    @pytest.mark.parametrize("status, expected", [("ahead", True), ("identical", True), ("behind", False), ("diverged", False)])
+    def test_whether_a_commit_holds_a_release(self, status, expected):
+        gh = FakeGh({("api",): (0, status + "\n", "")})
+        assert GitHub("owner/pack", run=gh).is_ancestor("2026.12.28", "abc123") is expected
+        assert gh.calls == [["api", "repos/owner/pack/compare/2026.12.28...abc123?per_page=1", "--jq", ".status"]]
+
+    def test_an_answer_that_says_neither_stops(self):
+        gh = FakeGh({("api",): (0, "null\n", "")})
+        with pytest.raises(GitHubError, match="2026.12.28"):
+            GitHub("owner/pack", run=gh).is_ancestor("2026.12.28", "abc123")
 
 
 class TestDownload:

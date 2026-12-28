@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import copy
 
+import pytest
+
 import catalogue
 import release_notes
 import sample
@@ -33,6 +35,9 @@ class TestFirstRelease:
 
     def test_it_says_where_the_app_reads_the_manifest(self, tmp_path):
         assert "releases/latest/download/manifest.json" in release_notes.write(None, manifest(tmp_path))
+
+    def test_it_does_not_claim_that_no_lake_changed(self, tmp_path):
+        assert "unchanged" not in release_notes.write(None, manifest(tmp_path))
 
     def test_the_total_size_is_given(self, tmp_path):
         # 2000 + 16131349 + 5166942 bytes
@@ -111,6 +116,39 @@ class TestChanges:
         previous["waters"] = []
         assert len(release_notes.write(previous, current)) < 125000
 
+    def test_more_countries_shorten_the_lists_and_keep_the_counts(self, tmp_path):
+        current = manifest(tmp_path)
+        water = current["waters"][0]
+        countries = [a + b for a in "abcdefghij" for b in "abcdefghij"]
+        current["waters"] = [
+            dict(water, id=f"{country}-lake-{n}", country=country.upper(), name=f"A lake with a longer name {n:03d}")
+            for country in countries
+            for n in range(100)
+        ]
+        previous = copy.deepcopy(current)
+        previous["waters"] = []
+        notes = release_notes.write(previous, current)
+        assert len(notes) < 125000
+        assert "### Added (10,000)" in notes and "- **JJ**: " in notes
+        assert all(source["attribution"] in notes for source in sample.SOURCES)
+
+    @pytest.mark.parametrize("first", [True, False])
+    def test_credits_that_do_not_fit_are_linked(self, tmp_path, first):
+        current = manifest(tmp_path)
+        water, source = current["waters"][0], current["sources"][0]
+        current["sources"] = [dict(source, id=f"s-{n}", name=f"Source {n:03d}", attribution="A credit " * 20) for n in range(450)]
+        current["waters"] = [dict(water, id=f"ch-lake-{n}", name=f"Lake {n:03d}", sourceId=f"s-{n}") for n in range(450)]
+        previous = None if first else dict(copy.deepcopy(current), waters=[], sources=[])
+        notes = release_notes.write(previous, current)
+        assert len(notes) < 125000
+        tag = current["release"]
+        assert f"/blob/{tag}/catalogue/sources.json" in notes
+        assert f"/releases/download/{tag}/manifest.json" in notes
+        assert "450 sources" in notes
+
+    def test_credits_that_fit_are_written_out(self, tmp_path):
+        assert "sources.json" not in release_notes.write(None, manifest(tmp_path))
+
 
 class TestChanged:
     def test_equal_content_is_no_change(self, tmp_path):
@@ -118,6 +156,12 @@ class TestChanged:
         previous = copy.deepcopy(current)
         previous.update(release="2026.12.20", generated="2026-12-20")
         previous["outlines"] = dict(previous["outlines"], url="https://example.org/outlines.geojson")
+        assert not release_notes.changed(previous, current)
+
+    def test_the_order_of_the_sources_is_no_change(self, tmp_path):
+        current = manifest(tmp_path)
+        previous = copy.deepcopy(current)
+        previous["sources"].reverse()
         assert not release_notes.changed(previous, current)
 
     def test_a_corrected_outline_is_a_change(self, tmp_path):

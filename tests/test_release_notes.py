@@ -86,7 +86,7 @@ class TestChanges:
 
     def test_no_change_is_said_plainly(self, tmp_path):
         current = manifest(tmp_path)
-        assert "No lake or source changed" in release_notes.write(copy.deepcopy(current), current)
+        assert "No lake, outline or source changed" in release_notes.write(copy.deepcopy(current), current)
 
     def test_a_long_list_is_cut_and_counted(self, tmp_path):
         current = manifest(tmp_path)
@@ -116,8 +116,18 @@ class TestChanged:
     def test_equal_content_is_no_change(self, tmp_path):
         current = manifest(tmp_path)
         previous = copy.deepcopy(current)
-        previous.update(release="2026.12.20", generated="2026-12-20", outlines={"url": "x", "size": 1, "sha256": "0" * 64})
+        previous.update(release="2026.12.20", generated="2026-12-20")
+        previous["outlines"] = dict(previous["outlines"], url="https://example.org/outlines.geojson")
         assert not release_notes.changed(previous, current)
+
+    def test_a_corrected_outline_is_a_change(self, tmp_path):
+        current = manifest(tmp_path)
+        previous = copy.deepcopy(current)
+        previous["release"] = "2026.12.20"
+        previous["outlines"]["sha256"] = "0" * 64
+        assert release_notes.changed(previous, current)
+        notes = release_notes.write(previous, current)
+        assert "### Outlines" in notes and "No lake" not in notes
 
     def test_any_lake_or_source_difference_is_a_change(self, tmp_path):
         current = manifest(tmp_path)

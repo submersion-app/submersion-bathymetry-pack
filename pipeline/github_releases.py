@@ -79,6 +79,12 @@ class GitHub:
             for r in listed
         ]
 
+    def tag_names(self, prefix: str) -> list[str]:
+        """The git tags that start with prefix, whether or not a release
+        belongs to them."""
+        out = self._gh("api", "--paginate", f"repos/{self.repository}/git/matching-refs/tags/{prefix}", "--jq", ".[].ref")
+        return [line.removeprefix("refs/tags/") for line in out.splitlines() if line.strip()]
+
     def download(self, tag: str, name: str, folder: Path) -> Path:
         """Fetches one asset of a release into folder; returns its path."""
         folder = Path(folder)

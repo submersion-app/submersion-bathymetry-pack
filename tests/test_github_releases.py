@@ -84,6 +84,17 @@ class TestReleases:
         ]
 
 
+class TestTagNames:
+    def test_git_tags_that_start_with_a_prefix(self):
+        gh = FakeGh({("api",): (0, "refs/tags/2026.12.28\nrefs/tags/2026.12.28.2\n", "")})
+        assert GitHub("owner/pack", run=gh).tag_names("2026.12.28") == ["2026.12.28", "2026.12.28.2"]
+        assert gh.calls == [["api", "--paginate", "repos/owner/pack/git/matching-refs/tags/2026.12.28", "--jq", ".[].ref"]]
+
+    def test_none(self):
+        gh = FakeGh({("api",): (0, "", "")})
+        assert GitHub("owner/pack", run=gh).tag_names("2026.12.28") == []
+
+
 class TestDownload:
     def test_one_asset_is_fetched_into_a_folder(self, tmp_path):
         def gh(args):

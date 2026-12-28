@@ -6,8 +6,8 @@ In this order, and stopping at the first thing that is wrong:
    published with the stated size and SHA-256 (check_catalogue.py).
 2. Pick the tag: today's date (UTC) as YYYY.MM.DD, then .2, .3 on one day.
 3. Assemble manifest.json (schema version 1) and outlines.geojson, and write
-   the notes by comparing with the previous dated release. Stop if no lake
-   and no source changed.
+   the notes by comparing with the previous dated release. Stop if no
+   lake, outline or source changed.
 4. Create the release as a draft that holds the two files, and compare what
    GitHub received with what was assembled.
 5. Publish it as a full release marked Latest. From then on
@@ -131,38 +131,59 @@ def _draft_holds(github, tag: str, files: list[Path], out: Path) -> bool:
     draft = github.release(tag)
     if draft is None or not draft["draft"] or set(draft["assets"]) != {p.name for p in files}:
         return False
-    for path in files:
-        held = draft["assets"][path.name]
-        if held.get("size") != path.stat().st_size:
-            return False
-        digest = held.get("digest")
-        if not digest:
-            digest = f"sha256:{_sha256(github.download(tag, path.name, out / 'draft'))}"
-        if digest != f"sha256:{_sha256(path)}":
-            return False
-    return True
+    return all(_asset_is(github, draft, tag, path, out / "draft") for path in files)
 
 
-def mirror(github, path: Path, sleep: Callable[[float], None]) -> None:
+def _asset_is(github, release: dict, tag: str, path: Path, folder: Path) -> bool:
+    """Whether the release holds this file under its name: same size and
+    SHA-256. Without a checksum from GitHub, the asset is downloaded."""
+    held = release["assets"].get(path.name)
+    if held is None or held.get("size") != path.stat().st_size:
+        return False
+    digest = held.get("digest") or f"sha256:{_sha256(github.download(tag, path.name, folder))}"
+    return digest == f"sha256:{_sha256(path)}"
+
+
+def mirror(github, path: Path, out: Path, sleep: Callable[[float], None]) -> None:
     """Replaces v0/manifest.json with the file at path and checks the result.
 
-    Replacing an asset deletes it and uploads the new one, so a failed
-    upload leaves the address empty until the next try succeeds: it is
-    tried several times, and the check reads back what GitHub now holds."""
-    expected = f"sha256:{_sha256(path)}"
+    Replacing an asset deletes it and uploads the new one, so every upload
+    empties the address for a moment, and a failed one leaves it empty. So
+    a failed upload is tried again, but a good one is never repeated: when
+    only the look at the result fails, the look is tried again, not the
+    upload."""
     error = "not tried"
     for attempt in range(1, MIRROR_ATTEMPTS + 1):
         try:
             github.upload_replacing(MIRROR_TAG, path)
-            held = (github.release(MIRROR_TAG) or {"assets": {}})["assets"].get(catalogue.MANIFEST_NAME, {})
-            if held.get("digest") == expected:
-                return
-            error = f"GitHub holds {held.get('digest')}, expected {expected}"
         except GitHubError as ex:
             error = str(ex)
+        else:
+            if _mirror_holds(github, path, out, sleep):
+                return
+            error = "GitHub holds another file than the one uploaded"
         if attempt < MIRROR_ATTEMPTS:
             sleep(5 * attempt)
     raise ReleaseError(f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME} could not be replaced: {error}")
+
+
+def _mirror_holds(github, path: Path, out: Path, sleep: Callable[[float], None]) -> bool:
+    """Whether v0 now holds the file. Reading is tried several times; if it
+    cannot be read at all, that is an error of its own, not a reason to
+    upload again."""
+    error = "not tried"
+    for attempt in range(1, MIRROR_ATTEMPTS + 1):
+        try:
+            held = github.release(MIRROR_TAG)
+            return held is not None and _asset_is(github, held, MIRROR_TAG, path, out / "check")
+        except GitHubError as ex:
+            error = str(ex)
+            if attempt < MIRROR_ATTEMPTS:
+                sleep(5 * attempt)
+    raise ReleaseError(
+        f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME} was uploaded but could not be checked: {error}. "
+        "Open the address in a browser; if it is not the new manifest, run the Release workflow with mirror_only ticked"
+    )
 
 
 def release(cat_root: Path, github, repository: str, out: Path, today: datetime.date, target: str | None,
@@ -178,11 +199,14 @@ def release(cat_root: Path, github, repository: str, out: Path, today: datetime.
         _check_mirror_target(github)
 
     releases = github.releases()
-    tag = next_tag(today, [r["tag_name"] for r in releases])
+    # Git tags count too: one left behind by a deleted release would be
+    # reused, and would keep pointing at its old commit.
+    taken = [r["tag_name"] for r in releases] + github.tag_names(today.strftime("%Y.%m.%d"))
+    tag = next_tag(today, taken)
     previous = previous_manifest(github, releases, out)
     built = catalogue.build_release(cat, tag, repository)
     if not release_notes.changed(previous, built.manifest):
-        raise ReleaseError(f"no lake and no source changed since release {previous['release']}; nothing to release")
+        raise ReleaseError(f"no lake, outline or source changed since release {previous['release']}; nothing to release")
 
     manifest = _write(out / catalogue.MANIFEST_NAME, built.manifest_bytes)
     outlines = _write(out / catalogue.OUTLINES_NAME, built.outlines_bytes)
@@ -201,14 +225,21 @@ def release(cat_root: Path, github, repository: str, out: Path, today: datetime.
             f"the draft {tag} does not hold exactly the two assembled files, so it was not published. "
             "Nothing public changed. Delete the draft on the releases page and run the workflow again."
         )
-    github.publish(tag)
-    state = None
-    for attempt in range(LATEST_CHECKS):  # GitHub may take a moment to show it
-        state = {r["tag_name"]: r for r in github.releases()}.get(tag)
-        if state is not None and state["latest"]:
-            break
-        if attempt < LATEST_CHECKS - 1:
-            sleep(3)
+    try:
+        github.publish(tag)
+        state = None
+        for attempt in range(LATEST_CHECKS):  # GitHub may take a moment to show it
+            state = {r["tag_name"]: r for r in github.releases()}.get(tag)
+            if state is not None and state["latest"]:
+                break
+            if attempt < LATEST_CHECKS - 1:
+                sleep(3)
+    except GitHubError as ex:
+        raise ReleaseError(
+            f"publishing {tag} did not finish cleanly ({ex}), so it may or may not be public. Look at the releases page: "
+            f"if {tag} is there as the latest release, run the Release workflow again with mirror_only ticked; "
+            "if it is still a draft, delete the draft and run the workflow again."
+        ) from ex
     if state is None or state["draft"] or state["prerelease"] or not state["latest"]:
         raise ReleaseError(
             f"release {tag} was published but is not shown as a full release marked Latest: {state}. "
@@ -218,7 +249,7 @@ def release(cat_root: Path, github, repository: str, out: Path, today: datetime.
 
     if do_mirror:
         try:
-            mirror(github, mirror_file, sleep)
+            mirror(github, mirror_file, out, sleep)
         except ReleaseError as ex:
             raise ReleaseError(
                 f"release {tag} is published and Latest, but the mirror failed: {ex}. "
@@ -247,7 +278,7 @@ def mirror_only(github, out: Path, dry_run: bool, sleep: Callable[[float], None]
     if dry_run:
         say(f"dry run: would replace {MIRROR_TAG}/{catalogue.MANIFEST_NAME} with the schema version 0 form of release {tag}")
         return tag
-    mirror(github, mirror_file, sleep)
+    mirror(github, mirror_file, out, sleep)
     say(f"{MIRROR_TAG}/{catalogue.MANIFEST_NAME} replaced with the schema version 0 form of release {tag}")
     return tag
 
@@ -263,6 +294,8 @@ def run(argv: list[str] | None = None, github=None, today: datetime.date | None 
     parser.add_argument("--mirror-only", action="store_true", help="publish no release; repeat the mirror for the release that is Latest")
     parser.add_argument("--dry-run", action="store_true", help="check, assemble and write the notes; change nothing on GitHub")
     args = parser.parse_args(argv)
+    if args.mirror_only and args.no_mirror:
+        parser.error("--mirror-only with the mirror switched off (--no-mirror, or mirror_v0 unticked) asks for nothing")
 
     lines: list[str] = []
 

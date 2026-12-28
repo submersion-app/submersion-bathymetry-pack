@@ -16,11 +16,20 @@ NAMES_PER_COUNTRY = 40
 MANIFEST_URL = "https://github.com/submersion-app/submersion-bathymetry-pack/releases/latest/download/manifest.json"
 
 
+def _outlines_changed(previous: dict, current: dict) -> bool:
+    return (previous.get("outlines") or {}).get("sha256") != current["outlines"]["sha256"]
+
+
 def changed(previous: dict | None, current: dict) -> bool:
-    """Whether the lakes or sources differ, the only things a release is for."""
+    """Whether the lakes, the sources or the outlines differ: the things a
+    release is for."""
     if previous is None:
         return True
-    return previous.get("waters") != current["waters"] or previous.get("sources") != current["sources"]
+    return (
+        previous.get("waters") != current["waters"]
+        or previous.get("sources") != current["sources"]
+        or _outlines_changed(previous, current)
+    )
 
 
 def _size(count: int) -> str:
@@ -74,7 +83,7 @@ def _changes(previous: dict, current: dict) -> list[str]:
     new_sources = {s["id"]: s for s in current["sources"]}
     lines = [f"## Changes since {previous['release']}", ""]
     if not changed(previous, current):
-        return [*lines, "No lake or source changed.", ""]
+        return [*lines, "No lake, outline or source changed.", ""]
     lines += _section("Added", added)
     lines += _section("Updated", updated)
     lines += _section("Details changed", details)
@@ -86,6 +95,8 @@ def _changes(previous: dict, current: dict) -> list[str]:
     ):
         if sources:
             lines += [f"### {title}", "", *(f"- {s['name']}" for s in sources), ""]
+    if _outlines_changed(previous, current) and not added and not removed:
+        lines += ["### Outlines", "", "The outline of at least one lake was corrected. The app downloads the outlines file again.", ""]
     if updated:
         lines += [
             "An updated lake has a new archive under a new file name. The app downloads it again;"

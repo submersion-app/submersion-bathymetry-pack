@@ -69,12 +69,13 @@ wrong:
 1. Checks the catalogue (`check_catalogue.py`), then asks GitHub's release
    API whether every archive the catalogue names is published with the
    stated size and SHA-256. No archive is downloaded.
-2. Picks the tag from today's date (UTC).
+2. Picks the tag from today's date (UTC). A tag name that a draft or a
+   bare git tag already uses is skipped.
 3. Assembles `manifest.json` (schema version 1) and `outlines.geojson`, and
    writes the notes by comparing with the previous dated release: lakes
    added, updated and removed by country, new sources, totals, and every
-   source's credit with its two links. If no lake and no source changed, it
-   stops: there is nothing to release.
+   source's credit with its two links. If no lake, outline or source
+   changed, it stops: there is nothing to release.
 4. Creates the release as a draft holding the two files, and compares the
    size and SHA-256 GitHub reports for each with what was assembled.
 5. Publishes the draft as a full release marked Latest.
@@ -89,7 +90,7 @@ Nothing on GitHub changes before step 4, and nothing public before step 5.
 | --- | --- | --- |
 | `dry_run` | off | Steps 1 to 3 only. Publishes nothing. May be run from any branch. |
 | `mirror_v0` | on | Step 6. Untick it once no app build in use reads `v0/manifest.json`. |
-| `mirror_only` | off | Publishes no release: repeats step 6 for the release that is marked Latest. |
+| `mirror_only` | off | Publishes no release: repeats step 6 for the release that is marked Latest. Needs `mirror_v0` ticked. |
 
 A real release runs from `main` only. The script publishes only inside the
 workflow; on a machine it does a dry run and nothing else:
@@ -106,10 +107,12 @@ The run's log and summary say which step stopped and why.
 | It says | What happened | What to do |
 | --- | --- | --- |
 | a list of problems, then "nothing was published" | The catalogue failed a check, or an archive is not published as the catalogue states. | Fix the catalogue in a pull request (or publish the missing archive), then run again. |
-| "nothing to release" | No lake and no source changed since the last release. | Nothing. To repair the mirror alone, use `mirror_only`. |
+| "nothing to release" | No lake, outline or source changed since the last release. | Nothing. To repair the mirror alone, use `mirror_only`. |
 | "release v0 or its manifest.json is missing" | The mirror has nowhere to go. | Run with `mirror_v0` unticked, and find out why it is missing. |
 | "the draft ... was not published" | The upload of the two files went wrong. Nothing public changed. | Delete the draft on the releases page and run again. The new run takes the next number of the day. |
 | "published but is not shown as ... Latest" | The release is public, but GitHub does not show it as Latest. | Open the release, choose **Edit**, tick **Set as the latest release**. Then run with `mirror_only`. |
+| "publishing ... did not finish cleanly" | GitHub did not answer while the draft was being published, so the script cannot tell whether it is public. | Look at the releases page. If the release is there as Latest, run with `mirror_only`. If it is still a draft, delete the draft and run again. |
+| "was uploaded but could not be checked" | The new `v0/manifest.json` was uploaded, but GitHub could not be read afterwards. | Open `releases/download/v0/manifest.json` in a browser. If it does not name the new release, run with `mirror_only`. |
 | "is published and Latest, but the mirror failed" | The release is fine. `v0/manifest.json` may be missing or old. | Run again with `mirror_only` ticked. Do this soon: while the file is missing, older app builds cannot refresh their lake list. |
 
 A draft left behind by a failed run is harmless: it is not public and has no

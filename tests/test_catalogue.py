@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 
@@ -51,6 +52,13 @@ class TestSplit:
         del outlines["features"][0]
         with pytest.raises(catalogue.CatalogueError, match="ch-rotsee"):
             catalogue.split(sample.manifest(), outlines, tmp_path)
+
+    def test_an_outline_listed_twice_stops_the_split(self, tmp_path):
+        outlines = sample.outlines()
+        outlines["features"].append(copy.deepcopy(outlines["features"][0]))
+        with pytest.raises(catalogue.CatalogueError, match="ch-rotsee.*twice"):
+            catalogue.split(sample.manifest(), outlines, tmp_path)
+        assert not (tmp_path / "sources.json").exists()
 
     def test_an_id_that_could_leave_the_folder_stops_the_split(self, tmp_path):
         manifest, outlines = sample.manifest(), sample.outlines()
@@ -105,6 +113,16 @@ class TestRoundTrip:
         damage(cat)
         problems = catalogue.round_trip_differences(sample.manifest(), sample.outlines(), cat)
         assert problems and any(expected in p for p in problems)
+
+
+    def test_a_lake_or_outline_published_twice_is_reported(self, tmp_path):
+        cat = sample.split_into(tmp_path)
+        manifest, outlines = sample.manifest(), sample.outlines()
+        manifest["waters"].append(copy.deepcopy(manifest["waters"][0]))
+        outlines["features"].append(copy.deepcopy(outlines["features"][0]))
+        problems = catalogue.round_trip_differences(manifest, outlines, cat)
+        assert any("no-zzz-vatnet" in p and "manifest" in p and "twice" in p for p in problems), problems
+        assert any("ch-rotsee" in p and "outline" in p and "twice" in p for p in problems), problems
 
 
 class TestAssemble:
@@ -173,6 +191,17 @@ class TestAssemble:
             catalogue.build_release(cat, "trial", sample.REPO)
 
 
+    @pytest.mark.parametrize("generated", ["tomorrow", "2026-02-30", "20260102", "2026-01-02\n", ""])
+    def test_generated_has_to_be_a_date(self, tmp_path, generated):
+        with pytest.raises(catalogue.CatalogueError, match="YYYY-MM-DD"):
+            catalogue.build_release(sample.split_into(tmp_path), "trial", sample.REPO, generated=generated)
+
+    @pytest.mark.parametrize("tag", ["trial x", "a/b", "", "-x", "trial\n"])
+    def test_a_tag_has_to_fit_into_a_url(self, tmp_path, tag):
+        with pytest.raises(catalogue.CatalogueError, match="tag"):
+            catalogue.build_release(sample.split_into(tmp_path), tag, sample.REPO, generated="2026-01-02")
+
+
 class TestSchema0:
     def test_it_is_the_same_manifest_marked_as_the_prototype_format(self, tmp_path):
         built = catalogue.build_release(sample.split_into(tmp_path), "2026.12.28", sample.REPO)
@@ -199,6 +228,34 @@ class TestLoad:
         with pytest.raises(catalogue.CatalogueError, match="ch-rotsee.json"):
             catalogue.load(tmp_path)
 
+    @pytest.mark.parametrize(
+        "stray",
+        ["waters/ch-rotsee.json.bak", "waters/ch-rotsee.JSON5", "waters/ch-rotsee.geojson", "waters/more/ch-rotsee.json",
+         "outlines/ch-rotsee.json", "ch-rotsee.json", "ch-rotsee.geojson"],
+    )
+    def test_a_file_that_would_be_left_out_stops_the_load(self, tmp_path, stray):
+        sample.split_into(tmp_path)
+        path = tmp_path.joinpath(*stray.split("/"))
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("{}", "utf-8")
+        with pytest.raises(catalogue.CatalogueError, match="does not belong"):
+            catalogue.load(tmp_path)
+
+    def test_hidden_files_and_the_readme_are_no_problem(self, tmp_path):
+        sample.split_into(tmp_path)
+        (tmp_path / "README.md").write_text("x", "utf-8")
+        for folder in (tmp_path, tmp_path / "waters", tmp_path / "outlines"):
+            (folder / ".DS_Store").write_bytes(b"x")
+        assert len(catalogue.load(tmp_path).waters) == 3
+
+    def test_a_field_written_twice_is_refused(self, tmp_path):
+        sample.split_into(tmp_path)
+        path = tmp_path / "waters" / "ch-rotsee.json"
+        text = path.read_text("utf-8")
+        path.write_text(text.replace('"waterLevelM": 419.25', '"waterLevelM": 419.25, "waterLevelM": 1.0'), "utf-8")
+        with pytest.raises(catalogue.CatalogueError, match="ch-rotsee.json.*waterLevelM.*twice"):
+            catalogue.load(tmp_path)
+
     def test_a_missing_catalogue_says_so(self, tmp_path):
         with pytest.raises(catalogue.CatalogueError, match="sources.json"):
             catalogue.load(tmp_path / "nothing")
@@ -217,7 +274,7 @@ class TestTagsAndStores:
         assert catalogue.is_dated(tag)
         assert catalogue.generated_for(tag) == tag[:10].replace(".", "-")
 
-    @pytest.mark.parametrize("tag", ["v0", "2026.12.0", "2026.13.01", "2026.12.28.1", "2026.12.28.0", "2026.02.30", "store-2026.12.28", "2026.12.28-rc"])
+    @pytest.mark.parametrize("tag", ["v0", "2026.12.0", "2026.13.01", "2026.12.28.1", "2026.12.28.0", "2026.02.30", "store-2026.12.28", "2026.12.28-rc", "2026.12.28\n", "\u0662026.12.28"])
     def test_tags_that_are_not_dated_releases(self, tag):
         assert not catalogue.is_dated(tag)
 
@@ -225,7 +282,7 @@ class TestTagsAndStores:
     def test_stores(self, tag):
         assert catalogue.is_store(tag)
 
-    @pytest.mark.parametrize("tag", ["v1", "v0-d", "2026.12.28", "store-", "Store-1", "proto-rotsee-1", "store-a/b"])
+    @pytest.mark.parametrize("tag", ["v1", "v0-d", "2026.12.28", "store-", "Store-1", "proto-rotsee-1", "store-a/b", "store-a\n"])
     def test_tags_that_are_no_store(self, tag):
         assert not catalogue.is_store(tag)
 
@@ -237,5 +294,6 @@ class TestTagsAndStores:
             f"{sample.BASE}/v0/sub/x.pmtiles",
             f"{sample.BASE}/v0/x.pmtiles?download=1",
             f"{sample.BASE}/v0/",
+            f"{sample.BASE}/v0/no-x-r2.pmtiles\n",
         ):
             assert catalogue.parse_asset_url(url) is None, url

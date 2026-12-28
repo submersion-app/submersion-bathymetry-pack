@@ -26,4 +26,10 @@ python pipeline/assemble.py --release 2026.12.28 --out build/release
 `manifest.json` is described by [docs/manifest.schema.json](../docs/manifest.schema.json).
 An archive's bytes never change under a name: a changed archive gets the
 next revision (`<id>-r<n>.pmtiles`) in a new archive store, and the lake's
-file is updated to name it.
+file is updated to name it. `contentSha256` belongs to the archive too, and
+the checker cannot see that it is an old one, so compute it again once the
+archive is published:
+
+```sh
+python pipeline/fill_content_checksums.py <id>
+```

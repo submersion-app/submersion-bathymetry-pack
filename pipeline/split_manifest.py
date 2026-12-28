@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import sys
 import urllib.request
@@ -39,6 +40,21 @@ def read(source: str) -> bytes:
     request = urllib.request.Request(source, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=120) as response:
         return response.read()
+
+
+def read_json(source: str, name: str, lists: tuple[str, ...]) -> tuple[bytes, dict]:
+    """A published file, as bytes and as JSON: an object that holds these
+    lists of objects with an id. name says which file it should be."""
+    try:
+        raw = read(source)
+        data = json.loads(raw)
+    except (OSError, ValueError, http.client.HTTPException) as ex:  # URLError is an OSError
+        raise catalogue.CatalogueError(f"{source} cannot be read: {ex}") from ex
+    for key in lists:
+        items = data.get(key) if isinstance(data, dict) else None
+        if not isinstance(items, list) or not all(isinstance(i, dict) and "id" in i for i in items):
+            raise catalogue.CatalogueError(f"{source} is not {name}: it has no list of {key}")
+    return raw, data
 
 
 def compare(raw_manifest: bytes, manifest: dict, outlines: dict, cat: catalogue.Catalogue) -> int:
@@ -75,21 +91,22 @@ def run(argv: list[str] | None = None) -> int:
     parser.add_argument("--compare", action="store_true", help="write nothing; compare the catalogue with the published files")
     args = parser.parse_args(argv)
 
-    raw_manifest = read(args.manifest)
-    manifest = json.loads(raw_manifest)
-    raw_outlines = read(args.outlines or manifest["outlines"]["url"])
-    if hashlib.sha256(raw_outlines).hexdigest() != manifest["outlines"]["sha256"]:
-        print("the outlines file does not have the checksum the manifest states; nothing written")
-        return 1
-    outlines = json.loads(raw_outlines)
-
     try:
+        raw_manifest, manifest = read_json(args.manifest, "a pack manifest", ("sources", "waters"))
+        try:
+            outlines_url, stated = manifest["outlines"]["url"], manifest["outlines"]["sha256"]
+        except (KeyError, TypeError) as ex:
+            raise catalogue.CatalogueError(f"{args.manifest} names no outlines file") from ex
+        raw_outlines, outlines = read_json(args.outlines or outlines_url, "an outlines file", ("features",))
+        if hashlib.sha256(raw_outlines).hexdigest() != stated:
+            print("the outlines file does not have the checksum the manifest states; nothing written")
+            return 1
         if args.compare:
             return compare(raw_manifest, manifest, outlines, catalogue.load(args.catalogue))
         catalogue.split(manifest, outlines, args.catalogue)
         problems = catalogue.round_trip_differences(manifest, outlines, catalogue.load(args.catalogue))
     except catalogue.CatalogueError as ex:
-        print(ex)
+        catalogue.say(str(ex))
         return 1
     print(f"{len(manifest['waters'])} lakes, {len(manifest['sources'])} sources -> {args.catalogue}")
     if problems:

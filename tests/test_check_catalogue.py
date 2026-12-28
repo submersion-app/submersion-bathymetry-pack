@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import copy
+import io
 import json
+import sys
 
 import pytest
 
+import assemble
 import catalogue
 import check_catalogue
 import sample
@@ -135,6 +138,27 @@ class TestWaters:
         problems = problems_after(cat, lambda c: change(c.waters["ch-rotsee"]))
         assert any(p.startswith("ch-rotsee") and expected in p for p in problems), problems
 
+    @pytest.mark.parametrize(
+        "change, field",
+        [
+            (lambda w: w["asset"].__setitem__("sha256", "c" * 64 + "\n"), "asset/sha256"),
+            (lambda w: w.__setitem__("contentSha256", "c" * 64 + "\n"), "contentSha256"),
+            (lambda w: w.__setitem__("sourceDatetime", "2014-01-01T00:00:00Z\n"), "sourceDatetime"),
+            (lambda w: w.__setitem__("name", "Rot\tsee"), "name"),
+            (lambda w: w.__setitem__("name", "Rot\ud800see"), "name"),
+        ],
+        ids=["archive checksum", "content checksum", "survey date", "tab in the name", "half a character"],
+    )
+    def test_a_string_the_app_cannot_use_is_reported(self, cat, change, field):
+        # A pattern's $ also matches before a last line break in Python, but not in the app.
+        problems = problems_after(cat, lambda c: change(c.waters["ch-rotsee"]))
+        assert any(p.startswith(f"ch-rotsee: {field} holds") for p in problems), problems
+
+    @pytest.mark.parametrize("value", ["2014-13-01T00:00:00Z", "2014-02-30T00:00:00Z", "2014-01-01T99:00:00Z"])
+    def test_a_survey_date_that_does_not_exist_is_reported(self, cat, value):
+        problems = problems_after(cat, lambda c: c.waters["ch-rotsee"].__setitem__("sourceDatetime", value))
+        assert any(p.startswith("ch-rotsee") and "sourceDatetime" in p for p in problems), problems
+
     def test_a_new_store_is_accepted(self, cat):
         url = f"{sample.BASE}/store-2026.12.28-ch-rotsee/ch-rotsee-r4.pmtiles"
         assert problems_after(cat, lambda c: c.waters["ch-rotsee"]["asset"].__setitem__("url", url)) == []
@@ -176,6 +200,11 @@ class TestSources:
             (lambda s: s.__setitem__("attribution", ""), "attribution"),
             (lambda s: s.__setitem__("url", "http://www.swisstopo.admin.ch/x"), "url"),
             (lambda s: s.__setitem__("licenseUrl", "https://"), "licenseUrl"),
+            (lambda s: s.__setitem__("licenseUrl", "https://?x"), "licenseUrl"),
+            (lambda s: s.__setitem__("url", "https://#top"), "url"),
+            (lambda s: s.__setitem__("url", "https://a:b/"), "url"),
+            (lambda s: s.__setitem__("url", "https://data.example.org/x\n"), "url"),
+            (lambda s: s.__setitem__("id", "swissbathy3d\n"), "id"),
             (lambda s: s.__setitem__("id", "Swiss:Bathy"), "id"),
             (lambda s: s.__setitem__("extra", "x"), "extra"),
         ],
@@ -183,6 +212,12 @@ class TestSources:
     def test_an_incomplete_credit_is_reported(self, cat, change, expected):
         problems = problems_after(cat, lambda c: change(c.sources[0]))
         assert any(p.startswith("source") and expected in p for p in problems), problems
+
+    @pytest.mark.parametrize(
+        "url", ["https://example.org", "https://example.org:8443/a?b=c#d", "https://example.org?x=1", "https://example.org/%7Ba%7D"]
+    )
+    def test_a_usable_link_passes(self, cat, url):
+        assert problems_after(cat, lambda c: c.sources[0].__setitem__("url", url)) == []
 
     def test_a_source_id_used_twice(self, cat):
         problems = problems_after(cat, lambda c: c.sources.append(copy.deepcopy(c.sources[0])))
@@ -229,6 +264,10 @@ class TestOutlines:
             (lambda f: f["geometry"]["coordinates"][0][0][1].__setitem__(0, "8.33"), "position"),
             (lambda f: f["geometry"]["coordinates"][0][0][1].__setitem__(0, 9.5), "outside the lake's bbox"),
             (lambda f: f.__setitem__("geometry", None), "MultiPolygon"),
+            (lambda f: f.__setitem__("bbox", [float("nan")]), "unknown field bbox"),
+            (lambda f: f["geometry"].__setitem__("crs", "EPSG:4326"), "unknown field geometry/crs"),
+            (lambda f: f["geometry"]["coordinates"][0].__setitem__(0, [[8.31, 47.07], [8.32, 47.07], [8.315, 47.07], [8.31, 47.07]]), "encloses no area"),
+            (lambda f: f["geometry"]["coordinates"][0].__setitem__(0, [[8.31, 47.07]] * 4), "encloses no area"),
         ],
     )
     def test_a_bad_outline_is_reported(self, cat, change, expected):
@@ -241,6 +280,14 @@ class TestOutlines:
 
         problems = problems_after(cat, damage)
         assert any(p.startswith("ch-rotsee") and "outside the lake's bbox" in p for p in problems), problems
+
+    def test_a_coordinate_off_the_globe_is_reported_when_the_bbox_is_no_help(self, cat):
+        def damage(c):
+            c.waters["ch-rotsee"]["bbox"] = "none"
+            c.outlines["ch-rotsee"]["geometry"]["coordinates"][0][0][1][0] = 10**400
+
+        problems = problems_after(cat, damage)
+        assert any(p.startswith("ch-rotsee") and "off the globe" in p for p in problems), problems
 
     def test_an_outline_with_a_value_that_is_not_json_is_reported(self, cat):
         def damage(c):
@@ -255,6 +302,26 @@ class TestOutlines:
             ring[1][0] += 0.0001
 
         assert problems_after(cat, nudge) == []
+
+
+class TestSizes:
+    """The app reads no more than a fixed number of bytes of each file."""
+
+    @pytest.mark.parametrize("name", ["manifest.json", "outlines.geojson"])
+    def test_a_file_the_app_would_refuse_is_reported(self, cat, monkeypatch, name):
+        built = catalogue.build_release(cat, check_catalogue.PLACEHOLDER_TAG, sample.REPO)
+        sizes = {
+            "manifest.json": len(catalogue.manifest_bytes(catalogue.schema0(built.manifest))),
+            "outlines.geojson": len(built.outlines_bytes),
+        }
+        assert sizes["manifest.json"] > sizes["outlines.geojson"]
+        monkeypatch.setattr(check_catalogue, "APP_MAX_BYTES", sizes[name])
+        assert not any(p.startswith(name) for p in check_catalogue.check(cat, sample.REPO)), "at the limit it still fits"
+        monkeypatch.setattr(check_catalogue, "APP_MAX_BYTES", sizes[name] - 1)
+        assert any(p.startswith(name) and "the app reads" in p for p in check_catalogue.check(cat, sample.REPO))
+
+    def test_the_limit_is_the_apps(self):
+        assert check_catalogue.APP_MAX_BYTES == 32 * 1024 * 1024
 
 
 class FakeGitHub:
@@ -337,6 +404,20 @@ class TestCommand:
     def test_an_unreadable_catalogue_fails_cleanly(self, tmp_path, capsys):
         assert check_catalogue.run(["--catalogue", str(tmp_path / "nothing")]) == 1
         assert "sources.json" in capsys.readouterr().out
+
+    @pytest.mark.parametrize("command", ["check", "assemble"])
+    def test_a_character_the_output_cannot_hold_does_not_hide_the_problem(self, cat, tmp_path, monkeypatch, command):
+        cat.waters["ch-rotsee"]["country"] = "\u0141\u00f3d\u017a"
+        self.write(cat, tmp_path)
+        out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")  # output to a file on Windows
+        monkeypatch.setattr(sys, "stdout", out)
+        if command == "check":
+            code = check_catalogue.run(["--catalogue", str(tmp_path)])
+        else:
+            code = assemble.run(["--release", "2026.12.28", "--catalogue", str(tmp_path), "--out", str(tmp_path / "out")])
+        out.flush()
+        text = out.buffer.getvalue().decode("cp1252")
+        assert code == 1 and "ch-rotsee: country" in text and "\\u0141" in text
 
     def test_a_file_named_differently_from_its_id(self, cat, tmp_path, capsys):
         self.write(cat, tmp_path)

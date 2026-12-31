@@ -28,16 +28,25 @@ MARGIN_CELLS = 8  # source cells kept around the block
 
 
 def _errors(src_crs: CRS, dst_crs: CRS, dst_transform: Affine, size: int, bounds):
-    """Error in metres at every sampled point with data, and the points."""
-    step = size / SAMPLES
-    coarse = dst_transform @ Affine.scale(step)
+    """Error in metres at every sampled point at the data, and the points."""
+    # The products are written out: affine has the @ operator from version 3
+    # on, and rasterio takes older versions too.
+    t, step = dst_transform, size / SAMPLES
+    coarse = Affine(t.a * step, t.b * step, t.c, t.d * step, t.e * step, t.f)
     cols, rows = np.meshgrid(np.arange(SAMPLES) + 0.5, np.arange(SAMPLES) + 0.5)
-    x, y = coarse @ (cols, rows)
+    x = coarse.a * cols + coarse.b * rows + coarse.c
+    y = coarse.d * cols + coarse.e * rows + coarse.f
     east, north = (
         np.array(v).reshape(x.shape) for v in transform(dst_crs, src_crs, x.ravel(), y.ravel())
     )
+    # The points around the data count too, up to one step away: a lake can
+    # lie between them (they are 200 m apart at z15), and would pass unseen.
+    reach = max(np.ptp(east), np.ptp(north)) / (SAMPLES - 1)
     left, bottom, right, top = bounds
-    inside = (east >= left) & (east <= right) & (north >= bottom) & (north <= top)
+    inside = (
+        (east >= left - reach) & (east <= right + reach)
+        & (north >= bottom - reach) & (north <= top + reach)
+    )
     if not inside.any():
         return np.zeros(0), np.zeros(0), np.zeros(0)
 
@@ -77,7 +86,7 @@ def _errors(src_crs: CRS, dst_crs: CRS, dst_transform: Affine, size: int, bounds
 def warp_error_m(src_crs: CRS, dst_crs: CRS, dst_transform: Affine, size: int, bounds) -> float:
     """The largest distance in metres between where `reproject` reads a
     pixel of the block and where `transform` puts that pixel. Only pixels
-    inside `bounds` (of the data, in src_crs) count."""
+    inside `bounds` (of the data, in src_crs) or next to them count."""
     error, _, _ = _errors(src_crs, dst_crs, dst_transform, size, bounds)
     return float(error.max(initial=0.0))
 

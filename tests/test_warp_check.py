@@ -60,6 +60,17 @@ def test_ignores_a_wrong_part_that_holds_no_data():
     assert warp_error_m(EPSG_2056, WEB_MERCATOR, t, SIZE, south_only) < 0.01
 
 
+@pytest.mark.parametrize("zoom, side", [(17, 40), (16, 80), (15, 150), (14, 300)])
+def test_a_lake_between_two_sampled_points_is_checked(zoom, side):
+    """The points lie 50 m apart at z17 and 200 m at z15, where small lakes
+    are built. The centre of a block is as far from a point as it gets."""
+    t = block_at(9.05, 47.9, zoom)
+    (east,), (north,) = transform(WGS84, EPSG_2056, [9.05], [47.9])
+    lake = (east - side / 2, north - side / 2, east + side / 2, north + side / 2)
+    assert 100 < warp_error_m(EPSG_2056, WEB_MERCATOR, t, SIZE, lake) < 250
+    assert warp_error_m(LV95, WEB_MERCATOR, t, SIZE, lake) < 0.01
+
+
 def test_a_block_without_data_has_no_error():
     assert warp_error_m(EPSG_2056, WEB_MERCATOR, block_at(9.05, 47.82), SIZE, (0, 0, 1, 1)) == 0
 

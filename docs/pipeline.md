@@ -818,11 +818,14 @@ data is skipped.
 Before the first tile is written, `warp_check.py` compares, on a coarse grid
 over every block, where the warp reads the source from with where the point
 transformation puts it. The build stops when the two differ by more than 1 m
-anywhere within the extent of the data. GDAL chooses the transformation by
-location, and past the edge of a system's area of use the warp can leave out
-the datum shift without a warning. That happened to Lake Constance up to
-revision r3: the area of use of EPSG:2056 ends at 47.81 degrees north, so the
-northern end lay about 180 m off, with a gap along the edge
+anywhere within the extent of the data or one grid step around it (50 m at
+z17, 200 m at z15), so that a lake smaller than a step is checked as well.
+
+GDAL chooses the transformation by location, and past the edge of a system's
+area of use the warp can leave out the datum shift without a warning. That
+happened to Lake Constance up to revision r3: the area of use of EPSG:2056
+ends at 47.81 degrees north, so the northern end lay about 180 m off, with a
+gap along the edge
 ([issue 23](https://github.com/submersion-app/submersion-bathymetry-pack/issues/23)).
 The swisstopo grids are therefore built with `LV95` from `prototype.py`,
 which is EPSG:2056 with swisstopo's datum shift written out.

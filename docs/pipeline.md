@@ -817,6 +817,25 @@ given, its eight neighbours, so the shore ring is not cut off where the
 shoreline is close to a block edge. A block with neither lake bed nor shore
 data is skipped.
 
+Before the first tile is written, `warp_check.py` compares, on a coarse grid
+over every block, where the warp reads the source from with where the point
+transformation puts it. The build stops when the two differ by more than 1 m
+anywhere within the extent of the data or one grid step around it (50 m at
+z17, 200 m at z15), so that a lake smaller than a step is checked as well.
+
+GDAL chooses the transformation by location, and past the edge of a system's
+area of use the warp can leave out the datum shift without a warning. That
+happened to Lake Constance up to revision r3: the area of use of EPSG:2056
+ends at 47.81 degrees north, so the northern end lay about 180 m off, with a
+gap along the edge
+([issue 23](https://github.com/submersion-app/submersion-bathymetry-pack/issues/23)).
+The swisstopo grids are therefore built with `LV95` from `prototype.py`,
+which is EPSG:2056 with swisstopo's datum shift written out.
+
+The check does not notice a system that is wrong in both ways, which moves a
+whole lake evenly. For that, compare the shoreline with a map such as
+OpenStreetMap.
+
 ### All lakes
 
 `build_all.py` runs fetch, shore fetch, water level and build for every lake
@@ -1298,5 +1317,9 @@ ships a grid.
   `upload/` must be on the same drive.
 - A source file's CRS can be incomplete (Wörthersee: MGI without the datum
   shift, about 100 m off). Always pass `--crs`.
+- A build that stops with "the warp from ... is ... m off" has a lake that
+  reaches past the area of use of its system. Pass the system with its datum
+  shift written out: a PROJ string with `+towgs84=`, with the parameters the
+  publisher or EPSG gives, as `LV95` in `prototype.py` does.
 - Terrain tiles of one publisher can declare different CRS variants (DGM1
   Brandenburg); normalise them before `build_water.py`.

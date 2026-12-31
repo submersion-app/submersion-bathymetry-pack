@@ -15,9 +15,9 @@
   "minZoom": 10,
   "maxZoom": 17,
   "asset": {
-    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/v0/ch-bodensee-r3.pmtiles",
-    "size": 249595295,
-    "sha256": "4fd16b4b26871e540b3163b94d2be1af60c88a8cb4211933ea995c186c9c4601"
+    "url": "https://github.com/submersion-app/submersion-bathymetry-pack/releases/download/store-2026.12.31/ch-bodensee-r4.pmtiles",
+    "size": 249479717,
+    "sha256": "5cec7b4ba4ce9d4c702889c1a532fd1972da87207ead4a213ac87d226e6b87b3"
   },
-  "contentSha256": "b9e19ce5f968bf035219ed1bc1e0174c02b685bd329ff5bde198c71bc0c7ad90"
+  "contentSha256": "44007d560e1a78d95db6802a89d3623f41ea3af62a7e27fc9ee2dd19d1841f29"
 }

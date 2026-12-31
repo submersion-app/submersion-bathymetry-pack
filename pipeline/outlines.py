@@ -45,10 +45,13 @@ def lake_mask(datasets) -> tuple[np.ndarray, Affine]:
     h = int(math.ceil((top - bottom) / OUTLINE_M))
     wet = np.zeros((h, w), dtype=np.uint8)
     for ds in datasets:
-        step = max(1, int(round(OUTLINE_M / ds.res[0])))
+        # As many outline cells as the file is long, whatever its own cell
+        # size: a whole number of 3 m cells per outline cell (Lake Constance)
+        # gave 9 m cells placed 10 m apart, up to 110 m off at a file's end.
         # Round up: rounding down dropped the last strip of every source
         # file, and the lakes fell apart along the file seams.
-        hh, ww = math.ceil(ds.height / step), math.ceil(ds.width / step)
+        hh = max(1, math.ceil(ds.height * ds.res[1] / OUTLINE_M - 1e-6))
+        ww = max(1, math.ceil(ds.width * ds.res[0] / OUTLINE_M - 1e-6))
         a = ds.read(1, out_shape=(hh, ww), masked=True)
         nodata = ds.nodata if ds.nodata is not None else -9999
         valid = ~np.ma.getmaskarray(a) & (a.filled(nodata) != nodata) & (a.filled(nodata) > -9000)

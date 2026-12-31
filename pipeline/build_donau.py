@@ -416,6 +416,8 @@ def main() -> None:
             "gridZip": grid_zip.as_posix(),
             "bbox": [round(v, 5) for v in transform_bounds(CRS.from_string(crs), CRS.from_epsg(4326), *bounds)],
         }
+        if "countries" in water:
+            info["countries"] = water["countries"]
         (out / f"{name}-level.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), "utf-8")
         print(f"{name}: done", flush=True)
 

@@ -2,6 +2,10 @@
   "id": "fi-immalanjarvi-041921001000",
   "name": "Immalanjärvi",
   "country": "FI",
+  "countries": [
+    "FI",
+    "RU"
+  ],
   "sourceId": "syke-syvyys",
   "bbox": [
     28.84762,

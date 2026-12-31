@@ -65,6 +65,11 @@ def test_a_rebuilt_water_keeps_the_countries_the_catalogue_lists(make):
     assert make({"no-vaggatem-2441": level})["no-vaggatem-2441"]["countries"] == ["NO", "RU"]
 
 
+def test_the_catalogue_wins_over_an_older_list_in_a_level_file(make):
+    level = published_level(id="no-vaggatem-2441", name="Vaggetem", countries=["NO", "FI"])
+    assert make({"no-vaggatem-2441": level})["no-vaggatem-2441"]["countries"] == ["NO", "RU"]
+
+
 def test_a_rebuilt_swiss_lake_keeps_them_too(make, tmp_path, monkeypatch):
     cache = tmp_path / "cache"
     cache.mkdir()

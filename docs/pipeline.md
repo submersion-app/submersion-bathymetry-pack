@@ -1254,10 +1254,11 @@ ships a grid.
    `"method": "published"`, and `gridZip` + `crs` so `outlines.py` can draw
    the outline. Optional: `shoreSourceId`, `bedSurvey`,
    `elevationReference`, and `countries` for a water on a border (every
-   country the lake bed reaches into, `country` first; check the outline
-   against the border, because a source often covers a lake beyond it). A
-   water that is in the catalogue already keeps the `countries` listed there
-   when it is built again.
+   country the water lies in, `country` first). The whole water counts, not
+   only its surveyed part: a source can reach beyond the border, or stop
+   short of it (Immalanjärvi), so check the water itself against the border.
+   When the catalogue already lists `countries` for a water, that list is
+   used, and the one in the level file is not.
 5. **Water level:** take it from the shore terrain model over the lake when
    there is one (the shore then meets the water line), otherwise from the
    publisher. Compare both and note the difference.

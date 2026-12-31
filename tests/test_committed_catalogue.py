@@ -22,3 +22,7 @@ def test_the_large_border_lakes_list_every_country_they_lie_in():
     assert waters["ch-bodensee"].get("countries") == ["CH", "DE", "AT"]
     assert waters["ch-lacleman"].get("countries") == ["CH", "FR"]
     assert waters["ch-lagomaggiore"].get("countries") == ["CH", "IT"]
+
+
+def test_a_lake_whose_survey_stops_short_of_the_border_lists_both_sides():
+    assert catalogue.load().waters["fi-immalanjarvi-041921001000"].get("countries") == ["FI", "RU"]

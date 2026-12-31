@@ -2,6 +2,10 @@
   "id": "no-varaldsjoen-360",
   "name": "Varaldsjøen",
   "country": "NO",
+  "countries": [
+    "NO",
+    "SE"
+  ],
   "sourceId": "nve-dybdekart",
   "bbox": [
     12.41292,

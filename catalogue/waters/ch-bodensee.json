@@ -2,6 +2,11 @@
   "id": "ch-bodensee",
   "name": "Bodensee",
   "country": "CH",
+  "countries": [
+    "CH",
+    "DE",
+    "AT"
+  ],
   "sourceId": "swissbathy3d",
   "shoreSourceId": "swissalti3d",
   "bbox": [

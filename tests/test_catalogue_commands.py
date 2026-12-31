@@ -112,7 +112,20 @@ class TestCompareWithPublished:
         catalogue.write_water(root, cat.waters["ch-rotsee"])
         capsys.readouterr()
         assert split_manifest.run([*args, "--compare"]) == 1
-        assert "ch-rotsee: the entry differs" in capsys.readouterr().out
+        assert "ch-rotsee: the entry differs in waterLevelM" in capsys.readouterr().out
+
+    def test_an_expected_difference_does_not_hide_another_one(self, tmp_path, capsys):
+        root, _, args = self.split(tmp_path)
+        cat = catalogue.load(root)
+        cat.waters["ch-rotsee"].update(countries=["CH", "DE"])
+        catalogue.write_water(root, cat.waters["ch-rotsee"])
+        capsys.readouterr()
+        assert split_manifest.run([*args, "--compare"]) == 1
+        assert "ch-rotsee: the entry differs in countries\n" in capsys.readouterr().out
+        cat.waters["ch-rotsee"].update(waterLevelM=1.5)
+        catalogue.write_water(root, cat.waters["ch-rotsee"])
+        assert split_manifest.run([*args, "--compare"]) == 1
+        assert "ch-rotsee: the entry differs in countries, waterLevelM\n" in capsys.readouterr().out
 
 
 def archive_for(tmp_path, name: str, tiles: dict[int, bytes]):

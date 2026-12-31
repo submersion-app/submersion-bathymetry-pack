@@ -79,8 +79,12 @@ source id and pack release.
   given a new meaning, without a new schema version.
 - `country` is the ISO 3166-1 alpha-2 code the water is listed under, and the
   water's `id` starts with it in lower case. `countries` (optional) lists
-  every country a border water lies in; `country` always counts, whether the
-  list repeats it or not.
+  every country a border water lies in, e.g. `["CH", "DE", "AT"]` for the
+  Bodensee; `country` always counts, whether the list repeats it or not. A
+  water without the field lies in `country` only. Every code is two
+  upper-case letters: the app rejects the whole manifest for any other, so
+  the checker and `make_manifest.py` stop on one. An app that does not know
+  the field ignores it.
 - `bbox` is WGS84: west, south, east, north, of the lake-bed data. The
   archive also holds a shore ring around it, up to 1 km from the water, cut
   along that distance so it follows the lake.

@@ -363,7 +363,9 @@ def round_trip_differences(manifest: dict, outlines: dict, catalogue: Catalogue)
         elif water_id not in published:
             problems.append(f"{water_id}: in the catalogue, not in the manifest")
         elif mine[water_id] != published[water_id]:
-            problems.append(f"{water_id}: the entry differs")
+            one, two = mine[water_id], published[water_id]
+            fields = sorted(k for k in set(one) | set(two) if k not in one or k not in two or one[k] != two[k])
+            problems.append(f"{water_id}: the entry differs in {', '.join(fields)}")
         elif not _same(mine[water_id], published[water_id]):
             problems.append(f"{water_id}: same values, but the key order or a number's form differs")
     features = {f["id"]: f for f in outlines["features"]}

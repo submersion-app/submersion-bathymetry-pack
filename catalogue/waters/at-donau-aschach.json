@@ -2,6 +2,10 @@
   "id": "at-donau-aschach",
   "name": "Donau, Stauraum Aschach",
   "country": "AT",
+  "countries": [
+    "AT",
+    "DE"
+  ],
   "sourceId": "viadonau-sga",
   "bbox": [
     13.71043,

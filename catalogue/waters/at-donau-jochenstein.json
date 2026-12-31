@@ -2,6 +2,10 @@
   "id": "at-donau-jochenstein",
   "name": "Donau, Stauraum Jochenstein",
   "country": "AT",
+  "countries": [
+    "AT",
+    "DE"
+  ],
   "sourceId": "viadonau-sga",
   "bbox": [
     13.49933,

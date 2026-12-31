@@ -2,6 +2,10 @@
   "id": "ch-lacleman",
   "name": "Lac Léman",
   "country": "CH",
+  "countries": [
+    "CH",
+    "FR"
+  ],
   "sourceId": "swissbathy3d",
   "shoreSourceId": "swissalti3d",
   "bbox": [

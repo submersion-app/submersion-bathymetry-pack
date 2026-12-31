@@ -209,6 +209,8 @@ def build(water: dict, sources: dict, cache: Path, out: Path, grids: Path) -> No
         "gridZip": grid_zip.as_posix(),
         "crs": DGM["crs"],
     }
+    if "countries" in water:
+        info["countries"] = water["countries"]
     (out / f"{wid}-level.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), "utf-8")
     print(f"{wid}: level {level} m (share {share}), depth {info['maxDepthM']} m, "
           f"nearshore interpolated {gap_share:.0%} of the surface, {len(tiles)} DGM1 tiles", flush=True)

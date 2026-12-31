@@ -1255,7 +1255,15 @@ ships a grid.
    `country`, `sourceId`, `bbox` (WGS84), `waterLevelM`, `sourceDatetime`,
    `"method": "published"`, and `gridZip` + `crs` so `outlines.py` can draw
    the outline. Optional: `shoreSourceId`, `bedSurvey`,
-   `elevationReference`.
+   `elevationReference`, and `countries` for a water on a border (every
+   country the water lies in, `country` first). The whole water counts, not
+   only its surveyed part: a source can reach beyond the border, or stop
+   short of it (Immalanjärvi), so check the water itself against the border.
+   A map can hold a bay as a water of its own (OpenStreetMap does for the
+   Russian end of Simpelejärvi), so look at the waters next to it as well.
+   For a water that is in the catalogue, the catalogue decides, also when it
+   lists no `countries`: change the list there. `make_manifest.py` warns when
+   the level file has another one.
 5. **Water level:** take it from the shore terrain model over the lake when
    there is one (the shore then meets the water line), otherwise from the
    publisher. Compare both and note the difference.

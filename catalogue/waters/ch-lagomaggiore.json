@@ -2,6 +2,10 @@
   "id": "ch-lagomaggiore",
   "name": "Lago Maggiore",
   "country": "CH",
+  "countries": [
+    "CH",
+    "IT"
+  ],
   "sourceId": "swissbathy3d",
   "shoreSourceId": "swissalti3d",
   "bbox": [

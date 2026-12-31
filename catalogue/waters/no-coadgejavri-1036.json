@@ -2,6 +2,10 @@
   "id": "no-coadgejavri-1036",
   "name": "Čoađgejávri",
   "country": "NO",
+  "countries": [
+    "NO",
+    "SE"
+  ],
   "sourceId": "nve-dybdekart",
   "bbox": [
     17.34024,

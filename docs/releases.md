@@ -215,8 +215,12 @@ from `v0/manifest.json`. Check before releasing:
 python pipeline/split_manifest.py --compare
 ```
 
-It must report that the catalogue has the same content as the published
-manifest. The Release workflow stops by itself when a lake or a newer archive
+It must report no differences except the 12 border lakes that got a
+`countries` list after the split ("the entry differs"): `at-donau-aschach`,
+`at-donau-jochenstein`, `at-donau-wien-ost`, `ch-bodensee`, `ch-lacleman`,
+`ch-lagomaggiore`, `de-mv-grosser-mutzelburger-see`,
+`de-mv-schlosssee-28008`, `no-coadgejavri-1036`, `no-polmakvannet-2274`,
+`no-vaggatem-2441` and `no-varaldsjoen-360`. The Release workflow stops by itself when a lake or a newer archive
 is missing from the catalogue; the command also finds smaller differences,
 such as a corrected water level or outline.
 

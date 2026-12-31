@@ -2,6 +2,10 @@
   "id": "no-polmakvannet-2274",
   "name": "Polmakvannet",
   "country": "NO",
+  "countries": [
+    "NO",
+    "FI"
+  ],
   "sourceId": "nve-dybdekart",
   "bbox": [
     27.93213,

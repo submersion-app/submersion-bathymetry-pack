@@ -1253,7 +1253,11 @@ ships a grid.
    `country`, `sourceId`, `bbox` (WGS84), `waterLevelM`, `sourceDatetime`,
    `"method": "published"`, and `gridZip` + `crs` so `outlines.py` can draw
    the outline. Optional: `shoreSourceId`, `bedSurvey`,
-   `elevationReference`.
+   `elevationReference`, and `countries` for a water on a border (every
+   country the lake bed reaches into, `country` first; check the outline
+   against the border, because a source often covers a lake beyond it). A
+   water that is in the catalogue already keeps the `countries` listed there
+   when it is built again.
 5. **Water level:** take it from the shore terrain model over the lake when
    there is one (the shore then meets the water line), otherwise from the
    publisher. Compare both and note the difference.

@@ -41,6 +41,7 @@ from pmtiles.reader import MmapSource, Reader
 from rasterio.crs import CRS
 from rasterio.warp import transform_bounds
 
+import catalogue
 from fetch_swissalti3d import lake_bounds_lv95
 from fetch_swisstopo import sha256_of
 from water_level import water_level
@@ -123,6 +124,46 @@ def check_sources(sources: list[dict], waters: list[dict]) -> None:
             problems.append(f"water {w['id']}: shoreSourceId {w['shoreSourceId']!r} is not in the sources")
     if problems:
         raise SystemExit("incomplete credits:\n  " + "\n  ".join(problems))
+
+
+COUNTRY = re.compile(r"[A-Z]{2}")
+
+
+def with_countries(entry: dict, level: dict) -> dict:
+    """The entry with every country a border water lies in, after `country`.
+
+    The list is the level file's, or else the one the water already has in
+    the catalogue, so a rebuild does not lose it. A water without either lies
+    in `country` only and gets no field. Stops on a code the app does not
+    read: it would reject the whole manifest for it."""
+    countries = level.get("countries")
+    if countries is None:
+        listed = catalogue.water_path(catalogue.ROOT, entry["id"])
+        if listed.exists():
+            countries = json.loads(listed.read_text("utf-8")).get("countries")
+
+    def is_code(value) -> bool:
+        return isinstance(value, str) and bool(COUNTRY.fullmatch(value))
+
+    if not is_code(entry["country"]):
+        raise SystemExit(f"{entry['id']}: country {entry['country']!r} is not two upper-case letters (ISO 3166-1 alpha-2)")
+    if countries is None:
+        return entry
+    if (
+        not isinstance(countries, list)
+        or not countries
+        or not all(is_code(code) for code in countries)
+        or len(set(countries)) != len(countries)
+    ):
+        raise SystemExit(
+            f"{entry['id']}: countries {countries!r} is not a list of different codes of two upper-case letters (ISO 3166-1 alpha-2)"
+        )
+    result = {}
+    for key, value in entry.items():
+        result[key] = value
+        if key == "country":
+            result["countries"] = countries
+    return result
 
 
 OUTLINES_KEY = "outlines"
@@ -310,27 +351,26 @@ def main() -> None:
 
         h = header_of(pm)
         asset = stager.stage(name, pm, name, ".pmtiles")
-        waters.append(
-            {
-                "id": name,
-                "name": NAMES.get(lake, lake),
-                "country": "CH",
-                "sourceId": "swissbathy3d",
-                "shoreSourceId": "swissalti3d",
-                # The lake bed extent; the archive also holds a shore ring.
-                "bbox": [
-                    round(v, 5)
-                    for v in transform_bounds(
-                        CRS.from_epsg(2056), CRS.from_epsg(4326), *lake_bounds_lv95(lake_zip)
-                    )
-                ],
-                "waterLevelM": level["waterLevelM"],
-                "sourceDatetime": info.get("sourceDatetime", ""),
-                "minZoom": h["min_zoom"],
-                "maxZoom": h["max_zoom"],
-                "asset": asset,
-            }
-        )
+        entry = {
+            "id": name,
+            "name": NAMES.get(lake, lake),
+            "country": "CH",
+            "sourceId": "swissbathy3d",
+            "shoreSourceId": "swissalti3d",
+            # The lake bed extent; the archive also holds a shore ring.
+            "bbox": [
+                round(v, 5)
+                for v in transform_bounds(
+                    CRS.from_epsg(2056), CRS.from_epsg(4326), *lake_bounds_lv95(lake_zip)
+                )
+            ],
+            "waterLevelM": level["waterLevelM"],
+            "sourceDatetime": info.get("sourceDatetime", ""),
+            "minZoom": h["min_zoom"],
+            "maxZoom": h["max_zoom"],
+            "asset": asset,
+        }
+        waters.append(with_countries(entry, info))
         print(f"{lake}: {level['waterLevelM']} m, {pm.stat().st_size / 1e6:.1f} MB", flush=True)
 
     # Waters from other publishers (build_at.py): their level file carries
@@ -368,7 +408,7 @@ def main() -> None:
             maxZoom=h["max_zoom"],
             asset=asset,
         )
-        waters.append(entry)
+        waters.append(with_countries(entry, info))
         for source_id in (info["sourceId"], info.get("shoreSourceId")):
             source = next((s for s in extra["sources"] if s["id"] == source_id), None)
             if source and source not in sources:

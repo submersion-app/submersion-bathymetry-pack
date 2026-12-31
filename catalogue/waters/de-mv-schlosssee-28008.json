@@ -2,6 +2,10 @@
   "id": "de-mv-schlosssee-28008",
   "name": "Schloßsee",
   "country": "DE",
+  "countries": [
+    "DE",
+    "PL"
+  ],
   "sourceId": "lung-mv-tiefenflaechen",
   "bbox": [
     14.30345,

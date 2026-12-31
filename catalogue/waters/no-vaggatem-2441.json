@@ -2,6 +2,10 @@
   "id": "no-vaggatem-2441",
   "name": "Vaggetem",
   "country": "NO",
+  "countries": [
+    "NO",
+    "RU"
+  ],
   "sourceId": "nve-dybdekart",
   "bbox": [
     29.13901,

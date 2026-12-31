@@ -2,6 +2,10 @@
   "id": "de-mv-grosser-mutzelburger-see",
   "name": "Großer Mützelburger See",
   "country": "DE",
+  "countries": [
+    "DE",
+    "PL"
+  ],
   "sourceId": "lung-mv-tiefenflaechen",
   "bbox": [
     14.27746,

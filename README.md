@@ -8,7 +8,8 @@ its 3D lake view.
 > Status: 1,954 lakes in eight countries. Releases are dated, and from the
 > first one on the newest is always at `releases/latest`. None has been cut
 > yet (as of 2026-12-31): today the manifest is at
-> `releases/download/v0/manifest.json`, and `releases/latest` answers 404.
+> `releases/download/v0/manifest.json`, and
+> `releases/latest/download/manifest.json` answers 404.
 
 ## Why
 

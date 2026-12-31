@@ -48,6 +48,7 @@ from prototype import (
     pixel_size,
     tiles,
 )
+from warp_check import check_blocks
 import prototype
 
 BLOCK_TILES = 16  # finest-level tiles per block edge (4096 px)
@@ -261,18 +262,25 @@ def build(
     # so the shore ring is not cut off at block edges near the shoreline.
     mask = LakeMask(lake)
     band = ShoreBand(mask) if land else None
+
+    def block_transform(bx: int, by: int) -> Affine:
+        return Affine(
+            res, 0, -ORIGIN + (tx0 + bx * BLOCK_TILES) * tile_m,
+            0, -res, ORIGIN - (ty0 + by * BLOCK_TILES) * tile_m,
+        )
+
     bed_blocks = set()
     for by in range(rows // BLOCK_TILES):
         for bx in range(cols // BLOCK_TILES):
-            t = Affine(
-                res, 0, -ORIGIN + (tx0 + bx * BLOCK_TILES) * tile_m,
-                0, -res, ORIGIN - (ty0 + by * BLOCK_TILES) * tile_m,
-            )
-            if mask.any_in(block_lv95_bounds(t, size)):
+            if mask.any_in(block_lv95_bounds(block_transform(bx, by), size)):
                 bed_blocks.add((bx, by))
     near_bed = {
         (bx + dx, by + dy) for bx, by in bed_blocks for dx in (-1, 0, 1) for dy in (-1, 0, 1)
     } if land else bed_blocks
+    # Before anything is built: does the warp put every block in its place?
+    check_blocks(
+        SRC_CRS, WEB_MERCATOR, [block_transform(*b) for b in sorted(near_bed)], size, bounds
+    )
 
     def emit(level: Level):
         if level.zoom < min_zoom:
@@ -289,7 +297,7 @@ def build(
                 continue
             btx = tx0 + bx * BLOCK_TILES
             bty = ty0 + by * BLOCK_TILES
-            transform = Affine(res, 0, -ORIGIN + btx * tile_m, 0, -res, ORIGIN - bty * tile_m)
+            transform = block_transform(bx, by)
             bed = np.full((size, size), np.nan, dtype="float32")
             has_bed = read_into(lake, bed, transform, -9999) if (bx, by) in bed_blocks else False
             if land:

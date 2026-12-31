@@ -31,7 +31,16 @@ from rasterio.transform import Affine
 from rasterio.warp import Resampling, reproject, transform_bounds
 
 WEB_MERCATOR = CRS.from_epsg(3857)
-LV95 = CRS.from_epsg(2056)
+# LV95 (EPSG:2056) with its datum shift to WGS84 written out: swisstopo's
+# parameters, EPSG transformation 1676. The code alone leaves the choice of
+# the shift to GDAL, whose warp drops it north of 47.81 degrees, where the
+# area of use of EPSG:2056 ends. The northern end of Lake Constance lies
+# beyond that, and landed about 180 m off (issue 23, see warp_check.py).
+LV95 = CRS.from_proj4(
+    "+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333333333 +k_0=1"
+    " +x_0=2600000 +y_0=1200000 +ellps=bessel"
+    " +towgs84=674.374,15.056,405.346,0,0,0,0 +units=m +no_defs"
+)
 ORIGIN = 20037508.342789244  # half the Web Mercator world width, metres
 NODATA_TERRARIUM = -32768.0  # encodes as RGB (0, 0, 0)
 NODATA_U16 = 0xFFFF

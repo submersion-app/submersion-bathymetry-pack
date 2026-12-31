@@ -25,4 +25,6 @@ def test_the_large_border_lakes_list_every_country_they_lie_in():
 
 
 def test_a_lake_whose_survey_stops_short_of_the_border_lists_both_sides():
-    assert catalogue.load().waters["fi-immalanjarvi-041921001000"].get("countries") == ["FI", "RU"]
+    waters = catalogue.load().waters
+    assert waters["fi-immalanjarvi-041921001000"].get("countries") == ["FI", "RU"]
+    assert waters["fi-simpelejarvi-030211003000"].get("countries") == ["FI", "RU"]

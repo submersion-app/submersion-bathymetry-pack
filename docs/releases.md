@@ -215,17 +215,17 @@ from `v0/manifest.json`. Check before releasing:
 python pipeline/split_manifest.py --compare
 ```
 
-The only differences it may report are 13 lines that end in "the entry
+The only differences it may report are 14 lines that end in "the entry
 differs in countries", for the border lakes that got that list after the
 split: `at-donau-aschach`, `at-donau-jochenstein`, `at-donau-wien-ost`,
 `ch-bodensee`, `ch-lacleman`, `ch-lagomaggiore`,
 `de-mv-grosser-mutzelburger-see`, `de-mv-schlosssee-28008`,
-`fi-immalanjarvi-041921001000`, `no-coadgejavri-1036`,
-`no-polmakvannet-2274`, `no-vaggatem-2441` and `no-varaldsjoen-360`. A line
-that names another field, also for one of these lakes, is a difference to
-look into. The Release workflow stops by itself when a lake or a newer
-archive is missing from the catalogue; the command also finds smaller
-differences, such as a corrected water level or outline.
+`fi-immalanjarvi-041921001000`, `fi-simpelejarvi-030211003000`,
+`no-coadgejavri-1036`, `no-polmakvannet-2274`, `no-vaggatem-2441` and
+`no-varaldsjoen-360`. A line that names another field, also for one of these
+lakes, is a difference to look into. The Release workflow stops by itself
+when a lake or a newer archive is missing from the catalogue; the command
+also finds smaller differences, such as a corrected water level or outline.
 
 After the first dated release, do not publish with `make_manifest.py` and
 `publish.py` any more: they would overwrite `v0/manifest.json` from a local

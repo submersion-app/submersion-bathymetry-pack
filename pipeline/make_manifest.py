@@ -132,14 +132,18 @@ COUNTRY = re.compile(r"[A-Z]{2}")
 def with_countries(entry: dict, level: dict) -> dict:
     """The entry with every country a border water lies in, after `country`.
 
-    The list is the one the water has in the catalogue, so a rebuild neither
-    loses it nor brings an older one back, or else the level file's. A water
-    without either lies in `country` only and gets no field. Stops on a code
-    the app does not read: it would reject the whole manifest for it."""
+    For a water the catalogue holds, the catalogue decides, also when it
+    lists no countries: a rebuild neither loses a list nor brings back one
+    that was taken out. The level file's list is for a water that is not in
+    the catalogue yet; one that differs from the catalogue's gets a warning.
+    A water without a list lies in `country` only and gets no field. Stops on
+    a code the app does not read: it would reject the whole manifest for it."""
     listed = catalogue.water_path(catalogue.ROOT, entry["id"])
-    countries = json.loads(listed.read_text("utf-8")).get("countries") if listed.exists() else None
-    if countries is None:
-        countries = level.get("countries")
+    countries = level.get("countries")
+    if listed.exists():
+        built, countries = countries, json.loads(listed.read_text("utf-8")).get("countries")
+        if built is not None and built != countries:
+            print(f"WARNING {entry['id']}: the level file lists countries {built!r}, the catalogue {countries!r}; the catalogue's is used")
 
     def is_code(value) -> bool:
         return isinstance(value, str) and bool(COUNTRY.fullmatch(value))

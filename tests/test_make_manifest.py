@@ -70,6 +70,19 @@ def test_the_catalogue_wins_over_an_older_list_in_a_level_file(make):
     assert make({"no-vaggatem-2441": level})["no-vaggatem-2441"]["countries"] == ["NO", "RU"]
 
 
+def test_a_list_removed_from_the_catalogue_does_not_come_back(make, capsys):
+    # The catalogue holds this lake and lists no countries for it.
+    level = published_level(id="no-altevatnet-2396", name="Altevatnet", countries=["NO", "SE"])
+    assert "countries" not in make({"no-altevatnet-2396": level})["no-altevatnet-2396"]
+    assert "WARNING no-altevatnet-2396: the level file lists countries ['NO', 'SE']" in capsys.readouterr().out
+
+
+def test_a_level_file_that_agrees_with_the_catalogue_gives_no_warning(make, capsys):
+    level = published_level(id="no-vaggatem-2441", name="Vaggetem", countries=["NO", "RU"])
+    make({"no-vaggatem-2441": level})
+    assert "WARNING" not in capsys.readouterr().out
+
+
 def test_a_rebuilt_swiss_lake_keeps_them_too(make, tmp_path, monkeypatch):
     cache = tmp_path / "cache"
     cache.mkdir()

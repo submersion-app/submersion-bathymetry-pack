@@ -2,6 +2,10 @@
   "id": "fi-simpelejarvi-030211003000",
   "name": "Simpelejärvi (N60 68.80)",
   "country": "FI",
+  "countries": [
+    "FI",
+    "RU"
+  ],
   "sourceId": "syke-syvyys",
   "bbox": [
     29.3234,

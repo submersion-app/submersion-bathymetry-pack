@@ -6,9 +6,10 @@ published. It is written so that someone new to the repository (or the
 Submersion maintainers, should they take it over) can reproduce every step.
 
 > Status: the pack is released from a committed catalogue by a workflow
-> ([releases.md](releases.md)). Building a lake is still done on a
-> maintainer's machine with the steps below. Steps marked **(planned)** are
-> not automated yet.
+> ([releases.md](releases.md)); no dated release has been cut yet (as of
+> 2026-12-31), so the published manifest is still the one in the `v0`
+> pre-release. Building a lake is still done on a maintainer's machine with
+> the steps below.
 
 ## Overview
 
@@ -96,8 +97,9 @@ python -m venv .venv
 
 The script verifies every download against the SHA-256 that the swisstopo
 server sends in the `X-Amz-Meta-Sha256` header, and skips a file that is
-already present with the right checksum. The same header lets the update check
-detect a new revision without downloading the file.
+already present with the right checksum. No script checks for updates yet:
+`--list` prints the date swisstopo last updated each lake, and the same header
+would let an update check detect a new revision without downloading the file.
 
 ### Switzerland: swisstopo swissALTI3D (shore terrain)
 
@@ -956,8 +958,8 @@ bed wins wherever it has data, the terrain model fills the rest.
 
 Results and the reasoning behind the format choice:
 [prototype-results.md](prototype-results.md). The chosen pack format is
-specified in [format.md](format.md); the production pipeline will write only
-that variant **(planned)**.
+specified in [format.md](format.md); the production build, `build_water.py`,
+writes only that variant (see [3. Convert](#3-convert)).
 
 Check the output by decoding a few tiles and comparing them with the source
 (the prototype results describe the check that was run). A conversion that
@@ -1004,10 +1006,10 @@ gh release create v0 --repo <owner>/submersion-bathymetry-pack \
 ```
 
 `publish.py` uploads only archives and outlines the release does not hold yet
-(or holds with a different size) and replaces `manifest.json` last, so the manifest
-never points at a missing file. Running `make_manifest.py` and `publish.py`
-again while `build_all.py` is still working publishes the lakes finished so
-far.
+(or holds with a different SHA-256, or with no digest that GitHub reports) and
+replaces `manifest.json` last, so the manifest never points at a missing file.
+Running `make_manifest.py` and `publish.py` again while `build_all.py` is
+still working publishes the lakes finished so far.
 
 A GitHub release holds at most 1000 assets (the upload fails with HTTP 422
 "file_count limited to 1000 assets per release"), so a pack of more than about

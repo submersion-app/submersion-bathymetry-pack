@@ -5,8 +5,10 @@ elevation from open, official sources, converted once into a single tile pyramid
 that [Submersion](https://github.com/submersion-app/submersion) can stream for
 its 3D lake view.
 
-> Status: 1,954 lakes in eight countries. Releases are dated; the newest is
-> always at `releases/latest`.
+> Status: 1,954 lakes in eight countries. Releases are dated, and from the
+> first one on the newest is always at `releases/latest`. None has been cut
+> yet (as of 2026-12-31): today the manifest is at
+> `releases/download/v0/manifest.json`, and `releases/latest` answers 404.
 
 ## Why
 
@@ -30,9 +32,12 @@ format and new regions need no app code. Background:
   beyond it the tiles have no data, so the terrain ends in a line that follows
   the lake. The water surface level of each water body is
   listed in the manifest; depth = water level - elevation.
-- `manifest.json` at `releases/latest/download/manifest.json` lists every water
-  body with its bounding box, water level, source, licence, attribution, asset
-  URL, size and SHA-256.
+- `manifest.json` lists every water body with its bounding box, water level,
+  source, licence, attribution, asset URL, size and SHA-256. Every dated
+  release carries it, so from the first one on it is at
+  `releases/latest/download/manifest.json`. Until then it is only at
+  `releases/download/v0/manifest.json`, in schema version 0 form; each
+  release then mirrors itself there ([docs/releases.md](docs/releases.md)).
 
 Details: [docs/format.md](docs/format.md), and
 [docs/manifest.schema.json](docs/manifest.schema.json) for the manifest.
